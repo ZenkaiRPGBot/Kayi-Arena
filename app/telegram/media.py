@@ -11,6 +11,7 @@ import hashlib
 import ipaddress
 import logging
 import socket
+from collections import OrderedDict
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from io import BytesIO
@@ -550,13 +551,93 @@ class MediaPipeline:
         return result
 
 
+@dataclass(frozen=True, slots=True)
+class ArtworkResolutionResult:
+    """Result of resolving character artwork for Character Browser or media delivery."""
+
+    status: str  # "cached_file_id" | "uploaded_file_id" | "direct_photo" | "url_fallback" | "unavailable"
+    media_ref: str | BufferedInputFile | None
+    is_cached: bool = False
+    error: str = ""
+
+
+def inspect_artwork_bytes(raw_bytes: bytes) -> dict[str, Any]:
+    """Technically validate image bytes (format, dimensions, sha256) without claiming visual identity."""
+    if not raw_bytes:
+        return {"valid": False, "error": "empty_bytes"}
+    sha = hashlib.sha256(raw_bytes).hexdigest()
+    try:
+        with Image.open(BytesIO(raw_bytes)) as im:
+            im.verify()
+        with Image.open(BytesIO(raw_bytes)) as im2:
+            fmt = (im2.format or "").upper()
+            width, height = im2.size
+        if width <= 0 or height <= 0:
+            return {"valid": False, "sha256": sha, "error": "invalid_dimensions"}
+        return {
+            "valid": True,
+            "format": fmt,
+            "width": width,
+            "height": height,
+            "sha256": sha,
+            "size_bytes": len(raw_bytes),
+        }
+    except Exception as exc:
+        return {"valid": False, "sha256": sha, "error": type(exc).__name__}
+
+
 class CharacterMediaResolver:
     """Resolves character artwork via persistent Telegram file_id cache, media channel, or SSRF-safe fallback."""
 
-    def __init__(self, store: SqliteMatchStore | Any | None = None) -> None:
+    def __init__(
+        self,
+        store: SqliteMatchStore | Any | None = None,
+        *,
+        max_memory_cache: int = 512,
+        max_concurrent_downloads: int = 4,
+    ) -> None:
         self._store = store
         self._pipeline = MediaPipeline(store)
-        self._memory_cache: dict[str, str] = {}
+        self._max_memory_cache = max(16, int(max_memory_cache))
+        self._memory_cache: OrderedDict[str, str] = OrderedDict()
+        self._browser_semaphore = asyncio.Semaphore(max(1, int(max_concurrent_downloads)))
+
+    def _mem_get(self, cache_key: str) -> str | None:
+        val = self._memory_cache.get(cache_key)
+        if val is not None:
+            self._memory_cache.move_to_end(cache_key)
+        return val
+
+    def _mem_put(self, cache_key: str, file_id: str) -> None:
+        self._memory_cache[cache_key] = file_id
+        self._memory_cache.move_to_end(cache_key)
+        while len(self._memory_cache) > self._max_memory_cache:
+            self._memory_cache.popitem(last=False)
+
+    def invalidate_character_cache(self, entry: CharacterEntry | None) -> None:
+        """Evict cached Telegram file_id entries for a character (e.g. on dataset/artwork change or invalid file_id)."""
+        if entry is None:
+            return
+        prefix = f"{entry.character_id}:"
+        for k in [key for key in self._memory_cache if key.startswith(prefix)]:
+            self._memory_cache.pop(k, None)
+        raw_ref = entry.image.url_or_ref.strip()
+        if raw_ref and self._store is not None:
+            cache_key = self._cache_key(entry, raw_ref)
+            if hasattr(self._store, "set_media_cache"):
+                self._store.set_media_cache(cache_key, "")
+            if hasattr(self._store, "upsert_media_asset"):
+                self._store.upsert_media_asset(
+                    media_key=cache_key,
+                    character_id=entry.character_id,
+                    universe_id=entry.universe_id,
+                    source_url=raw_ref,
+                    telegram_file_id="",
+                    verification_status=entry.image.status.value,
+                    upload_status="invalidated",
+                    attribution=entry.image.source_ref,
+                    last_error="invalidated_file_id",
+                )
 
     def resolve_media_ref(self, entry: CharacterEntry | None) -> str | None:
         if entry is None:
@@ -565,18 +646,18 @@ class CharacterMediaResolver:
         if not raw_ref:
             return None
         cache_key = self._cache_key(entry, raw_ref)
-        mem = self._memory_cache.get(cache_key)
+        mem = self._mem_get(cache_key)
         if mem:
             return mem
         if self._store is not None:
             cached = self._store.get_media_cache(cache_key)
             if cached:
-                self._memory_cache[cache_key] = cached
+                self._mem_put(cache_key, cached)
                 return cached
             asset = self._store.get_media_asset_by_character(entry.character_id)
             if asset and asset.get("upload_status") == "uploaded" and asset.get("telegram_file_id"):
                 fid = str(asset["telegram_file_id"])
-                self._memory_cache[cache_key] = fid
+                self._mem_put(cache_key, fid)
                 return fid
         if raw_ref.startswith(("http://", "https://")):
             try:
@@ -586,6 +667,67 @@ class CharacterMediaResolver:
         if ":" not in raw_ref:
             return raw_ref
         return None
+
+    async def resolve_browser_artwork_async(
+        self,
+        bot: Bot,
+        entry: CharacterEntry | None,
+        *,
+        channel_id: int | str = 0,
+        bot_username: str = "",
+        timeout: float = 5.0,
+        resolve_dns: bool = True,
+    ) -> ArtworkResolutionResult:
+        """Resolve artwork for Character Browser with bounded concurrency, timeout, and truthful fallback."""
+        if entry is None:
+            return ArtworkResolutionResult(status="unavailable", media_ref=None, error="missing_entry")
+        raw_ref = entry.image.url_or_ref.strip()
+        if not raw_ref:
+            return ArtworkResolutionResult(status="unavailable", media_ref=None, error="missing_artwork_ref")
+
+        cache_key = self._cache_key(entry, raw_ref)
+        mem = self._mem_get(cache_key)
+        if mem:
+            return ArtworkResolutionResult(status="cached_file_id", media_ref=mem, is_cached=True)
+
+        if self._store is not None:
+            cached = self._store.get_media_cache(cache_key)
+            if cached:
+                self._mem_put(cache_key, cached)
+                return ArtworkResolutionResult(status="cached_file_id", media_ref=cached, is_cached=True)
+
+        async def _guarded_resolve() -> str | BufferedInputFile | None:
+            async with self._browser_semaphore:
+                return await self.resolve_card_photo_async(
+                    bot,
+                    entry,
+                    channel_id=channel_id,
+                    bot_username=bot_username,
+                    resolve_dns=resolve_dns,
+                )
+
+        try:
+            resolved = await asyncio.wait_for(_guarded_resolve(), timeout=timeout)
+        except asyncio.TimeoutError:
+            return ArtworkResolutionResult(
+                status="unavailable",
+                media_ref=None,
+                error="artwork_resolution_timeout",
+            )
+        except Exception as exc:
+            return ArtworkResolutionResult(
+                status="unavailable",
+                media_ref=None,
+                error=type(exc).__name__,
+            )
+
+        if resolved is None:
+            return ArtworkResolutionResult(status="unavailable", media_ref=None, error="unresolvable_media")
+        if isinstance(resolved, BufferedInputFile):
+            return ArtworkResolutionResult(status="direct_photo", media_ref=resolved, is_cached=False)
+        if isinstance(resolved, str) and resolved.startswith(("http://", "https://")):
+            return ArtworkResolutionResult(status="url_fallback", media_ref=resolved, is_cached=False)
+        return ArtworkResolutionResult(status="uploaded_file_id", media_ref=resolved, is_cached=False)
 
     async def resolve_card_photo_async(
         self,
@@ -609,18 +751,18 @@ class CharacterMediaResolver:
             return None
 
         cache_key = self._cache_key(entry, raw_ref)
-        mem = self._memory_cache.get(cache_key)
+        mem = self._mem_get(cache_key)
         if mem:
             return mem
         if self._store is not None:
             cached = self._store.get_media_cache(cache_key)
             if cached:
-                self._memory_cache[cache_key] = cached
+                self._mem_put(cache_key, cached)
                 return cached
             asset = self._store.get_media_asset_by_character(entry.character_id)
             if asset and asset.get("upload_status") == "uploaded" and asset.get("telegram_file_id"):
                 fid = str(asset["telegram_file_id"])
-                self._memory_cache[cache_key] = fid
+                self._mem_put(cache_key, fid)
                 return fid
 
         if not raw_ref.startswith(("http://", "https://")):
@@ -635,7 +777,7 @@ class CharacterMediaResolver:
                 resolve_dns=resolve_dns,
             )
             if uploaded_id:
-                self._memory_cache[cache_key] = uploaded_id
+                self._mem_put(cache_key, uploaded_id)
                 return uploaded_id
 
         try:
@@ -661,7 +803,7 @@ class CharacterMediaResolver:
         if not raw_ref:
             return
         cache_key = self._cache_key(entry, raw_ref)
-        self._memory_cache[cache_key] = telegram_file_id
+        self._mem_put(cache_key, telegram_file_id)
         if self._store is None:
             return
         self._store.upsert_media_asset(

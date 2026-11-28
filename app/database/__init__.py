@@ -38,6 +38,25 @@ from typing import Any
 
 from app.database.mongo_repository import MongoCharacterDatabase
 from app.database.repository import CharacterDatabase
+from app.database.browser import (
+    CataloguePageResult,
+    CharacterBrowserService,
+    CollectionStatistics,
+    DEFAULT_PAGE_SIZE,
+    MAX_PAGE_SIZE,
+    MAX_SEARCH_QUERY_LENGTH,
+    MAX_SEARCH_RESULTS,
+    PUBLIC_CHARACTER_ALLOWLIST,
+    PublicArtworkRef,
+    PublicAvailabilityStatus,
+    PublicCharacterDetail,
+    PublicCharacterSummary,
+    PublicUniverseSummary,
+    RARITY_EMOJIS,
+    make_selection_token,
+    normalize_search_text,
+    universe_emoji_for,
+)
 
 
 def create_character_database(config: Any) -> CharacterDatabase | MongoCharacterDatabase:
@@ -86,4 +105,21 @@ __all__ = [
     "import_evaluation_batch",
     "load_naruto_60_into_db",
     "load_naruto_expansion_003_004_into_db",
+    "CataloguePageResult",
+    "CharacterBrowserService",
+    "CollectionStatistics",
+    "DEFAULT_PAGE_SIZE",
+    "MAX_PAGE_SIZE",
+    "MAX_SEARCH_QUERY_LENGTH",
+    "MAX_SEARCH_RESULTS",
+    "PUBLIC_CHARACTER_ALLOWLIST",
+    "PublicArtworkRef",
+    "PublicAvailabilityStatus",
+    "PublicCharacterDetail",
+    "PublicCharacterSummary",
+    "PublicUniverseSummary",
+    "RARITY_EMOJIS",
+    "make_selection_token",
+    "normalize_search_text",
+    "universe_emoji_for",
 ]

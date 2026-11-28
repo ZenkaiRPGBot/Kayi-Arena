@@ -89,7 +89,8 @@ class MongoCharacterDatabase:
             self._db.command("ping")
             self._db["characters"].create_index([("universe_id", 1), ("status", 1)])
             self._db["characters"].create_index([("universe_id", 1), ("name", 1)])
-            self._db["published_datasets"].create_index([("universe_id", 1), ("kind", 1)])
+            self._db["characters"].create_index([("universe_id", 1), ("rarity", 1)])
+            self._db["published_datasets"].create_index([("universe_id", 1), ("kind", 1), ("seq", -1)])
         except Exception as exc:
             logger.debug("MongoCharacterDatabase index check skipped: %s", exc)
 
@@ -359,6 +360,22 @@ class MongoCharacterDatabase:
                 f"Character {character_id!r} not found",
             )
         return self._doc_to_character(doc)
+
+    def get_character_entries_by_ids(
+        self, character_ids: Sequence[str]
+    ) -> dict[str, CharacterEntry]:
+        """Batch-fetch CharacterEntry objects by ID using chunked $in queries (no N+1)."""
+        unique_ids = list(dict.fromkeys(cid for cid in character_ids if cid))
+        if not unique_ids:
+            return {}
+        out: dict[str, CharacterEntry] = {}
+        chunk_size = 500
+        for i in range(0, len(unique_ids), chunk_size):
+            chunk = unique_ids[i : i + chunk_size]
+            for doc in self._db["characters"].find({"_id": {"$in": chunk}}):
+                entry = self._doc_to_character(doc)
+                out[entry.character_id] = entry
+        return out
 
     def list_characters(
         self,
@@ -764,3 +781,45 @@ class MongoCharacterDatabase:
             for r in sorted(manifest.records, key=lambda rec: rec.character_id)
         )
         return catalog, dict(universe.rarity_weights), dataset_version
+
+    def list_published_versions(
+        self,
+        universe_id: str,
+        *,
+        kind: DatasetKind = DatasetKind.PRODUCTION,
+    ) -> tuple[str, ...]:
+        """Return all published dataset versions for ``universe_id`` newest-first."""
+        docs = list(
+            self._db["published_datasets"].find(
+                {"universe_id": universe_id, "kind": kind.value},
+                projection={"dataset_version": 1, "seq": 1},
+            )
+        )
+        docs.sort(key=lambda d: float(d.get("seq", 0.0)), reverse=True)
+        return tuple(str(d["dataset_version"]) for d in docs)
+
+    def list_published_dataset_entries(
+        self,
+        dataset_version: str,
+        *,
+        rarity: str | None = None,
+    ) -> tuple[tuple[CharacterEntry, DatasetRecord], ...]:
+        """Return (CharacterEntry, DatasetRecord) pairs for a published dataset via batch $in lookup."""
+        manifest = self.load_manifest(dataset_version)
+        ds_doc = self._db["published_datasets"].find_one(
+            {"_id": dataset_version}, projection={"rarities": 1}
+        )
+        rarities = (ds_doc or {}).get("rarities") or {}
+        ids = [rec.character_id for rec in manifest.records]
+        entries_map = self.get_character_entries_by_ids(ids)
+        out: list[tuple[CharacterEntry, DatasetRecord]] = []
+        for rec in manifest.records:
+            entry = entries_map.get(rec.character_id)
+            if entry is None:
+                continue
+            pub_rarity = str(rarities.get(rec.character_id) or entry.rarity)
+            if rarity is not None and pub_rarity != rarity:
+                continue
+            out.append((entry, rec))
+        out.sort(key=lambda pair: (pair[0].name.lower(), pair[0].character_id))
+        return tuple(out)

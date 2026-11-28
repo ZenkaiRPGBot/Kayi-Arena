@@ -18,7 +18,7 @@ from typing import TYPE_CHECKING, Any, Mapping, Sequence
 from aiogram import Bot
 from aiogram.types import BufferedInputFile, Message, User
 
-from app.database import CharacterDatabase, CharacterEntry, Universe
+from app.database import CharacterBrowserService, CharacterDatabase, CharacterEntry, Universe
 from app.engine import DraftPhase
 from app.matches import (
     ChallengeOperationResult,
@@ -158,6 +158,7 @@ class ArenaTelegramCoordinator:
         self.manager = manager
         self.stats_provider: ProfileStatsProvider = stats_provider or UnavailableStatsProvider()
         self.store = store
+        self.browser_service = CharacterBrowserService(db, dataset_kind=config.dataset_kind)
         self.media_resolver = CharacterMediaResolver(store)
         self.gameplay_logger = GameplayLogger(bot, channel_id=config.arena_log_channel_id)
 

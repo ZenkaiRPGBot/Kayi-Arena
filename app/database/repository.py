@@ -174,6 +174,12 @@ class CharacterDatabase:
                 CREATE INDEX IF NOT EXISTS idx_characters_universe_status
                     ON characters(universe_id, status);
 
+                CREATE INDEX IF NOT EXISTS idx_characters_universe_name
+                    ON characters(universe_id, name);
+
+                CREATE INDEX IF NOT EXISTS idx_characters_universe_rarity
+                    ON characters(universe_id, rarity);
+
                 CREATE TABLE IF NOT EXISTS published_datasets (
                     dataset_version TEXT PRIMARY KEY,
                     universe_id TEXT NOT NULL REFERENCES universes(universe_id),
@@ -186,6 +192,9 @@ class CharacterDatabase:
                     predecessor_version TEXT
                 );
 
+                CREATE INDEX IF NOT EXISTS idx_published_datasets_universe_kind
+                    ON published_datasets(universe_id, kind);
+
                 CREATE TABLE IF NOT EXISTS published_dataset_records (
                     dataset_version TEXT NOT NULL REFERENCES published_datasets(dataset_version),
                     character_id TEXT NOT NULL,
@@ -193,6 +202,9 @@ class CharacterDatabase:
                     record_json TEXT NOT NULL,
                     PRIMARY KEY (dataset_version, character_id)
                 );
+
+                CREATE INDEX IF NOT EXISTS idx_published_records_version_rarity
+                    ON published_dataset_records(dataset_version, rarity);
                 """
             )
 
@@ -465,6 +477,27 @@ class CharacterDatabase:
                 f"Character {character_id!r} not found",
             )
         return self._row_to_character(row)
+
+    def get_character_entries_by_ids(
+        self, character_ids: Sequence[str]
+    ) -> dict[str, CharacterEntry]:
+        """Batch-fetch CharacterEntry objects by ID using chunked IN queries (no N+1)."""
+        unique_ids = list(dict.fromkeys(cid for cid in character_ids if cid))
+        if not unique_ids:
+            return {}
+        out: dict[str, CharacterEntry] = {}
+        chunk_size = 500
+        for i in range(0, len(unique_ids), chunk_size):
+            chunk = unique_ids[i : i + chunk_size]
+            placeholders = ",".join("?" for _ in chunk)
+            rows = self._conn.execute(
+                f"SELECT * FROM characters WHERE character_id IN ({placeholders})",
+                chunk,
+            ).fetchall()
+            for r in rows:
+                entry = self._row_to_character(r)
+                out[entry.character_id] = entry
+        return out
 
     def list_characters(
         self,
@@ -916,3 +949,60 @@ class CharacterDatabase:
             for r in rec_rows
         )
         return catalog, dict(universe.rarity_weights), dataset_version
+
+    def list_published_versions(
+        self,
+        universe_id: str,
+        *,
+        kind: DatasetKind = DatasetKind.PRODUCTION,
+    ) -> tuple[str, ...]:
+        """Return all published dataset versions for ``universe_id`` newest-first."""
+        rows = self._conn.execute(
+            """
+            SELECT dataset_version
+            FROM published_datasets
+            WHERE universe_id = ? AND kind = ?
+            ORDER BY rowid DESC
+            """,
+            (universe_id, kind.value),
+        ).fetchall()
+        return tuple(str(r["dataset_version"]) for r in rows)
+
+    def list_published_dataset_entries(
+        self,
+        dataset_version: str,
+        *,
+        rarity: str | None = None,
+    ) -> tuple[tuple[CharacterEntry, DatasetRecord], ...]:
+        """Return (CharacterEntry, DatasetRecord) pairs for a published dataset via one indexed JOIN."""
+        manifest = self.load_manifest(dataset_version)
+        rec_by_id = {rec.character_id: rec for rec in manifest.records}
+        if rarity is not None:
+            rows = self._conn.execute(
+                """
+                SELECT c.*
+                FROM published_dataset_records p
+                INNER JOIN characters c ON c.character_id = p.character_id
+                WHERE p.dataset_version = ? AND p.rarity = ?
+                ORDER BY c.name COLLATE NOCASE, c.character_id
+                """,
+                (dataset_version, rarity),
+            ).fetchall()
+        else:
+            rows = self._conn.execute(
+                """
+                SELECT c.*
+                FROM published_dataset_records p
+                INNER JOIN characters c ON c.character_id = p.character_id
+                WHERE p.dataset_version = ?
+                ORDER BY c.name COLLATE NOCASE, c.character_id
+                """,
+                (dataset_version,),
+            ).fetchall()
+        out: list[tuple[CharacterEntry, DatasetRecord]] = []
+        for row in rows:
+            entry = self._row_to_character(row)
+            rec = rec_by_id.get(entry.character_id)
+            if rec is not None:
+                out.append((entry, rec))
+        return tuple(out)
