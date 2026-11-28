@@ -327,6 +327,13 @@ async def handle_arena_callback(
                 show_alert=True,
             )
             return
+        if session.owner_id != session.requester_id and not coordinator.config.is_owner(user_id):
+            await answer_callback_safe(
+                query,
+                "Only the bot owner can inspect another player's profile.",
+                show_alert=True,
+            )
+            return
         if session.closed or chat_id != session.chat_id or msg_id != session.message_id or rev != session.revision:
             await answer_callback_safe(
                 query,
@@ -347,6 +354,13 @@ async def handle_arena_callback(
 
     if action == "pr":
         target_id = user_id if (not args or args[0] == "self") else args[0]
+        if target_id != user_id and not coordinator.config.is_owner(user_id):
+            await answer_callback_safe(
+                query,
+                "You can only view your own profile and match history.",
+                show_alert=True,
+            )
+            return
         profile = await coordinator.stats_provider.get_profile(target_id)
         text = render_profile(profile, fallback_name=coordinator.display_name(target_id))
         markup = build_profile_keyboard(target_id)
@@ -370,6 +384,13 @@ async def handle_arena_callback(
 
     if action == "hs":
         target_id = args[0] if args else user_id
+        if target_id != user_id and not coordinator.config.is_owner(user_id):
+            await answer_callback_safe(
+                query,
+                "You can only view your own profile and match history.",
+                show_alert=True,
+            )
+            return
         page = _parse_int(args[1]) if len(args) >= 2 else 0
         safe_page = max(0, page or 0)
         available = coordinator.stats_provider.is_available()

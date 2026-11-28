@@ -111,6 +111,14 @@ class BotConfig:
             ids.insert(0, self.owner_id)
         return tuple(ids)
 
+    def is_owner(self, user_id: int | str) -> bool:
+        """Return True strictly for the configured bot owner (never bot/group admins)."""
+        try:
+            uid = int(user_id)
+        except (TypeError, ValueError):
+            return False
+        return self.owner_id != 0 and uid == self.owner_id
+
     def is_admin(self, user_id: int | str) -> bool:
         try:
             uid = int(user_id)
