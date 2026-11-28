@@ -432,22 +432,15 @@ async def handle_arena_callback(
         if universe is None:
             await answer_callback_safe(query, "Universe is not available.", show_alert=True)
             return
-        dver = coordinator.db.get_latest_published_version(
-            universe.universe_id, kind=coordinator.config.dataset_kind
-        )
-        if dver is None:
+        if coordinator.browser_service.get_universe_summary(universe.universe_id) is None:
             await answer_callback_safe(query, "No published dataset available.", show_alert=True)
             return
-        manifest = coordinator.db.load_manifest(dver)
-        chars = []
-        for rec in manifest.records:
-            entry = coordinator.get_character_entry(rec.character_id)
-            if entry is not None and (rarity_filter == "all" or entry.rarity == rarity_filter):
-                chars.append(entry)
-        chars.sort(key=lambda r: (r.name.lower(), r.character_id))
-        total_pages = max(1, (len(chars) + CATALOGUE_PER_PAGE - 1) // CATALOGUE_PER_PAGE)
-        safe_page = min(page, total_pages - 1)
-        chunk = chars[safe_page * CATALOGUE_PER_PAGE : (safe_page + 1) * CATALOGUE_PER_PAGE]
+        page_res = coordinator.browser_service.browse_characters(
+            universe_id=universe.universe_id,
+            rarity=None if rarity_filter == "all" else rarity_filter,
+            page=page,
+            page_size=CATALOGUE_PER_PAGE,
+        )
         await edit_message_text_safe(
             coordinator.bot,
             chat_id=chat_id,
@@ -455,15 +448,15 @@ async def handle_arena_callback(
             text=render_catalogue_page(
                 universe=universe,
                 rarity_filter=rarity_filter,
-                characters=chunk,
-                page=safe_page,
-                total_pages=total_pages,
+                characters=page_res.items,
+                page=page_res.page,
+                total_pages=page_res.total_pages,
             ),
             reply_markup=build_catalogue_page_keyboard(
                 universe_id=universe.universe_id,
                 rarity_filter=rarity_filter,
-                page=safe_page,
-                total_pages=total_pages,
+                page=page_res.page,
+                total_pages=page_res.total_pages,
             ),
         )
         await answer_callback_safe(query)
