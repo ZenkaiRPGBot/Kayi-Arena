@@ -1,0 +1,1666 @@
+{
+  "claude_distribution": {
+    "Uncommon": 61,
+    "Common": 11,
+    "Epic": 29,
+    "Rare": 65,
+    "Legendary": 17
+  },
+  "rarity_v02_distribution": {
+    "Uncommon": 67,
+    "Common": 62,
+    "Epic": 16,
+    "Rare": 20,
+    "Legendary": 18
+  },
+  "mismatches": 132,
+  "records": [
+    {
+      "character_id": "one_piece_absalom",
+      "name": "Absalom",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 66,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_aisa",
+      "name": "Aisa",
+      "power": 1,
+      "claude_rarity": "Common",
+      "rarity_v02": "Common",
+      "rarity_points": 37,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_alvida",
+      "name": "Alvida",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 50,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_aramaki",
+      "name": "Aramaki",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Epic",
+      "rarity_points": 93,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_arlong",
+      "name": "Arlong",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_ashura_doji",
+      "name": "Ashura Doji",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 70,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_avalo_pizarro",
+      "name": "Avalo Pizarro",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_babe",
+      "name": "Babe",
+      "power": 1,
+      "claude_rarity": "Common",
+      "rarity_v02": "Common",
+      "rarity_points": 20,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_bartholomew_kuma",
+      "name": "Bartholomew Kuma",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Epic",
+      "rarity_points": 95,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_bartolomeo",
+      "name": "Bartolomeo",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Rare",
+      "rarity_points": 80,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_basil_hawkins",
+      "name": "Basil Hawkins",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_bellamy",
+      "name": "Bellamy",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_benn_beckman",
+      "name": "Benn Beckman",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Rare",
+      "rarity_points": 85,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_bentham",
+      "name": "Bentham",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 53,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_bepo",
+      "name": "Bepo",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_black_maria",
+      "name": "Black Maria",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 77,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_blueno",
+      "name": "Blueno",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 53,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_boa_hancock",
+      "name": "Boa Hancock",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Rare",
+      "rarity_points": 85,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_borsalino",
+      "name": "Borsalino",
+      "power": 5,
+      "claude_rarity": "Legendary",
+      "rarity_v02": "Legendary",
+      "rarity_points": 107,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_brook",
+      "name": "Brook",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_buggy",
+      "name": "Buggy",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 50,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_cabaji",
+      "name": "Cabaji",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_caesar_clown",
+      "name": "Caesar Clown",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_capone_bege",
+      "name": "Capone Bege",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 77,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_caribou",
+      "name": "Caribou",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 50,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_carrot",
+      "name": "Carrot",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_catarina_devon",
+      "name": "Catarina Devon",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 73,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_cavendish",
+      "name": "Cavendish",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 70,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_chaka",
+      "name": "Chaka",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 52,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_charlotte_amande",
+      "name": "Charlotte Amande",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_charlotte_br_l_e",
+      "name": "Charlotte Brûlée",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 77,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_charlotte_cadenza",
+      "name": "Charlotte Cadenza",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_charlotte_cracker",
+      "name": "Charlotte Cracker",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Epic",
+      "rarity_points": 95,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_charlotte_daifuku",
+      "name": "Charlotte Daifuku",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_charlotte_galette",
+      "name": "Charlotte Galette",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_charlotte_katakuri",
+      "name": "Charlotte Katakuri",
+      "power": 5,
+      "claude_rarity": "Legendary",
+      "rarity_v02": "Legendary",
+      "rarity_points": 109,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_charlotte_linlin",
+      "name": "Charlotte Linlin",
+      "power": 5,
+      "claude_rarity": "Legendary",
+      "rarity_v02": "Legendary",
+      "rarity_points": 111,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_charlotte_oven",
+      "name": "Charlotte Oven",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 70,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_charlotte_perospero",
+      "name": "Charlotte Perospero",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_charlotte_pudding",
+      "name": "Charlotte Pudding",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 57,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_charlotte_smoothie",
+      "name": "Charlotte Smoothie",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_chew",
+      "name": "Chew",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_chinjao",
+      "name": "Chinjao",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_crocodile",
+      "name": "Crocodile",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Rare",
+      "rarity_points": 87,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_daz_bonez",
+      "name": "Daz Bonez",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 70,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_diamante",
+      "name": "Diamante",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_doberman",
+      "name": "Doberman",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_donquixote_doflamingo",
+      "name": "Donquixote Doflamingo",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Epic",
+      "rarity_points": 99,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_dracule_mihawk",
+      "name": "Dracule Mihawk",
+      "power": 5,
+      "claude_rarity": "Legendary",
+      "rarity_v02": "Legendary",
+      "rarity_points": 107,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_edward_newgate",
+      "name": "Edward Newgate",
+      "power": 5,
+      "claude_rarity": "Legendary",
+      "rarity_v02": "Legendary",
+      "rarity_points": 109,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_emporio_ivankov",
+      "name": "Emporio Ivankov",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 77,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_enel",
+      "name": "Enel",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Epic",
+      "rarity_points": 95,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_eustass_kid",
+      "name": "Eustass Kid",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Rare",
+      "rarity_points": 85,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_foxy",
+      "name": "Foxy",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 57,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_franky",
+      "name": "Franky",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 70,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_fukaboshi",
+      "name": "Fukaboshi",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 52,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_gecko_moria",
+      "name": "Gecko Moria",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 77,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_gedatsu",
+      "name": "Gedatsu",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_gem",
+      "name": "Gem",
+      "power": 1,
+      "claude_rarity": "Common",
+      "rarity_v02": "Common",
+      "rarity_points": 20,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_gin",
+      "name": "Gin",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_gol_d_roger",
+      "name": "Gol D. Roger",
+      "power": 5,
+      "claude_rarity": "Legendary",
+      "rarity_v02": "Legendary",
+      "rarity_points": 111,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_hack",
+      "name": "Hack",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_hannyabal",
+      "name": "Hannyabal",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 52,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_hatchan",
+      "name": "Hatchan",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_helmeppo",
+      "name": "Helmeppo",
+      "power": 1,
+      "claude_rarity": "Common",
+      "rarity_v02": "Common",
+      "rarity_points": 20,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_hina",
+      "name": "Hina",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_hiriluk",
+      "name": "Hiriluk",
+      "power": 1,
+      "claude_rarity": "Common",
+      "rarity_v02": "Common",
+      "rarity_points": 37,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_hody_jones",
+      "name": "Hody Jones",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_hogback",
+      "name": "Hogback",
+      "power": 1,
+      "claude_rarity": "Common",
+      "rarity_v02": "Common",
+      "rarity_points": 37,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_ikaros_much",
+      "name": "Ikaros Much",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_inazuma",
+      "name": "Inazuma",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 57,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_inuarashi",
+      "name": "Inuarashi",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Rare",
+      "rarity_points": 83,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_issho",
+      "name": "Issho",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Rare",
+      "rarity_points": 89,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_izou",
+      "name": "Izou",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_jabra",
+      "name": "Jabra",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_jack",
+      "name": "Jack",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Epic",
+      "rarity_points": 95,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_jewelry_bonney",
+      "name": "Jewelry Bonney",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_jinbe",
+      "name": "Jinbe",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Rare",
+      "rarity_points": 85,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_jozu",
+      "name": "Jozu",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 70,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_kaidou",
+      "name": "Kaidou",
+      "power": 5,
+      "claude_rarity": "Legendary",
+      "rarity_v02": "Legendary",
+      "rarity_points": 109,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_kaku",
+      "name": "Kaku",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 73,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_kalifa",
+      "name": "Kalifa",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 53,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_kawamatsu",
+      "name": "Kawamatsu",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_kikunojo",
+      "name": "Kikunojo",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_killer",
+      "name": "Killer",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 73,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_kinemon",
+      "name": "Kin'emon",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_king",
+      "name": "King",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Epic",
+      "rarity_points": 95,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_koala",
+      "name": "Koala",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_koby",
+      "name": "Koby",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 52,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_kouzuki_hiyori",
+      "name": "Kouzuki Hiyori",
+      "power": 1,
+      "claude_rarity": "Common",
+      "rarity_v02": "Common",
+      "rarity_points": 37,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_kouzuki_momonosuke",
+      "name": "Kouzuki Momonosuke",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 57,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_kouzuki_oden",
+      "name": "Kouzuki Oden",
+      "power": 5,
+      "claude_rarity": "Legendary",
+      "rarity_v02": "Legendary",
+      "rarity_points": 109,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_kouzuki_sukiyaki",
+      "name": "Kouzuki Sukiyaki",
+      "power": 1,
+      "claude_rarity": "Common",
+      "rarity_v02": "Common",
+      "rarity_points": 32,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_krieg",
+      "name": "Krieg",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 52,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_kureha",
+      "name": "Kureha",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Epic",
+      "rarity_points": 94,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_kuro",
+      "name": "Kuro",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Rare",
+      "rarity_points": 86,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_kuroobi",
+      "name": "Kuroobi",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_kurozumi_higurashi",
+      "name": "Kurozumi Higurashi",
+      "power": 1,
+      "claude_rarity": "Common",
+      "rarity_v02": "Common",
+      "rarity_points": 37,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_kurozumi_kanjuro",
+      "name": "Kurozumi Kanjuro",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 57,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_kurozumi_orochi",
+      "name": "Kurozumi Orochi",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 74,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_kuzan",
+      "name": "Kuzan",
+      "power": 5,
+      "claude_rarity": "Legendary",
+      "rarity_v02": "Legendary",
+      "rarity_points": 107,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_kyros",
+      "name": "Kyros",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Rare",
+      "rarity_points": 85,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_laffitte",
+      "name": "Laffitte",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Rare",
+      "rarity_points": 86,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_magellan",
+      "name": "Magellan",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Epic",
+      "rarity_points": 97,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_mansherry",
+      "name": "Mansherry",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Epic",
+      "rarity_points": 94,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_marshall_d_teach",
+      "name": "Marshall D. Teach",
+      "power": 5,
+      "claude_rarity": "Legendary",
+      "rarity_v02": "Legendary",
+      "rarity_points": 107,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_mikita",
+      "name": "Mikita",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 53,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_minotaurus",
+      "name": "Minotaurus",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 50,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_momonga",
+      "name": "Momonga",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 52,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_monet",
+      "name": "Monet",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 70,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_monkey_d_garp",
+      "name": "Monkey D. Garp",
+      "power": 5,
+      "claude_rarity": "Legendary",
+      "rarity_v02": "Legendary",
+      "rarity_points": 111,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_monkey_d_luffy",
+      "name": "Monkey D. Luffy",
+      "power": 5,
+      "claude_rarity": "Legendary",
+      "rarity_v02": "Legendary",
+      "rarity_points": 109,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_mr_9",
+      "name": "Mr. 9",
+      "power": 1,
+      "claude_rarity": "Common",
+      "rarity_v02": "Common",
+      "rarity_points": 20,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_nami",
+      "name": "Nami",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 74,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_nefertari_vivi",
+      "name": "Nefertari Vivi",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 64,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_nekomamushi",
+      "name": "Nekomamushi",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Rare",
+      "rarity_points": 83,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_neptune",
+      "name": "Neptune",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 72,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_nico_robin",
+      "name": "Nico Robin",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 77,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_ohm",
+      "name": "Ohm",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 50,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_onimaru",
+      "name": "Onimaru",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_orlumbus",
+      "name": "Orlumbus",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 52,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_otohime",
+      "name": "Otohime",
+      "power": 1,
+      "claude_rarity": "Common",
+      "rarity_v02": "Common",
+      "rarity_points": 54,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_page_one",
+      "name": "Page One",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_pedro",
+      "name": "Pedro",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 73,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_pell",
+      "name": "Pell",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_perona",
+      "name": "Perona",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 57,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_pica",
+      "name": "Pica",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Rare",
+      "rarity_points": 80,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_polo_marco",
+      "name": "Polo Marco",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Epic",
+      "rarity_points": 99,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_portgas_d_ace",
+      "name": "Portgas D. Ace",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Rare",
+      "rarity_points": 83,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_queen",
+      "name": "Queen",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Rare",
+      "rarity_points": 83,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_raizo",
+      "name": "Raizo",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 73,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_rebecca",
+      "name": "Rebecca",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 50,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_riku_doldo_iii",
+      "name": "Riku Doldo III",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 64,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_rob_lucci",
+      "name": "Rob Lucci",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Epic",
+      "rarity_points": 98,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_rocks_d_xebec",
+      "name": "Rocks D. Xebec",
+      "power": 5,
+      "claude_rarity": "Legendary",
+      "rarity_v02": "Legendary",
+      "rarity_points": 109,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_roronoa_zoro",
+      "name": "Roronoa Zoro",
+      "power": 5,
+      "claude_rarity": "Legendary",
+      "rarity_v02": "Legendary",
+      "rarity_points": 107,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_sabo",
+      "name": "Sabo",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Rare",
+      "rarity_points": 85,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_sadi",
+      "name": "Sadi",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_sakazuki",
+      "name": "Sakazuki",
+      "power": 5,
+      "claude_rarity": "Legendary",
+      "rarity_v02": "Legendary",
+      "rarity_points": 111,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_sanji",
+      "name": "Sanji",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Rare",
+      "rarity_points": 83,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_sanjuan_wolf",
+      "name": "Sanjuan Wolf",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 70,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_sasaki",
+      "name": "Sasaki",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_satori",
+      "name": "Satori",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_scratchmen_apoo",
+      "name": "Scratchmen Apoo",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 50,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_sengoku",
+      "name": "Sengoku",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Legendary",
+      "rarity_points": 109,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_senor_pink",
+      "name": "Senor Pink",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 70,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_shanks",
+      "name": "Shanks",
+      "power": 5,
+      "claude_rarity": "Legendary",
+      "rarity_v02": "Legendary",
+      "rarity_points": 111,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_shiki",
+      "name": "Shiki",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Rare",
+      "rarity_points": 87,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_shirahoshi",
+      "name": "Shirahoshi",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 74,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_shiryu",
+      "name": "Shiryu",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Epic",
+      "rarity_points": 98,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_shishilian",
+      "name": "Shishilian",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_shura",
+      "name": "Shura",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_silvers_rayleigh",
+      "name": "Silvers Rayleigh",
+      "power": 5,
+      "claude_rarity": "Legendary",
+      "rarity_v02": "Legendary",
+      "rarity_points": 113,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_smoker",
+      "name": "Smoker",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_stussy",
+      "name": "Stussy",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 73,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_suleiman",
+      "name": "Suleiman",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_t_bone",
+      "name": "T Bone",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_tashigi",
+      "name": "Tashigi",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_tony_tony_chopper",
+      "name": "Tony Tony Chopper",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Epic",
+      "rarity_points": 94,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_trafalgar_d_water_law",
+      "name": "Trafalgar D. Water Law",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Rare",
+      "rarity_points": 89,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_trebol",
+      "name": "Trebol",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 70,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_tsuru",
+      "name": "Tsuru",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 77,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_ulti",
+      "name": "Ulti",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 70,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_urouge",
+      "name": "Urouge",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 50,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_usopp",
+      "name": "Usopp",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 57,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_vasco_shot",
+      "name": "Vasco Shot",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_vegapunk",
+      "name": "Vegapunk",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Epic",
+      "rarity_points": 99,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_vergo",
+      "name": "Vergo",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Epic",
+      "rarity_points": 95,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_vinsmoke_ichiji",
+      "name": "Vinsmoke Ichiji",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_vinsmoke_judge",
+      "name": "Vinsmoke Judge",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 77,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_vinsmoke_niji",
+      "name": "Vinsmoke Niji",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_vinsmoke_reiju",
+      "name": "Vinsmoke Reiju",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 77,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_vinsmoke_yonji",
+      "name": "Vinsmoke Yonji",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_viola",
+      "name": "Viola",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 74,
+      "mismatch": false
+    },
+    {
+      "character_id": "one_piece_vista",
+      "name": "Vista",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_wanda",
+      "name": "Wanda",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_whos_who",
+      "name": "Who's-Who",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 73,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_wyper",
+      "name": "Wyper",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_x_drake",
+      "name": "X Drake",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 60,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_yamato",
+      "name": "Yamato",
+      "power": 4,
+      "claude_rarity": "Epic",
+      "rarity_v02": "Rare",
+      "rarity_points": 87,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_yasopp",
+      "name": "Yasopp",
+      "power": 3,
+      "claude_rarity": "Rare",
+      "rarity_v02": "Uncommon",
+      "rarity_points": 73,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_zala",
+      "name": "Zala",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    },
+    {
+      "character_id": "one_piece_zeo",
+      "name": "Zeo",
+      "power": 2,
+      "claude_rarity": "Uncommon",
+      "rarity_v02": "Common",
+      "rarity_points": 40,
+      "mismatch": true
+    }
+  ]
+}

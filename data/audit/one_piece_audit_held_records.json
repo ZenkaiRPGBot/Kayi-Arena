@@ -1,0 +1,85 @@
+{
+  "count": 5,
+  "held_records": [
+    {
+      "character_id": "one_piece_babe",
+      "name": "Babe",
+      "batch": "one-piece-batch-002",
+      "original_power": 1,
+      "original_fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 1,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "reason": "Misidentified as 'Minor Marine character' (actually Baroque Works Officer Agent Mr. 4 with Alabasta combat feats)."
+    },
+    {
+      "character_id": "one_piece_benn_beckman",
+      "name": "Benn Beckman",
+      "batch": "one-piece-batch-003",
+      "original_power": 4,
+      "original_fit": {
+        "captain": 3,
+        "strategist": 4,
+        "attacker": 4,
+        "tank": 3,
+        "assassin": 3,
+        "support": 2,
+        "healer": 0
+      },
+      "reason": "Power 4 inferred from Kizaru standdown and Emperor First Mate rank/reputation; direct combat not depicted."
+    },
+    {
+      "character_id": "one_piece_gem",
+      "name": "Gem",
+      "batch": "one-piece-batch-003",
+      "original_power": 1,
+      "original_fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 1,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "reason": "Misidentified as 'Minor Marine character' (actually Baroque Works Officer Agent Mr. 5 with Bomu Bomu no Mi feats)."
+    },
+    {
+      "character_id": "one_piece_rocks_d_xebec",
+      "name": "Rocks D. Xebec",
+      "batch": "one-piece-batch-002",
+      "original_power": 5,
+      "original_fit": {
+        "captain": 5,
+        "strategist": 3,
+        "attacker": 5,
+        "tank": 4,
+        "assassin": 1,
+        "support": 2,
+        "healer": 0
+      },
+      "reason": "All feats via secondhand statements (Ch. 957); zero direct combat demonstration before Ch. 1100 cutoff."
+    },
+    {
+      "character_id": "one_piece_yasopp",
+      "name": "Yasopp",
+      "batch": "one-piece-batch-003",
+      "original_power": 3,
+      "original_fit": {
+        "captain": 1,
+        "strategist": 2,
+        "attacker": 4,
+        "tank": 2,
+        "assassin": 4,
+        "support": 1,
+        "healer": 0
+      },
+      "reason": "Primary evidence relies on reputation/descriptor without primary manga chapter verification for sniper feats."
+    }
+  ]
+}

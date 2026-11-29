@@ -1,0 +1,95 @@
+{
+  "count": 9,
+  "corrections": [
+    {
+      "character_id": "one_piece_charlotte_br_l_e",
+      "name": "Charlotte Brûlée",
+      "field": "fit.healer",
+      "original": 4,
+      "proposed": 0,
+      "reason": "Mira Mira no Mi creates mirror worlds/reflections and has zero healing capability.",
+      "original_rarity_v02": "Uncommon",
+      "corrected_rarity_v02": "Common"
+    },
+    {
+      "character_id": "one_piece_hiriluk",
+      "name": "Hiriluk",
+      "field": "fit.healer",
+      "original": 2,
+      "proposed": 1,
+      "reason": "Self-taught quack doctor whose treatments failed; aspirational rather than effective field healing.",
+      "original_rarity_v02": "Common",
+      "corrected_rarity_v02": "Common"
+    },
+    {
+      "character_id": "one_piece_hogback",
+      "name": "Hogback",
+      "field": "fit.healer",
+      "original": 2,
+      "proposed": 1,
+      "reason": "Medical knowledge is used for corpse/zombie creation rather than ally healing.",
+      "original_rarity_v02": "Common",
+      "corrected_rarity_v02": "Common"
+    },
+    {
+      "character_id": "one_piece_kouzuki_hiyori",
+      "name": "Kouzuki Hiyori",
+      "field": "fit.healer",
+      "original": 2,
+      "proposed": 1,
+      "reason": "Bandaged Zoro once; 'trained in healing arts by Toko' is inaccurate (Toko is a child).",
+      "original_rarity_v02": "Common",
+      "corrected_rarity_v02": "Common"
+    },
+    {
+      "character_id": "one_piece_otohime",
+      "name": "Otohime",
+      "field": "fit.healer",
+      "original": 1,
+      "proposed": 0,
+      "reason": "Peace advocate with zero healing feats.",
+      "original_rarity_v02": "Common",
+      "corrected_rarity_v02": "Common"
+    },
+    {
+      "character_id": "one_piece_perona",
+      "name": "Perona",
+      "field": "fit.healer",
+      "original": 1,
+      "proposed": 0,
+      "reason": "Horo Horo no Mi does not heal allies.",
+      "original_rarity_v02": "Common",
+      "corrected_rarity_v02": "Common"
+    },
+    {
+      "character_id": "one_piece_queen",
+      "name": "Queen",
+      "field": "fit.healer",
+      "original": 1,
+      "proposed": 0,
+      "reason": "Plague Rounds and Ice Oni are biological weapons, not ally healing.",
+      "original_rarity_v02": "Rare",
+      "corrected_rarity_v02": "Rare"
+    },
+    {
+      "character_id": "one_piece_vegapunk",
+      "name": "Vegapunk",
+      "field": "fit.healer",
+      "original": 1,
+      "proposed": 0,
+      "reason": "Scientific/medical research is not in-battle ally healing (also review Strategist 5 scientific vs combat).",
+      "original_rarity_v02": "Epic",
+      "corrected_rarity_v02": "Epic"
+    },
+    {
+      "character_id": "one_piece_vinsmoke_reiju",
+      "name": "Vinsmoke Reiju",
+      "field": "fit.healer",
+      "original": 4,
+      "proposed": 2,
+      "reason": "Poison extraction via Poison Pink immunity is narrow detoxification, not Healer 4 above Law (Healer 3).",
+      "original_rarity_v02": "Uncommon",
+      "corrected_rarity_v02": "Uncommon"
+    }
+  ]
+}
