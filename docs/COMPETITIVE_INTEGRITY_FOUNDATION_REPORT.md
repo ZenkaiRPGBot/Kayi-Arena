@@ -160,7 +160,7 @@ All `critical` and `major` findings were resolved before the final regression ru
 ## 13. Final regression results
 
 - Focused competitive integrity tests: **16 passed**.
-- Complete repository regression suite: **252 passed**.
+- Complete repository regression suite: **253 passed** after merging current `main` (`c1aacdf`, `29d2b66`).
 - CodeRabbit final review: **0 findings**.
 - No secret exposure; no SQLite database or `.env` committed.
 
