@@ -16,6 +16,11 @@ from research.addendum_e0_e6 import (
     compute_score_1_0_injectivity,
     wilson_ci,
 )
+from research.final_validation import (
+    analyze_specialist_scarcity,
+    reconcile_evidence_corpus,
+    run_repeated_outcome_reconstruction,
+)
 from research.run_experiments import run_all_experiments
 
 
@@ -80,3 +85,20 @@ def test_e0_e1_audit_and_wilson_ci() -> None:
     assert injectivity["attacker"]["is_1_to_1_invertible"] is False
     lo, hi = wilson_ci(200.0, 400)
     assert 0.44 < lo < 0.50 < hi < 0.56
+
+
+def test_final_validation_reconciliation_reconstruction_and_scarcity() -> None:
+    ev = reconcile_evidence_corpus()
+    assert ev["totals"]["corpus_records"] == 260
+    assert ev["totals"]["non_held_evaluated"] == 236
+    assert ev["initial_60"]["pos_grade_ab_ge_2"] == 9
+    assert ev["batch_005"]["pos_grade_ab_ge_2"] == 45
+
+    ds236 = load_naruto_dataset("naruto_236")
+    recon = run_repeated_outcome_reconstruction(ds236)
+    assert recon["P0_NUMERIC"]["mean_hyps_at_N_1"] < recon["M2b_MARGIN_BANDS"]["mean_hyps_at_N_1"]
+    assert recon["M2b_MARGIN_BANDS"]["mean_hyps_at_N_1"] < recon["M1_OUTCOMES_ONLY"]["mean_hyps_at_N_1"]
+
+    scarcity = analyze_specialist_scarcity(ds236)
+    assert scarcity["healer"]["p_fit_ge_3_per_draw"] < scarcity["support"]["p_fit_ge_3_per_draw"]
+    assert scarcity["healer"]["p_fit_ge_3_per_draw"] < scarcity["strategist"]["p_fit_ge_3_per_draw"]
