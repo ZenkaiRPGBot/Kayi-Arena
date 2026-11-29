@@ -1,0 +1,888 @@
+{
+  "pilot_count": 14,
+  "pilot_clean_public_statements": false,
+  "linter_negative_control_caught": [
+    "EMBEDDED_EVAL_TAG",
+    "EXACT_RATING_NUMBER",
+    "RATING_DERIVED_ADJECTIVE",
+    "UNSUPPORTED_NEGATIVE_CLAIM",
+    "PRIVATE_METADATA_EXPOSURE"
+  ],
+  "measured_pipeline_seconds": 3.369,
+  "records": [
+    {
+      "character_id": "naruto_uzumaki",
+      "universe_id": "naruto",
+      "archetype": "versatile_main",
+      "display_label": "Naruto Uzumaki (Shippuden)",
+      "A_original_private_evidence_present": true,
+      "A_original_research_attached": false,
+      "B_normalized_private_evidence": [],
+      "C_candidate_public_statements": [
+        {
+          "statement": "Uses Shadow Clone Jutsu in large numbers for flanking, feints, and simultaneous attacks.",
+          "lint_findings": [
+            {
+              "code": "MISSING_EVIDENCE",
+              "severity": "major",
+              "detail": "Statement has no linked normalized evidence."
+            }
+          ]
+        },
+        {
+          "statement": "Fights with Rasengan and wind-natured Rasenshuriken variants at close and mid range.",
+          "lint_findings": [
+            {
+              "code": "MISSING_EVIDENCE",
+              "severity": "major",
+              "detail": "Statement has no linked normalized evidence."
+            }
+          ]
+        },
+        {
+          "statement": "Accesses Sage Mode sensory perception and enhanced physical strikes.",
+          "lint_findings": [
+            {
+              "code": "MISSING_EVIDENCE",
+              "severity": "major",
+              "detail": "Statement has no linked normalized evidence."
+            }
+          ]
+        }
+      ],
+      "D_verification_and_review_metadata": {
+        "linter_finding_count": 3,
+        "requires_human_canon_review": true,
+        "private_ratings_excluded_from_public_copy": true
+      },
+      "E_publication_eligibility": "unpublished_draft_ready_for_owner_review"
+    },
+    {
+      "character_id": "tsunade",
+      "universe_id": "naruto",
+      "archetype": "healer_specialist",
+      "display_label": "Tsunade (Sannin / Fifth Hokage)",
+      "A_original_private_evidence_present": true,
+      "A_original_research_attached": false,
+      "B_normalized_private_evidence": [],
+      "C_candidate_public_statements": [
+        {
+          "statement": "Performs advanced medical ninjutsu to heal severe injuries and stabilize allies in battle.",
+          "lint_findings": [
+            {
+              "code": "MISSING_EVIDENCE",
+              "severity": "major",
+              "detail": "Statement has no linked normalized evidence."
+            }
+          ]
+        },
+        {
+          "statement": "Delivers concentrated chakra-enhanced physical strikes capable of shattering terrain.",
+          "lint_findings": [
+            {
+              "code": "MISSING_EVIDENCE",
+              "severity": "major",
+              "detail": "Statement has no linked normalized evidence."
+            }
+          ]
+        },
+        {
+          "statement": "Summons Katsuyu to distribute medical support and acid attacks across the battlefield.",
+          "lint_findings": [
+            {
+              "code": "MISSING_EVIDENCE",
+              "severity": "major",
+              "detail": "Statement has no linked normalized evidence."
+            }
+          ]
+        }
+      ],
+      "D_verification_and_review_metadata": {
+        "linter_finding_count": 3,
+        "requires_human_canon_review": true,
+        "private_ratings_excluded_from_public_copy": true
+      },
+      "E_publication_eligibility": "unpublished_draft_ready_for_owner_review"
+    },
+    {
+      "character_id": "shikamaru_nara",
+      "universe_id": "naruto",
+      "archetype": "strategist_specialist",
+      "display_label": "Shikamaru Nara (Shippuden)",
+      "A_original_private_evidence_present": true,
+      "A_original_research_attached": false,
+      "B_normalized_private_evidence": [],
+      "C_candidate_public_statements": [
+        {
+          "statement": "Uses Shadow Possession and Shadow Stitching techniques to immobilize or bind opponents.",
+          "lint_findings": [
+            {
+              "code": "MISSING_EVIDENCE",
+              "severity": "major",
+              "detail": "Statement has no linked normalized evidence."
+            }
+          ]
+        },
+        {
+          "statement": "Analyzes enemy techniques mid-combat to construct multi-step tactical traps.",
+          "lint_findings": [
+            {
+              "code": "MISSING_EVIDENCE",
+              "severity": "major",
+              "detail": "Statement has no linked normalized evidence."
+            }
+          ]
+        }
+      ],
+      "D_verification_and_review_metadata": {
+        "linter_finding_count": 2,
+        "requires_human_canon_review": true,
+        "private_ratings_excluded_from_public_copy": true
+      },
+      "E_publication_eligibility": "unpublished_draft_ready_for_owner_review"
+    },
+    {
+      "character_id": "tenten",
+      "universe_id": "naruto",
+      "archetype": "weak_or_limited",
+      "display_label": "Tenten (Shippuden)",
+      "A_original_private_evidence_present": true,
+      "A_original_research_attached": false,
+      "B_normalized_private_evidence": [],
+      "C_candidate_public_statements": [
+        {
+          "statement": "Summons and launches varied ninja tools and weapons from storage scrolls at range.",
+          "lint_findings": [
+            {
+              "code": "MISSING_EVIDENCE",
+              "severity": "major",
+              "detail": "Statement has no linked normalized evidence."
+            }
+          ]
+        },
+        {
+          "statement": "Specializes in weapon accuracy and mid-range barrage pressure.",
+          "lint_findings": [
+            {
+              "code": "MISSING_EVIDENCE",
+              "severity": "major",
+              "detail": "Statement has no linked normalized evidence."
+            }
+          ]
+        }
+      ],
+      "D_verification_and_review_metadata": {
+        "linter_finding_count": 2,
+        "requires_human_canon_review": true,
+        "private_ratings_excluded_from_public_copy": true
+      },
+      "E_publication_eligibility": "unpublished_draft_ready_for_owner_review"
+    },
+    {
+      "character_id": "ebisu",
+      "universe_id": "naruto",
+      "archetype": "batch_005_weak",
+      "display_label": "Ebisu (Jonin Instructor)",
+      "A_original_private_evidence_present": true,
+      "A_original_research_attached": false,
+      "B_normalized_private_evidence": [],
+      "C_candidate_public_statements": [
+        {
+          "statement": "Serves as an elite Konoha instructor specializing in chakra-control fundamentals.",
+          "lint_findings": [
+            {
+              "code": "MISSING_EVIDENCE",
+              "severity": "major",
+              "detail": "Statement has no linked normalized evidence."
+            }
+          ]
+        },
+        {
+          "statement": "Demonstrates basic Fire Release and standard Academy-to-Chunin shinobi tactics.",
+          "lint_findings": [
+            {
+              "code": "MISSING_EVIDENCE",
+              "severity": "major",
+              "detail": "Statement has no linked normalized evidence."
+            }
+          ]
+        }
+      ],
+      "D_verification_and_review_metadata": {
+        "linter_finding_count": 2,
+        "requires_human_canon_review": true,
+        "private_ratings_excluded_from_public_copy": true
+      },
+      "E_publication_eligibility": "unpublished_draft_ready_for_owner_review"
+    },
+    {
+      "character_id": "hagoromo_otsutsuki",
+      "universe_id": "naruto",
+      "archetype": "incomplete_held",
+      "display_label": "Hagoromo Otsutsuki (Held)",
+      "A_original_private_evidence_present": true,
+      "A_original_research_attached": false,
+      "B_normalized_private_evidence": [],
+      "C_candidate_public_statements": [
+        {
+          "statement": "Canonical record lacks verified primary combat breakdown in the current dataset.",
+          "lint_findings": [
+            {
+              "code": "MISSING_EVIDENCE",
+              "severity": "major",
+              "detail": "Statement has no linked normalized evidence."
+            }
+          ]
+        }
+      ],
+      "D_verification_and_review_metadata": {
+        "linter_finding_count": 1,
+        "requires_human_canon_review": true,
+        "private_ratings_excluded_from_public_copy": true
+      },
+      "E_publication_eligibility": "blocked_incomplete_evidence"
+    },
+    {
+      "character_id": "one_piece_monkey_d_luffy",
+      "universe_id": "one_piece",
+      "archetype": "versatile_main",
+      "display_label": "Monkey D. Luffy",
+      "A_original_private_evidence_present": true,
+      "A_original_research_attached": true,
+      "B_normalized_private_evidence": [
+        {
+          "evidence_id": "one_piece_monkey_d_luffy:res:0",
+          "character_id": "one_piece_monkey_d_luffy",
+          "universe_id": "one_piece",
+          "canonical_name": "Monkey D. Luffy",
+          "canonical_version": "resolved",
+          "source_title": "One Piece Wiki (Inspected Secondary)",
+          "source_location": "https://onepiece.fandom.com/wiki/Monkey_D._Luffy",
+          "source_quality": "inspected_secondary_wiki",
+          "demonstrated_capability": "Luffy possesses a notable ability to recruit allies to his side everywhere he goes, which Dracule Mihawk describes as the most dangerous ability in the world. Luffy is capable of making friends rather quickly, and people typically have to do little for Luffy to consider them friends, such as Rebecca, who earned Luffy's friendship by buying him food. [Chapter 720] Although Luffy does not fancy himself a hero, he will do anything to help his friends, which can earn him the respect of people around him, as seen with the Whitebeard Pirates being impressed with his desire to save Ace on Marineford. [Chapter 562] Luffy is not afraid to take audacious actions to help himself and his friends, and this fearlessness is another key to gaining allies. Before Jinbe met Luffy, he initially had no intention of building a relationship with him, only wanting to accompany him through Impel Down and…",
+          "attribution": "self_demonstrated",
+          "verification_status": "unverified",
+          "canon_policy": "ONE-PIECE-CANON-0.1",
+          "provenance": {
+            "origin_file": "one_piece_batch_001_research.json",
+            "origin_schema": "one_piece_research_v1",
+            "original_grade": null,
+            "original_verification_flag": "RESEARCH_READY",
+            "raw_excerpt_ref": "demonstrated_abilities[0]",
+            "cutoff_note": null
+          }
+        },
+        {
+          "evidence_id": "one_piece_monkey_d_luffy:res:1",
+          "character_id": "one_piece_monkey_d_luffy",
+          "universe_id": "one_piece",
+          "canonical_name": "Monkey D. Luffy",
+          "canonical_version": "resolved",
+          "source_title": "One Piece Wiki (Inspected Secondary)",
+          "source_location": "https://onepiece.fandom.com/wiki/Monkey_D._Luffy",
+          "source_quality": "inspected_secondary_wiki",
+          "demonstrated_capability": "When he was 7 years old, Luffy unwittingly ate the Gomu Gomu no Mi, a Paramecia-type Devil Fruit, after finding it in a chest owned by the Red Hair Pirates. It gives his body the properties of rubber, allowing him to stretch, bounce, bend, twist, and inflate any part of his body. [Chapter 1] Initially, Luffy was unable to control his stretching, [Chapter 585] but was able to master it after ten years of training on Dawn Island, and further master it during the two years he spent training with Silvers Rayleigh on Rusukaina. During the Wano Country Arc, it was revealed that it is actually a Mythical Zoan-type Devil Fruit, the Hito Hito no Mi, Model: Nika, which allows the user to become an incarnation of Nika, an ever-playful Sun God known for liberating slaves and bringing smiles to people's faces.",
+          "attribution": "self_demonstrated",
+          "verification_status": "unverified",
+          "canon_policy": "ONE-PIECE-CANON-0.1",
+          "provenance": {
+            "origin_file": "one_piece_batch_001_research.json",
+            "origin_schema": "one_piece_research_v1",
+            "original_grade": null,
+            "original_verification_flag": "RESEARCH_READY",
+            "raw_excerpt_ref": "demonstrated_abilities[1]",
+            "cutoff_note": null
+          }
+        },
+        {
+          "evidence_id": "one_piece_monkey_d_luffy:res:2",
+          "character_id": "one_piece_monkey_d_luffy",
+          "universe_id": "one_piece",
+          "canonical_name": "Monkey D. Luffy",
+          "canonical_version": "resolved",
+          "source_title": "One Piece Wiki (Inspected Secondary)",
+          "source_location": "https://onepiece.fandom.com/wiki/Monkey_D._Luffy",
+          "source_quality": "inspected_secondary_wiki",
+          "demonstrated_capability": "Gear 3 was first seen on Enies Lobby. By blowing a massive amount of air into his thumb, Luffy can inflate the bones of a particular part of his body, making it gigantic. These inflated body parts are capable of inflicting damage on a massive scale, being able to destroy steel doors and large buildings with ease, [Chapter 421] and Gear 3's power became magnified when Luffy learned to use Armament Haki during the timeskip and Supreme King Haki infusion during the Wano Country Arc.",
+          "attribution": "self_demonstrated",
+          "verification_status": "unverified",
+          "canon_policy": "ONE-PIECE-CANON-0.1",
+          "provenance": {
+            "origin_file": "one_piece_batch_001_research.json",
+            "origin_schema": "one_piece_research_v1",
+            "original_grade": null,
+            "original_verification_flag": "RESEARCH_READY",
+            "raw_excerpt_ref": "demonstrated_abilities[2]",
+            "cutoff_note": null
+          }
+        },
+        {
+          "evidence_id": "one_piece_monkey_d_luffy:res:3",
+          "character_id": "one_piece_monkey_d_luffy",
+          "universe_id": "one_piece",
+          "canonical_name": "Monkey D. Luffy",
+          "canonical_version": "resolved",
+          "source_title": "One Piece Wiki (Inspected Secondary)",
+          "source_location": "https://onepiece.fandom.com/wiki/Monkey_D._Luffy",
+          "source_quality": "inspected_secondary_wiki",
+          "demonstrated_capability": "Gear 5 was created during the climax of the Raid on Onigashima, as a result of Luffy awakening his Devil Fruit for the first time since the Void Century. [Chapter 1044] After awakening, Luffy gains increased physical power and even greater freedom while demonstrating many new abilities, such as being able to freely manipulate the shape and size of his body; instead of focusing more on hardening himself using Armament Haki, he takes on a more cartoonish fighting style, as well as being able to grant the environment around him the same properties as rubber, which allowed him to deflect a Bolo Breath by bouncing it back at Kaidou, as well as being able to stretch objects he touches like rubber, including living things and even lightning. As pointed out by Kaidou, Luffy's power now has the characteristics of both Paramecia and Zoan. [Chapter 1045]",
+          "attribution": "self_demonstrated",
+          "verification_status": "unverified",
+          "canon_policy": "ONE-PIECE-CANON-0.1",
+          "provenance": {
+            "origin_file": "one_piece_batch_001_research.json",
+            "origin_schema": "one_piece_research_v1",
+            "original_grade": null,
+            "original_verification_flag": "RESEARCH_READY",
+            "raw_excerpt_ref": "demonstrated_abilities[3]",
+            "cutoff_note": null
+          }
+        }
+      ],
+      "C_candidate_public_statements": [
+        {
+          "statement": "Stretches his rubber body from the Gomu Gomu no Mi for high-impact strikes and mobility.",
+          "lint_findings": [
+            {
+              "code": "UNVERIFIED_OR_DISPUTED_CLAIM",
+              "severity": "major",
+              "detail": "Statement relies solely on unverified/disputed/missing evidence."
+            }
+          ]
+        },
+        {
+          "statement": "Applies Armament, Observation, and Conqueror's Haki in close-quarters combat.",
+          "lint_findings": [
+            {
+              "code": "UNVERIFIED_OR_DISPUTED_CLAIM",
+              "severity": "major",
+              "detail": "Statement relies solely on unverified/disputed/missing evidence."
+            }
+          ]
+        },
+        {
+          "statement": "Uses Gear transformations to increase speed, force, and reach.",
+          "lint_findings": [
+            {
+              "code": "UNVERIFIED_OR_DISPUTED_CLAIM",
+              "severity": "major",
+              "detail": "Statement relies solely on unverified/disputed/missing evidence."
+            }
+          ]
+        }
+      ],
+      "D_verification_and_review_metadata": {
+        "linter_finding_count": 3,
+        "requires_human_canon_review": true,
+        "private_ratings_excluded_from_public_copy": true
+      },
+      "E_publication_eligibility": "unpublished_draft_ready_for_owner_review"
+    },
+    {
+      "character_id": "one_piece_tony_tony_chopper",
+      "universe_id": "one_piece",
+      "archetype": "healer_specialist",
+      "display_label": "Tony Tony Chopper",
+      "A_original_private_evidence_present": true,
+      "A_original_research_attached": true,
+      "B_normalized_private_evidence": [
+        {
+          "evidence_id": "one_piece_tony_tony_chopper:res:0",
+          "character_id": "one_piece_tony_tony_chopper",
+          "universe_id": "one_piece",
+          "canonical_name": "Tony Tony Chopper",
+          "canonical_version": "resolved",
+          "source_title": "One Piece Wiki (Inspected Secondary)",
+          "source_location": "https://onepiece.fandom.com/wiki/Tony_Tony_Chopper",
+          "source_quality": "inspected_secondary_wiki",
+          "demonstrated_capability": "Chopper ate the Hito Hito no Mi, a Zoan-type Devil Fruit that allows him to transform into a human and reindeer-human hybrid at will. It also gave him human-level intelligence and the ability to speak human language. It also allows him to walk upright on two legs and hold things in his cloven-hoofed hands.",
+          "attribution": "self_demonstrated",
+          "verification_status": "unverified",
+          "canon_policy": "ONE-PIECE-CANON-0.1",
+          "provenance": {
+            "origin_file": "one_piece_batch_001_research.json",
+            "origin_schema": "one_piece_research_v1",
+            "original_grade": null,
+            "original_verification_flag": "RESEARCH_READY",
+            "raw_excerpt_ref": "demonstrated_abilities[0]",
+            "cutoff_note": null
+          }
+        },
+        {
+          "evidence_id": "one_piece_tony_tony_chopper:res:1",
+          "character_id": "one_piece_tony_tony_chopper",
+          "universe_id": "one_piece",
+          "canonical_name": "Tony Tony Chopper",
+          "canonical_version": "resolved",
+          "source_title": "One Piece Wiki (Inspected Secondary)",
+          "source_location": "https://onepiece.fandom.com/wiki/Tony_Tony_Chopper",
+          "source_quality": "inspected_secondary_wiki",
+          "demonstrated_capability": "In addition to his three forms granted by his Devil Fruit, Chopper has also invented a yellow jawbreaker-like drug called the \"Rumble Ball\" through his research. This drug has the power to \"distort the wavelengths\" of the Devil Fruit's transformation, allowing him access to additional transformations. The effect of the drug only lasts for three minutes.",
+          "attribution": "self_demonstrated",
+          "verification_status": "unverified",
+          "canon_policy": "ONE-PIECE-CANON-0.1",
+          "provenance": {
+            "origin_file": "one_piece_batch_001_research.json",
+            "origin_schema": "one_piece_research_v1",
+            "original_grade": null,
+            "original_verification_flag": "RESEARCH_READY",
+            "raw_excerpt_ref": "demonstrated_abilities[1]",
+            "cutoff_note": null
+          }
+        },
+        {
+          "evidence_id": "one_piece_tony_tony_chopper:res:2",
+          "character_id": "one_piece_tony_tony_chopper",
+          "universe_id": "one_piece",
+          "canonical_name": "Tony Tony Chopper",
+          "canonical_version": "resolved",
+          "source_title": "One Piece Wiki (Inspected Secondary)",
+          "source_location": "https://onepiece.fandom.com/wiki/Tony_Tony_Chopper",
+          "source_quality": "inspected_secondary_wiki",
+          "demonstrated_capability": "Having studied under Dr. Kureha, one of the finest doctors of the medically advanced Drum Kingdom, Chopper himself is an extraordinary doctor with immense talent. He has deep knowledge of both medicine and medical drugs as well as the preparations of most remedies and ointments that can be made from medicinal plants that can be found and used on most islands.",
+          "attribution": "self_demonstrated",
+          "verification_status": "unverified",
+          "canon_policy": "ONE-PIECE-CANON-0.1",
+          "provenance": {
+            "origin_file": "one_piece_batch_001_research.json",
+            "origin_schema": "one_piece_research_v1",
+            "original_grade": null,
+            "original_verification_flag": "RESEARCH_READY",
+            "raw_excerpt_ref": "demonstrated_abilities[2]",
+            "cutoff_note": null
+          }
+        },
+        {
+          "evidence_id": "one_piece_tony_tony_chopper:res:3",
+          "character_id": "one_piece_tony_tony_chopper",
+          "universe_id": "one_piece",
+          "canonical_name": "Tony Tony Chopper",
+          "canonical_version": "resolved",
+          "source_title": "One Piece Wiki (Inspected Secondary)",
+          "source_location": "https://onepiece.fandom.com/wiki/Tony_Tony_Chopper",
+          "source_quality": "inspected_secondary_wiki",
+          "demonstrated_capability": "*: After developing Chopperphage, a countervirus that nullifies the effects of Queen's Ice Oni virus, Chopper fires it into a crowd with a cannon, releasing a mushroom cloud with his face on it. This allows Chopper's virus to be inhaled by those in the vicinity, curing them from the effects of Ice Oni. The term phage is derived from bacteriophage, a type of virus used to treat bacterial infections via phage therapy.",
+          "attribution": "self_demonstrated",
+          "verification_status": "unverified",
+          "canon_policy": "ONE-PIECE-CANON-0.1",
+          "provenance": {
+            "origin_file": "one_piece_batch_001_research.json",
+            "origin_schema": "one_piece_research_v1",
+            "original_grade": null,
+            "original_verification_flag": "RESEARCH_READY",
+            "raw_excerpt_ref": "demonstrated_abilities[3]",
+            "cutoff_note": null
+          }
+        }
+      ],
+      "C_candidate_public_statements": [
+        {
+          "statement": "Treats poisoned and wounded allies as a trained doctor using medical antidotes and bandages.",
+          "lint_findings": [
+            {
+              "code": "UNVERIFIED_OR_DISPUTED_CLAIM",
+              "severity": "major",
+              "detail": "Statement relies solely on unverified/disputed/missing evidence."
+            }
+          ]
+        },
+        {
+          "statement": "Shifts between Hito Hito no Mi forms (such as Heavy Point, Guard Point, and Kung Fu Point) using Rumble Balls.",
+          "lint_findings": [
+            {
+              "code": "UNVERIFIED_OR_DISPUTED_CLAIM",
+              "severity": "major",
+              "detail": "Statement relies solely on unverified/disputed/missing evidence."
+            }
+          ]
+        }
+      ],
+      "D_verification_and_review_metadata": {
+        "linter_finding_count": 2,
+        "requires_human_canon_review": true,
+        "private_ratings_excluded_from_public_copy": true
+      },
+      "E_publication_eligibility": "unpublished_draft_ready_for_owner_review"
+    },
+    {
+      "character_id": "one_piece_law",
+      "universe_id": "one_piece",
+      "archetype": "healer_and_strategist",
+      "display_label": "Trafalgar Law",
+      "A_original_private_evidence_present": true,
+      "A_original_research_attached": false,
+      "B_normalized_private_evidence": [],
+      "C_candidate_public_statements": [
+        {
+          "statement": "Creates spherical spatial Rooms via the Ope Ope no Mi to swap positions, sever targets, and deliver internal shockwaves.",
+          "lint_findings": [
+            {
+              "code": "MISSING_EVIDENCE",
+              "severity": "major",
+              "detail": "Statement has no linked normalized evidence."
+            }
+          ]
+        },
+        {
+          "statement": "Performs surgical procedures in battle and coordinates multi-crew tactical plans.",
+          "lint_findings": [
+            {
+              "code": "MISSING_EVIDENCE",
+              "severity": "major",
+              "detail": "Statement has no linked normalized evidence."
+            }
+          ]
+        }
+      ],
+      "D_verification_and_review_metadata": {
+        "linter_finding_count": 2,
+        "requires_human_canon_review": true,
+        "private_ratings_excluded_from_public_copy": true
+      },
+      "E_publication_eligibility": "unpublished_draft_ready_for_owner_review"
+    },
+    {
+      "character_id": "one_piece_buggy",
+      "universe_id": "one_piece",
+      "archetype": "weak_or_gimmick",
+      "display_label": "Buggy",
+      "A_original_private_evidence_present": true,
+      "A_original_research_attached": true,
+      "B_normalized_private_evidence": [
+        {
+          "evidence_id": "one_piece_buggy:res:0",
+          "character_id": "one_piece_buggy",
+          "universe_id": "one_piece",
+          "canonical_name": "Buggy",
+          "canonical_version": "resolved",
+          "source_title": "One Piece Wiki (Inspected Secondary)",
+          "source_location": "https://onepiece.fandom.com/wiki/Buggy",
+          "source_quality": "inspected_secondary_wiki",
+          "demonstrated_capability": "Buggy ate the Bara Bara no Mi, a Paramecia-type Devil Fruit that allows him to split his body into pieces and reassemble them at will. This power also makes him immune to slashing attacks. With the exception of his feet, Buggy can make his disassembled body parts levitate and control them telekinetically.",
+          "attribution": "self_demonstrated",
+          "verification_status": "unverified",
+          "canon_policy": "ONE-PIECE-CANON-0.1",
+          "provenance": {
+            "origin_file": "one_piece_batch_001_research.json",
+            "origin_schema": "one_piece_research_v1",
+            "original_grade": null,
+            "original_verification_flag": "RESEARCH_READY",
+            "raw_excerpt_ref": "demonstrated_abilities[0]",
+            "cutoff_note": null
+          }
+        },
+        {
+          "evidence_id": "one_piece_buggy:res:1",
+          "character_id": "one_piece_buggy",
+          "universe_id": "one_piece",
+          "canonical_name": "Buggy",
+          "canonical_version": "resolved",
+          "source_title": "One Piece Wiki (Inspected Secondary)",
+          "source_location": "https://onepiece.fandom.com/wiki/Buggy",
+          "source_quality": "inspected_secondary_wiki",
+          "demonstrated_capability": "Buggy possesses notable physical durability, as he quickly recovered after being hit by a Muggy Ball that Dracule Mihawk rebounded back toward him in Marineford. [Chapter 561] Although he avoided most of the damage by using his men as shields, Buggy was able to survive the explosion from a Buggy Ball that Luffy sent flying back at him and emerged from the wreckage of the collapsed tavern with no injuries. [Chapter 16] Additionally, although he does not have immunity to lightning like Luffy, he was able to quickly get back up after being struck on the Loguetown execution platform and immediately start chasing after Luffy. In Impel Down, he was able to walk through the extreme heat of Level 4 and extreme cold of Level 5 without suffering significant adverse effects. [Chapter 533] [Chapter 536] Buggy also has tremendous willpower despite not being a strong combatant, as shown when he was…",
+          "attribution": "self_demonstrated",
+          "verification_status": "unverified",
+          "canon_policy": "ONE-PIECE-CANON-0.1",
+          "provenance": {
+            "origin_file": "one_piece_batch_001_research.json",
+            "origin_schema": "one_piece_research_v1",
+            "original_grade": null,
+            "original_verification_flag": "RESEARCH_READY",
+            "raw_excerpt_ref": "demonstrated_abilities[1]",
+            "cutoff_note": null
+          }
+        },
+        {
+          "evidence_id": "one_piece_buggy:res:2",
+          "character_id": "one_piece_buggy",
+          "universe_id": "one_piece",
+          "canonical_name": "Buggy",
+          "canonical_version": "resolved",
+          "source_title": "One Piece Wiki (Inspected Secondary)",
+          "source_location": "https://onepiece.fandom.com/wiki/Buggy",
+          "source_quality": "inspected_secondary_wiki",
+          "demonstrated_capability": "Buggy's most frequently used weapons are his knives. In addition to simply holding them, he has also put his knives between his fingers to wield them like claws. He often uses his knives in conjunction with his Devil Fruit power by flying his detached hands and trying to strike people from afar; he can also throw the knives with power and accuracy.",
+          "attribution": "self_demonstrated",
+          "verification_status": "unverified",
+          "canon_policy": "ONE-PIECE-CANON-0.1",
+          "provenance": {
+            "origin_file": "one_piece_batch_001_research.json",
+            "origin_schema": "one_piece_research_v1",
+            "original_grade": null,
+            "original_verification_flag": "RESEARCH_READY",
+            "raw_excerpt_ref": "demonstrated_abilities[2]",
+            "cutoff_note": null
+          }
+        },
+        {
+          "evidence_id": "one_piece_buggy:res:3",
+          "character_id": "one_piece_buggy",
+          "universe_id": "one_piece",
+          "canonical_name": "Buggy",
+          "canonical_version": "resolved",
+          "source_title": "One Piece Wiki (Inspected Secondary)",
+          "source_location": "https://onepiece.fandom.com/wiki/Buggy",
+          "source_quality": "inspected_secondary_wiki",
+          "demonstrated_capability": "Buggy's most prominent weapons are his Buggy Balls, which are immensely powerful cannonballs that can instantly demolish an entire row of buildings. With this ammunition, he can terrorize a village that is not well protected such as Orange Town and easily destroy it whenever he wants. Additionally, he has also fired Buggy Balls at people who come to his base to confront him or subordinates that displease him, bringing certain death upon them. [Chapter 10] However, his crewmates have shown to be able to survive after being hit.",
+          "attribution": "self_demonstrated",
+          "verification_status": "unverified",
+          "canon_policy": "ONE-PIECE-CANON-0.1",
+          "provenance": {
+            "origin_file": "one_piece_batch_001_research.json",
+            "origin_schema": "one_piece_research_v1",
+            "original_grade": null,
+            "original_verification_flag": "RESEARCH_READY",
+            "raw_excerpt_ref": "demonstrated_abilities[3]",
+            "cutoff_note": null
+          }
+        }
+      ],
+      "C_candidate_public_statements": [
+        {
+          "statement": "Splits his body into floating segments via the Bara Bara no Mi, evading conventional slashing attacks.",
+          "lint_findings": [
+            {
+              "code": "UNVERIFIED_OR_DISPUTED_CLAIM",
+              "severity": "major",
+              "detail": "Statement relies solely on unverified/disputed/missing evidence."
+            }
+          ]
+        },
+        {
+          "statement": "Fights using concealed knives and explosive Buggy Balls.",
+          "lint_findings": [
+            {
+              "code": "UNVERIFIED_OR_DISPUTED_CLAIM",
+              "severity": "major",
+              "detail": "Statement relies solely on unverified/disputed/missing evidence."
+            }
+          ]
+        }
+      ],
+      "D_verification_and_review_metadata": {
+        "linter_finding_count": 2,
+        "requires_human_canon_review": true,
+        "private_ratings_excluded_from_public_copy": true
+      },
+      "E_publication_eligibility": "unpublished_draft_ready_for_owner_review"
+    },
+    {
+      "character_id": "one_piece_braham",
+      "universe_id": "one_piece",
+      "archetype": "supplemental_verified",
+      "display_label": "Braham (Skypiea)",
+      "A_original_private_evidence_present": true,
+      "A_original_research_attached": false,
+      "B_normalized_private_evidence": [],
+      "C_candidate_public_statements": [
+        {
+          "statement": "Fights with dual Flash Guns that blind opponents before firing pellets.",
+          "lint_findings": [
+            {
+              "code": "MISSING_EVIDENCE",
+              "severity": "major",
+              "detail": "Statement has no linked normalized evidence."
+            }
+          ]
+        },
+        {
+          "statement": "Skates rapidly across terrain using Milky Dial-equipped footwear.",
+          "lint_findings": [
+            {
+              "code": "MISSING_EVIDENCE",
+              "severity": "major",
+              "detail": "Statement has no linked normalized evidence."
+            }
+          ]
+        }
+      ],
+      "D_verification_and_review_metadata": {
+        "linter_finding_count": 2,
+        "requires_human_canon_review": true,
+        "private_ratings_excluded_from_public_copy": true
+      },
+      "E_publication_eligibility": "unpublished_draft_ready_for_owner_review"
+    },
+    {
+      "character_id": "one_piece_bello_betty",
+      "universe_id": "one_piece",
+      "archetype": "supplemental_support_remap",
+      "display_label": "Belo Betty (Proposed Remap)",
+      "A_original_private_evidence_present": true,
+      "A_original_research_attached": false,
+      "B_normalized_private_evidence": [],
+      "C_candidate_public_statements": [
+        {
+          "statement": "Rallies allies with the Kobu Kobu no Mi, awakening latent fighting spirit and physical vigor.",
+          "lint_findings": [
+            {
+              "code": "MISSING_EVIDENCE",
+              "severity": "major",
+              "detail": "Statement has no linked normalized evidence."
+            }
+          ]
+        },
+        {
+          "statement": "Commands Revolutionary Army East Army forces in coordinated engagements.",
+          "lint_findings": [
+            {
+              "code": "MISSING_EVIDENCE",
+              "severity": "major",
+              "detail": "Statement has no linked normalized evidence."
+            }
+          ]
+        }
+      ],
+      "D_verification_and_review_metadata": {
+        "linter_finding_count": 2,
+        "requires_human_canon_review": true,
+        "private_ratings_excluded_from_public_copy": true
+      },
+      "E_publication_eligibility": "blocked_pending_identity_remap_approval"
+    },
+    {
+      "character_id": "one_piece_oars",
+      "universe_id": "one_piece",
+      "archetype": "version_policy_held",
+      "display_label": "Oars (Zombie #900)",
+      "A_original_private_evidence_present": true,
+      "A_original_research_attached": false,
+      "B_normalized_private_evidence": [],
+      "C_candidate_public_statements": [
+        {
+          "statement": "Brings colossal giant physical strength and zombie pain immunity to close-range brawls.",
+          "lint_findings": [
+            {
+              "code": "MISSING_EVIDENCE",
+              "severity": "major",
+              "detail": "Statement has no linked normalized evidence."
+            }
+          ]
+        }
+      ],
+      "D_verification_and_review_metadata": {
+        "linter_finding_count": 1,
+        "requires_human_canon_review": true,
+        "private_ratings_excluded_from_public_copy": true
+      },
+      "E_publication_eligibility": "blocked_version_policy"
+    },
+    {
+      "character_id": "one_piece_rocks_d_xebec",
+      "universe_id": "one_piece",
+      "archetype": "incomplete_held",
+      "display_label": "Rocks D. Xebec (Held)",
+      "A_original_private_evidence_present": true,
+      "A_original_research_attached": true,
+      "B_normalized_private_evidence": [
+        {
+          "evidence_id": "one_piece_rocks_d_xebec:res:0",
+          "character_id": "one_piece_rocks_d_xebec",
+          "universe_id": "one_piece",
+          "canonical_name": "Rocks D. Xebec",
+          "canonical_version": "Manga canon through Chapter 1100; sustainable demonstrated version documented in the inspected profile.",
+          "source_title": "One Piece Wiki (Inspected Secondary)",
+          "source_location": "https://onepiece.fandom.com/wiki/Rocks_D._Xebec",
+          "source_quality": "inspected_secondary_wiki",
+          "demonstrated_capability": "Following his conversion into a demon by Imu, Rocks' already prodigious physical strength was amplified so that he could unleash devastatingly powerful attacks, which he used to overpower Linlin and Kaidou with one blow each. His clash with Whitebeard ended up destroying a substantial portion of God Valley, toppling one of the two mountains in the center of the island. The transformation also made him many times larger than before so that he stood at equal stature with Whitebeard and towered over both Roger and Garp.",
+          "attribution": "external_boost_excluded",
+          "verification_status": "unverified",
+          "canon_policy": "ONE-PIECE-CANON-0.1",
+          "provenance": {
+            "origin_file": "one_piece_batch_002_research.json",
+            "origin_schema": "one_piece_research_v1",
+            "original_grade": null,
+            "original_verification_flag": "RESEARCH_READY",
+            "raw_excerpt_ref": "demonstrated_abilities[0]",
+            "cutoff_note": null
+          }
+        },
+        {
+          "evidence_id": "one_piece_rocks_d_xebec:res:1",
+          "character_id": "one_piece_rocks_d_xebec",
+          "universe_id": "one_piece",
+          "canonical_name": "Rocks D. Xebec",
+          "canonical_version": "Manga canon through Chapter 1100; sustainable demonstrated version documented in the inspected profile.",
+          "source_title": "One Piece Wiki (Inspected Secondary)",
+          "source_location": "https://onepiece.fandom.com/wiki/Rocks_D._Xebec",
+          "source_quality": "inspected_secondary_wiki",
+          "demonstrated_capability": "Rocks could use Armament Haki. As a demon, he imbued his sword with Armament Haki, turning his blade black while facing Roger and Garp. [Chapter 1165]",
+          "attribution": "self_demonstrated",
+          "verification_status": "disputed",
+          "canon_policy": "ONE-PIECE-CANON-0.1",
+          "provenance": {
+            "origin_file": "one_piece_batch_002_research.json",
+            "origin_schema": "one_piece_research_v1",
+            "original_grade": null,
+            "original_verification_flag": "RESEARCH_READY",
+            "raw_excerpt_ref": "demonstrated_abilities[1]",
+            "cutoff_note": "Post-Ch.1100 reference excluded/disputed under ONE-PIECE-CANON-0.1"
+          }
+        },
+        {
+          "evidence_id": "one_piece_rocks_d_xebec:res:2",
+          "character_id": "one_piece_rocks_d_xebec",
+          "universe_id": "one_piece",
+          "canonical_name": "Rocks D. Xebec",
+          "canonical_version": "Manga canon through Chapter 1100; sustainable demonstrated version documented in the inspected profile.",
+          "source_title": "One Piece Wiki (Inspected Secondary)",
+          "source_location": "https://onepiece.fandom.com/wiki/Rocks_D._Xebec",
+          "source_quality": "inspected_secondary_wiki",
+          "demonstrated_capability": "Rocks was one of the few people in the world known to possess Supreme King Haki. Clashes between him and fellow Supreme King wielder Harald regularly caused black lightning to erupt; their first clash on Mary Geoise was said to have knocked out everyone in a five-kilometer radius. Rocks was also among the \"handful\" capable of infusing this Haki, drastically increasing his attack power and causing a black lightning-like energy to flow from his sword.",
+          "attribution": "self_demonstrated",
+          "verification_status": "unverified",
+          "canon_policy": "ONE-PIECE-CANON-0.1",
+          "provenance": {
+            "origin_file": "one_piece_batch_002_research.json",
+            "origin_schema": "one_piece_research_v1",
+            "original_grade": null,
+            "original_verification_flag": "RESEARCH_READY",
+            "raw_excerpt_ref": "demonstrated_abilities[2]",
+            "cutoff_note": null
+          }
+        },
+        {
+          "evidence_id": "one_piece_rocks_d_xebec:res:3",
+          "character_id": "one_piece_rocks_d_xebec",
+          "universe_id": "one_piece",
+          "canonical_name": "Rocks D. Xebec",
+          "canonical_version": "Manga canon through Chapter 1100; sustainable demonstrated version documented in the inspected profile.",
+          "source_title": "One Piece Wiki (Inspected Secondary)",
+          "source_location": "https://onepiece.fandom.com/wiki/Rocks_D._Xebec",
+          "source_quality": "inspected_secondary_wiki",
+          "demonstrated_capability": "Rocks possessed an immense level of superhuman strength, which factored heavily in his swordsmanship style. In combat, Rocks was regularly seen inflicting massive damage to large ships (including Marine battleships and the giant Harald's flagship) with ease, and was said to have even destroyed one of the Gates of Justice. Early in his pirating career, he accomplished the extremely rare feat of defeating a Marine Admiral, dealing them a fatal wound in the process.",
+          "attribution": "self_demonstrated",
+          "verification_status": "unverified",
+          "canon_policy": "ONE-PIECE-CANON-0.1",
+          "provenance": {
+            "origin_file": "one_piece_batch_002_research.json",
+            "origin_schema": "one_piece_research_v1",
+            "original_grade": null,
+            "original_verification_flag": "RESEARCH_READY",
+            "raw_excerpt_ref": "demonstrated_abilities[3]",
+            "cutoff_note": null
+          }
+        }
+      ],
+      "C_candidate_public_statements": [
+        {
+          "statement": "Held pending primary on-panel combat feats before Chapter 1100.",
+          "lint_findings": [
+            {
+              "code": "UNVERIFIED_OR_DISPUTED_CLAIM",
+              "severity": "major",
+              "detail": "Statement relies solely on unverified/disputed/missing evidence."
+            }
+          ]
+        }
+      ],
+      "D_verification_and_review_metadata": {
+        "linter_finding_count": 1,
+        "requires_human_canon_review": true,
+        "private_ratings_excluded_from_public_copy": true
+      },
+      "E_publication_eligibility": "blocked_incomplete_evidence"
+    }
+  ]
+}

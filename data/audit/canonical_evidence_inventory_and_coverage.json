@@ -1,0 +1,46 @@
+{
+  "naruto": {
+    "naruto_evaluated_60": {
+      "total": 60,
+      "held": 7,
+      "none": 50,
+      "stub": 0,
+      "structured": 10,
+      "verified": 0
+    },
+    "naruto_expansion_003_004": {
+      "total": 148,
+      "held": 17,
+      "none": 6,
+      "stub": 142,
+      "structured": 0,
+      "verified": 0
+    },
+    "naruto_batch_005_audited": {
+      "total": 52,
+      "held": 0,
+      "none": 0,
+      "stub": 0,
+      "structured": 52,
+      "verified": 0
+    },
+    "naruto_batch_005_held_separate": 6,
+    "naruto_batch_005_unattached_research_profiles": 62
+  },
+  "one_piece": {
+    "audited_178": {
+      "total": 178,
+      "structured_evidence_records": 178,
+      "records_with_embedded_eval_tags_in_evidence": 178,
+      "unattached_original_research_profiles_available": 178,
+      "verified_primary_manga": 0
+    },
+    "held_from_183": 5,
+    "supplemental_43": {
+      "total": 43,
+      "verified_supplemental": 11,
+      "held_or_insufficient_or_excluded": 32
+    },
+    "total_original_research_profiles": 183
+  }
+}

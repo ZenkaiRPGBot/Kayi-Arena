@@ -1,0 +1,53 @@
+{
+  "schema_version": "NORM-EVIDENCE-1.0",
+  "title": "Kayi Arena Private Normalized Canonical Evidence Schema",
+  "status": "PROPOSED_RESEARCH_SCHEMA",
+  "design_rules": [
+    "Preserves original private evidence and source references without overwriting.",
+    "Never auto-upgrades evidence grades or verification statuses.",
+    "Distinguishes confirmed, unverified, disputed, and missing information.",
+    "Strictly private: never exposed through PUBLIC_CHARACTER_ALLOWLIST."
+  ],
+  "required_fields": [
+    "evidence_id",
+    "character_id",
+    "universe_id",
+    "canonical_name",
+    "canonical_version",
+    "source_title",
+    "source_location",
+    "source_quality",
+    "demonstrated_capability",
+    "attribution",
+    "verification_status",
+    "canon_policy",
+    "provenance"
+  ],
+  "enums": {
+    "source_quality": [
+      "primary_manga",
+      "inspected_secondary_wiki",
+      "unverified_stub",
+      "missing"
+    ],
+    "attribution": [
+      "self_demonstrated",
+      "companion_or_tool",
+      "external_boost_excluded",
+      "disputed_or_unclear"
+    ],
+    "verification_status": [
+      "confirmed",
+      "unverified",
+      "disputed",
+      "missing"
+    ]
+  },
+  "provenance_fields": [
+    "origin_file",
+    "origin_schema",
+    "original_grade",
+    "original_verification_flag",
+    "raw_excerpt_ref"
+  ]
+}
