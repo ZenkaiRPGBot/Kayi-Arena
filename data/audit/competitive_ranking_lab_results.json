@@ -1,0 +1,472 @@
+{
+  "timestamp_utc": "2026-11-29",
+  "part_a_worked_examples_and_perf": {
+    "glicko1_worked_example": {
+      "r": 1464.11,
+      "rd": 151.4,
+      "expected_r": 1464.0,
+      "expected_rd": 151.4
+    },
+    "glicko2_worked_example": {
+      "r": 1464.05,
+      "rd": 151.52,
+      "sigma": 0.06,
+      "expected_r": 1464.06,
+      "expected_rd": 151.52,
+      "expected_sigma": 0.05999
+    },
+    "unequal_rd_non_zero_sum": {
+      "delta_high_rd": 148.12,
+      "delta_low_rd": -5.16,
+      "sum_deltas": 142.96
+    },
+    "simultaneous_vs_sequential_3match": {
+      "simultaneous": {
+        "r": 1594.14,
+        "rd": 163.51
+      },
+      "sequential": {
+        "r": 1594.36,
+        "rd": 163.76
+      }
+    },
+    "throughput_100k_events": {
+      "events": 100000,
+      "seconds": 2.557,
+      "events_per_sec": 39113.8
+    }
+  },
+  "part_b_synthetic_population": {
+    "E1_skill_recovery": [
+      {
+        "N": 30,
+        "p1": 0.58,
+        "matches_per_player": 50,
+        "training_matches_per_player": 40.0,
+        "spearman": {
+          "S1_Elo_K16": 0.5941,
+          "S1_Elo_K32": 0.5649,
+          "S2_ProvElo": 0.5866,
+          "S3_Glicko1": 0.5544,
+          "S4_Glicko2": 0.5523,
+          "S5_TrueSkill": 0.5466,
+          "S6_BT_MAP": 0.5748
+        },
+        "glicko1_spearman_ci": [
+          0.5125,
+          0.5963
+        ],
+        "glicko1_top_quartile_precision": 0.5357,
+        "glicko1_2rd_coverage": 0.98,
+        "glicko1_heldout_accuracy": 0.557,
+        "glicko1_heldout_logloss": 0.7008
+      },
+      {
+        "N": 30,
+        "p1": 0.65,
+        "matches_per_player": 25,
+        "training_matches_per_player": 20.0,
+        "spearman": {
+          "S1_Elo_K16": 0.6441,
+          "S1_Elo_K32": 0.6326,
+          "S2_ProvElo": 0.6389,
+          "S3_Glicko1": 0.6245,
+          "S4_Glicko2": 0.6239,
+          "S5_TrueSkill": 0.5994,
+          "S6_BT_MAP": 0.6331
+        },
+        "glicko1_spearman_ci": [
+          0.5891,
+          0.6598
+        ],
+        "glicko1_top_quartile_precision": 0.5536,
+        "glicko1_2rd_coverage": 0.9725,
+        "glicko1_heldout_accuracy": 0.6122,
+        "glicko1_heldout_logloss": 0.6618
+      },
+      {
+        "N": 30,
+        "p1": 0.65,
+        "matches_per_player": 50,
+        "training_matches_per_player": 40.0,
+        "spearman": {
+          "S1_Elo_K16": 0.7794,
+          "S1_Elo_K32": 0.764,
+          "S2_ProvElo": 0.7845,
+          "S3_Glicko1": 0.7615,
+          "S4_Glicko2": 0.7607,
+          "S5_TrueSkill": 0.7491,
+          "S6_BT_MAP": 0.7715
+        },
+        "glicko1_spearman_ci": [
+          0.7367,
+          0.7863
+        ],
+        "glicko1_top_quartile_precision": 0.6786,
+        "glicko1_2rd_coverage": 0.9658,
+        "glicko1_heldout_accuracy": 0.6292,
+        "glicko1_heldout_logloss": 0.6498
+      },
+      {
+        "N": 30,
+        "p1": 0.65,
+        "matches_per_player": 100,
+        "training_matches_per_player": 80.0,
+        "spearman": {
+          "S1_Elo_K16": 0.8538,
+          "S1_Elo_K32": 0.8378,
+          "S2_ProvElo": 0.8718,
+          "S3_Glicko1": 0.8558,
+          "S4_Glicko2": 0.8573,
+          "S5_TrueSkill": 0.8644,
+          "S6_BT_MAP": 0.8772
+        },
+        "glicko1_spearman_ci": [
+          0.8342,
+          0.8775
+        ],
+        "glicko1_top_quartile_precision": 0.7107,
+        "glicko1_2rd_coverage": 0.9867,
+        "glicko1_heldout_accuracy": 0.6484,
+        "glicko1_heldout_logloss": 0.6327
+      },
+      {
+        "N": 30,
+        "p1": 0.75,
+        "matches_per_player": 50,
+        "training_matches_per_player": 40.0,
+        "spearman": {
+          "S1_Elo_K16": 0.8689,
+          "S1_Elo_K32": 0.8674,
+          "S2_ProvElo": 0.8886,
+          "S3_Glicko1": 0.8875,
+          "S4_Glicko2": 0.8873,
+          "S5_TrueSkill": 0.8795,
+          "S6_BT_MAP": 0.893
+        },
+        "glicko1_spearman_ci": [
+          0.8698,
+          0.9051
+        ],
+        "glicko1_top_quartile_precision": 0.775,
+        "glicko1_2rd_coverage": 0.9633,
+        "glicko1_heldout_accuracy": 0.7412,
+        "glicko1_heldout_logloss": 0.5415
+      },
+      {
+        "N": 16,
+        "p1": 0.65,
+        "matches_per_player": 50,
+        "training_matches_per_player": 40.0,
+        "spearman": {
+          "S1_Elo_K16": 0.7714,
+          "S1_Elo_K32": 0.7559,
+          "S2_ProvElo": 0.7925,
+          "S3_Glicko1": 0.7814,
+          "S4_Glicko2": 0.7733,
+          "S5_TrueSkill": 0.7732,
+          "S6_BT_MAP": 0.7903
+        },
+        "glicko1_spearman_ci": [
+          0.7451,
+          0.8177
+        ],
+        "glicko1_top_quartile_precision": 0.6625,
+        "glicko1_2rd_coverage": 0.9547,
+        "glicko1_heldout_accuracy": 0.6434,
+        "glicko1_heldout_logloss": 0.6394
+      },
+      {
+        "N": 60,
+        "p1": 0.65,
+        "matches_per_player": 50,
+        "training_matches_per_player": 40.0,
+        "spearman": {
+          "S1_Elo_K16": 0.7848,
+          "S1_Elo_K32": 0.7738,
+          "S2_ProvElo": 0.7922,
+          "S3_Glicko1": 0.7712,
+          "S4_Glicko2": 0.774,
+          "S5_TrueSkill": 0.7645,
+          "S6_BT_MAP": 0.7871
+        },
+        "glicko1_spearman_ci": [
+          0.7537,
+          0.7888
+        ],
+        "glicko1_top_quartile_precision": 0.6933,
+        "glicko1_2rd_coverage": 0.9912,
+        "glicko1_heldout_accuracy": 0.6297,
+        "glicko1_heldout_logloss": 0.6481
+      }
+    ],
+    "E2_newcomer_stabilization": [
+      {
+        "newcomer": "strong_+1.5SD",
+        "glicko1_mean_first_entry_to_0.5SD": 4.1957,
+        "glicko1_pct_never_entered_30": 0.08,
+        "elo24_mean_first_entry_to_0.5SD": 21.7895,
+        "elo24_pct_never_entered_30": 0.62,
+        "glicko1_first_match_jump": 105.7273,
+        "glicko1_mean_vet_delta_match1": -4.523
+      },
+      {
+        "newcomer": "avg_0SD",
+        "glicko1_mean_first_entry_to_0.5SD": 5.1739,
+        "glicko1_pct_never_entered_30": 0.08,
+        "elo24_mean_first_entry_to_0.5SD": 1.0,
+        "elo24_pct_never_entered_30": 0.0,
+        "glicko1_first_match_jump": 100.487,
+        "glicko1_mean_vet_delta_match1": -1.2767
+      },
+      {
+        "newcomer": "weak_-1.5SD",
+        "glicko1_mean_first_entry_to_0.5SD": 4.3469,
+        "glicko1_pct_never_entered_30": 0.02,
+        "elo24_mean_first_entry_to_0.5SD": 22.6071,
+        "elo24_pct_never_entered_30": 0.44,
+        "glicko1_first_match_jump": 100.9903,
+        "glicko1_mean_vet_delta_match1": 6.2304
+      }
+    ],
+    "E8_learning_and_volatility": [
+      {
+        "scenario": "static",
+        "glicko1_spearman": 0.9006,
+        "glicko2_spearman": 0.8973,
+        "provisional_elo_spearman": 0.905
+      },
+      {
+        "scenario": "gradual_learning",
+        "glicko1_spearman": 0.9068,
+        "glicko2_spearman": 0.9054,
+        "provisional_elo_spearman": 0.9098
+      },
+      {
+        "scenario": "fast_step_jump",
+        "glicko1_spearman": 0.9104,
+        "glicko2_spearman": 0.9092,
+        "provisional_elo_spearman": 0.9083
+      }
+    ],
+    "E6_drift_36_months": {
+      "start_mean": 1500.0,
+      "month_18_mean": 1471.3,
+      "month_36_mean": 1444.37,
+      "net_drift_with_forfeits": -55.63,
+      "net_drift_without_forfeits": 5.74
+    }
+  },
+  "part_c_drafting_engine": {
+    "naruto": {
+      "roster_size": 236,
+      "universe_status": "reconstructed_naruto_236_not_published",
+      "matches": 300,
+      "glicko1_policy_tier_spearman": 0.8093,
+      "elo24_policy_tier_spearman": 0.8216,
+      "glicko1_mean_rating_by_policy": {
+        "GREEDY": 1659.0,
+        "EV": 1626.5,
+        "COUNTER": 1555.7,
+        "EV_NO_SKIP": 1478.0,
+        "RANDOM": 1267.9
+      },
+      "ev_vs_random_empirical_winrate": 0.9167
+    },
+    "one_piece": {
+      "roster_size": 178,
+      "universe_status": "audited_candidate_staging_178",
+      "matches": 300,
+      "glicko1_policy_tier_spearman": 0.7051,
+      "elo24_policy_tier_spearman": 0.7296,
+      "glicko1_mean_rating_by_policy": {
+        "GREEDY": 1551.0,
+        "EV": 1607.6,
+        "COUNTER": 1529.5,
+        "EV_NO_SKIP": 1490.1,
+        "RANDOM": 1241.4
+      },
+      "ev_vs_random_empirical_winrate": 0.96
+    }
+  },
+  "part_d_multi_universe": {
+    "E5_multi_universe": [
+      {
+        "specialization_sd": 0.3,
+        "op_matches_per_player": 5,
+        "spearman_independent": 0.5779,
+        "spearman_global": 0.6991,
+        "spearman_hybrid": 0.6353,
+        "veteran_sd_error_hybrid": 0.6677,
+        "veteran_sd_error_independent": 0.8219
+      },
+      {
+        "specialization_sd": 0.3,
+        "op_matches_per_player": 10,
+        "spearman_independent": 0.6998,
+        "spearman_global": 0.7554,
+        "spearman_hybrid": 0.6869,
+        "veteran_sd_error_hybrid": 0.718,
+        "veteran_sd_error_independent": 0.7719
+      },
+      {
+        "specialization_sd": 0.3,
+        "op_matches_per_player": 20,
+        "spearman_independent": 0.7844,
+        "spearman_global": 0.8158,
+        "spearman_hybrid": 0.7609,
+        "veteran_sd_error_hybrid": 0.6076,
+        "veteran_sd_error_independent": 0.587
+      },
+      {
+        "specialization_sd": 0.3,
+        "op_matches_per_player": 40,
+        "spearman_independent": 0.8798,
+        "spearman_global": 0.8857,
+        "spearman_hybrid": 0.8256,
+        "veteran_sd_error_hybrid": 0.5183,
+        "veteran_sd_error_independent": 0.4475
+      },
+      {
+        "specialization_sd": 0.7,
+        "op_matches_per_player": 5,
+        "spearman_independent": 0.5556,
+        "spearman_global": 0.6297,
+        "spearman_hybrid": 0.599,
+        "veteran_sd_error_hybrid": 0.6553,
+        "veteran_sd_error_independent": 0.796
+      },
+      {
+        "specialization_sd": 0.7,
+        "op_matches_per_player": 10,
+        "spearman_independent": 0.6881,
+        "spearman_global": 0.7413,
+        "spearman_hybrid": 0.6967,
+        "veteran_sd_error_hybrid": 0.6725,
+        "veteran_sd_error_independent": 0.6999
+      },
+      {
+        "specialization_sd": 0.7,
+        "op_matches_per_player": 20,
+        "spearman_independent": 0.817,
+        "spearman_global": 0.837,
+        "spearman_hybrid": 0.7996,
+        "veteran_sd_error_hybrid": 0.5964,
+        "veteran_sd_error_independent": 0.5504
+      },
+      {
+        "specialization_sd": 0.7,
+        "op_matches_per_player": 40,
+        "spearman_independent": 0.8792,
+        "spearman_global": 0.8911,
+        "spearman_hybrid": 0.8425,
+        "veteran_sd_error_hybrid": 0.543,
+        "veteran_sd_error_independent": 0.4514
+      },
+      {
+        "specialization_sd": 1.2,
+        "op_matches_per_player": 5,
+        "spearman_independent": 0.698,
+        "spearman_global": 0.7255,
+        "spearman_hybrid": 0.7055,
+        "veteran_sd_error_hybrid": 0.8592,
+        "veteran_sd_error_independent": 0.9231
+      },
+      {
+        "specialization_sd": 1.2,
+        "op_matches_per_player": 10,
+        "spearman_independent": 0.7839,
+        "spearman_global": 0.8004,
+        "spearman_hybrid": 0.7617,
+        "veteran_sd_error_hybrid": 0.7498,
+        "veteran_sd_error_independent": 0.7667
+      },
+      {
+        "specialization_sd": 1.2,
+        "op_matches_per_player": 20,
+        "spearman_independent": 0.885,
+        "spearman_global": 0.8862,
+        "spearman_hybrid": 0.8632,
+        "veteran_sd_error_hybrid": 0.6664,
+        "veteran_sd_error_independent": 0.636
+      },
+      {
+        "specialization_sd": 1.2,
+        "op_matches_per_player": 40,
+        "spearman_independent": 0.9386,
+        "spearman_global": 0.9373,
+        "spearman_hybrid": 0.9101,
+        "veteran_sd_error_hybrid": 0.58,
+        "veteran_sd_error_independent": 0.5351
+      }
+    ]
+  },
+  "part_e_abuse_eligibility_bands_init": {
+    "E4_forfeit_treatments": [
+      {
+        "treatment": "unrated",
+        "quitter_mean_delta": 43.9918
+      },
+      {
+        "treatment": "rated_both",
+        "quitter_mean_delta": -11.771
+      },
+      {
+        "treatment": "penalty_only",
+        "quitter_mean_delta": -12.7538
+      }
+    ],
+    "E4_repeated_opponent_vs_honest": [
+      {
+        "policy": "no_restriction",
+        "farmer_mean_gain_30_fixed_matches": 171.8395,
+        "honest_pair_mean_abs_drift_30_even_matches": 48.9457
+      },
+      {
+        "policy": "hard_cap_3_7d",
+        "farmer_mean_gain_30_fixed_matches": 45.2235,
+        "honest_pair_mean_abs_drift_30_even_matches": 17.1982
+      },
+      {
+        "policy": "diminishing_3_floor25_7d",
+        "farmer_mean_gain_30_fixed_matches": 110.231,
+        "honest_pair_mean_abs_drift_30_even_matches": 34.2552
+      }
+    ],
+    "E7_hysteresis_flap_per_100": {
+      "0": 9.4,
+      "20": 1.4333,
+      "40": 0.7,
+      "60": 0.3
+    },
+    "E7_peak_bias": {
+      "raw_peak_mean_above_truth": 45.8852,
+      "sustained_10_mean_above_truth": 33.5607
+    },
+    "E9_historical_init": [
+      {
+        "init_mode": "clean_start",
+        "spearman_after_10_new_matches": 0.5675
+      },
+      {
+        "init_mode": "full_replay",
+        "spearman_after_10_new_matches": 0.7516
+      },
+      {
+        "init_mode": "capped_replay_rd120",
+        "spearman_after_10_new_matches": 0.7356
+      },
+      {
+        "init_mode": "uncertainty_only",
+        "spearman_after_10_new_matches": 0.5741
+      }
+    ]
+  },
+  "part_f_architecture_ledger_tests": {
+    "idempotent_duplicate_ignored": true,
+    "crash_repair_matches_replay": true,
+    "friendly_with_affects_rating_ignored": true,
+    "ledger_sha256": "8dad642c3ccb871a896a99efac9c1b7eed0461f19318e63cfd1af1f34851f0bd"
+  },
+  "runtime_seconds": 129.47
+}
