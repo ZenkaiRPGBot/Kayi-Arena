@@ -1,0 +1,276 @@
+{
+  "dataset_name": "naruto_236",
+  "source_files": [
+    "data/naruto_evaluated_60_dataset.json",
+    "data/naruto_expansion_003_004_evaluated_dataset.json",
+    "data/naruto_batch_005_audited_evaluations.json"
+  ],
+  "checksum_sha256": "d0ec08ded28f90d5",
+  "character_count": 236,
+  "reconstruction": {
+    "dataset": "naruto_236",
+    "character_count": 236,
+    "unique_names": 236,
+    "power_from_rarity": {
+      "mode_accuracy": 0.7331,
+      "mae": 0.347,
+      "rmse": 0.473,
+      "conditional_counts": {
+        "Common": {
+          "1": 47,
+          "2": 57,
+          "3": 5
+        },
+        "Epic": {
+          "2": 2,
+          "4": 1
+        },
+        "Legendary": {
+          "4": 2,
+          "5": 5
+        },
+        "Rare": {
+          "2": 2,
+          "3": 1,
+          "4": 29
+        },
+        "Uncommon": {
+          "2": 5,
+          "3": 80
+        }
+      }
+    },
+    "role_score_reconstruction_error": {
+      "rarity_only": {
+        "mae": 9.956,
+        "rmse": 13.053
+      },
+      "power_only": {
+        "mae": 8.333,
+        "rmse": 11.851
+      },
+      "fit_only": {
+        "mae": 3.423,
+        "rmse": 4.535
+      },
+      "fit_band_only": {
+        "mae": 7.6,
+        "rmse": 9.081
+      },
+      "rarity_and_fit_band": {
+        "mae": 4.804,
+        "rmse": 6.379
+      }
+    }
+  },
+  "experiments": [
+    {
+      "label": "skill_greedy_vs_random_full",
+      "dataset": "naruto_236",
+      "matches": 400,
+      "p1_wins": 370,
+      "p2_wins": 30,
+      "draws": 0,
+      "p1_win_rate": 0.925,
+      "p2_win_rate": 0.075,
+      "draw_rate": 0.0,
+      "tiebreaker_rate": 0.0675,
+      "p1_mean_score": 407.42,
+      "p2_mean_score": 272.4,
+      "p1_mean_skips": 1.905,
+      "p2_mean_skips": 0.0
+    },
+    {
+      "label": "skill_ev_vs_random_full",
+      "dataset": "naruto_236",
+      "matches": 400,
+      "p1_wins": 367,
+      "p2_wins": 33,
+      "draws": 0,
+      "p1_win_rate": 0.9175,
+      "p2_win_rate": 0.0825,
+      "draw_rate": 0.0,
+      "tiebreaker_rate": 0.055,
+      "p1_mean_score": 394.01,
+      "p2_mean_score": 272.18,
+      "p1_mean_skips": 1.715,
+      "p2_mean_skips": 0.0
+    },
+    {
+      "label": "skill_counter_vs_random_full",
+      "dataset": "naruto_236",
+      "matches": 400,
+      "p1_wins": 362,
+      "p2_wins": 38,
+      "draws": 0,
+      "p1_win_rate": 0.905,
+      "p2_win_rate": 0.095,
+      "draw_rate": 0.0,
+      "tiebreaker_rate": 0.0625,
+      "p1_mean_score": 367.01,
+      "p2_mean_score": 273.14,
+      "p1_mean_skips": 1.695,
+      "p2_mean_skips": 0.0
+    },
+    {
+      "label": "strategy_ev_vs_greedy_full",
+      "dataset": "naruto_236",
+      "matches": 400,
+      "p1_wins": 199,
+      "p2_wins": 200,
+      "draws": 1,
+      "p1_win_rate": 0.4975,
+      "p2_win_rate": 0.5,
+      "draw_rate": 0.0025,
+      "tiebreaker_rate": 0.115,
+      "p1_mean_score": 391.58,
+      "p2_mean_score": 407.61,
+      "p1_mean_skips": 1.688,
+      "p2_mean_skips": 1.88
+    },
+    {
+      "label": "strategy_counter_vs_greedy_full",
+      "dataset": "naruto_236",
+      "matches": 400,
+      "p1_wins": 211,
+      "p2_wins": 189,
+      "draws": 0,
+      "p1_win_rate": 0.5275,
+      "p2_win_rate": 0.4725,
+      "draw_rate": 0.0,
+      "tiebreaker_rate": 0.1375,
+      "p1_mean_score": 389.11,
+      "p2_mean_score": 405.84,
+      "p1_mean_skips": 1.728,
+      "p2_mean_skips": 1.885
+    },
+    {
+      "label": "disclosure_full_vs_rarity_only",
+      "dataset": "naruto_236",
+      "matches": 400,
+      "p1_wins": 320,
+      "p2_wins": 80,
+      "draws": 0,
+      "p1_win_rate": 0.8,
+      "p2_win_rate": 0.2,
+      "draw_rate": 0.0,
+      "tiebreaker_rate": 0.1225,
+      "p1_mean_score": 394.85,
+      "p2_mean_score": 337.47,
+      "p1_mean_skips": 1.695,
+      "p2_mean_skips": 1.87
+    },
+    {
+      "label": "disclosure_full_vs_identity_only",
+      "dataset": "naruto_236",
+      "matches": 400,
+      "p1_wins": 369,
+      "p2_wins": 31,
+      "draws": 0,
+      "p1_win_rate": 0.9225,
+      "p2_win_rate": 0.0775,
+      "draw_rate": 0.0,
+      "tiebreaker_rate": 0.045,
+      "p1_mean_score": 397.72,
+      "p2_mean_score": 278.18,
+      "p1_mean_skips": 1.71,
+      "p2_mean_skips": 2.0
+    },
+    {
+      "label": "disclosure_full_vs_power_only",
+      "dataset": "naruto_236",
+      "matches": 400,
+      "p1_wins": 344,
+      "p2_wins": 56,
+      "draws": 0,
+      "p1_win_rate": 0.86,
+      "p2_win_rate": 0.14,
+      "draw_rate": 0.0,
+      "tiebreaker_rate": 0.08,
+      "p1_mean_score": 396.23,
+      "p2_mean_score": 320.47,
+      "p1_mean_skips": 1.708,
+      "p2_mean_skips": 1.917
+    },
+    {
+      "label": "disclosure_full_vs_fit_only",
+      "dataset": "naruto_236",
+      "matches": 400,
+      "p1_wins": 202,
+      "p2_wins": 198,
+      "draws": 0,
+      "p1_win_rate": 0.505,
+      "p2_win_rate": 0.495,
+      "draw_rate": 0.0,
+      "tiebreaker_rate": 0.1225,
+      "p1_mean_score": 391.67,
+      "p2_mean_score": 393.4,
+      "p1_mean_skips": 1.67,
+      "p2_mean_skips": 1.742
+    },
+    {
+      "label": "disclosure_full_vs_fit_bands",
+      "dataset": "naruto_236",
+      "matches": 400,
+      "p1_wins": 247,
+      "p2_wins": 152,
+      "draws": 1,
+      "p1_win_rate": 0.6175,
+      "p2_win_rate": 0.38,
+      "draw_rate": 0.0025,
+      "tiebreaker_rate": 0.1175,
+      "p1_mean_score": 392.79,
+      "p2_mean_score": 389.74,
+      "p1_mean_skips": 1.698,
+      "p2_mean_skips": 1.577
+    },
+    {
+      "label": "disclosure_full_vs_hidden_opponent",
+      "dataset": "naruto_236",
+      "matches": 400,
+      "p1_wins": 171,
+      "p2_wins": 229,
+      "draws": 0,
+      "p1_win_rate": 0.4275,
+      "p2_win_rate": 0.5725,
+      "draw_rate": 0.0,
+      "tiebreaker_rate": 0.135,
+      "p1_mean_score": 390.6,
+      "p2_mean_score": 415.9,
+      "p1_mean_skips": 1.752,
+      "p2_mean_skips": 1.798
+    },
+    {
+      "label": "skill_fit_bands_vs_random",
+      "dataset": "naruto_236",
+      "matches": 400,
+      "p1_wins": 367,
+      "p2_wins": 32,
+      "draws": 1,
+      "p1_win_rate": 0.9175,
+      "p2_win_rate": 0.08,
+      "draw_rate": 0.0025,
+      "tiebreaker_rate": 0.0675,
+      "p1_mean_score": 390.09,
+      "p2_mean_score": 271.54,
+      "p1_mean_skips": 1.83,
+      "p2_mean_skips": 0.0
+    },
+    {
+      "label": "skill_rarity_only_vs_random",
+      "dataset": "naruto_236",
+      "matches": 400,
+      "p1_wins": 301,
+      "p2_wins": 99,
+      "draws": 0,
+      "p1_win_rate": 0.7525,
+      "p2_win_rate": 0.2475,
+      "draw_rate": 0.0,
+      "tiebreaker_rate": 0.1325,
+      "p1_mean_score": 340.26,
+      "p2_mean_score": 273.3,
+      "p1_mean_skips": 2.0,
+      "p2_mean_skips": 0.0
+    }
+  ]
+}
