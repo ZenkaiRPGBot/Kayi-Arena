@@ -1,0 +1,782 @@
+{
+  "source": "deterministic_demo_fixture",
+  "note": "No live SQLite database was available; findings use deterministic fixtures.",
+  "records_checked": 6,
+  "audit": {
+    "records_checked": 6,
+    "severity_counts": {
+      "critical": 1,
+      "major": 0,
+      "minor": 0,
+      "info": 0
+    },
+    "clean": false,
+    "findings": [
+      {
+        "code": "ABANDONED_COUNTED_AS_VICTORY",
+        "severity": "critical",
+        "match_id": "m-abandoned-bad",
+        "detail": "Abandoned match records a winner."
+      }
+    ]
+  },
+  "telemetry": {
+    "repeated_pairs": [
+      [
+        [
+          "p1",
+          "p2"
+        ],
+        6
+      ]
+    ],
+    "short_completed_matches": [
+      "m-clean-ranked"
+    ],
+    "repeated_forfeits": {
+      "p2": 1
+    },
+    "repeated_inactivity_wins": {
+      "p1": 2
+    },
+    "concentrated_opponents_pct": {
+      "p1": 100.0,
+      "p2": 100.0
+    },
+    "frequent_ranked_players": {},
+    "reciprocal_outcomes": []
+  },
+  "result_events": [
+    {
+      "event_id": "m-clean-ranked",
+      "match_id": "m-clean-ranked",
+      "universe_id": "naruto",
+      "game_mode": "ranked",
+      "participants": [
+        "p1",
+        "p2"
+      ],
+      "winner_id": "p1",
+      "loser_id": "p2",
+      "outcome_reason": "MatchOutcomeReason.NORMAL_MATCHUP_COUNT",
+      "completed_at": 1000.0,
+      "dataset_version": "naruto-test-v1",
+      "scoring_version": "SCORE-1.0",
+      "resolution_version": "RES-1.0",
+      "team_scores": [
+        420,
+        350
+      ],
+      "role_matchups": [
+        {
+          "role": "captain",
+          "player_1": {
+            "character_id": "c0a",
+            "power": 3,
+            "fit": 3,
+            "score": 60
+          },
+          "player_2": {
+            "character_id": "c0b",
+            "power": 3,
+            "fit": 3,
+            "score": 55
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "strategist",
+          "player_1": {
+            "character_id": "c1a",
+            "power": 3,
+            "fit": 3,
+            "score": 60
+          },
+          "player_2": {
+            "character_id": "c1b",
+            "power": 3,
+            "fit": 3,
+            "score": 55
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "attacker",
+          "player_1": {
+            "character_id": "c2a",
+            "power": 3,
+            "fit": 3,
+            "score": 60
+          },
+          "player_2": {
+            "character_id": "c2b",
+            "power": 3,
+            "fit": 3,
+            "score": 55
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "tank",
+          "player_1": {
+            "character_id": "c3a",
+            "power": 3,
+            "fit": 3,
+            "score": 60
+          },
+          "player_2": {
+            "character_id": "c3b",
+            "power": 3,
+            "fit": 3,
+            "score": 55
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "assassin",
+          "player_1": {
+            "character_id": "c4a",
+            "power": 3,
+            "fit": 3,
+            "score": 50
+          },
+          "player_2": {
+            "character_id": "c4b",
+            "power": 3,
+            "fit": 3,
+            "score": 45
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "support",
+          "player_1": {
+            "character_id": "c5a",
+            "power": 3,
+            "fit": 3,
+            "score": 50
+          },
+          "player_2": {
+            "character_id": "c5b",
+            "power": 3,
+            "fit": 3,
+            "score": 45
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "healer",
+          "player_1": {
+            "character_id": "c6a",
+            "power": 3,
+            "fit": 3,
+            "score": 50
+          },
+          "player_2": {
+            "character_id": "c6b",
+            "power": 3,
+            "fit": 3,
+            "score": 45
+          },
+          "winner": "player_1",
+          "margin": 5
+        }
+      ],
+      "category": "ranked_win",
+      "ranking_eligible": true,
+      "statistics_eligible": true
+    },
+    {
+      "event_id": "m-clean-friendly",
+      "match_id": "m-clean-friendly",
+      "universe_id": "naruto",
+      "game_mode": "friendly",
+      "participants": [
+        "p1",
+        "p2"
+      ],
+      "winner_id": "p1",
+      "loser_id": "p2",
+      "outcome_reason": "MatchOutcomeReason.NORMAL_MATCHUP_COUNT",
+      "completed_at": 1001.0,
+      "dataset_version": "naruto-test-v1",
+      "scoring_version": "SCORE-1.0",
+      "resolution_version": "RES-1.0",
+      "team_scores": [
+        420,
+        350
+      ],
+      "role_matchups": [
+        {
+          "role": "captain",
+          "player_1": {
+            "character_id": "c0a",
+            "power": 3,
+            "fit": 3,
+            "score": 60
+          },
+          "player_2": {
+            "character_id": "c0b",
+            "power": 3,
+            "fit": 3,
+            "score": 55
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "strategist",
+          "player_1": {
+            "character_id": "c1a",
+            "power": 3,
+            "fit": 3,
+            "score": 60
+          },
+          "player_2": {
+            "character_id": "c1b",
+            "power": 3,
+            "fit": 3,
+            "score": 55
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "attacker",
+          "player_1": {
+            "character_id": "c2a",
+            "power": 3,
+            "fit": 3,
+            "score": 60
+          },
+          "player_2": {
+            "character_id": "c2b",
+            "power": 3,
+            "fit": 3,
+            "score": 55
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "tank",
+          "player_1": {
+            "character_id": "c3a",
+            "power": 3,
+            "fit": 3,
+            "score": 60
+          },
+          "player_2": {
+            "character_id": "c3b",
+            "power": 3,
+            "fit": 3,
+            "score": 55
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "assassin",
+          "player_1": {
+            "character_id": "c4a",
+            "power": 3,
+            "fit": 3,
+            "score": 50
+          },
+          "player_2": {
+            "character_id": "c4b",
+            "power": 3,
+            "fit": 3,
+            "score": 45
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "support",
+          "player_1": {
+            "character_id": "c5a",
+            "power": 3,
+            "fit": 3,
+            "score": 50
+          },
+          "player_2": {
+            "character_id": "c5b",
+            "power": 3,
+            "fit": 3,
+            "score": 45
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "healer",
+          "player_1": {
+            "character_id": "c6a",
+            "power": 3,
+            "fit": 3,
+            "score": 50
+          },
+          "player_2": {
+            "character_id": "c6b",
+            "power": 3,
+            "fit": 3,
+            "score": 45
+          },
+          "winner": "player_1",
+          "margin": 5
+        }
+      ],
+      "category": "friendly_outcome",
+      "ranking_eligible": false,
+      "statistics_eligible": true
+    },
+    {
+      "event_id": "m-forfeit",
+      "match_id": "m-forfeit",
+      "universe_id": "naruto",
+      "game_mode": "ranked",
+      "participants": [
+        "p1",
+        "p2"
+      ],
+      "winner_id": "p1",
+      "loser_id": "p2",
+      "outcome_reason": "MatchOutcomeReason.VOLUNTARY_FORFEITURE",
+      "completed_at": 1002.0,
+      "dataset_version": "naruto-test-v1",
+      "scoring_version": "SCORE-1.0",
+      "resolution_version": "RES-1.0",
+      "team_scores": [
+        420,
+        350
+      ],
+      "role_matchups": [
+        {
+          "role": "captain",
+          "player_1": {
+            "character_id": "c0a",
+            "power": 3,
+            "fit": 3,
+            "score": 60
+          },
+          "player_2": {
+            "character_id": "c0b",
+            "power": 3,
+            "fit": 3,
+            "score": 55
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "strategist",
+          "player_1": {
+            "character_id": "c1a",
+            "power": 3,
+            "fit": 3,
+            "score": 60
+          },
+          "player_2": {
+            "character_id": "c1b",
+            "power": 3,
+            "fit": 3,
+            "score": 55
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "attacker",
+          "player_1": {
+            "character_id": "c2a",
+            "power": 3,
+            "fit": 3,
+            "score": 60
+          },
+          "player_2": {
+            "character_id": "c2b",
+            "power": 3,
+            "fit": 3,
+            "score": 55
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "tank",
+          "player_1": {
+            "character_id": "c3a",
+            "power": 3,
+            "fit": 3,
+            "score": 60
+          },
+          "player_2": {
+            "character_id": "c3b",
+            "power": 3,
+            "fit": 3,
+            "score": 55
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "assassin",
+          "player_1": {
+            "character_id": "c4a",
+            "power": 3,
+            "fit": 3,
+            "score": 50
+          },
+          "player_2": {
+            "character_id": "c4b",
+            "power": 3,
+            "fit": 3,
+            "score": 45
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "support",
+          "player_1": {
+            "character_id": "c5a",
+            "power": 3,
+            "fit": 3,
+            "score": 50
+          },
+          "player_2": {
+            "character_id": "c5b",
+            "power": 3,
+            "fit": 3,
+            "score": 45
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "healer",
+          "player_1": {
+            "character_id": "c6a",
+            "power": 3,
+            "fit": 3,
+            "score": 50
+          },
+          "player_2": {
+            "character_id": "c6b",
+            "power": 3,
+            "fit": 3,
+            "score": 45
+          },
+          "winner": "player_1",
+          "margin": 5
+        }
+      ],
+      "category": "forfeit",
+      "ranking_eligible": false,
+      "statistics_eligible": true
+    },
+    {
+      "event_id": "m-inactivity",
+      "match_id": "m-inactivity",
+      "universe_id": "naruto",
+      "game_mode": "ranked",
+      "participants": [
+        "p1",
+        "p2"
+      ],
+      "winner_id": "p1",
+      "loser_id": "p2",
+      "outcome_reason": "MatchOutcomeReason.INACTIVITY_VICTORY",
+      "completed_at": 1003.0,
+      "dataset_version": "naruto-test-v1",
+      "scoring_version": "SCORE-1.0",
+      "resolution_version": "RES-1.0",
+      "team_scores": [
+        420,
+        350
+      ],
+      "role_matchups": [
+        {
+          "role": "captain",
+          "player_1": {
+            "character_id": "c0a",
+            "power": 3,
+            "fit": 3,
+            "score": 60
+          },
+          "player_2": {
+            "character_id": "c0b",
+            "power": 3,
+            "fit": 3,
+            "score": 55
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "strategist",
+          "player_1": {
+            "character_id": "c1a",
+            "power": 3,
+            "fit": 3,
+            "score": 60
+          },
+          "player_2": {
+            "character_id": "c1b",
+            "power": 3,
+            "fit": 3,
+            "score": 55
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "attacker",
+          "player_1": {
+            "character_id": "c2a",
+            "power": 3,
+            "fit": 3,
+            "score": 60
+          },
+          "player_2": {
+            "character_id": "c2b",
+            "power": 3,
+            "fit": 3,
+            "score": 55
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "tank",
+          "player_1": {
+            "character_id": "c3a",
+            "power": 3,
+            "fit": 3,
+            "score": 60
+          },
+          "player_2": {
+            "character_id": "c3b",
+            "power": 3,
+            "fit": 3,
+            "score": 55
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "assassin",
+          "player_1": {
+            "character_id": "c4a",
+            "power": 3,
+            "fit": 3,
+            "score": 50
+          },
+          "player_2": {
+            "character_id": "c4b",
+            "power": 3,
+            "fit": 3,
+            "score": 45
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "support",
+          "player_1": {
+            "character_id": "c5a",
+            "power": 3,
+            "fit": 3,
+            "score": 50
+          },
+          "player_2": {
+            "character_id": "c5b",
+            "power": 3,
+            "fit": 3,
+            "score": 45
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "healer",
+          "player_1": {
+            "character_id": "c6a",
+            "power": 3,
+            "fit": 3,
+            "score": 50
+          },
+          "player_2": {
+            "character_id": "c6b",
+            "power": 3,
+            "fit": 3,
+            "score": 45
+          },
+          "winner": "player_1",
+          "margin": 5
+        }
+      ],
+      "category": "inactivity_victory",
+      "ranking_eligible": false,
+      "statistics_eligible": true
+    },
+    {
+      "event_id": "m-friendly-bad",
+      "match_id": "m-friendly-bad",
+      "universe_id": "naruto",
+      "game_mode": "friendly",
+      "participants": [
+        "p1",
+        "p2"
+      ],
+      "winner_id": "p1",
+      "loser_id": "p2",
+      "outcome_reason": "MatchOutcomeReason.NORMAL_MATCHUP_COUNT",
+      "completed_at": 1005.0,
+      "dataset_version": "naruto-test-v1",
+      "scoring_version": "SCORE-1.0",
+      "resolution_version": "RES-1.0",
+      "team_scores": [
+        420,
+        350
+      ],
+      "role_matchups": [
+        {
+          "role": "captain",
+          "player_1": {
+            "character_id": "c0a",
+            "power": 3,
+            "fit": 3,
+            "score": 60
+          },
+          "player_2": {
+            "character_id": "c0b",
+            "power": 3,
+            "fit": 3,
+            "score": 55
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "strategist",
+          "player_1": {
+            "character_id": "c1a",
+            "power": 3,
+            "fit": 3,
+            "score": 60
+          },
+          "player_2": {
+            "character_id": "c1b",
+            "power": 3,
+            "fit": 3,
+            "score": 55
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "attacker",
+          "player_1": {
+            "character_id": "c2a",
+            "power": 3,
+            "fit": 3,
+            "score": 60
+          },
+          "player_2": {
+            "character_id": "c2b",
+            "power": 3,
+            "fit": 3,
+            "score": 55
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "tank",
+          "player_1": {
+            "character_id": "c3a",
+            "power": 3,
+            "fit": 3,
+            "score": 60
+          },
+          "player_2": {
+            "character_id": "c3b",
+            "power": 3,
+            "fit": 3,
+            "score": 55
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "assassin",
+          "player_1": {
+            "character_id": "c4a",
+            "power": 3,
+            "fit": 3,
+            "score": 50
+          },
+          "player_2": {
+            "character_id": "c4b",
+            "power": 3,
+            "fit": 3,
+            "score": 45
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "support",
+          "player_1": {
+            "character_id": "c5a",
+            "power": 3,
+            "fit": 3,
+            "score": 50
+          },
+          "player_2": {
+            "character_id": "c5b",
+            "power": 3,
+            "fit": 3,
+            "score": 45
+          },
+          "winner": "player_1",
+          "margin": 5
+        },
+        {
+          "role": "healer",
+          "player_1": {
+            "character_id": "c6a",
+            "power": 3,
+            "fit": 3,
+            "score": 50
+          },
+          "player_2": {
+            "character_id": "c6b",
+            "power": 3,
+            "fit": 3,
+            "score": 45
+          },
+          "winner": "player_1",
+          "margin": 5
+        }
+      ],
+      "category": "friendly_outcome",
+      "ranking_eligible": false,
+      "statistics_eligible": true
+    }
+  ],
+  "reconciliation": {
+    "players_checked": 0,
+    "clean": true,
+    "differences": []
+  },
+  "mutation_performed": false
+}

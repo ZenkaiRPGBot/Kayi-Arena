@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -24,8 +25,10 @@ from app.matches.models import (
 )
 from app.persistence.models import (
     COUNTED_HISTORY_STATUSES,
+    TERMINAL_MATCH_STATUSES,
     CorruptStateError,
     HistoricalMatchRecord,
+    PersistenceConflictError,
     PersistenceError,
     PlayerStatsSummary,
     display_state_from_dict,
@@ -404,9 +407,68 @@ class SqliteMatchStore:
         *,
         release_players: bool = False,
         history_record: HistoricalMatchRecord | None = None,
+        expected_generation: int | None = None,
     ) -> None:
+        refs_json = json.dumps(
+            [{"chat_id": r.chat_id, "message_id": r.message_id, "kind": r.kind} for r in match.message_refs],
+            separators=(",", ":"),
+        )
+        display_json = json.dumps(display_state_to_dict(match.display_state), separators=(",", ":"))
         self._conn.execute("BEGIN IMMEDIATE")
         try:
+            existing = self._conn.execute(
+                "SELECT status, generation, outcome_json, updated_at FROM matches WHERE match_id = ?",
+                (match.match_id,),
+            ).fetchone()
+            if existing is not None:
+                existing_status = MatchLifecycleStatus(str(existing["status"]))
+                if existing_status in TERMINAL_MATCH_STATUSES:
+                    terminal_same = (
+                        existing_status is match.status
+                        and int(existing["generation"]) == int(match.generation)
+                        and (existing["outcome_json"] or None)
+                        == (
+                            json.dumps(
+                                outcome_to_dict(match.outcome), separators=(",", ":")
+                            )
+                            if match.outcome is not None
+                            else None
+                        )
+                    )
+                    if terminal_same:
+                        # Preserve terminal gameplay data, but keep UI metadata current.
+                        self._conn.execute(
+                            "UPDATE matches SET message_refs_json = ?, display_state_json = ? "
+                            "WHERE match_id = ?",
+                            (refs_json, display_json, match.match_id),
+                        )
+                        if release_players:
+                            self._conn.execute(
+                                "DELETE FROM active_player_locks WHERE match_id = ?",
+                                (match.match_id,),
+                            )
+                        if history_record is not None:
+                            persisted_completed_at = existing["updated_at"]
+                            replay_history = (
+                                replace(
+                                    history_record,
+                                    completed_at=float(persisted_completed_at),
+                                )
+                                if persisted_completed_at is not None
+                                else history_record
+                            )
+                            self._insert_history_in_tx(replay_history)
+                        self._conn.execute("COMMIT")
+                        return
+                    raise PersistenceConflictError(
+                        f"Terminal match {match.match_id} cannot be overwritten"
+                    )
+            if expected_generation is not None and existing is not None:
+                if int(existing["generation"]) != int(expected_generation):
+                    raise PersistenceConflictError(
+                        f"Concurrent modification on match {match.match_id}: "
+                        f"expected gen {expected_generation}"
+                    )
             self._upsert_match_in_tx(match)
             if release_players:
                 self._conn.execute(
@@ -416,6 +478,9 @@ class SqliteMatchStore:
             if history_record is not None:
                 self._insert_history_in_tx(history_record)
             self._conn.execute("COMMIT")
+        except PersistenceConflictError:
+            self._conn.execute("ROLLBACK")
+            raise
         except Exception as exc:
             self._conn.execute("ROLLBACK")
             raise PersistenceError(f"Failed saving match {match.match_id}: {exc}") from exc
@@ -553,12 +618,41 @@ class SqliteMatchStore:
         ).fetchall()
         return [self._row_to_match(r) for r in rows]
 
+    def load_terminal_matches(self) -> list[ManagedMatch]:
+        statuses = tuple(status.value for status in TERMINAL_MATCH_STATUSES)
+        placeholders = ",".join("?" for _ in statuses)
+        rows = self._conn.execute(
+            f"SELECT * FROM matches WHERE status IN ({placeholders}) ORDER BY created_at ASC",
+            statuses,
+        ).fetchall()
+        return [self._row_to_match(r) for r in rows]
+
+    def load_terminal_matches_missing_history(self) -> list[str]:
+        statuses = tuple(status.value for status in TERMINAL_MATCH_STATUSES)
+        placeholders = ",".join("?" for _ in statuses)
+        rows = self._conn.execute(
+            f"""
+            SELECT m.match_id FROM matches m
+            LEFT JOIN match_history h ON m.match_id = h.match_id
+            WHERE h.match_id IS NULL AND m.status IN ({placeholders})
+            ORDER BY m.created_at ASC
+            """,
+            statuses,
+        ).fetchall()
+        return [str(row["match_id"]) for row in rows]
+
     def load_active_player_locks(self) -> dict[str, str]:
         rows = self._conn.execute("SELECT player_id, match_id FROM active_player_locks").fetchall()
         return {str(r["player_id"]): str(r["match_id"]) for r in rows}
 
     def reconcile_orphan_locks(self) -> int:
         return 0
+
+    def release_match_locks(self, match_id: str) -> None:
+        """Release persistent player locks for a match by ID (idempotent)."""
+        self._conn.execute(
+            "DELETE FROM active_player_locks WHERE match_id = ?", (match_id,)
+        )
 
     # ------------------------------------------------------------------
     # Historical Match Records

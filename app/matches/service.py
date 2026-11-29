@@ -36,7 +36,12 @@ from app.matches.models import (
     MessageReference,
     TimeoutPolicy,
 )
-from app.persistence.models import HistoricalMatchRecord, StartupRecoveryReport
+from app.persistence.models import (
+    TERMINAL_MATCH_STATUSES,
+    HistoricalMatchRecord,
+    PersistenceConflictError,
+    StartupRecoveryReport,
+)
 from app.resolution import DecidedBy, MatchOutcome, resolve_completed_draft
 from app.scoring import DatasetKind
 
@@ -80,18 +85,94 @@ class MatchManager:
         if self._store is not None:
             self._store.save_challenge(challenge)
 
-    def _persist_match(self, match: ManagedMatch, *, release_players: bool = False) -> None:
+    def _persist_match(
+        self,
+        match: ManagedMatch,
+        *,
+        release_players: bool = False,
+        expected_generation: int | None = None,
+    ) -> None:
         if self._store is not None:
             history = (
                 HistoricalMatchRecord.from_managed_match(match)
                 if (release_players and match.outcome is not None)
                 else None
             )
+            try:
+                self._store.save_match_transition(
+                    match,
+                    release_players=release_players,
+                    history_record=history,
+                    expected_generation=expected_generation,
+                )
+            except PersistenceConflictError:
+                self._refresh_after_persistence_conflict(match.match_id)
+                raise
+
+    def _refresh_after_persistence_conflict(self, match_id: str) -> None:
+        stored = self._store.load_match(match_id) if self._store is not None else None
+        cached = self._matches.get(match_id)
+        players = stored.players if stored is not None else (
+            cached.players if cached is not None else None
+        )
+        if stored is not None:
+            self._matches[match_id] = stored
+        else:
+            self._matches.pop(match_id, None)
+        if stored is None or stored.status in TERMINAL_MATCH_STATUSES:
+            if players is not None:
+                self._release_players(players, match_id)
+            if self._store is not None:
+                self._store.release_match_locks(match_id)
+
+    def _reconcile_terminal_side_effects(self, match: ManagedMatch) -> None:
+        """Ensure a terminal match has history and no lingering player locks."""
+        if (
+            self._store is None
+            or match.outcome is None
+            or match.status not in TERMINAL_MATCH_STATUSES
+        ):
+            return
+        if self._store.get_historical_match(match.match_id) is None:
             self._store.save_match_transition(
                 match,
-                release_players=release_players,
-                history_record=history,
+                release_players=True,
+                history_record=HistoricalMatchRecord.from_managed_match(match),
             )
+        # Always clear persistent locks for a terminal match, even when history
+        # already exists (e.g. reconciliation recreated locks from a stale snapshot).
+        self._store.release_match_locks(match.match_id)
+
+    def _persist_terminal_match(
+        self,
+        match: ManagedMatch,
+        *,
+        release_players: bool = False,
+        expected_generation: int,
+    ) -> None:
+        """Persist a terminal transition and refresh the cache on conflict."""
+        try:
+            self._persist_match(
+                match,
+                release_players=release_players,
+                expected_generation=expected_generation,
+            )
+        except PersistenceConflictError:
+            stored = self._matches.get(match.match_id)
+            if (
+                stored is not None
+                and stored.status in TERMINAL_MATCH_STATUSES
+                and self._store is not None
+                and self._store.get_historical_match(match.match_id) is None
+            ):
+                # Reconcile history missed by the original terminal write, preserving
+                # the stored outcome and completion timestamp.
+                self._store.save_match_transition(
+                    stored,
+                    release_players=True,
+                    history_record=HistoricalMatchRecord.from_managed_match(stored),
+                )
+            raise
 
     def _lock_for_match(self, match_id: str) -> asyncio.Lock:
         lock = self._match_locks.get(match_id)
@@ -908,7 +989,11 @@ class MatchManager:
                         "updated_at": now,
                     }
                 )
-                self._persist_match(completed_match, release_players=True)
+                self._persist_terminal_match(
+                    completed_match,
+                    release_players=True,
+                    expected_generation=match.generation,
+                )
                 self._matches[match_id] = completed_match
                 async with self._global_lock:
                     self._release_players(match.players, match_id)
@@ -977,6 +1062,7 @@ class MatchManager:
                 and match.outcome is not None
                 and match.outcome.forfeiting_player_id == player_id
             ):
+                self._reconcile_terminal_side_effects(match)
                 return MatchOperationResult(accepted=True, idempotent=True, match=match)
 
             err = self._validate_active_participant(
@@ -1016,7 +1102,9 @@ class MatchManager:
                     "updated_at": now,
                 }
             )
-            self._persist_match(updated, release_players=True)
+            self._persist_terminal_match(
+                updated, release_players=True, expected_generation=match.generation
+            )
             self._matches[match_id] = updated
             async with self._global_lock:
                 self._release_players(match.players, match_id)
@@ -1163,6 +1251,7 @@ class MatchManager:
                 and match.outcome is not None
                 and match.outcome.winner_id == player_id
             ):
+                self._reconcile_terminal_side_effects(match)
                 return MatchOperationResult(accepted=True, idempotent=True, match=match)
 
             err = self._validate_active_participant(
@@ -1213,7 +1302,9 @@ class MatchManager:
                     "updated_at": now,
                 }
             )
-            self._persist_match(updated, release_players=True)
+            self._persist_terminal_match(
+                updated, release_players=True, expected_generation=match.generation
+            )
             self._matches[match_id] = updated
             async with self._global_lock:
                 self._release_players(match.players, match_id)
@@ -1235,6 +1326,7 @@ class MatchManager:
                     message="Match not found",
                 )
             if match.status is MatchLifecycleStatus.ABANDONED:
+                self._reconcile_terminal_side_effects(match)
                 return MatchOperationResult(accepted=True, idempotent=True, match=match)
             if match.status is not MatchLifecycleStatus.DRAFTING:
                 return MatchOperationResult(
@@ -1287,7 +1379,9 @@ class MatchManager:
                     "updated_at": now,
                 }
             )
-            self._persist_match(updated, release_players=True)
+            self._persist_terminal_match(
+                updated, release_players=True, expected_generation=match.generation
+            )
             self._matches[match_id] = updated
             async with self._global_lock:
                 self._release_players(match.players, match_id)
@@ -1313,6 +1407,7 @@ class MatchManager:
                 MatchLifecycleStatus.TERMINATED_ADMIN,
                 MatchLifecycleStatus.TERMINATED_TECHNICAL,
             }:
+                self._reconcile_terminal_side_effects(match)
                 return MatchOperationResult(accepted=True, idempotent=True, match=match)
             if match.status is not MatchLifecycleStatus.DRAFTING:
                 return MatchOperationResult(
@@ -1361,7 +1456,9 @@ class MatchManager:
                     "updated_at": now,
                 }
             )
-            self._persist_match(updated, release_players=True)
+            self._persist_terminal_match(
+                updated, release_players=True, expected_generation=match.generation
+            )
             self._matches[match_id] = updated
             async with self._global_lock:
                 self._release_players(match.players, match_id)
@@ -1460,7 +1557,13 @@ class MatchManager:
                 **{
                     **{f: getattr(match, f) for f in match.__slots__},
                     "message_refs": refs,
-                    "generation": match.generation + (1 if bump_generation else 0),
+                    "generation": match.generation
+                    + (
+                        1
+                        if bump_generation
+                        and match.status not in TERMINAL_MATCH_STATUSES
+                        else 0
+                    ),
                     "updated_at": self.clock(),
                 }
             )
@@ -1593,7 +1696,20 @@ class MatchManager:
                                 "updated_at": now,
                             }
                         )
-                        self._persist_match(abandoned, release_players=True)
+                        try:
+                            self._persist_terminal_match(
+                                abandoned,
+                                release_players=True,
+                                expected_generation=match.generation,
+                            )
+                        except PersistenceConflictError:
+                            stored = self._store.load_match(match.match_id)
+                            if stored is not None and stored.status is MatchLifecycleStatus.DRAFTING:
+                                self._matches[stored.match_id] = stored
+                                for pid in stored.players:
+                                    self._active_match_by_player[pid] = stored.match_id
+                                restored_matches.append(stored)
+                            continue
                         self._matches[abandoned.match_id] = abandoned
                         abandoned_matches.append(abandoned)
                     else:
@@ -1625,12 +1741,26 @@ class MatchManager:
                         self._active_match_by_player[pid] = match.match_id
                     restored_matches.append(match)
 
+        history_repairs = 0
+        if self._store is not None:
+            for match_id in self._store.load_terminal_matches_missing_history():
+                terminal = self._store.load_match(match_id)
+                if terminal is not None and terminal.outcome is not None:
+                    self._store.save_match_transition(
+                        terminal,
+                        release_players=True,
+                        history_record=HistoricalMatchRecord.from_managed_match(terminal),
+                    )
+                    self._store.release_match_locks(terminal.match_id)
+                    history_repairs += 1
+
         report = StartupRecoveryReport(
             restored_matches=len(restored_matches),
             pending_challenges=len(pending_challenges),
             expired_challenges=len(expired_challenges),
             abandoned_matches=len(abandoned_matches),
             inactivity_prompted_matches=len(inactivity_prompted),
+            history_repairs=history_repairs,
             recovery_errors=tuple(errors),
         )
         return (

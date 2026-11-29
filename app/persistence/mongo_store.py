@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import logging
 import time
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -25,7 +26,9 @@ from app.matches.models import (
 )
 from app.persistence.models import (
     COUNTED_HISTORY_STATUSES,
+    TERMINAL_MATCH_STATUSES,
     HistoricalMatchRecord,
+    PersistenceConflictError,
     PersistenceError,
     PlayerStatsSummary,
     display_state_from_dict,
@@ -38,10 +41,6 @@ from app.persistence.models import (
 )
 
 logger = logging.getLogger(__name__)
-
-
-class PersistenceConflictError(PersistenceError):
-    """Raised on active-player lock conflicts or optimistic concurrency mismatches."""
 
 
 def _utc_now() -> str:
@@ -418,19 +417,91 @@ class MongoMatchStore:
         expected_generation: int | None = None,
     ) -> None:
         doc = _serialize_match(match)
-        if expected_generation is not None:
-            existing = self._db["matches"].find_one({"_id": match.match_id})
-            if existing is not None and int(existing.get("generation", 1)) != expected_generation:
+        existing = self._db["matches"].find_one({"_id": match.match_id})
+        if existing is not None:
+            existing_status = MatchLifecycleStatus(str(existing.get("status")))
+            if existing_status in TERMINAL_MATCH_STATUSES:
+                terminal_same = (
+                    existing_status is match.status
+                    and int(existing.get("generation", 1)) == int(match.generation)
+                    and existing.get("outcome") == doc.get("outcome")
+                )
+                if terminal_same:
+                    # Idempotent replay: preserve terminal gameplay data, but keep
+                    # UI metadata current and complete any missed side effects.
+                    self._db["matches"].update_one(
+                        {"_id": match.match_id},
+                        {
+                            "$set": {
+                                "message_refs": doc.get("message_refs", []),
+                                "display_state": doc.get("display_state", {}),
+                            }
+                        },
+                    )
+                    if release_players:
+                        self._db["active_player_locks"].delete_many(
+                            {"match_id": match.match_id}
+                        )
+                    if history_record is not None:
+                        persisted_completed_at = existing.get("updated_at")
+                        replay_history = history_record
+                        if persisted_completed_at is not None:
+                            replay_history = replace(
+                                history_record, completed_at=float(persisted_completed_at)
+                            )
+                        self._db["match_history"].update_one(
+                            {"_id": replay_history.match_id},
+                            {"$setOnInsert": _serialize_history(replay_history)},
+                            upsert=True,
+                        )
+                    return
+                raise PersistenceConflictError(
+                    f"Terminal match {match.match_id} cannot be overwritten"
+                )
+        if expected_generation is not None and existing is not None:
+            if int(existing.get("generation", 1)) != expected_generation:
                 raise PersistenceConflictError(
                     f"Concurrent modification on match {match.match_id}: expected gen {expected_generation}"
                 )
-        self._db["matches"].replace_one({"_id": match.match_id}, doc, upsert=True)
+        if expected_generation is not None:
+            replaced = self._db["matches"].replace_one(
+                {
+                    "_id": match.match_id,
+                    "generation": int(expected_generation),
+                    "status": {
+                        "$nin": [status.value for status in TERMINAL_MATCH_STATUSES]
+                    },
+                },
+                doc,
+                upsert=False,
+            )
+            if replaced.matched_count == 0:
+                raise PersistenceConflictError(
+                    f"Concurrent modification on match {match.match_id}: expected gen {expected_generation}"
+                )
+        elif existing is None:
+            self._db["matches"].replace_one({"_id": match.match_id}, doc, upsert=True)
+        else:
+            replaced = self._db["matches"].replace_one(
+                {
+                    "_id": match.match_id,
+                    "status": {
+                        "$nin": [status.value for status in TERMINAL_MATCH_STATUSES]
+                    },
+                },
+                doc,
+                upsert=False,
+            )
+            if replaced.matched_count == 0:
+                raise PersistenceConflictError(
+                    f"Terminal match {match.match_id} cannot be overwritten"
+                )
         if release_players:
             self._db["active_player_locks"].delete_many({"match_id": match.match_id})
         if history_record is not None:
-            self._db["match_history"].replace_one(
+            self._db["match_history"].update_one(
                 {"_id": history_record.match_id},
-                _serialize_history(history_record),
+                {"$setOnInsert": _serialize_history(history_record)},
                 upsert=True,
             )
 
@@ -446,11 +517,50 @@ class MongoMatchStore:
         items.sort(key=lambda m: m.created_at)
         return items
 
+    def load_terminal_matches(self) -> list[ManagedMatch]:
+        docs = self._db["matches"].find(
+            {
+                "status": {
+                    "$in": [status.value for status in TERMINAL_MATCH_STATUSES]
+                }
+            }
+        )
+        items = [_doc_to_match(d) for d in docs]
+        items.sort(key=lambda m: m.created_at)
+        return items
+
+    def load_terminal_matches_missing_history(self) -> list[str]:
+        match_ids = [
+            str(doc.get("match_id", doc.get("_id", "")))
+            for doc in self._db["matches"].find(
+                {
+                    "status": {
+                        "$in": [status.value for status in TERMINAL_MATCH_STATUSES]
+                    }
+                },
+                {"match_id": 1},
+            )
+        ]
+        match_ids = [mid for mid in match_ids if mid]
+        if not match_ids:
+            return []
+        present = {
+            str(doc["_id"])
+            for doc in self._db["match_history"].find(
+                {"_id": {"$in": match_ids}}, {"_id": 1}
+            )
+        }
+        return [mid for mid in match_ids if mid not in present]
+
     def load_active_player_locks(self) -> dict[str, str]:
         return {
             str(d["player_id"]): str(d["match_id"])
             for d in self._db["active_player_locks"].find({})
         }
+
+    def release_match_locks(self, match_id: str) -> None:
+        """Release persistent player locks for a match by ID (idempotent)."""
+        self._db["active_player_locks"].delete_many({"match_id": match_id})
 
     def reconcile_orphan_locks(self, *, min_age_seconds: float = 0.0) -> int:
         """Clean up incomplete (pending_commit) matches and orphan active_player_locks."""

@@ -10,6 +10,7 @@ from app.persistence.models import (
     PersistenceError,
     StartupRecoveryReport,
 )
+from app.persistence.models import TERMINAL_MATCH_STATUSES
 from app.persistence.mongo_store import MongoMatchStore, PersistenceConflictError
 from app.persistence.store import SCHEMA_VERSION, SqliteMatchStore
 
@@ -34,6 +35,7 @@ __all__ = [
     "MigrationReport",
     "MongoMatchStore",
     "PersistenceConflictError",
+    "TERMINAL_MATCH_STATUSES",
     "PersistenceError",
     "SCHEMA_VERSION",
     "SqliteMatchStore",

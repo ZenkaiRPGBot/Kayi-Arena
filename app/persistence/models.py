@@ -33,6 +33,10 @@ class PersistenceError(RuntimeError):
     """Raised when persistent storage cannot commit or read state safely."""
 
 
+class PersistenceConflictError(PersistenceError):
+    """Raised on optimistic-concurrency or terminal-state conflicts."""
+
+
 class CorruptStateError(PersistenceError):
     """Raised when persisted JSON or schema state is corrupt or invalid."""
 
@@ -103,6 +107,7 @@ class StartupRecoveryReport:
     expired_challenges: int = 0
     abandoned_matches: int = 0
     inactivity_prompted_matches: int = 0
+    history_repairs: int = 0
     recovery_errors: tuple[str, ...] = ()
 
     @property
@@ -114,6 +119,7 @@ class StartupRecoveryReport:
                 self.expired_challenges,
                 self.abandoned_matches,
                 self.inactivity_prompted_matches,
+                self.history_repairs,
                 self.recovery_errors,
             )
         )
@@ -258,6 +264,17 @@ COUNTED_HISTORY_STATUSES: frozenset[MatchLifecycleStatus] = frozenset(
         MatchLifecycleStatus.COMPLETED,
         MatchLifecycleStatus.FORFEITED,
         MatchLifecycleStatus.INACTIVITY_WIN,
+    }
+)
+
+TERMINAL_MATCH_STATUSES: frozenset[MatchLifecycleStatus] = frozenset(
+    {
+        MatchLifecycleStatus.COMPLETED,
+        MatchLifecycleStatus.FORFEITED,
+        MatchLifecycleStatus.INACTIVITY_WIN,
+        MatchLifecycleStatus.ABANDONED,
+        MatchLifecycleStatus.TERMINATED_ADMIN,
+        MatchLifecycleStatus.TERMINATED_TECHNICAL,
     }
 )
 

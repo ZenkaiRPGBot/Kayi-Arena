@@ -31,7 +31,12 @@ from app.matches import (
     MatchOperationResult,
     MessageReference,
 )
-from app.persistence.models import HistoricalMatchRecord, PlayerStatsSummary, StartupRecoveryReport
+from app.persistence.models import (
+    HistoricalMatchRecord,
+    PersistenceConflictError,
+    PlayerStatsSummary,
+    StartupRecoveryReport,
+)
 from app.telegram.config import BotConfig
 from app.telegram.constants import ROLE_ORDER, UNIVERSES_PER_PAGE
 from app.telegram.gameplay_logs import GameplayLogger
@@ -1322,6 +1327,11 @@ class ArenaTelegramCoordinator:
         self._cancel_timer(f"turn:{match_id}")
         self._cancel_timer(f"claim:{match_id}")
 
+    def _detach_current_timer(self, key: str) -> None:
+        task = self._timer_tasks.get(key)
+        if task is asyncio.current_task():
+            self._timer_tasks.pop(key, None)
+
     def schedule_turn_timeout(self, match: ManagedMatch) -> None:
         key = f"turn:{match.match_id}"
         self._cancel_timer(key)
@@ -1370,6 +1380,7 @@ class ArenaTelegramCoordinator:
                     expected_generation=expected_gen,
                 )
                 if res.accepted and res.match is not None:
+                    self._detach_current_timer(key)
                     await self.sync_match_ui(
                         res.match,
                         last_action_line="Match abandoned due to mutual inactivity.",
@@ -1378,6 +1389,26 @@ class ArenaTelegramCoordinator:
                     )
             except asyncio.CancelledError:
                 return
+            except PersistenceConflictError:
+                refreshed = self.manager.get_match(match.match_id)
+                if refreshed is not None and refreshed.status is MatchLifecycleStatus.DRAFTING:
+                    if refreshed.inactivity_claim_expires_at is not None:
+                        self.schedule_claim_window_timeout(refreshed)
+                    else:
+                        self.schedule_turn_timeout(refreshed)
+                elif refreshed is not None:
+                    self._detach_current_timer(key)
+                    await self.sync_match_ui(
+                        refreshed,
+                        last_action_line="Match concluded by another session.",
+                        update_board=True,
+                        update_card=True,
+                    )
+                else:
+                    logger.info(
+                        "Claim timeout conflict resolved for %s; match no longer available",
+                        match.match_id,
+                    )
             except Exception:
                 logger.exception("Error handling claim timeout for %s", match.match_id)
 
