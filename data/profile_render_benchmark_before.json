@@ -1,0 +1,18 @@
+{
+  "scope": "isolated_local_profile_render_benchmark",
+  "not_render_production_capacity": true,
+  "cold_render_ms": {
+    "count": 12.0,
+    "p50": 5393.269,
+    "p95": 6395.4,
+    "p99": 6395.4,
+    "max": 9186.435
+  },
+  "warm_cache_hit_ms": {
+    "count": 24.0,
+    "p50": 0.006,
+    "p95": 1.837,
+    "p99": 2.136,
+    "max": 8.693
+  }
+}

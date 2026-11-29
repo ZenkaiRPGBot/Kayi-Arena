@@ -12,9 +12,12 @@ import asyncio
 import hashlib
 import logging
 import os
+import threading
+import time
 import unicodedata
 from collections import OrderedDict
 from dataclasses import dataclass
+from functools import lru_cache
 from io import BytesIO
 from pathlib import Path
 from typing import Any
@@ -65,7 +68,16 @@ _FALLBACK_FONT_CANDIDATES = (
 )
 
 _STATIC_CACHE: dict[str, Any] = {}
-_RENDER_SEMAPHORE = asyncio.Semaphore(2)
+_AVATAR_LAYER_CACHE: OrderedDict[tuple[str, int], Image.Image] = OrderedDict()
+_AVATAR_LAYER_LOCK = threading.Lock()
+_AVATAR_LAYER_CACHE_MAX = 64
+_AVATAR_BYTES_CACHE: OrderedDict[str, tuple[float, bytes | None]] = OrderedDict()
+_AVATAR_BYTES_CACHE_MAX = 128
+_AVATAR_BYTES_TTL_SECONDS = 300.0
+_MAX_RENDER_CONCURRENCY = max(
+    1, min(8, int(os.getenv("PROFILE_RENDER_CONCURRENCY", "4") or "4"))
+)
+_RENDER_SEMAPHORE = asyncio.Semaphore(_MAX_RENDER_CONCURRENCY)
 
 
 def _first_existing_font(candidates: tuple[Path, ...]) -> str | None:
@@ -82,6 +94,7 @@ def resolve_font_paths() -> tuple[str | None, str | None, tuple[str, ...]]:
     return primary, label, fallbacks
 
 
+@lru_cache(maxsize=256)
 def _load_font(path: str | None, size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     if path:
         try:
@@ -103,6 +116,7 @@ def _normalize_display_text(text: str) -> str:
     return "".join(out)
 
 
+@lru_cache(maxsize=8192)
 def _has_glyph(font: ImageFont.FreeTypeFont | ImageFont.ImageFont, ch: str) -> bool:
     if ch.isspace():
         return True
@@ -231,12 +245,50 @@ def _neon_path(
     width: int = 2,
     glow: int = 7,
 ) -> None:
-    l1 = _layer()
-    ImageDraw.Draw(l1).line(points, fill=(*color, 200), width=width + 2, joint="curve")
-    base.alpha_composite(l1.filter(ImageFilter.GaussianBlur(glow)))
-    l2 = _layer()
-    ImageDraw.Draw(l2).line(points, fill=(*color, 255), width=width, joint="curve")
-    base.alpha_composite(l2)
+    """Composite a neon line using a small cropped layer instead of a full-card blur."""
+    if not points:
+        return
+    pad = glow * 3 + width + 6
+    xs = [p[0] for p in points]
+    ys = [p[1] for p in points]
+    x0 = max(0, min(xs) - pad)
+    y0 = max(0, min(ys) - pad)
+    x1 = min(CARD_WIDTH, max(xs) + pad)
+    y1 = min(CARD_HEIGHT, max(ys) + pad)
+    if x1 <= x0 or y1 <= y0:
+        return
+    size = (x1 - x0, y1 - y0)
+    relative = [(x - x0, y - y0) for x, y in points]
+
+    glow_layer = Image.new("RGBA", size)
+    ImageDraw.Draw(glow_layer).line(
+        relative, fill=(*color, 200), width=width + 2, joint="curve"
+    )
+    base.alpha_composite(glow_layer.filter(ImageFilter.GaussianBlur(glow)), (x0, y0))
+
+    core_layer = Image.new("RGBA", size)
+    ImageDraw.Draw(core_layer).line(
+        relative, fill=(*color, 255), width=width, joint="curve"
+    )
+    base.alpha_composite(core_layer, (x0, y0))
+
+
+@lru_cache(maxsize=64)
+def _gradient_template(
+    width: int,
+    height: int,
+    top: tuple[int, int, int],
+    bottom: tuple[int, int, int],
+    pad: int,
+    text_height: int,
+) -> Image.Image:
+    grad = Image.new("RGBA", (width, height))
+    gd = ImageDraw.Draw(grad)
+    for j in range(height):
+        t = min(1.0, max(0.0, (j - pad) / max(1, text_height - 1)))
+        col = tuple(round(a + (b - a) * t) for a, b in zip(top, bottom))
+        gd.line((0, j, width, j), fill=(*col, 255))
+    return grad
 
 
 def _draw_gradient_text(
@@ -280,17 +332,15 @@ def _draw_gradient_text(
     aura.putalpha(mask.filter(ImageFilter.GaussianBlur(5)).point(lambda a: int(a * 0.8)))
     base.alpha_composite(aura, (px, py))
 
-    grad = Image.new("RGBA", mask.size)
-    gd = ImageDraw.Draw(grad)
-    for j in range(mask.height):
-        t = min(1.0, max(0.0, (j - pad) / max(1, th - 1)))
-        col = tuple(round(a + (b - a) * t) for a, b in zip(top, bottom_col))
-        gd.line((0, j, mask.width, j), fill=(*col, 255))
+    grad = _gradient_template(
+        mask.width, mask.height, top, bottom_col, pad, th
+    ).copy()
     grad.putalpha(mask)
     base.alpha_composite(grad, (px, py))
 
 
-def _draw_icon(base: Image.Image, kind: str, cx: int, cy: int, color: tuple[int, int, int]) -> None:
+@lru_cache(maxsize=32)
+def _icon_template(kind: str, color: tuple[int, int, int]) -> Image.Image:
     im = Image.new("RGBA", (100, 100))
     d = ImageDraw.Draw(im)
     c = (*color, 255)
@@ -321,8 +371,14 @@ def _draw_icon(base: Image.Image, kind: str, cx: int, cy: int, color: tuple[int,
         ln([(82, 12), (82, 29)])
 
     resized = im.resize((83, 83), Image.Resampling.LANCZOS)
-    base.alpha_composite(resized.filter(ImageFilter.GaussianBlur(4)), (cx - 41, cy - 41))
-    base.alpha_composite(resized, (cx - 41, cy - 41))
+    combined = Image.new("RGBA", (83, 83))
+    combined.alpha_composite(resized.filter(ImageFilter.GaussianBlur(4)))
+    combined.alpha_composite(resized)
+    return combined
+
+
+def _draw_icon(base: Image.Image, kind: str, cx: int, cy: int, color: tuple[int, int, int]) -> None:
+    base.alpha_composite(_icon_template(kind, color), (cx - 41, cy - 41))
 
 
 def _format_card_count(value: int) -> str:
@@ -334,6 +390,16 @@ def _format_card_count(value: int) -> str:
 
 
 def _prepare_avatar_layer(avatar_bytes: bytes | None, diameter: int = 348) -> Image.Image:
+    cache_key = (
+        "none" if not avatar_bytes else hashlib.sha256(avatar_bytes).hexdigest()[:16],
+        int(diameter),
+    )
+    with _AVATAR_LAYER_LOCK:
+        cached = _AVATAR_LAYER_CACHE.get(cache_key)
+        if cached is not None:
+            _AVATAR_LAYER_CACHE.move_to_end(cache_key)
+            return cached
+
     av: Image.Image | None = None
     if avatar_bytes:
         try:
@@ -355,6 +421,11 @@ def _prepare_avatar_layer(avatar_bytes: bytes | None, diameter: int = 348) -> Im
     existing_alpha = av.getchannel("A")
     combined_alpha = Image.composite(existing_alpha, Image.new("L", (diameter, diameter), 0), mask)
     av.putalpha(combined_alpha)
+    with _AVATAR_LAYER_LOCK:
+        _AVATAR_LAYER_CACHE[cache_key] = av
+        _AVATAR_LAYER_CACHE.move_to_end(cache_key)
+        while len(_AVATAR_LAYER_CACHE) > _AVATAR_LAYER_CACHE_MAX:
+            _AVATAR_LAYER_CACHE.popitem(last=False)
     return av
 
 
@@ -474,7 +545,7 @@ def render_player_card_png(
     )
 
     out = BytesIO()
-    base.convert("RGB").save(out, format="PNG")
+    base.convert("RGB").save(out, format="PNG", compress_level=3)
     return out.getvalue()
 
 
@@ -533,11 +604,21 @@ async def fetch_telegram_avatar_bytes(
     user_id: str,
     *,
     timeout: float = 3.0,
+    use_cache: bool = True,
 ) -> bytes | None:
     """Fetch the viewed profile owner's Telegram avatar bytes without blocking profile rendering."""
     if not str(user_id).strip().isdigit():
         return None
     uid = int(user_id)
+    cache_key = str(uid)
+    if use_cache:
+        cached = _AVATAR_BYTES_CACHE.get(cache_key)
+        if cached is not None:
+            fetched_at, data = cached
+            if time.time() - fetched_at <= _AVATAR_BYTES_TTL_SECONDS:
+                _AVATAR_BYTES_CACHE.move_to_end(cache_key)
+                return data
+            _AVATAR_BYTES_CACHE.pop(cache_key, None)
 
     async def _fetch() -> bytes | None:
         photos = await bot.get_user_profile_photos(user_id=uid, limit=1)
@@ -558,7 +639,13 @@ async def fetch_telegram_avatar_bytes(
         return data if data else None
 
     try:
-        return await asyncio.wait_for(_fetch(), timeout=timeout)
+        data = await asyncio.wait_for(_fetch(), timeout=timeout)
+        if use_cache:
+            _AVATAR_BYTES_CACHE[cache_key] = (time.time(), data)
+            _AVATAR_BYTES_CACHE.move_to_end(cache_key)
+            while len(_AVATAR_BYTES_CACHE) > _AVATAR_BYTES_CACHE_MAX:
+                _AVATAR_BYTES_CACHE.popitem(last=False)
+        return data
     except asyncio.TimeoutError:
         logger.debug("Timed out fetching Telegram avatar for user %s", user_id)
         return None
