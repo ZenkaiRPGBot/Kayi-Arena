@@ -1,0 +1,383 @@
+{
+  "runtime_seconds": 64.65,
+  "e0_e1_e6_audit": {
+    "evidence_audit": {
+      "initial_60": {
+        "total_records": 60,
+        "none": 50,
+        "stub": 0,
+        "structured": 10,
+        "verified": 0,
+        "pos_grade_ab_ge_2": 0
+      },
+      "batches_003_004": {
+        "total_records": 148,
+        "none": 6,
+        "stub": 0,
+        "structured": 142,
+        "verified": 0,
+        "pos_grade_ab_ge_2": 0
+      },
+      "batch_005": {
+        "total_records": 52,
+        "none": 0,
+        "stub": 0,
+        "structured": 52,
+        "verified": 0,
+        "pos_grade_ab_ge_2": 45
+      }
+    },
+    "datasets": {
+      "naruto_184": {
+        "count": 184,
+        "rarity_counts": {
+          "Legendary": 7,
+          "Epic": 3,
+          "Rare": 32,
+          "Uncommon": 83,
+          "Common": 59
+        },
+        "versatility_bonus_nonzero_count": 23,
+        "e1_information_content": {
+          "mi_rarity_power_bits": 1.2176,
+          "mi_rarity_best_role_bits": 0.1673,
+          "corr_rarity_peak_score": 0.915,
+          "corr_rarity_power": 0.8194,
+          "corr_rarity_breadth_ge_60": 0.7776
+        },
+        "role_stats": {
+          "captain": {
+            "fit_0_share": 0.2174,
+            "fit_ge_3_share": 0.2446,
+            "fit_ge_4_share": 0.0707,
+            "tie_pair_probability": 0.1206,
+            "mi_rarity_fit_ge_3": 0.2438
+          },
+          "strategist": {
+            "fit_0_share": 0.0272,
+            "fit_ge_3_share": 0.2772,
+            "fit_ge_4_share": 0.0652,
+            "tie_pair_probability": 0.1086,
+            "mi_rarity_fit_ge_3": 0.1211
+          },
+          "attacker": {
+            "fit_0_share": 0.038,
+            "fit_ge_3_share": 0.6033,
+            "fit_ge_4_share": 0.2011,
+            "tie_pair_probability": 0.2075,
+            "mi_rarity_fit_ge_3": 0.558
+          },
+          "tank": {
+            "fit_0_share": 0.1304,
+            "fit_ge_3_share": 0.2989,
+            "fit_ge_4_share": 0.0543,
+            "tie_pair_probability": 0.1505,
+            "mi_rarity_fit_ge_3": 0.2453
+          },
+          "assassin": {
+            "fit_0_share": 0.1902,
+            "fit_ge_3_share": 0.1359,
+            "fit_ge_4_share": 0.0543,
+            "tie_pair_probability": 0.1076,
+            "mi_rarity_fit_ge_3": 0.054
+          },
+          "support": {
+            "fit_0_share": 0.0217,
+            "fit_ge_3_share": 0.2826,
+            "fit_ge_4_share": 0.0652,
+            "tie_pair_probability": 0.1063,
+            "mi_rarity_fit_ge_3": 0.0748
+          },
+          "healer": {
+            "fit_0_share": 0.9022,
+            "fit_ge_3_share": 0.0543,
+            "fit_ge_4_share": 0.0217,
+            "tie_pair_probability": 0.2722,
+            "mi_rarity_fit_ge_3": 0.0304
+          }
+        }
+      },
+      "naruto_236": {
+        "count": 236,
+        "rarity_counts": {
+          "Legendary": 7,
+          "Epic": 3,
+          "Rare": 32,
+          "Uncommon": 85,
+          "Common": 109
+        },
+        "versatility_bonus_nonzero_count": 23,
+        "e1_information_content": {
+          "mi_rarity_power_bits": 1.2293,
+          "mi_rarity_best_role_bits": 0.1479,
+          "corr_rarity_peak_score": 0.8603,
+          "corr_rarity_power": 0.8302,
+          "corr_rarity_breadth_ge_60": 0.8185
+        },
+        "role_stats": {
+          "captain": {
+            "fit_0_share": 0.339,
+            "fit_ge_3_share": 0.1907,
+            "fit_ge_4_share": 0.0551,
+            "tie_pair_probability": 0.1088,
+            "mi_rarity_fit_ge_3": 0.2539
+          },
+          "strategist": {
+            "fit_0_share": 0.1822,
+            "fit_ge_3_share": 0.2161,
+            "fit_ge_4_share": 0.0508,
+            "tie_pair_probability": 0.0947,
+            "mi_rarity_fit_ge_3": 0.164
+          },
+          "attacker": {
+            "fit_0_share": 0.1695,
+            "fit_ge_3_share": 0.4788,
+            "fit_ge_4_share": 0.1568,
+            "tie_pair_probability": 0.1678,
+            "mi_rarity_fit_ge_3": 0.6688
+          },
+          "tank": {
+            "fit_0_share": 0.2966,
+            "fit_ge_3_share": 0.2373,
+            "fit_ge_4_share": 0.0424,
+            "tie_pair_probability": 0.1376,
+            "mi_rarity_fit_ge_3": 0.2826
+          },
+          "assassin": {
+            "fit_0_share": 0.322,
+            "fit_ge_3_share": 0.1059,
+            "fit_ge_4_share": 0.0424,
+            "tie_pair_probability": 0.1067,
+            "mi_rarity_fit_ge_3": 0.0732
+          },
+          "support": {
+            "fit_0_share": 0.0678,
+            "fit_ge_3_share": 0.2246,
+            "fit_ge_4_share": 0.0508,
+            "tie_pair_probability": 0.0898,
+            "mi_rarity_fit_ge_3": 0.0962
+          },
+          "healer": {
+            "fit_0_share": 0.9068,
+            "fit_ge_3_share": 0.0424,
+            "fit_ge_4_share": 0.0169,
+            "tie_pair_probability": 0.2256,
+            "mi_rarity_fit_ge_3": 0.0238
+          }
+        }
+      }
+    },
+    "depletion": {
+      "naruto_60": {
+        "tier_pool_counts": {
+          "Uncommon": 19,
+          "Rare": 25,
+          "Legendary": 7,
+          "Epic": 2
+        },
+        "tier_emptied_rate_500_drafts": {
+          "Common": 0.0,
+          "Uncommon": 0.0,
+          "Rare": 0.0,
+          "Epic": 0.742,
+          "Legendary": 0.0
+        }
+      },
+      "naruto_184": {
+        "tier_pool_counts": {
+          "Common": 59,
+          "Uncommon": 83,
+          "Rare": 32,
+          "Legendary": 7,
+          "Epic": 3
+        },
+        "tier_emptied_rate_500_drafts": {
+          "Common": 0.0,
+          "Uncommon": 0.0,
+          "Rare": 0.0,
+          "Epic": 0.288,
+          "Legendary": 0.0
+        }
+      },
+      "naruto_236": {
+        "tier_pool_counts": {
+          "Common": 109,
+          "Uncommon": 85,
+          "Rare": 32,
+          "Legendary": 7,
+          "Epic": 3
+        },
+        "tier_emptied_rate_500_drafts": {
+          "Common": 0.0,
+          "Uncommon": 0.0,
+          "Rare": 0.0,
+          "Epic": 0.286,
+          "Legendary": 0.0
+        }
+      }
+    },
+    "score_1_0_injectivity": {
+      "captain": {
+        "total_pairs": 30,
+        "unique_scores": 22,
+        "is_1_to_1_invertible": false,
+        "collision_count": 8
+      },
+      "strategist": {
+        "total_pairs": 30,
+        "unique_scores": 30,
+        "is_1_to_1_invertible": true,
+        "collision_count": 0
+      },
+      "attacker": {
+        "total_pairs": 30,
+        "unique_scores": 10,
+        "is_1_to_1_invertible": false,
+        "collision_count": 8
+      },
+      "tank": {
+        "total_pairs": 30,
+        "unique_scores": 10,
+        "is_1_to_1_invertible": false,
+        "collision_count": 8
+      },
+      "assassin": {
+        "total_pairs": 30,
+        "unique_scores": 30,
+        "is_1_to_1_invertible": true,
+        "collision_count": 0
+      },
+      "support": {
+        "total_pairs": 30,
+        "unique_scores": 30,
+        "is_1_to_1_invertible": true,
+        "collision_count": 0
+      },
+      "healer": {
+        "total_pairs": 30,
+        "unique_scores": 30,
+        "is_1_to_1_invertible": true,
+        "collision_count": 0
+      }
+    }
+  },
+  "e2_e5_fair_comparisons_naruto_236": [
+    {
+      "label": "M0_FULL_vs_M1_RARITY",
+      "matches": 400,
+      "p1_win_rate": 0.75,
+      "wilson_95_ci": [
+        0.7053,
+        0.7899
+      ],
+      "draw_rate": 0.005,
+      "seat1_wr": 0.74,
+      "seat2_wr": 0.76,
+      "healer_both_fit0_rate": 0.625
+    },
+    {
+      "label": "M0_FULL_vs_M4_ANSWER_SHEET",
+      "matches": 400,
+      "p1_win_rate": 0.5225,
+      "wilson_95_ci": [
+        0.4736,
+        0.571
+      ],
+      "draw_rate": 0.0,
+      "seat1_wr": 0.525,
+      "seat2_wr": 0.52,
+      "healer_both_fit0_rate": 0.5725
+    },
+    {
+      "label": "M0_FULL_vs_M10_CANON_q100",
+      "matches": 400,
+      "p1_win_rate": 0.625,
+      "wilson_95_ci": [
+        0.5766,
+        0.671
+      ],
+      "draw_rate": 0.0,
+      "seat1_wr": 0.57,
+      "seat2_wr": 0.68,
+      "healer_both_fit0_rate": 0.5825
+    },
+    {
+      "label": "M0_FULL_vs_M10_CANON_q085",
+      "matches": 400,
+      "p1_win_rate": 0.7475,
+      "wilson_95_ci": [
+        0.7027,
+        0.7876
+      ],
+      "draw_rate": 0.0,
+      "seat1_wr": 0.735,
+      "seat2_wr": 0.76,
+      "healer_both_fit0_rate": 0.625
+    },
+    {
+      "label": "M0_FULL_vs_M10_CANON_q070",
+      "matches": 400,
+      "p1_win_rate": 0.87,
+      "wilson_95_ci": [
+        0.8335,
+        0.8995
+      ],
+      "draw_rate": 0.0,
+      "seat1_wr": 0.895,
+      "seat2_wr": 0.845,
+      "healer_both_fit0_rate": 0.63
+    },
+    {
+      "label": "M10_CANON_q085_vs_M4_ANSWER_SHEET",
+      "matches": 400,
+      "p1_win_rate": 0.255,
+      "wilson_95_ci": [
+        0.2148,
+        0.2999
+      ],
+      "draw_rate": 0.0,
+      "seat1_wr": 0.245,
+      "seat2_wr": 0.265,
+      "healer_both_fit0_rate": 0.6275
+    },
+    {
+      "label": "M10_CANON_q085_vs_M1_RARITY",
+      "matches": 400,
+      "p1_win_rate": 0.4637,
+      "wilson_95_ci": [
+        0.4155,
+        0.5127
+      ],
+      "draw_rate": 0.0025,
+      "seat1_wr": 0.5,
+      "seat2_wr": 0.4275,
+      "healer_both_fit0_rate": 0.775
+    },
+    {
+      "label": "SKIP_ev_vs_never_M0",
+      "matches": 400,
+      "p1_win_rate": 0.6675,
+      "wilson_95_ci": [
+        0.6199,
+        0.7119
+      ],
+      "draw_rate": 0.0,
+      "seat1_wr": 0.665,
+      "seat2_wr": 0.67,
+      "healer_both_fit0_rate": 0.6275
+    },
+    {
+      "label": "ALLOC_scarcity_vs_greedy_M0",
+      "matches": 400,
+      "p1_win_rate": 0.4725,
+      "wilson_95_ci": [
+        0.4241,
+        0.5215
+      ],
+      "draw_rate": 0.0,
+      "seat1_wr": 0.445,
+      "seat2_wr": 0.5,
+      "healer_both_fit0_rate": 0.5325
+    }
+  ]
+}

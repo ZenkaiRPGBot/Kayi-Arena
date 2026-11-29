@@ -11,6 +11,11 @@ from research import (
     run_head_to_head,
     run_reconstruction_analysis,
 )
+from research.addendum_e0_e6 import (
+    audit_evidence_coverage,
+    compute_score_1_0_injectivity,
+    wilson_ci,
+)
 from research.run_experiments import run_all_experiments
 
 
@@ -64,3 +69,14 @@ def test_mirrored_simulation_determinism_and_checkpoints(tmp_path: Path) -> None
     assert (tmp_path / "naruto_60_checkpoint.json").is_file()
     assert (tmp_path / "summary_results.json").is_file()
     assert summary["datasets"]["naruto_60"]["character_count"] == 53
+
+
+def test_e0_e1_audit_and_wilson_ci() -> None:
+    evidence = audit_evidence_coverage()
+    assert evidence["batch_005"]["pos_grade_ab_ge_2"] == 45
+    assert evidence["batch_005"]["verified_pos_grade_ab_ge_2"] == 0
+    injectivity = compute_score_1_0_injectivity()
+    assert injectivity["healer"]["is_1_to_1_invertible"] is True
+    assert injectivity["attacker"]["is_1_to_1_invertible"] is False
+    lo, hi = wilson_ci(200.0, 400)
+    assert 0.44 < lo < 0.50 < hi < 0.56
