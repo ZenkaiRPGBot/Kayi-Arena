@@ -1714,6 +1714,12 @@ class ArenaTelegramCoordinator:
             session.page_match_ids,
         )
 
+    def resolve_profile_target(self, requester_id: str, target_id: str | None = None) -> str:
+        """Only the configured bot owner may inspect another player's profile or history."""
+        if target_id and target_id != requester_id and self.config.is_owner(requester_id):
+            return target_id
+        return requester_id
+
     async def open_profile_session(
         self,
         *,
@@ -1722,6 +1728,7 @@ class ArenaTelegramCoordinator:
         owner_id: str,
         start_screen: str = "card",
     ) -> ProfileSession | None:
+        owner_id = self.resolve_profile_target(requester_id, owner_id)
         sid = secrets.token_hex(4)
         session = ProfileSession(
             session_id=sid,
@@ -1772,6 +1779,8 @@ class ArenaTelegramCoordinator:
         async with self._profile_lock(session.session_id):
             if session.closed:
                 return False, "This profile view has been closed."
+            if session.owner_id != session.requester_id and not self.config.is_owner(session.requester_id):
+                return False, "Only the bot owner can inspect another player's profile."
             if (
                 chat_id != session.chat_id
                 or msg_id != session.message_id

@@ -415,3 +415,108 @@ async def test_profile_2_0_stats_history_navigation_security_and_immutability(tm
     await coord.shutdown()
     store.close()
     db.close()
+
+
+@pytest.mark.asyncio
+async def test_profile_2_0_authorization_policy_owner_vs_admin_and_ordinary_user(tmp_path: Path) -> None:
+    db = CharacterDatabase(":memory:")
+    _seed_naruto_db(db)
+    store = SqliteMatchStore(tmp_path / "auth_state.sqlite3")
+    clock = FakeClock()
+    mgr = MatchManager(db, dataset_kind=DatasetKind.PRODUCTION, clock=clock, store=store)
+    bot = MockBotRecorder()
+    cfg = BotConfig(bot_token="fake:t", owner_id=777, admin_ids=(999,))
+    dp, coord = create_dispatcher(bot=bot, config=cfg, db=db, manager=mgr, store=store)
+
+    u_ordinary = _make_user(101, "Obito")
+    u_target = _make_user(202, "Kiyomi")
+    u_admin = _make_user(999, "GroupAdmin")
+    u_owner = _make_user(777, "BotOwner")
+    for usr in (u_ordinary, u_target, u_admin, u_owner):
+        coord.register_user(usr)
+
+    await _play_completed_match(mgr, p1="202", p2="101", game_mode="ranked", clock=clock)
+
+    from aiogram.types import Message
+
+    def _with_reply(upd: Any) -> Any:
+        rep = Message(
+            message_id=50,
+            date=upd.message.date,
+            chat=upd.message.chat,
+            from_user=u_target,
+            text="hi",
+        )
+        return upd.model_copy(update={"message": upd.message.model_copy(update={"reply_to_message": rep})})
+
+    # 1. Ordinary user replying to u_target with /profile -> MUST still open u_ordinary's own profile!
+    upd1 = _with_reply(_make_message_update(1, chat_id=-1001800918110, chat_type="supergroup", user=u_ordinary, text="/profile"))
+    await dp.feed_update(bot, upd1)
+    s_ord = list(coord._profile_sessions.values())[-1]
+    assert s_ord.requester_id == "101"
+    assert s_ord.owner_id == "101"
+
+    # 2. Admin (999) who is NOT owner_id replying with /history -> MUST still open 999's own history!
+    upd2 = _with_reply(_make_message_update(2, chat_id=-1001800918110, chat_type="supergroup", user=u_admin, text="/history"))
+    await dp.feed_update(bot, upd2)
+    s_adm = list(coord._profile_sessions.values())[-1]
+    assert s_adm.requester_id == "999"
+    assert s_adm.owner_id == "999"
+
+    # 3. Configured bot owner (777) replying to u_target with /profile -> CAN inspect u_target (202)
+    upd3 = _with_reply(_make_message_update(3, chat_id=-1001800918110, chat_type="supergroup", user=u_owner, text="/profile"))
+    await dp.feed_update(bot, upd3)
+    s_own = list(coord._profile_sessions.values())[-1]
+    assert s_own.requester_id == "777"
+    assert s_own.owner_id == "202"
+
+    # Owner can navigate u_target's stats & history
+    await dp.feed_update(
+        bot,
+        _make_callback_update(
+            4,
+            chat_id=-1001800918110,
+            chat_type="supergroup",
+            message_id=s_own.message_id,
+            user=u_owner,
+            data=encode_cb("pf", s_own.session_id, s_own.revision, "st"),
+            recorder=bot,
+        ),
+    )
+    assert "Kiyomi" in bot.sent_messages[-1]["text"]
+
+    # Non-owner (admin 999) cannot navigate owner's inspection session
+    before_count = len(bot.edited_messages)
+    await dp.feed_update(
+        bot,
+        _make_callback_update(
+            5,
+            chat_id=-1001800918110,
+            chat_type="supergroup",
+            message_id=s_own.message_id,
+            user=u_admin,
+            data=encode_cb("pf", s_own.session_id, s_own.revision, "hs"),
+            recorder=bot,
+        ),
+    )
+    assert len(bot.edited_messages) == before_count
+    assert "Only the player who opened this profile" in bot.callback_answers[-1]["text"]
+
+    # Legacy pr/hs callbacks also block cross-user inspection for ordinary/admin users
+    await dp.feed_update(
+        bot,
+        _make_callback_update(
+            6,
+            chat_id=-1001800918110,
+            chat_type="supergroup",
+            message_id=999,
+            user=u_admin,
+            data=encode_cb("pr", "202"),
+            recorder=bot,
+        ),
+    )
+    assert "only view your own profile" in bot.callback_answers[-1]["text"]
+
+    await coord.shutdown()
+    store.close()
+    db.close()

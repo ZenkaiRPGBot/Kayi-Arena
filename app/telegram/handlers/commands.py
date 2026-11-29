@@ -334,13 +334,16 @@ async def cmd_profile(message: Message, coordinator: ArenaTelegramCoordinator) -
     target_user = (
         message.reply_to_message.from_user
         if (
-            message.reply_to_message is not None
+            coordinator.config.is_owner(requester_id)
+            and message.reply_to_message is not None
             and message.reply_to_message.from_user is not None
             and not message.reply_to_message.from_user.is_bot
         )
         else message.from_user
     )
-    owner_id = coordinator.register_user(target_user) or requester_id
+    owner_id = coordinator.resolve_profile_target(
+        requester_id, coordinator.register_user(target_user)
+    )
     await coordinator.open_profile_session(
         chat_id=message.chat.id,
         requester_id=requester_id,
@@ -374,13 +377,16 @@ async def cmd_history(message: Message, coordinator: ArenaTelegramCoordinator) -
     target_user = (
         message.reply_to_message.from_user
         if (
-            message.reply_to_message is not None
+            coordinator.config.is_owner(requester_id)
+            and message.reply_to_message is not None
             and message.reply_to_message.from_user is not None
             and not message.reply_to_message.from_user.is_bot
         )
         else message.from_user
     )
-    owner_id = coordinator.register_user(target_user) or requester_id
+    owner_id = coordinator.resolve_profile_target(
+        requester_id, coordinator.register_user(target_user)
+    )
     await coordinator.open_profile_session(
         chat_id=message.chat.id,
         requester_id=requester_id,
