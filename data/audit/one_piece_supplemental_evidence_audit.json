@@ -1,0 +1,559 @@
+[
+  {
+    "character_id": "one_piece_bello_betty",
+    "name": "Bello Betty",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "IDENTITY_REMAP_AND_PROMOTE_PROVISIONAL",
+    "independent_disposition": "IDENTITY_REMAP_AND_VERIFIED",
+    "verified_chapters": [
+      "Ch. 904"
+    ],
+    "proposed_remap": {
+      "new_id": "one_piece_belo_betty",
+      "new_name": "Belo Betty"
+    },
+    "species_fix": null,
+    "artwork_technical_status": "missing",
+    "audit_note": "Kobu Kobu no Mi rally & Lulusia victory over Peachbeard Pirates verified in Ch. 904."
+  },
+  {
+    "character_id": "one_piece_blenheim",
+    "name": "Blenheim",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "independent_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "The extract provides one physical feat (carrying a frozen, unconscious Jozu to the escape ship) and a swordsman category. No fight or technique is described."
+  },
+  {
+    "character_id": "one_piece_braham",
+    "name": "Braham",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "PROMOTE_PROVISIONAL",
+    "independent_disposition": "VERIFIED_CHAPTER_CITED",
+    "verified_chapters": [
+      "Ch. 259"
+    ],
+    "proposed_remap": null,
+    "species_fix": "Skypiean (Shandia)",
+    "artwork_technical_status": "valid",
+    "audit_note": "Flash Gun & Milky Dial skates demonstrated vs Zoro in Ch. 259."
+  },
+  {
+    "character_id": "one_piece_chadros_higelyges",
+    "name": "Chadros Higelyges",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "PROMOTE_PROVISIONAL",
+    "independent_disposition": "PROVISIONAL_VERIFIED",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "Fandom extract with a debut chapter gives two concrete, demonstrated abilities: speed and load-carrying with his alligator-centaur legs, and exceptional endurance (point-blank gun hits and Caesar's blast). His legs were replaced after the original were crippled, so that modification is the sustained version. Chapter numbers beyond the debut are missing."
+  },
+  {
+    "character_id": "one_piece_charlotte_anglais",
+    "name": "Charlotte Anglais",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "independent_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "The extract gives only family position and a debut chapter. No ability or action is described."
+  },
+  {
+    "character_id": "one_piece_charlotte_caban",
+    "name": "Charlotte Caban",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "HELD_FOR_ADDITIONAL_VERIFICATION",
+    "independent_disposition": "HELD_FOR_ADDITIONAL_VERIFICATION",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "missing",
+    "audit_note": "No usable Fandom page extract for Charlotte Caban was returned in this session. A grouped extended search for Big Mom Pirates members, and in some cases a second grouped query, surfaced only pages for other characters. Nothing was invented. The original reason (no cited demonstrated ability) is therefore unresolved, and a targeted fetch of the character's own page is needed."
+  },
+  {
+    "character_id": "one_piece_charlotte_chibou",
+    "name": "Charlotte Chibou",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "independent_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "missing",
+    "audit_note": "The only matching Fandom page is titled Charlotte Chiboust, so the registry name is likely a truncated alias. It shows one strength moment (holding down Pekoms' head with crewmates) and a shield carried but not used."
+  },
+  {
+    "character_id": "one_piece_charlotte_compote",
+    "name": "Charlotte Compote",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "independent_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "The inspected extract establishes rank (Minister of Fruits) and, at most, one shared endurance point. No individual technique, weapon use or role action is described, so the policy gate for two substantive abilities is not met."
+  },
+  {
+    "character_id": "one_piece_charlotte_contr_le",
+    "name": "Charlotte Contrôle",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "HELD_FOR_ADDITIONAL_VERIFICATION",
+    "independent_disposition": "HELD_FOR_ADDITIONAL_VERIFICATION",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "missing",
+    "audit_note": "No usable Fandom page extract for Charlotte Contrôle was returned in this session. A grouped extended search for Big Mom Pirates members, and in some cases a second grouped query, surfaced only pages for other characters. Nothing was invented. The original reason (no cited demonstrated ability) is therefore unresolved, and a targeted fetch of the character's own page is needed."
+  },
+  {
+    "character_id": "one_piece_charlotte_marnier",
+    "name": "Charlotte Marnier",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "independent_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "The inspected extract establishes rank (Minister of Yeast) and, at most, one shared endurance point. No individual technique, weapon use or role action is described, so the policy gate for two substantive abilities is not met."
+  },
+  {
+    "character_id": "one_piece_charlotte_mont_dor",
+    "name": "Charlotte Mont d'Or",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "NEEDS_PRIMARY_CHAPTER_CONFIRMATION",
+    "independent_disposition": "VERIFIED_CHAPTER_CITED",
+    "verified_chapters": [
+      "Ch. 846",
+      "Ch. 847",
+      "Ch. 872"
+    ],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "missing",
+    "audit_note": "Upgraded: Ch. 846 World of Books & levitation, Ch. 847 Prisoner Library, Ch. 872 post-collapse mobilization."
+  },
+  {
+    "character_id": "one_piece_charlotte_nougat",
+    "name": "Charlotte Nougat",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "independent_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "He carries a katana but has not been shown using it, and the only support is that he was sent with siblings to fight Luffy on Cacao Island. No demonstrated technique."
+  },
+  {
+    "character_id": "one_piece_charlotte_saint_marc",
+    "name": "Charlotte Saint-Marc",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "independent_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "The inspected extract establishes rank (Minister of Essence) and, at most, one shared endurance point. No individual technique, weapon use or role action is described, so the policy gate for two substantive abilities is not met."
+  },
+  {
+    "character_id": "one_piece_charlotte_streusen",
+    "name": "Charlotte Streusen",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "IDENTITY_REMAP_AND_NEEDS_PRIMARY_CHAPTER_CONFIRMATION",
+    "independent_disposition": "IDENTITY_REMAP_AND_VERIFIED",
+    "verified_chapters": [
+      "Ch. 872",
+      "Ch. 873"
+    ],
+    "proposed_remap": {
+      "new_id": "one_piece_streusen",
+      "new_name": "Streusen"
+    },
+    "species_fix": null,
+    "artwork_technical_status": "missing",
+    "audit_note": "Upgraded: Ch. 872 Kuku Kuku no Mi chateau-to-cake rescue & Ch. 873 aftermath; not a Charlotte."
+  },
+  {
+    "character_id": "one_piece_conis",
+    "name": "Conis",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "independent_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "The extract says she never fought. Her listed skills (harp, Waver use, dial knowledge, a carried Flame Bazooka) are weakly cited and not tied to chapter-level demonstrations. Registry species \"Fish-man\" is wrong: she is a Skypiean."
+  },
+  {
+    "character_id": "one_piece_coribou",
+    "name": "Coribou",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "independent_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "The page itself says his reputation comes from killing Marines, but the extract shows only a hand-held Gatling gun carried against the Straw Hats and melee use against G-5 Marines. Crew combat ability is described as not properly demonstrated. Bounty and reputation are context only."
+  },
+  {
+    "character_id": "one_piece_darma",
+    "name": "Darma",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "HELD_FOR_ADDITIONAL_VERIFICATION",
+    "independent_disposition": "HELD_FOR_ADDITIONAL_VERIFICATION",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "missing",
+    "audit_note": "No usable Fandom page extract for Darma was returned in this session. A grouped extended search for Foxy Pirates members, and in some cases a second grouped query, surfaced only pages for other characters. Nothing was invented. The original reason (no cited demonstrated ability) is therefore unresolved, and a targeted fetch of the character's own page is needed."
+  },
+  {
+    "character_id": "one_piece_gan_fall",
+    "name": "Gan Fall",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "PROMOTE_PROVISIONAL",
+    "independent_disposition": "VERIFIED_CHAPTER_CITED",
+    "verified_chapters": [
+      "Ch. 248",
+      "Ch. 249",
+      "Ch. 250"
+    ],
+    "proposed_remap": null,
+    "species_fix": "Skypiean",
+    "artwork_technical_status": "valid",
+    "audit_note": "Knight of the Sky aerial lance/Pierre rescue & Shura battle in Ch. 248-250."
+  },
+  {
+    "character_id": "one_piece_hammond",
+    "name": "Hammond",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "independent_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "The Fandom page states that his strength and fighting style were never fully revealed. Only fish-man traits (deep-sea breathing, strength of a fish-man) and the New Fish-Man Pirates ultimatum are described. Nothing individual is demonstrated. Navigation lists of Eight Sword Style and Fish-Man Karate belong to the crew template, not to him."
+  },
+  {
+    "character_id": "one_piece_jango",
+    "name": "Jango",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "PROMOTE_PROVISIONAL",
+    "independent_disposition": "PROVISIONAL_VERIFIED",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "Two substantive abilities are traceable in inspected Fandom extracts: hypnosis (offensive and as an ally booster) and chakram or blade use. The full English page could not be fetched, so this needs full-page and chapter confirmation before it becomes RESEARCH_READY."
+  },
+  {
+    "character_id": "one_piece_jean_bart",
+    "name": "Jean Bart",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "PROMOTE_PROVISIONAL",
+    "independent_disposition": "PROVISIONAL_VERIFIED",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "Fandom pages give a strong physical profile with feats: breaking a bridge with one punch, catching and carrying Jinbe, and stopping Van Augur's bullet without injury. Chapter references exist for his debut and recruitment, but the feats lack chapter numbers in the extracts."
+  },
+  {
+    "character_id": "one_piece_lonz",
+    "name": "Lonz",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "NEEDS_PRIMARY_CHAPTER_CONFIRMATION",
+    "independent_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "verified_chapters": [
+      "Marineford"
+    ],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "Downgraded from NEEDS_PRIMARY_CHAPTER_CONFIRMATION: only a single interrupted battle-axe charge on Whitebeard."
+  },
+  {
+    "character_id": "one_piece_lucky_roux",
+    "name": "Lucky Roux",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "NEEDS_PRIMARY_CHAPTER_CONFIRMATION",
+    "independent_disposition": "NEEDS_PRIMARY_CHAPTER_CONFIRMATION",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "Debut is Chapter 1. The only concrete demonstrated act is sneaking up on a mountain bandit and shooting him with a flintlock. Armament Haki and the Self-Bowling style are stated on the page without chapter citations in the extract, so they stay unverified until the chapters are opened."
+  },
+  {
+    "character_id": "one_piece_megalo",
+    "name": "Megalo",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "independent_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "Megalo is Shirahoshi's pet shark. The page describes carrying her, holding her in his mouth and enduring ten thousand feet of pressure, without a described fight or technique. As a companion of another character he is borderline for a draftable individual and needs an owner decision on animals."
+  },
+  {
+    "character_id": "one_piece_mohji",
+    "name": "Mohji",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "independent_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "Debut is Chapter 9. Chapter 16 shows him warning Buggy that Luffy is a rubber Devil Fruit user, then being knocked out. His claimed control over any animal is explicitly unproven, since Chouchou bit him, and he prefers to send his lion Richie to fight. Richie is a companion rather than a separate evaluation candidate in this package. One line on the extract (\"used his Gomu Gomu no Hammer\") describes Luffy's action and was not attributed to Mohji."
+  },
+  {
+    "character_id": "one_piece_monkey_d_dragon",
+    "name": "Monkey D. Dragon",
+    "batch": "one-piece-batch-001",
+    "original_supplemental_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "independent_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "The inspected profile states his individual combat abilities are mostly unknown. Only two minor feats are attributed to him directly, and neither establishes a combat profile. The wind blasts near him are explicitly unconfirmed."
+  },
+  {
+    "character_id": "one_piece_morgan",
+    "name": "Morgan",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "PROMOTE_PROVISIONAL",
+    "independent_disposition": "PROVISIONAL_VERIFIED",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "Several concrete demonstrated physical and weapon abilities are traceable to an inspected Fandom extract with a debut chapter. He is weak by universe standards, which affects Power, not eligibility. Chapter-level confirmation is still needed."
+  },
+  {
+    "character_id": "one_piece_namur",
+    "name": "Namur",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "independent_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "The inspected page says his combat capabilities are shown more in the anime than the manga. Only rank and Marineford presence are manga-traceable. A navigation template on the extract listed many abilities (Devil Fruits, fighting styles) that belong to the whole wiki, not to him, and these were not used."
+  },
+  {
+    "character_id": "one_piece_nyudo",
+    "name": "Nyudo",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "HELD_FOR_ADDITIONAL_VERIFICATION",
+    "independent_disposition": "HELD_FOR_ADDITIONAL_VERIFICATION",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "missing",
+    "audit_note": "No usable Fandom page extract for Nyudo was returned in this session. A grouped extended search for Marines members, and in some cases a second grouped query, surfaced only pages for other characters. Nothing was invented. The original reason (no cited demonstrated ability) is therefore unresolved, and a targeted fetch of the character's own page is needed."
+  },
+  {
+    "character_id": "one_piece_oars",
+    "name": "Oars",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "PROMOTE_PROVISIONAL",
+    "independent_disposition": "HELD_VERSION_POLICY_DECISION",
+    "verified_chapters": [
+      "Ch. 456",
+      "Ch. 457"
+    ],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "Zombie #900 animated by Luffy's shadow (Ch. 456-457). Moria's Kage Kakumei stretching excluded; requires owner policy decision on shadow-animated corpses."
+  },
+  {
+    "character_id": "one_piece_panto",
+    "name": "Panto",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "HELD_FOR_ADDITIONAL_VERIFICATION",
+    "independent_disposition": "HELD_FOR_ADDITIONAL_VERIFICATION",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "missing",
+    "audit_note": "No usable Fandom page extract for Panto was returned in this session. A grouped extended search for Marines members, and in some cases a second grouped query, surfaced only pages for other characters. Nothing was invented. The original reason (no cited demonstrated ability) is therefore unresolved, and a targeted fetch of the character's own page is needed."
+  },
+  {
+    "character_id": "one_piece_penguin",
+    "name": "Penguin",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "NEEDS_PRIMARY_CHAPTER_CONFIRMATION",
+    "independent_disposition": "NEEDS_PRIMARY_CHAPTER_CONFIRMATION",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "The extract shows spear and katana carrying and swimmer status but few cited actions. Martial arts proficiency is anime only. Chapter 1064 shows him attacking the Blackbeard ship from the water, but only as a summary line."
+  },
+  {
+    "character_id": "one_piece_rakuyo",
+    "name": "Rakuyo",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "NEEDS_PRIMARY_CHAPTER_CONFIRMATION",
+    "independent_disposition": "NEEDS_PRIMARY_CHAPTER_CONFIRMATION",
+    "verified_chapters": [
+      "Ch. 567"
+    ],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "Ch. 567 spiked snake-chain flail assault on Kizaru is confirmed as 1st ability; held under 2-ability gate until a second chapter-supported substantive ability is verified."
+  },
+  {
+    "character_id": "one_piece_ryuma_disambiguation",
+    "name": "Ryuma (Disambiguation)",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "IDENTITY_REMAP_AND_PROMOTE_PROVISIONAL",
+    "independent_disposition": "IDENTITY_REMAP_AND_HELD_VERSION_POLICY",
+    "verified_chapters": [
+      "Ch. 450",
+      "Ch. 466",
+      "Ch. 467"
+    ],
+    "proposed_remap": {
+      "new_id": "one_piece_ryuma_zombie",
+      "new_name": "Ryuma (Zombie)"
+    },
+    "species_fix": null,
+    "artwork_technical_status": "missing",
+    "audit_note": "General Zombie animated by Brook's shadow (Ch. 450, 466-467). Requires owner confirmation on disambiguation remap & zombie version eligibility."
+  },
+  {
+    "character_id": "one_piece_shachi",
+    "name": "Shachi",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "PROMOTE_PROVISIONAL",
+    "independent_disposition": "PROVISIONAL_VERIFIED",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "Fandom pages give a distinctive water-jet technique with a demonstration in Chapter 1064 (destroying explosive apples in mid-air), accuracy and swimming skill. The Ope Ope no Mi and other Devil Fruit entries that appear on the extract belong to a wiki-wide navigation template and were not used."
+  },
+  {
+    "character_id": "one_piece_shimotsuki_yasuie",
+    "name": "Shimotsuki Yasuie",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "independent_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "The page establishes his roles (Hakumai daimyo, taikomochi, Toko's adoptive father) and a self-sacrifice to mislead the shogun's forces. No individual combat or role ability is described. The abilities block on the extract (SMILE fruits, Oden Two Sword Style and others) is a Wano-wide navigation template and was not attributed to him. The sacrifice is a fatal act and falls under the policy's fatal-technique exclusion."
+  },
+  {
+    "character_id": "one_piece_spandam",
+    "name": "Spandam",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "PROMOTE_PROVISIONAL",
+    "independent_disposition": "VERIFIED_CHAPTER_CITED",
+    "verified_chapters": [
+      "Ch. 355",
+      "Ch. 365",
+      "Ch. 375"
+    ],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "Debut conflict resolved: Ch. 355 is Spandam's debut; Ch. 365 is Funkfreed's debut."
+  },
+  {
+    "character_id": "one_piece_strawberry",
+    "name": "Strawberry",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "independent_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "The Fandom extract gives rank, Buster Call command at Enies Lobby, a very strong headbutt attributed to his head size, and two carried swords. No chapter-cited technique. A \"Head Pistol\" and \"Shave\" appear only on a crossover wiki and are rejected. A Namu Wiki remark about a fight with Jinbe is unverified."
+  },
+  {
+    "character_id": "one_piece_thatch",
+    "name": "Thatch",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "independent_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "The only direct canon evidence is a retrospective statement in Chapter 552 that his division beat the Spade Pirates, plus his rank as 4th Division commander. No demonstrated individual combat or role ability is shown. Cook status comes from a novel, which policy excludes."
+  },
+  {
+    "character_id": "one_piece_tobi_roppo",
+    "name": "Tobi Roppo",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "EXCLUDE_NOT_AN_INDIVIDUAL",
+    "independent_disposition": "EXCLUDE_NOT_AN_INDIVIDUAL",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "missing",
+    "audit_note": "Tobi Roppo is a group of the six strongest Shinuchi, not one character. Its six members (Black Maria, Page One, Sasaki, Ulti, Who's-Who, X Drake) are each already RESEARCH_READY in the registry, so no replacement candidate is needed. The policy requires one version per individual character."
+  },
+  {
+    "character_id": "one_piece_toko",
+    "name": "Toko",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "HELD_FOR_ADDITIONAL_VERIFICATION",
+    "independent_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "verified_chapters": [
+      "Ch. 927"
+    ],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "Resolved from HELD: Ch. 927 debut as Wano attendant (kamuro); non-combatant child with zero combat/role abilities."
+  },
+  {
+    "character_id": "one_piece_victoria_cindry",
+    "name": "Victoria Cindry",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "NEEDS_PRIMARY_CHAPTER_CONFIRMATION",
+    "independent_disposition": "NEEDS_PRIMARY_CHAPTER_CONFIRMATION",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "Fandom text gives a concrete demonstration (hitting Usopp with ten plates in rapid succession from several meters) and zombie traits, with a debut chapter only from TV Tropes. Her strength comes from Hogback's modification and she obeys his orders, so the version is the zombie servant. The abilities block on the extract is a wiki-wide template and was not attributed to her."
+  },
+  {
+    "character_id": "one_piece_yamakaji",
+    "name": "Yamakaji",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "independent_disposition": "REMAIN_INSUFFICIENT_CANON",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "The extract shows a katana carried at Marineford but not used, a Buster Call command role and a loss to Boa Hancock. No technique. Haki is only a generic vice-admiral statement."
+  }
+]

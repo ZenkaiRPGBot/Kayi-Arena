@@ -1,0 +1,159 @@
+[
+  {
+    "character_id": "one_piece_bello_betty",
+    "name": "Bello Betty",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "IDENTITY_REMAP_AND_PROMOTE_PROVISIONAL",
+    "independent_disposition": "IDENTITY_REMAP_AND_VERIFIED",
+    "verified_chapters": [
+      "Ch. 904"
+    ],
+    "proposed_remap": {
+      "new_id": "one_piece_belo_betty",
+      "new_name": "Belo Betty"
+    },
+    "species_fix": null,
+    "artwork_technical_status": "missing",
+    "audit_note": "Kobu Kobu no Mi rally & Lulusia victory over Peachbeard Pirates verified in Ch. 904."
+  },
+  {
+    "character_id": "one_piece_braham",
+    "name": "Braham",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "PROMOTE_PROVISIONAL",
+    "independent_disposition": "VERIFIED_CHAPTER_CITED",
+    "verified_chapters": [
+      "Ch. 259"
+    ],
+    "proposed_remap": null,
+    "species_fix": "Skypiean (Shandia)",
+    "artwork_technical_status": "valid",
+    "audit_note": "Flash Gun & Milky Dial skates demonstrated vs Zoro in Ch. 259."
+  },
+  {
+    "character_id": "one_piece_chadros_higelyges",
+    "name": "Chadros Higelyges",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "PROMOTE_PROVISIONAL",
+    "independent_disposition": "PROVISIONAL_VERIFIED",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "Fandom extract with a debut chapter gives two concrete, demonstrated abilities: speed and load-carrying with his alligator-centaur legs, and exceptional endurance (point-blank gun hits and Caesar's blast). His legs were replaced after the original were crippled, so that modification is the sustained version. Chapter numbers beyond the debut are missing."
+  },
+  {
+    "character_id": "one_piece_charlotte_mont_dor",
+    "name": "Charlotte Mont d'Or",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "NEEDS_PRIMARY_CHAPTER_CONFIRMATION",
+    "independent_disposition": "VERIFIED_CHAPTER_CITED",
+    "verified_chapters": [
+      "Ch. 846",
+      "Ch. 847",
+      "Ch. 872"
+    ],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "missing",
+    "audit_note": "Upgraded: Ch. 846 World of Books & levitation, Ch. 847 Prisoner Library, Ch. 872 post-collapse mobilization."
+  },
+  {
+    "character_id": "one_piece_charlotte_streusen",
+    "name": "Charlotte Streusen",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "IDENTITY_REMAP_AND_NEEDS_PRIMARY_CHAPTER_CONFIRMATION",
+    "independent_disposition": "IDENTITY_REMAP_AND_VERIFIED",
+    "verified_chapters": [
+      "Ch. 872",
+      "Ch. 873"
+    ],
+    "proposed_remap": {
+      "new_id": "one_piece_streusen",
+      "new_name": "Streusen"
+    },
+    "species_fix": null,
+    "artwork_technical_status": "missing",
+    "audit_note": "Upgraded: Ch. 872 Kuku Kuku no Mi chateau-to-cake rescue & Ch. 873 aftermath; not a Charlotte."
+  },
+  {
+    "character_id": "one_piece_gan_fall",
+    "name": "Gan Fall",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "PROMOTE_PROVISIONAL",
+    "independent_disposition": "VERIFIED_CHAPTER_CITED",
+    "verified_chapters": [
+      "Ch. 248",
+      "Ch. 249",
+      "Ch. 250"
+    ],
+    "proposed_remap": null,
+    "species_fix": "Skypiean",
+    "artwork_technical_status": "valid",
+    "audit_note": "Knight of the Sky aerial lance/Pierre rescue & Shura battle in Ch. 248-250."
+  },
+  {
+    "character_id": "one_piece_jango",
+    "name": "Jango",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "PROMOTE_PROVISIONAL",
+    "independent_disposition": "PROVISIONAL_VERIFIED",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "Two substantive abilities are traceable in inspected Fandom extracts: hypnosis (offensive and as an ally booster) and chakram or blade use. The full English page could not be fetched, so this needs full-page and chapter confirmation before it becomes RESEARCH_READY."
+  },
+  {
+    "character_id": "one_piece_jean_bart",
+    "name": "Jean Bart",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "PROMOTE_PROVISIONAL",
+    "independent_disposition": "PROVISIONAL_VERIFIED",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "Fandom pages give a strong physical profile with feats: breaking a bridge with one punch, catching and carrying Jinbe, and stopping Van Augur's bullet without injury. Chapter references exist for his debut and recruitment, but the feats lack chapter numbers in the extracts."
+  },
+  {
+    "character_id": "one_piece_morgan",
+    "name": "Morgan",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "PROMOTE_PROVISIONAL",
+    "independent_disposition": "PROVISIONAL_VERIFIED",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "Several concrete demonstrated physical and weapon abilities are traceable to an inspected Fandom extract with a debut chapter. He is weak by universe standards, which affects Power, not eligibility. Chapter-level confirmation is still needed."
+  },
+  {
+    "character_id": "one_piece_shachi",
+    "name": "Shachi",
+    "batch": "one-piece-batch-003",
+    "original_supplemental_disposition": "PROMOTE_PROVISIONAL",
+    "independent_disposition": "PROVISIONAL_VERIFIED",
+    "verified_chapters": [],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "Fandom pages give a distinctive water-jet technique with a demonstration in Chapter 1064 (destroying explosive apples in mid-air), accuracy and swimming skill. The Ope Ope no Mi and other Devil Fruit entries that appear on the extract belong to a wiki-wide navigation template and were not used."
+  },
+  {
+    "character_id": "one_piece_spandam",
+    "name": "Spandam",
+    "batch": "one-piece-batch-002",
+    "original_supplemental_disposition": "PROMOTE_PROVISIONAL",
+    "independent_disposition": "VERIFIED_CHAPTER_CITED",
+    "verified_chapters": [
+      "Ch. 355",
+      "Ch. 365",
+      "Ch. 375"
+    ],
+    "proposed_remap": null,
+    "species_fix": null,
+    "artwork_technical_status": "valid",
+    "audit_note": "Debut conflict resolved: Ch. 355 is Spandam's debut; Ch. 365 is Funkfreed's debut."
+  }
+]

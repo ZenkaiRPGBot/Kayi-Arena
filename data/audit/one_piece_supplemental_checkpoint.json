@@ -1,0 +1,21 @@
+{
+  "total_unresolved_reconciled": 43,
+  "verified_supplemental_count": 11,
+  "held_or_excluded_count": 32,
+  "disposition_counts": {
+    "IDENTITY_REMAP_AND_VERIFIED": 2,
+    "REMAIN_INSUFFICIENT_CANON": 20,
+    "VERIFIED_CHAPTER_CITED": 4,
+    "PROVISIONAL_VERIFIED": 5,
+    "HELD_FOR_ADDITIONAL_VERIFICATION": 5,
+    "NEEDS_PRIMARY_CHAPTER_CONFIRMATION": 4,
+    "HELD_VERSION_POLICY_DECISION": 1,
+    "IDENTITY_REMAP_AND_HELD_VERSION_POLICY": 1,
+    "EXCLUDE_NOT_AN_INDIVIDUAL": 1
+  },
+  "artwork_technical_counts": {
+    "missing": 11,
+    "valid": 32
+  },
+  "main_183_untouched": true
+}

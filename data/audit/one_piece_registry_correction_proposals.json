@@ -1,0 +1,71 @@
+{
+  "identity_remaps": [
+    {
+      "character_id": "one_piece_ryuma_disambiguation",
+      "current_name": "Ryuma (Disambiguation)",
+      "proposed_id": "one_piece_ryuma_zombie",
+      "proposed_name": "Ryuma (Zombie)",
+      "verified_correct": true,
+      "requires_owner_approval": true,
+      "note": "Disambiguation page is not a character; Zombie Ryuma (Brook's shadow, Ch. 450/466-467) is the Thriller Bark combatant."
+    },
+    {
+      "character_id": "one_piece_charlotte_streusen",
+      "current_name": "Charlotte Streusen",
+      "proposed_id": "one_piece_streusen",
+      "proposed_name": "Streusen",
+      "verified_correct": true,
+      "requires_owner_approval": true,
+      "note": "Fandom title is Streusen; he is Big Mom's co-founder/chef, not a Charlotte child."
+    },
+    {
+      "character_id": "one_piece_bello_betty",
+      "current_name": "Bello Betty",
+      "proposed_id": "one_piece_belo_betty",
+      "proposed_name": "Belo Betty",
+      "verified_correct": true,
+      "requires_owner_approval": true,
+      "note": "Official English Fandom title & romanization is Belo Betty (Ch. 904)."
+    },
+    {
+      "character_id": "one_piece_charlotte_chibou",
+      "current_name": "Charlotte Chibou",
+      "proposed_id": "one_piece_charlotte_chiboust",
+      "proposed_name": "Charlotte Chiboust",
+      "verified_correct": true,
+      "requires_owner_approval": true,
+      "note": "Truncated registry alias for Charlotte Chiboust (Ch. 894); still REMAIN_INSUFFICIENT_CANON."
+    }
+  ],
+  "species_corrections": [
+    {
+      "character_id": "one_piece_braham",
+      "name": "Braham",
+      "current_species": "Fish-man",
+      "proposed_species": "Skypiean (Shandia)"
+    },
+    {
+      "character_id": "one_piece_gan_fall",
+      "name": "Gan Fall",
+      "current_species": "Fish-man",
+      "proposed_species": "Skypiean"
+    },
+    {
+      "character_id": "one_piece_conis",
+      "name": "Conis",
+      "current_species": "Fish-man",
+      "proposed_species": "Skypiean"
+    }
+  ],
+  "tobi_roppo_group_reconciliation": {
+    "group_id": "one_piece_tobi_roppo",
+    "members_in_183_ready": {
+      "Black Maria": true,
+      "Page One": true,
+      "Sasaki": true,
+      "Ulti": true,
+      "Who's-Who": true,
+      "X Drake": true
+    }
+  }
+}

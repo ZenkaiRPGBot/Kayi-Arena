@@ -1,0 +1,432 @@
+[
+  {
+    "character_id": "one_piece_bello_betty",
+    "name": "Bello Betty",
+    "technical_status": "missing",
+    "image_url": null,
+    "sha256": null,
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_blenheim",
+    "name": "Blenheim",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/4/40/Blenheim_Anime_Infobox.png/revision/latest?cb=20130315043150",
+    "sha256": "f72cd607b1243308c052aec642689bfac7b1df880661da032f03430c7447239f",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_braham",
+    "name": "Braham",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/3/39/Braham_Anime_Infobox.png/revision/latest?cb=20230812133611",
+    "sha256": "c38fa5a0d9c6131da5d9a45f638ebcaff17d36338e28ae0d427fbf4b2d01b877",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_chadros_higelyges",
+    "name": "Chadros Higelyges",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/4/4c/Chadros_Higelyges_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20130429132405",
+    "sha256": "db06e18248e7676ccf0c47fdd5afc99edcad8fda1690dd6b97107a5f52fb316f",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_charlotte_anglais",
+    "name": "Charlotte Anglais",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/5/53/Charlotte_Anglais_Anime_Infobox.png/revision/latest?cb=20181020104856",
+    "sha256": "5a2d95d2546005767aeee83ed5dc080d68bcfb3178a20de6a6046849cfb6dbae",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_charlotte_caban",
+    "name": "Charlotte Caban",
+    "technical_status": "missing",
+    "image_url": null,
+    "sha256": null,
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_charlotte_chibou",
+    "name": "Charlotte Chibou",
+    "technical_status": "missing",
+    "image_url": null,
+    "sha256": null,
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_charlotte_compote",
+    "name": "Charlotte Compote",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/a/a5/Charlotte_Compote_Anime_Infobox.png/revision/latest?cb=20230702183151",
+    "sha256": "5c3b6bb14f62eeb440b18c693edaf2f81d88d1f1539ca5474634460eb0a57d9a",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_charlotte_contr_le",
+    "name": "Charlotte Contrôle",
+    "technical_status": "missing",
+    "image_url": null,
+    "sha256": null,
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_charlotte_marnier",
+    "name": "Charlotte Marnier",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/0/00/Charlotte_Marnier_Anime_Infobox.png/revision/latest?cb=20220128065829",
+    "sha256": "36c87a4e365c297f89ff99ca6178f28acacad022b8c926e0aadfcaba2f31335e",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_charlotte_mont_dor",
+    "name": "Charlotte Mont d'Or",
+    "technical_status": "missing",
+    "image_url": null,
+    "sha256": null,
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_charlotte_nougat",
+    "name": "Charlotte Nougat",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/e/e4/Charlotte_Nougat_Anime_Infobox.png/revision/latest?cb=20190210134653",
+    "sha256": "9a2b76cd0aa7970fa19ad3e40d6cea6ec8b6a398db55543856805284772a65df",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_charlotte_saint_marc",
+    "name": "Charlotte Saint-Marc",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/7/70/Charlotte_Saint-Marc_Anime_Infobox.png/revision/latest?cb=20180415095043",
+    "sha256": "d2c19962c90b513219555af0f01077d356ae9c61558b179a202bb592f6791e64",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_charlotte_streusen",
+    "name": "Charlotte Streusen",
+    "technical_status": "missing",
+    "image_url": null,
+    "sha256": null,
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_conis",
+    "name": "Conis",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/9/9f/Conis_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20251207162322",
+    "sha256": "74b0b38b87418d54e432c9af9788754147a6696b97d88ac4a8971e17bc38d305",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_coribou",
+    "name": "Coribou",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/9/9a/Coribou_Anime_Infobox.png/revision/latest?cb=20130206235119",
+    "sha256": "5d497ea67dff16f2e24ee2870a6e503e36182ef9cb0ae00fb55c4e3a2c72758c",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_darma",
+    "name": "Darma",
+    "technical_status": "missing",
+    "image_url": null,
+    "sha256": null,
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_gan_fall",
+    "name": "Gan Fall",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/5/5f/Gan_Fall_Anime_Infobox.png/revision/latest?cb=20221111195904",
+    "sha256": "48a80d6b865a36ba33e838f8ac26b2bd7c00cea8b871280492103b903a42c65b",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_hammond",
+    "name": "Hammond",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/c/ce/Hammond_Anime_Infobox.png/revision/latest?cb=20240827194534",
+    "sha256": "91d471bd3c6516e947dfcb24674f26006e251e1901c032bb9c9fce3f91df7537",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_jango",
+    "name": "Jango",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/d/de/Jango_Anime_Infobox.png/revision/latest?cb=20241006021207",
+    "sha256": "5c83b7bc44754594b44869876671804cb3a9e2a6f11e3e2dc7565f4aa4779d5c",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_jean_bart",
+    "name": "Jean Bart",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/a/af/Jean_Bart_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20240726161233",
+    "sha256": "28d6d540d74488041ee4f5094043ded5bc1f1da59e7ab8092674df529fad61a0",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_lonz",
+    "name": "Lonz",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/1/16/Lonz_Anime_Infobox.png/revision/latest?cb=20130704132622",
+    "sha256": "d903431121ff7fd04a2a73bbd94f737a4a2572aa1f071c59f8fa8e2239d4f883",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_lucky_roux",
+    "name": "Lucky Roux",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/5/59/Lucky_Roux_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20220613165554",
+    "sha256": "5a907afd67b8b4955a08c640082b07f418e03c65d1adb2e045e4d4d0093af177",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_megalo",
+    "name": "Megalo",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/9/96/Megalo_Anime_Infobox.png/revision/latest?cb=20120122084511",
+    "sha256": "d54f269a5a9448501a96fda25263c24b98138606e9314803d1548e617eb6e542",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_mohji",
+    "name": "Mohji",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/0/09/Mohji_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20200821151313",
+    "sha256": "8b02aebd8e4ac39c2dc85907f861f64b1acac8c947a74f416db2ba51303d1709",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_monkey_d_dragon",
+    "name": "Monkey D. Dragon",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/f/f5/Monkey_D._Dragon_Anime_Infobox.png/revision/latest?cb=20250621010227",
+    "sha256": "0c7fbf04b1d5e8b95035bfa383a9868b40903c42f67adb00667875a7589a48a9",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_morgan",
+    "name": "Morgan",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/e/e5/Morgan_Anime_Infobox.png/revision/latest?cb=20160802223743",
+    "sha256": "a13c806b231eba47d13f70059f7d65a9d484a65538317f145afc401634caf269",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_namur",
+    "name": "Namur",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/8/8c/Namur_Anime_Infobox.png/revision/latest?cb=20160102105750",
+    "sha256": "13d95fec07c5c0ddcbfdccaf6c317b76b895bd5cc0c7e3fae7d70a0708e08a50",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_nyudo",
+    "name": "Nyudo",
+    "technical_status": "missing",
+    "image_url": null,
+    "sha256": null,
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_oars",
+    "name": "Oars",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/5/55/Oars_Anime_Infobox.png/revision/latest?cb=20230528185603",
+    "sha256": "8deeaf32f47080d1b71100b508222f43616448c0095c4fa54b35a8b8a8d83b08",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_panto",
+    "name": "Panto",
+    "technical_status": "missing",
+    "image_url": null,
+    "sha256": null,
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_penguin",
+    "name": "Penguin",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/8/8a/Penguin_Anime_Infobox.png/revision/latest?cb=20240128193140",
+    "sha256": "b0f2227ba1daa44fa57bc4a19d299a4d73062dcc51493c2e089da43afc653db4",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_rakuyo",
+    "name": "Rakuyo",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/1/12/Rakuyo_Anime_Infobox.png/revision/latest?cb=20130507032702",
+    "sha256": "8dd99dbeea516761b5c068ea7cb9548ff2604a2a6ae48c3b5732bf74ba737a73",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_ryuma_disambiguation",
+    "name": "Ryuma (Disambiguation)",
+    "technical_status": "missing",
+    "image_url": null,
+    "sha256": null,
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_shachi",
+    "name": "Shachi",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/5/5f/Shachi_Anime_Infobox.png/revision/latest?cb=20130425024908",
+    "sha256": "eb01577d0ab735c970c8f6dcee50de3da2fc7fbbd96d785ce3ec8d952f970960",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_shimotsuki_yasuie",
+    "name": "Shimotsuki Yasuie",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/4/42/Shimotsuki_Yasuie_Anime_Infobox.png/revision/latest?cb=20200809091513",
+    "sha256": "6b0ed4a8fcdedf4cc9f3313ff619633b50fa5865a64a7b759f4feec32cd5b30a",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_spandam",
+    "name": "Spandam",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/e/e7/Spandam_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20230913231907",
+    "sha256": "4f340df5535380316ace6bb946680057d89560844d1b16cd3914151a6de40186",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_strawberry",
+    "name": "Strawberry",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/f/f2/Strawberry_Anime_Infobox.png/revision/latest?cb=20221101021505",
+    "sha256": "c04a20c2c7ca5a4c52816d15971cb605740289d40e1c1a0c1c9cb80467a313f3",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_thatch",
+    "name": "Thatch",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/1/15/Thatch_Anime_Infobox.png/revision/latest?cb=20230520115925",
+    "sha256": "f3149dcb333a64d20ba18d1f83420a538c4e3d400804db639b6dea8180f7a33d",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_tobi_roppo",
+    "name": "Tobi Roppo",
+    "technical_status": "missing",
+    "image_url": null,
+    "sha256": null,
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_toko",
+    "name": "Toko",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/0/0c/Toko_Anime_Infobox.png/revision/latest?cb=20200202102848",
+    "sha256": "01710b3cdc96558a9ed4d6ecfeb2c3eac8cf0ad7dda88ff82f8cafe94ccdbeff",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_victoria_cindry",
+    "name": "Victoria Cindry",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/5/5f/Victoria_Cindry_Anime_Infobox.png/revision/latest?cb=20231212221113",
+    "sha256": "77be208fb1319fc65f871b6d1532fe597c042fc39eded0031208b838810050fe",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  },
+  {
+    "character_id": "one_piece_yamakaji",
+    "name": "Yamakaji",
+    "technical_status": "valid",
+    "image_url": "https://static.wikia.nocookie.net/onepiece/images/6/62/Yamakaji_Anime_Infobox.png/revision/latest?cb=20230827195105",
+    "sha256": "4124440d11c65de9b45d65565f55eabf3d81ca4550d28cdf31cde8deb6f4a5d8",
+    "visual_identity_verified": false,
+    "version_verified": false,
+    "publication_rights_cleared": false
+  }
+]
