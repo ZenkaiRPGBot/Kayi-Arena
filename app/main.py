@@ -13,7 +13,7 @@ from app.database import bootstrap_naruto_database, create_character_database
 from app.matches import MatchManager
 from app.persistence import create_match_store
 from app.telegram.bot import create_bot, create_dispatcher, register_bot_commands
-from app.telegram.config import BotConfig
+from app.telegram.config import BotConfig, StartupConfigurationError, validate_startup_config
 from app.telegram.restart_notify import build_restart_notifier
 from app.telegram.web import build_health_app, run_self_ping_loop, start_http_server
 
@@ -22,6 +22,21 @@ logger = logging.getLogger(__name__)
 
 async def run_bot() -> None:
     config = BotConfig.from_env()
+    config_issues = validate_startup_config(config)
+    for issue in config_issues:
+        log = logger.error if issue.severity == "critical" else logger.warning
+        log("Startup config %s: %s", issue.code, issue.message)
+    if any(issue.severity == "critical" for issue in config_issues):
+        logger.error("Startup aborted due to critical configuration findings.")
+        raise StartupConfigurationError(
+            ",".join(
+                sorted(
+                    issue.code
+                    for issue in config_issues
+                    if issue.severity == "critical"
+                )
+            )
+        )
     logging.basicConfig(
         level=getattr(logging, config.log_level, logging.INFO),
         format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
@@ -86,6 +101,7 @@ async def run_bot() -> None:
         "transport_mode": "webhook" if use_webhook else "polling",
         "restored_matches": 0,
         "pending_challenges": 0,
+        "webhook_registered": False,
     }
     health_app = build_health_app(
         extra_status=health_status,
@@ -171,9 +187,10 @@ async def run_bot() -> None:
                     ),
                     timeout=15.0,
                 )
+                health_status["webhook_registered"] = True
                 logger.info("Webhook registered at %s", config.webhook_url)
             except Exception as exc:
-                logger.warning("Webhook registration warning: %s", type(exc).__name__)
+                logger.error("Webhook registration failed: %s", type(exc).__name__)
             await stop_event.wait()
         else:
             # Ensure no stale webhook causes a Telegram 409 Conflict during polling
@@ -200,20 +217,42 @@ async def run_bot() -> None:
         stop_event.set()
         if ping_task is not None and not ping_task.done():
             ping_task.cancel()
+        if ping_task is not None:
             try:
                 await ping_task
             except asyncio.CancelledError:
                 pass
+            except Exception as exc:
+                logger.warning("Shutdown: self-ping task failed: %s", type(exc).__name__)
         if not notify_task.done():
             notify_task.cancel()
-        await coordinator.shutdown()
-        await runner.cleanup()
-        await bot.session.close()
-        store.close()
-        db.close()
-        if shared_client is not None:
-            shared_client.close()
-        logger.info("Kayi Arena shut down cleanly.")
+        try:
+            await notify_task
+        except asyncio.CancelledError:
+            pass
+        except Exception as exc:
+            logger.warning("Shutdown: restart notification failed: %s", type(exc).__name__)
+        for label, awaitable in (
+            ("coordinator", coordinator.shutdown()),
+            ("http_server", runner.cleanup()),
+            ("telegram_session", bot.session.close()),
+        ):
+            try:
+                await awaitable
+            except Exception as exc:
+                logger.warning("Shutdown cleanup failed (%s): %s", label, type(exc).__name__)
+        for label, closer in (
+            ("match_store", store.close),
+            ("character_db", db.close),
+            ("mongo_client", shared_client.close if shared_client is not None else None),
+        ):
+            if closer is None:
+                continue
+            try:
+                closer()
+            except Exception as exc:
+                logger.warning("Shutdown cleanup failed (%s): %s", label, type(exc).__name__)
+        logger.info("Kayi Arena shutdown sequence finished.")
 
 
 if __name__ == "__main__":

@@ -65,6 +65,19 @@ def _env_int_tuple(name: str) -> tuple[int, ...]:
     return tuple(result)
 
 
+class StartupConfigurationError(RuntimeError):
+    """Raised when required startup configuration is invalid."""
+
+
+@dataclass(frozen=True, slots=True)
+class ConfigIssue:
+    """Non-sensitive startup configuration finding."""
+
+    code: str
+    severity: str
+    message: str
+
+
 @dataclass(frozen=True, slots=True)
 class BotConfig:
     """Runtime configuration for Kayi Arena Telegram bot."""
@@ -156,7 +169,7 @@ class BotConfig:
         tester_ids = _env_int_tuple("AUTHORIZED_TESTER_IDS")
         webhook_base = _env_str("WEBHOOK_BASE_URL", "") or _env_str("RENDER_EXTERNAL_URL", "")
         mode_raw = _env_str("TRANSPORT_MODE", "polling").lower()
-        transport_mode = "webhook" if mode_raw == "webhook" and webhook_base else "polling"
+        transport_mode = "webhook" if mode_raw == "webhook" else "polling"
         render_external_url = _env_str("RENDER_EXTERNAL_URL", "")
         enable_self_ping = _env_bool("ENABLE_SELF_PING", bool(render_external_url))
         ping_url = _env_str("PING_URL", "")
@@ -209,3 +222,66 @@ class BotConfig:
             self_ping_interval=_env_float("SELF_PING_INTERVAL", 600.0, minimum=10.0),
             self_ping_timeout=_env_float("SELF_PING_TIMEOUT", 10.0, minimum=1.0),
         )
+
+
+def validate_startup_config(config: BotConfig) -> tuple[ConfigIssue, ...]:
+    """Return non-sensitive startup findings. Never include secret values."""
+    issues: list[ConfigIssue] = []
+    if not config.bot_token:
+        issues.append(
+            ConfigIssue("MISSING_BOT_TOKEN", "critical", "BOT_TOKEN is not configured.")
+        )
+    if config.transport_mode == "webhook":
+        if not config.webhook_base_url:
+            issues.append(
+                ConfigIssue(
+                    "MISSING_WEBHOOK_BASE_URL",
+                    "critical",
+                    "Webhook mode has no WEBHOOK_BASE_URL or RENDER_EXTERNAL_URL.",
+                )
+            )
+        if not config.webhook_secret:
+            issues.append(
+                ConfigIssue(
+                    "MISSING_WEBHOOK_SECRET",
+                    "critical",
+                    "Webhook mode requires WEBHOOK_SECRET.",
+                )
+            )
+    if config.db_backend == "mongodb" and not config.mongodb_uri:
+        issues.append(
+            ConfigIssue(
+                "MISSING_MONGODB_URI",
+                "critical",
+                "MongoDB backend selected without MONGODB_URI.",
+            )
+        )
+    if not config.owner_id:
+        issues.append(
+            ConfigIssue(
+                "MISSING_OWNER_ID",
+                "warning",
+                "OWNER_ID is not configured; owner-only actions are unavailable.",
+            )
+        )
+    if config.enable_self_ping and not config.ping_url:
+        issues.append(
+            ConfigIssue(
+                "MISSING_PING_URL",
+                "warning",
+                "Self-ping enabled without a resolvable PING_URL.",
+            )
+        )
+    if config.log_level not in {"CRITICAL", "ERROR", "WARNING", "INFO", "DEBUG"}:
+        issues.append(
+            ConfigIssue(
+                "INVALID_LOG_LEVEL",
+                "warning",
+                "LOG_LEVEL is invalid; defaulting to INFO.",
+            )
+        )
+    if not (1 <= config.port <= 65535):
+        issues.append(
+            ConfigIssue("INVALID_PORT", "critical", "PORT is outside 1..65535.")
+        )
+    return tuple(issues)

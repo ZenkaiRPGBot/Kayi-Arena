@@ -1,0 +1,43 @@
+{
+  "scope": "isolated_synthetic_performance_probe",
+  "not_live_production_capacity": true,
+  "seeds": {
+    "draw": 1000,
+    "profile": 42
+  },
+  "concurrent_drafts_40": {
+    "count": 40.0,
+    "p50": 0.282,
+    "p95": 0.53,
+    "p99": 0.548,
+    "max": 0.636
+  },
+  "profile_renders_40": {
+    "count": 40.0,
+    "p50": 3743.391,
+    "p95": 9391.814,
+    "p99": 9691.803,
+    "max": 12968.15
+  },
+  "catalogue_search_100": {
+    "count": 100.0,
+    "p50": 2.584,
+    "p95": 31.847,
+    "p99": 163.566,
+    "max": 812.262
+  },
+  "statistics_100": {
+    "count": 100.0,
+    "p50": 0.075,
+    "p95": 0.531,
+    "p99": 5.941,
+    "max": 79.721
+  },
+  "startup_reconciliation_10": {
+    "count": 10.0,
+    "p50": 0.159,
+    "p95": 0.25,
+    "p99": 0.25,
+    "max": 9.356
+  }
+}

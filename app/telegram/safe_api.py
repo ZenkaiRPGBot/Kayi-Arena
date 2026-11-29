@@ -42,7 +42,10 @@ async def _call_with_retry(coro_factory: Any, *, max_attempts: int = 3) -> Any:
         try:
             return await coro_factory()
         except TelegramRetryAfter as exc:
-            wait = min(float(getattr(exc, "retry_after", 1.0)), 10.0)
+            wait = float(getattr(exc, "retry_after", 1.0) or 1.0)
+            if wait > 15.0:
+                logger.warning("Telegram rate limit exceeds bounded retry window; aborting")
+                raise
             logger.warning("Telegram rate limit hit; retrying in %.2fs", wait)
             if attempt + 1 >= max_attempts:
                 raise
@@ -290,6 +293,11 @@ async def edit_card_message_safe(
                 if _is_missing_message_error(exc):
                     return False, True
                 logger.warning("edit_message_media failed (%s); falling back to caption edit", exc)
+            except TelegramRetryAfter:
+                logger.warning(
+                    "edit_message_media rate-limited beyond retry window; "
+                    "falling back to caption edit"
+                )
 
         # Fallback: edit caption only on existing photo message
         try:

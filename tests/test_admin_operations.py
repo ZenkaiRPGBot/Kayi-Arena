@@ -302,11 +302,20 @@ def test_transport_mode_configuration_and_webhook_app(monkeypatch: pytest.Monkey
     assert cfg.is_admin(999) and cfg.is_admin(111) and cfg.is_admin(222)
     assert not cfg.is_admin(333)
 
-    # Without WEBHOOK_BASE_URL, safely falls back to polling
+    # Explicit webhook mode without a base URL is preserved so startup validation
+    # reports it instead of silently falling back to polling.
     monkeypatch.delenv("WEBHOOK_BASE_URL", raising=False)
     monkeypatch.delenv("RENDER_EXTERNAL_URL", raising=False)
     cfg2 = BotConfig.from_env()
-    assert cfg2.transport_mode == "polling"
+    assert cfg2.transport_mode == "webhook"
+    from app.telegram.config import validate_startup_config
+
+    assert "MISSING_WEBHOOK_BASE_URL" in {
+        issue.code for issue in validate_startup_config(cfg2)
+    }
+    # No explicit transport still defaults to polling.
+    monkeypatch.delenv("TRANSPORT_MODE", raising=False)
+    assert BotConfig.from_env().transport_mode == "polling"
 
     app = build_health_app(extra_status={"transport_mode": "polling"})
     routes = {r.resource.canonical for r in app.router.routes() if r.resource is not None}

@@ -1,0 +1,52 @@
+{
+  "tool": "production_readiness_verification",
+  "read_only": true,
+  "secret_values_exposed": false,
+  "checks": [
+    {
+      "name": "app_version",
+      "status": "verified",
+      "detail": "0.1.0"
+    },
+    {
+      "name": "configuration",
+      "status": "failed",
+      "detail": "critical=MISSING_BOT_TOKEN"
+    },
+    {
+      "name": "database",
+      "status": "unavailable",
+      "detail": "DatabaseError"
+    },
+    {
+      "name": "indexes",
+      "status": "verified",
+      "detail": "ok"
+    },
+    {
+      "name": "datasets",
+      "status": "failed",
+      "detail": "published="
+    },
+    {
+      "name": "assets",
+      "status": "verified",
+      "detail": "fonts=6; profile layers loaded"
+    },
+    {
+      "name": "profile_renderer",
+      "status": "verified",
+      "detail": "PlayerCardCache"
+    },
+    {
+      "name": "competitive_integrity",
+      "status": "verified",
+      "detail": "records=0; critical=0"
+    }
+  ],
+  "status": {
+    "verified": 5,
+    "failed": 2,
+    "unavailable": 1
+  }
+}

@@ -11,7 +11,7 @@ import asyncio
 import logging
 import secrets
 import time
-from collections import deque
+from collections import OrderedDict, deque
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Mapping, Sequence
 
@@ -182,7 +182,8 @@ class ArenaTelegramCoordinator:
         self._seen_updates: dict[int, float] = {}
         self._timer_tasks: dict[str, asyncio.Task[None]] = {}
         self._recovery_locks: dict[str, asyncio.Lock] = {}
-        self._char_cache: dict[str, CharacterEntry] = {}
+        self._char_cache: OrderedDict[str, CharacterEntry] = OrderedDict()
+        self._char_cache_max = 512
         self._started_at: float = time.monotonic()
         self._maintenance_mode: bool = (
             store.get_setting("maintenance_mode", "0") == "1" if store is not None else False
@@ -401,12 +402,16 @@ class ArenaTelegramCoordinator:
     def get_character_entry(self, character_id: str) -> CharacterEntry | None:
         cached = self._char_cache.get(character_id)
         if cached is not None:
+            self._char_cache.move_to_end(character_id)
             return cached
         try:
             rec = self.db.get_character_entry(character_id)
         except Exception:
             return None
         self._char_cache[character_id] = rec
+        self._char_cache.move_to_end(character_id)
+        while len(self._char_cache) > self._char_cache_max:
+            self._char_cache.popitem(last=False)
         return rec
 
     def char_lookup_for_match(self, match: ManagedMatch) -> dict[str, CharacterEntry]:
