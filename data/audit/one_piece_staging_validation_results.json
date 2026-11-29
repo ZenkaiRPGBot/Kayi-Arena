@@ -1,0 +1,253 @@
+{
+  "runtime_seconds": 16.58,
+  "dataset_boundaries": {
+    "original_draft_roster": 183,
+    "audited_candidate_roster": 178,
+    "held_excluded": 5,
+    "corrections_applied": 9
+  },
+  "diagnostics": {
+    "count": 178,
+    "power_distribution": {
+      "1": 9,
+      "2": 61,
+      "3": 64,
+      "4": 28,
+      "5": 16
+    },
+    "rarity_distribution": {
+      "Common": 61,
+      "Uncommon": 65,
+      "Rare": 19,
+      "Epic": 16,
+      "Legendary": 17
+    },
+    "versatile_ge_3_roles_count": 72,
+    "weak_characters_count": 33,
+    "mean_peak_score": 65.76,
+    "role_stats": {
+      "captain": {
+        "fit_0_count": 0,
+        "fit_ge_3_count": 60,
+        "fit_ge_4_count": 27,
+        "mean_score": 48.36,
+        "rarity_weighted_p_fit_0": 0.0,
+        "rarity_weighted_p_fit_ge_3": 0.3713,
+        "rarity_weighted_p_fit_ge_4": 0.1655
+      },
+      "strategist": {
+        "fit_0_count": 0,
+        "fit_ge_3_count": 55,
+        "fit_ge_4_count": 17,
+        "mean_score": 45.64,
+        "rarity_weighted_p_fit_0": 0.0,
+        "rarity_weighted_p_fit_ge_3": 0.3414,
+        "rarity_weighted_p_fit_ge_4": 0.1016
+      },
+      "attacker": {
+        "fit_0_count": 0,
+        "fit_ge_3_count": 107,
+        "fit_ge_4_count": 47,
+        "mean_score": 57.81,
+        "rarity_weighted_p_fit_0": 0.0,
+        "rarity_weighted_p_fit_ge_3": 0.6407,
+        "rarity_weighted_p_fit_ge_4": 0.335
+      },
+      "tank": {
+        "fit_0_count": 0,
+        "fit_ge_3_count": 90,
+        "fit_ge_4_count": 41,
+        "mean_score": 55.51,
+        "rarity_weighted_p_fit_0": 0.0,
+        "rarity_weighted_p_fit_ge_3": 0.5495,
+        "rarity_weighted_p_fit_ge_4": 0.2376
+      },
+      "assassin": {
+        "fit_0_count": 2,
+        "fit_ge_3_count": 36,
+        "fit_ge_4_count": 14,
+        "mean_score": 43.7,
+        "rarity_weighted_p_fit_0": 0.0163,
+        "rarity_weighted_p_fit_ge_3": 0.2068,
+        "rarity_weighted_p_fit_ge_4": 0.0925
+      },
+      "support": {
+        "fit_0_count": 0,
+        "fit_ge_3_count": 41,
+        "fit_ge_4_count": 13,
+        "mean_score": 39.81,
+        "rarity_weighted_p_fit_0": 0.0,
+        "rarity_weighted_p_fit_ge_3": 0.2495,
+        "rarity_weighted_p_fit_ge_4": 0.0776
+      },
+      "healer": {
+        "fit_0_count": 168,
+        "fit_ge_3_count": 5,
+        "fit_ge_4_count": 3,
+        "mean_score": 11.35,
+        "rarity_weighted_p_fit_0": 0.9319,
+        "rarity_weighted_p_fit_ge_3": 0.0441,
+        "rarity_weighted_p_fit_ge_4": 0.0244
+      }
+    }
+  },
+  "artwork_audit": {
+    "source_commit": "b6e4493a76eba48a3e5497ed8d623dc3a4d8143a",
+    "audited_candidates": 178,
+    "technically_valid": 178,
+    "missing": 0,
+    "invalid": 0,
+    "duplicates": 0,
+    "visual_identity_verified": 0,
+    "publication_rights_cleared": 0
+  },
+  "staging_validation": {
+    "sqlite_first_import": {
+      "catalogue": 178,
+      "evaluations": 178
+    },
+    "sqlite_duplicate_catalogue_rejected": true,
+    "sqlite_idempotent_evaluation_reimport": 178,
+    "rollback_atomic_ok": true,
+    "published_staging_version": "op-staging-v1",
+    "browser_public_count_when_active": 178,
+    "e2e_match_completed_id": "match-da79aaa5beac",
+    "mongo_fixture_staged_and_published": {
+      "characters": 178,
+      "browser_public_count": 178,
+      "dataset_version": "op-mongo-staging-v1"
+    }
+  },
+  "balance_simulations": [
+    {
+      "label": "EV_vs_RANDOM",
+      "matches": 400,
+      "wins": 359,
+      "losses": 40,
+      "draws": 1,
+      "expected_score": 0.8988,
+      "paired_95_ci": [
+        0.8693,
+        0.9282
+      ],
+      "seat1_wr": 0.8975,
+      "seat2_wr": 0.9,
+      "p1_mean_score": 404.61,
+      "p2_mean_score": 309.36,
+      "p1_mean_skips": 1.472,
+      "p2_mean_skips": 0.0,
+      "healer_both_fit0_rate": 0.69,
+      "tier_depletion_rate": {
+        "Common": 0.0,
+        "Uncommon": 0.0,
+        "Rare": 0.0,
+        "Epic": 0.0,
+        "Legendary": 0.0
+      }
+    },
+    {
+      "label": "GREEDY_vs_RANDOM",
+      "matches": 400,
+      "wins": 361,
+      "losses": 39,
+      "draws": 0,
+      "expected_score": 0.9025,
+      "paired_95_ci": [
+        0.8725,
+        0.9325
+      ],
+      "seat1_wr": 0.9,
+      "seat2_wr": 0.905,
+      "p1_mean_score": 418.13,
+      "p2_mean_score": 309.93,
+      "p1_mean_skips": 1.867,
+      "p2_mean_skips": 0.0,
+      "healer_both_fit0_rate": 0.7125,
+      "tier_depletion_rate": {
+        "Common": 0.0,
+        "Uncommon": 0.0,
+        "Rare": 0.0,
+        "Epic": 0.0,
+        "Legendary": 0.0
+      }
+    },
+    {
+      "label": "EV_vs_GREEDY",
+      "matches": 400,
+      "wins": 187,
+      "losses": 211,
+      "draws": 2,
+      "expected_score": 0.47,
+      "paired_95_ci": [
+        0.433,
+        0.507
+      ],
+      "seat1_wr": 0.4525,
+      "seat2_wr": 0.4875,
+      "p1_mean_score": 405.34,
+      "p2_mean_score": 418.08,
+      "p1_mean_skips": 1.425,
+      "p2_mean_skips": 1.857,
+      "healer_both_fit0_rate": 0.575,
+      "tier_depletion_rate": {
+        "Common": 0.0,
+        "Uncommon": 0.0,
+        "Rare": 0.0,
+        "Epic": 0.0,
+        "Legendary": 0.0
+      }
+    },
+    {
+      "label": "COUNTER_vs_GREEDY",
+      "matches": 400,
+      "wins": 190,
+      "losses": 208,
+      "draws": 2,
+      "expected_score": 0.4775,
+      "paired_95_ci": [
+        0.4407,
+        0.5143
+      ],
+      "seat1_wr": 0.4725,
+      "seat2_wr": 0.4825,
+      "p1_mean_score": 401.32,
+      "p2_mean_score": 417.57,
+      "p1_mean_skips": 1.5,
+      "p2_mean_skips": 1.873,
+      "healer_both_fit0_rate": 0.62,
+      "tier_depletion_rate": {
+        "Common": 0.0,
+        "Uncommon": 0.0,
+        "Rare": 0.0,
+        "Epic": 0.0,
+        "Legendary": 0.0
+      }
+    },
+    {
+      "label": "SKIP_EV_vs_NO_SKIP",
+      "matches": 400,
+      "wins": 258,
+      "losses": 142,
+      "draws": 0,
+      "expected_score": 0.645,
+      "paired_95_ci": [
+        0.6013,
+        0.6887
+      ],
+      "seat1_wr": 0.63,
+      "seat2_wr": 0.66,
+      "p1_mean_score": 401.77,
+      "p2_mean_score": 376.11,
+      "p1_mean_skips": 1.423,
+      "p2_mean_skips": 0.0,
+      "healer_both_fit0_rate": 0.645,
+      "tier_depletion_rate": {
+        "Common": 0.0,
+        "Uncommon": 0.0,
+        "Rare": 0.0,
+        "Epic": 0.0,
+        "Legendary": 0.0
+      }
+    }
+  ]
+}
