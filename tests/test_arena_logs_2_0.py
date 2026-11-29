@@ -166,8 +166,9 @@ async def test_completed_tiebreaker_and_draw_log_formats() -> None:
     assert '<a href="https://t.me/c/1800918110">Chulbuli Duniya &amp; Friends</a> (<code>-1001800918110</code>)' in txt
     assert f'🔵 <b><a href="tg://user?id=6110294479">Kiyomi &lt;Pro&gt;</a></b> 〔{STATUS_DEFEAT}〕 · <code>6110294479</code>' in txt
     assert f'🔴 <b><a href="tg://user?id=986380678">Obito 忍</a></b> 〔{STATUS_VICTORY}〕 · <code>986380678</code>' in txt
-    assert "▸ <b>Score:</b> 363/700 · <b>Roles won:</b> 2" in txt
-    assert "▸ <b>Score:</b> 440/700 · <b>Roles won:</b> 4" in txt
+    assert "▸ <b>Roles won:</b> 2" in txt
+    assert "▸ <b>Roles won:</b> 4" in txt
+    assert "/700" not in txt
     assert "▸ <b>Drawn roles:</b> 1" in txt
     assert "▸ <b>Decided by:</b> Role wins" in txt
     assert "𝐑𝐎𝐋𝐄 𝐀𝐒𝐒𝐈𝐆𝐍𝐌𝐄𝐍𝐓𝐒" in txt
@@ -210,6 +211,8 @@ async def test_completed_tiebreaker_and_draw_log_formats() -> None:
         tie_m, universe_name="One Piece", player_names=names, char_lookup=chars, chat_id="-1001800918110"
     ) is True
     assert "▸ <b>Decided by:</b> Total team score" in bot.sent_messages[-1]["text"]
+    assert "▸ <b>Roles won:</b> 3 · <b>Tiebreaker:</b> 410/700" in bot.sent_messages[-1]["text"]
+    assert "▸ <b>Roles won:</b> 3 · <b>Tiebreaker:</b> 440/700" in bot.sent_messages[-1]["text"]
 
     draw_res = replace(
         res,

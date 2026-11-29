@@ -557,7 +557,7 @@ def build_archive_home_keyboard(
         rows.append(
             [
                 _btn(
-                    f"{universe_icon(s.universe_id)} {s.universe_name}",
+                    f"{universe_icon(s.universe_id)} {s.name}",
                     callback_data=encode_cb("ar", session_id, revision, "un", s.universe_id),
                     style=STYLE_PRIMARY,
                 )

@@ -309,8 +309,8 @@ async def test_profile_2_0_stats_history_navigation_security_and_immutability(tm
         ),
     )
     hist_txt = bot.sent_messages[-1]["text"]
-    assert "𝐌𝐀𝐓𝐂𝐇 𝐇𝐈𝐒𝐓𝐎𝐑𝐘" in hist_txt
-    assert "ꜰᴏʀꜰᴇɪᴛ" in hist_txt
+    assert "𝐁𝐀𝐓𝐓𝐋𝐄 𝐇𝐈𝐒𝐓𝐎𝐑𝐘" in hist_txt
+    assert "𝗩𝗶𝗰𝘁𝗼𝗿𝘆" in hist_txt
     hist_msg_id = session.message_id
 
     # Open record 1 (forfeit) -> verify NO Battle Breakdown button; then open record 2 (m2) -> Breakdown
@@ -341,7 +341,7 @@ async def test_profile_2_0_stats_history_navigation_security_and_immutability(tm
             recorder=bot,
         ),
     )
-    assert "𝐌𝐀𝐓𝐂𝐇 𝐇𝐈𝐒𝐓𝐎𝐑𝐘" in bot.edited_messages[-1]["text"]
+    assert "𝐁𝐀𝐓𝐓𝐋𝐄 𝐇𝐈𝐒𝐓𝐎𝐑𝐘" in bot.edited_messages[-1]["text"]
 
     await dp.feed_update(
         bot,
@@ -371,7 +371,8 @@ async def test_profile_2_0_stats_history_navigation_security_and_immutability(tm
         ),
     )
     assert "𝐁𝐀𝐓𝐓𝐋𝐄 𝐁𝐑𝐄𝐀𝐊𝐃𝐎𝐖𝐍" in bot.edited_messages[-1]["text"]
-    assert "Power / Role Fit / Score" in bot.edited_messages[-1]["text"]
+    assert "Power / Role Fit / Score" not in bot.edited_messages[-1]["text"]
+    assert "👑 <b>Captain</b>" in bot.edited_messages[-1]["text"]
 
     # Mutate character ratings & publish new dataset -> historical details MUST stay immutable!
     c0 = db.list_characters(universe_id="naruto")[0]

@@ -159,9 +159,9 @@ def test_typography_and_all_16_screen_templates() -> None:
         s03 = render_revealed_character_card(
             m_obt, character=rec, universe_name="Naruto", player_names=names, seconds_remaining=102.0
         )
-        assert f"✦ {to_bold_serif_upper(rec.name)}" in s03
-        assert "choose a role for your character." in s03
-        assert "1m 42s" in s03
+        assert f"✦ <b>{to_bold_serif_upper(rec.name)}</b>" in s03
+        assert "Choose a role." in s03
+        assert "102s" in s03
         assert "Power" not in s03 and "Fit" not in s03
 
         s03_kb = build_character_revealed_keyboard(m_obt)

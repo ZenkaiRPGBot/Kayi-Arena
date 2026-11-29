@@ -265,7 +265,8 @@ def test_public_commands_use_arena_not_draft() -> None:
         ("game", "View your active match"),
         ("profile", "View your player profile"),
         ("leaderboard", "View player rankings"),
-        ("list", "Explore anime characters"),
+        ("list", "Open Character Archive"),
+        ("search", "Search characters by name"),
         ("help", "Learn how to play"),
         ("ping", "Check bot response time"),
     ]
@@ -275,6 +276,7 @@ def test_public_commands_use_arena_not_draft() -> None:
         "profile",
         "leaderboard",
         "list",
+        "search",
         "help",
         "ping",
     ]
@@ -350,10 +352,10 @@ async def test_register_bot_commands_scopes_and_profile_history() -> None:
             recorder=bot,
         ),
     )
-    assert "𝐌𝐀𝐓𝐂𝐇 𝐇𝐈𝐒𝐓𝐎𝐑𝐘" in bot.sent_messages[-1]["text"]
+    assert "𝐁𝐀𝐓𝐓𝐋𝐄 𝐇𝐈𝐒𝐓𝐎𝐑𝐘" in bot.sent_messages[-1]["text"]
 
     await dp.feed_update(bot, _make_message_update(3, chat_id=101, chat_type="private", user=alex, text="/history"))
-    assert "𝐌𝐀𝐓𝐂𝐇 𝐇𝐈𝐒𝐓𝐎𝐑𝐘" in bot.sent_messages[-1]["text"]
+    assert "𝐁𝐀𝐓𝐓𝐋𝐄 𝐇𝐈𝐒𝐓𝐎𝐑𝐘" in bot.sent_messages[-1]["text"]
     await coordinator.shutdown()
     db.close()
 
@@ -741,8 +743,10 @@ async def test_start_arena_challenge_and_full_e2e_match() -> None:
     )
     detail_text = bot.edited_messages[-1]["text"]
     assert "𝐁𝐀𝐓𝐓𝐋𝐄 𝐁𝐑𝐄𝐀𝐊𝐃𝐎𝐖𝐍" in detail_text
-    assert "Power / Role Fit / Score" in detail_text
-    assert "Total Score —" in detail_text
+    assert "Power / Role Fit / Score" not in detail_text
+    assert "Total Score —" not in detail_text
+    assert "👑 <b>Captain</b>" in detail_text
+    assert any(label in detail_text for label in ("Draw", "Close Victory", "Clear Victory", "Dominant Victory"))
 
     await coordinator.shutdown()
     db.close()

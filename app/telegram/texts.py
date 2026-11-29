@@ -1418,7 +1418,7 @@ def render_archive_home(summaries: Sequence[Any]) -> str:
     else:
         for s in summaries:
             u_icon = universe_icon(s.universe_id)
-            lines.extend([f"{u_icon} <b>{to_bold_serif_upper(s.universe_name)}</b>", f"{s.total_characters} characters", ""])
+            lines.extend([f"{u_icon} <b>{to_bold_serif_upper(s.name)}</b>", f"{s.total_characters} characters", ""])
     lines.extend(
         [
             SECTION_SEPARATOR,
@@ -1434,7 +1434,7 @@ def render_archive_universe(summary: Any) -> str:
     u_icon = universe_icon(summary.universe_id)
     counts = summary.rarity_counts or {}
     lines = [
-        f"{u_icon} <b>{to_bold_serif_upper(summary.universe_name + ' ARCHIVE')}</b>",
+        f"{u_icon} <b>{to_bold_serif_upper(summary.name + ' ARCHIVE')}</b>",
         f"{to_small_caps_digits(str(summary.total_characters) + ' CHARACTERS')}",
         "",
         SECTION_SEPARATOR,
