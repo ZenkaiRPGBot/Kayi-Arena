@@ -141,6 +141,7 @@ class ProfileSession:
     univ_page: int = 0
     selected_match_id: str | None = None
     page_match_ids: tuple[str, ...] = ()
+    breakdown_page: int = 0
     closed: bool = False
 
 
@@ -1304,7 +1305,11 @@ class ArenaTelegramCoordinator:
         names = self.player_names_for_match(match)
         char_lookup = self.char_lookup_for_match(match)
         text = render_detailed_result_page(
-            match, role_index=role_index, player_names=names, char_lookup=char_lookup
+            match,
+            role_index=role_index,
+            player_names=names,
+            char_lookup=char_lookup,
+            universe_name=self.universe_name(match.universe_id),
         )
         markup = build_detailed_results_keyboard(match.match_id, role_index)
         await edit_message_text_safe(
@@ -1585,12 +1590,25 @@ class ArenaTelegramCoordinator:
             stats = self._compute_profile_stats(
                 owner_id, game_mode=session.mode, universe_id=session.universe_id
             )
+            role_margin = None
+            if self.store is not None and hasattr(self.store, "query_player_history"):
+                from app.telegram.disclosure import compute_role_and_margin_stats
+
+                all_recs, _ = self.store.query_player_history(
+                    owner_id,
+                    game_mode=session.mode,
+                    universe_id=None if session.universe_id == "all" else session.universe_id,
+                    limit=5000,
+                    offset=0,
+                )
+                role_margin = compute_role_and_margin_stats(all_recs, owner_id)
             text = render_profile_statistics(
                 player_id=owner_id,
                 player_name=owner_name,
                 universe_label=u_label,
                 game_mode=session.mode,
                 stats=stats,
+                role_margin=role_margin,
             )
             markup = build_profile_stats_keyboard(
                 session_id=session.session_id,
@@ -1704,10 +1722,16 @@ class ArenaTelegramCoordinator:
                 )
             else:
                 text = render_historical_battle_breakdown(
-                    rec, player_names=names, char_lookup=chars
+                    rec,
+                    player_names=names,
+                    char_lookup=chars,
+                    page=session.breakdown_page,
+                    universe_name=self.universe_name(rec.universe_id),
                 )
                 markup = build_historical_breakdown_keyboard(
-                    session_id=session.session_id, revision=revision
+                    session_id=session.session_id,
+                    revision=revision,
+                    page=session.breakdown_page,
                 )
             return text, markup, session.page_match_ids
 
@@ -1853,6 +1877,16 @@ class ArenaTelegramCoordinator:
             elif subaction == "bd":
                 if not session.selected_match_id:
                     return False, "Match details are unavailable."
+                session.breakdown_page = 0
+                target_screen = "breakdown"
+            elif subaction == "bp":
+                if not session.selected_match_id:
+                    return False, "Match details are unavailable."
+                try:
+                    pg = int(arg)
+                except ValueError:
+                    return False, "Invalid page."
+                session.breakdown_page = max(0, min(pg, 2))
                 target_screen = "breakdown"
             elif subaction == "bk":
                 if session.screen == "breakdown":

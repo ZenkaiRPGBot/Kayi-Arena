@@ -35,9 +35,18 @@ from app.telegram.constants import (
     STATUS_VICTORY,
     rarity_icon,
     role_label,
+    to_bold_sans,
     to_bold_serif_upper,
     to_small_caps_digits,
     universe_icon,
+)
+from app.telegram.disclosure import (
+    PublicCharacterInfo,
+    RoleMarginProfile,
+    VictoryMargin,
+    build_dynamic_role_explanation,
+    classify_victory_margin,
+    compute_role_and_margin_stats,
 )
 
 if TYPE_CHECKING:
@@ -844,10 +853,10 @@ def render_revealed_character_card(
     universe_name: str,
     player_names: Mapping[str, str],
     seconds_remaining: float | None = None,
+    public_info: PublicCharacterInfo | None = None,
 ) -> str:
-    """Render Screen 03 / 07B caption. NEVER exposes Power, Fits, scores, or RP."""
+    """Render Draft Action Card. NEVER exposes Power, Fits, scores, or RP."""
     active_id = match.draft_snapshot.active_player_id or ""
-    active_mention = format_user_mention(active_id, player_names.get(active_id))
     skips = match.public_view.skips_remaining.get(active_id, 0)
     r_icon = rarity_icon(character.rarity)
     rem = (
@@ -857,10 +866,24 @@ def render_revealed_character_card(
     )
 
     lines = [
-        f"<b>✦ {to_bold_serif_upper(character.name)}</b>",
-        "",
-        f"{r_icon} <b>{esc(character.rarity)}</b>",
+        f"✦ <b>{to_bold_serif_upper(character.name)}</b> · {r_icon} {esc(character.rarity)}",
     ]
+    ver_label = (
+        public_info.canonical_version_label
+        if public_info and public_info.canonical_version_label
+        else (character.canonical_version if character.canonical_version and character.canonical_version.lower() not in {"resolved", "unknown", "default"} else "")
+    )
+    if ver_label:
+        lines.extend(["", to_small_caps_digits(ver_label)])
+
+    desc = (
+        public_info.draft_description
+        if public_info and public_info.approved and public_info.draft_description
+        else ""
+    )
+    if desc:
+        lines.extend(["", esc(desc)])
+
     if match.display_state.extension_granted_note:
         opponent_id = match.players[1] if match.players[0] == active_id else match.players[0]
         opp_mention = format_user_mention(opponent_id, player_names.get(opponent_id))
@@ -871,10 +894,10 @@ def render_revealed_character_card(
             "",
             SECTION_SEPARATOR,
             "",
-            f"{active_mention}, choose a role for your character.",
+            "Choose a role.",
             "",
-            f"▪ <b>Skips left:</b> {skips}/2",
-            f"▪ <b>Time remaining:</b> {_format_countdown_compact(rem)}",
+            f"▸ <b>Skips left:</b> {skips}",
+            f"▸ <b>Time left:</b> {max(0, int(round(rem)))}s",
         ]
     )
     if match.display_state.extension_granted_note:
@@ -1039,38 +1062,33 @@ def render_match_results(
             )
         )
 
-    # Completed Battle Result (Screens 10 & 12) — NO emojis anywhere!
+    # Completed Arena Result (Strategic Gameplay 3.0 — margin labels, tiebreaker-only /700)
     res = outcome.resolution
     summary = res.summary
     mode_plain = "Ranked" if match.game_mode == "ranked" else "Friendly"
-    score_badge = f"〔{to_bold_serif_upper(str(summary.wins_player_1))} — {to_bold_serif_upper(str(summary.wins_player_2))}〕"
 
     if res.outcome is MatchOutcome.PLAYER_1_WIN:
-        outcome_line = f"✦ <b>{p1_mention}</b> — {STATUS_VICTORY}"
-        winner_mention = p1_mention
+        outcome_line = f"🏆 <b>{p1_mention}</b> wins!"
     elif res.outcome is MatchOutcome.PLAYER_2_WIN:
-        outcome_line = f"✦ <b>{p2_mention}</b> — {STATUS_VICTORY}"
-        winner_mention = p2_mention
+        outcome_line = f"🏆 <b>{p2_mention}</b> wins!"
     else:
-        outcome_line = f"✦ <b>{to_bold_serif_upper('BATTLE DRAW')}</b>"
-        winner_mention = ""
+        outcome_line = f"🤝 <b>{to_bold_serif_upper('MATCH DRAW')}</b>"
 
     if res.decided_by is DecidedBy.MATCHUP_COUNT:
-        explanation = "<i>Victory by role wins.</i>"
+        explanation = "▸ Victory by role wins."
     elif res.decided_by is DecidedBy.COMBINED_SCORE:
-        explanation = f"<i>Both players won an equal number of roles. {winner_mention} wins by a higher total team score.</i>"
+        explanation = "▸ Victory by combined team score."
     else:
-        explanation = "<i>Both players finished with equal role wins and equal team scores.</i>"
+        explanation = "▸ Equal role wins and combined team scores."
 
     lines = [
         f"<b>{to_bold_serif_upper('ARENA RESULT')}</b>",
-        "",
-        f"◆ <b>Universe</b> — {esc(universe_name)}",
-        f"◆ <b>Mode</b> — {mode_plain}",
+        f"◆ {esc(universe_name)} · {mode_plain}",
         "",
         SECTION_SEPARATOR,
         "",
-        f"<b>{p1_mention}</b> {score_badge} <b>{p2_mention}</b>",
+        f"🔵 {p1_mention} 〔{summary.wins_player_1}〕",
+        f"🔴 {p2_mention} 〔{summary.wins_player_2}〕",
         "",
         outcome_line,
         "",
@@ -1080,35 +1098,35 @@ def render_match_results(
 
     for m in res.matchups:
         role_title = m.role.title()
+        r_icon = ROLE_ICONS.get(role_title, "🎭")
         c1_raw = chars[m.player_1.character_id].name if m.player_1.character_id in chars else m.player_1.character_id
         c2_raw = chars[m.player_2.character_id].name if m.player_2.character_id in chars else m.player_2.character_id
         c1_name = c1_raw if len(c1_raw) <= 48 else c1_raw[:47] + "…"
         c2_name = c2_raw if len(c2_raw) <= 48 else c2_raw[:47] + "…"
-        s1 = m.player_1.score
-        s2 = m.player_2.score
+        margin = classify_victory_margin(m.player_1.score, m.player_2.score)
         if m.winner is MatchupWinner.PLAYER_1:
-            role_hdr = f"<b>✦ {esc(role_title)}</b>"
-            matchup_line = f"<b>〔{esc(c1_name)} · {s1}〕</b> — {esc(c2_name)} · {s2}"
+            matchup_line = f"<b>〔{esc(c1_name)}〕</b> — {esc(c2_name)}"
+            margin_line = to_small_caps_digits(margin.value)
         elif m.winner is MatchupWinner.PLAYER_2:
-            role_hdr = f"<b>✦ {esc(role_title)}</b>"
-            matchup_line = f"{esc(c1_name)} · {s1} — <b>〔{esc(c2_name)} · {s2}〕</b>"
+            matchup_line = f"{esc(c1_name)} — <b>〔{esc(c2_name)}〕</b>"
+            margin_line = to_small_caps_digits(margin.value)
         else:
-            role_hdr = f"<b>✦ {esc(role_title)}</b> · {STATUS_DRAW}"
-            matchup_line = f"{esc(c1_name)} · {s1} — {esc(c2_name)} · {s2}"
-        lines.extend([role_hdr, matchup_line, ""])
+            matchup_line = f"{esc(c1_name)} — {esc(c2_name)}"
+            margin_line = STATUS_DRAW
+        lines.extend([f"{r_icon} <b>{esc(role_title)}</b>", matchup_line, margin_line, ""])
 
-    lines.extend(
-        [
-            SECTION_SEPARATOR,
-            "",
-            f"<b>{to_bold_serif_upper('TEAM SCORES')}</b>",
-            "",
-            f"▪ {p1_mention} — <b>{summary.total_player_1}/700</b>",
-            f"▪ {p2_mention} — <b>{summary.total_player_2}/700</b>",
-            "",
-            explanation,
-        ]
-    )
+    lines.append(SECTION_SEPARATOR)
+    if summary.wins_player_1 == summary.wins_player_2:
+        lines.extend(
+            [
+                "",
+                to_small_caps_digits("TIEBREAKER"),
+                "",
+                f"🔵 {p1_mention} — <b>{summary.total_player_1}/700</b>",
+                f"🔴 {p2_mention} — <b>{summary.total_player_2}/700</b>",
+            ]
+        )
+    lines.extend(["", explanation])
     return clamp_text("\n".join(lines))
 
 
@@ -1118,8 +1136,10 @@ def render_detailed_result_page(
     role_index: int = 0,
     player_names: Mapping[str, str],
     char_lookup: Mapping[str, CharacterEntry] | None = None,
+    universe_name: str = "",
+    public_info_map: Mapping[str, PublicCharacterInfo] | None = None,
 ) -> str:
-    """Screen 11 — Battle Breakdown (all 7 roles in one message, NO emojis)."""
+    """Dynamic Battle Breakdown (3 roles per page, rating-free)."""
     outcome = match.outcome
     if outcome is None or outcome.resolution is None:
         return clamp_text(
@@ -1127,53 +1147,57 @@ def render_detailed_result_page(
         )
 
     res = outcome.resolution
-    summary = res.summary
     chars = char_lookup or {}
-    p1_id, p2_id = match.players
-    p1_mention = format_user_mention(p1_id, player_names.get(p1_id))
-    p2_mention = format_user_mention(p2_id, player_names.get(p2_id))
+    info_map = public_info_map or {}
+    u_label = universe_name or match.universe_id.replace("_", " ").title()
+    mode_plain = "Ranked" if match.game_mode == "ranked" else "Friendly"
+    page = max(0, min(role_index, 2))
+    start = page * 3
+    page_matchups = res.matchups[start : start + 3]
 
     lines = [
         f"<b>{to_bold_serif_upper('BATTLE BREAKDOWN')}</b>",
-        "",
-        f"<b>{p1_mention}</b> 〔{summary.wins_player_1} — {summary.wins_player_2}〕 <b>{p2_mention}</b>",
+        f"◆ {esc(u_label)} · {mode_plain}",
         "",
         SECTION_SEPARATOR,
         "",
-        "<i>Power / Role Fit / Score</i>",
-        "",
     ]
 
-    for m in res.matchups:
+    for m in page_matchups:
         role_title = m.role.title()
+        r_icon = ROLE_ICONS.get(role_title, "🎭")
         c1_raw = chars[m.player_1.character_id].name if m.player_1.character_id in chars else m.player_1.character_id
         c2_raw = chars[m.player_2.character_id].name if m.player_2.character_id in chars else m.player_2.character_id
         c1_name = c1_raw if len(c1_raw) <= 48 else c1_raw[:47] + "…"
         c2_name = c2_raw if len(c2_raw) <= 48 else c2_raw[:47] + "…"
-        s1_disp = f"<b>〔{m.player_1.score}〕</b>" if m.winner is MatchupWinner.PLAYER_1 else str(m.player_1.score)
-        s2_disp = f"<b>〔{m.player_2.score}〕</b>" if m.winner is MatchupWinner.PLAYER_2 else str(m.player_2.score)
-        role_hdr = (
-            f"◆ <b>{esc(role_title)}</b> ┊ {STATUS_DRAW}"
-            if m.winner is MatchupWinner.DRAW
-            else f"◆ <b>{esc(role_title)}</b>"
+        margin = classify_victory_margin(m.player_1.score, m.player_2.score)
+        if m.winner is MatchupWinner.PLAYER_1:
+            outcome_sub = f"<b>{esc(c1_name)}</b> · {esc(margin.value)}"
+        elif m.winner is MatchupWinner.PLAYER_2:
+            outcome_sub = f"<b>{esc(c2_name)}</b> · {esc(margin.value)}"
+        else:
+            outcome_sub = f"<b>{esc(VictoryMargin.DRAW.value)}</b>"
+        expl = build_dynamic_role_explanation(
+            role=role_title,
+            winner=m.winner,
+            margin=margin,
+            c1_name=c1_name,
+            c2_name=c2_name,
+            c1_info=info_map.get(m.player_1.character_id),
+            c2_info=info_map.get(m.player_2.character_id),
         )
         lines.extend(
             [
-                role_hdr,
-                f"▪ {esc(c1_name)} — {m.player_1.power} / {m.player_1.fit} / {s1_disp}",
-                f"▪ {esc(c2_name)} — {m.player_2.power} / {m.player_2.fit} / {s2_disp}",
+                f"{r_icon} <b>{esc(role_title)}</b>",
+                "",
+                f"🔵 {esc(c1_name)} — {esc(c2_name)} 🔴",
+                outcome_sub,
+                esc(expl),
                 "",
             ]
         )
 
-    lines.extend(
-        [
-            SECTION_SEPARATOR,
-            "",
-            f"<b>Total Score — {summary.total_player_1} : {summary.total_player_2}</b>",
-        ]
-    )
-    return clamp_text("\n".join(lines))
+    return clamp_text("\n".join(lines).rstrip())
 
 
 # ---------------------------------------------------------------------------
@@ -1492,6 +1516,7 @@ def render_profile_statistics(
     universe_label: str,
     game_mode: str,
     stats: PlayerStatsSummary,
+    role_margin: RoleMarginProfile | None = None,
 ) -> str:
     mention = format_user_mention(player_id, player_name)
     mode_label = "Ranked" if game_mode == "ranked" else "Friendly"
@@ -1502,39 +1527,62 @@ def render_profile_statistics(
         streak_str = "1 win"
     else:
         streak_str = f"{stats.current_streak} wins"
-    avg_str = f"{stats.avg_team_score}/700" if stats.avg_team_score is not None else "—"
-    high_str = f"{stats.highest_team_score}/700" if stats.highest_team_score is not None else "—"
 
-    return clamp_text(
-        "\n".join(
-            [
-                f"<b>📊 {to_bold_serif_upper('PLAYER STATISTICS')}</b>",
-                "",
-                f"◆ <b>Player:</b> {mention}",
-                f"◆ <b>Universe:</b> {esc(universe_label)}",
-                f"◆ <b>Mode:</b> {mode_label}",
-                "",
-                SECTION_SEPARATOR,
-                "",
-                f"<b>{to_bold_serif_upper('BATTLE RECORD')}</b>",
-                "",
-                f"▸ <b>Battles played:</b> {stats.battles_played}",
-                f"▸ <b>Victories:</b> {stats.victories}",
-                f"▸ <b>Defeats:</b> {stats.defeats}",
-                f"▸ <b>Draws:</b> {stats.draws}",
-                f"▸ <b>Win rate:</b> {rate_str}",
-                "",
-                SECTION_SEPARATOR,
-                "",
-                f"<b>{to_bold_serif_upper('PERFORMANCE')}</b>",
-                "",
-                f"▸ <b>Current streak:</b> {streak_str}",
-                f"▸ <b>Best win streak:</b> {stats.best_streak}",
-                f"▸ <b>Average team score:</b> {avg_str}",
-                f"▸ <b>Highest team score:</b> {high_str}",
-            ]
-        )
+    lines = [
+        f"<b>📊 {to_bold_serif_upper('PLAYER STATISTICS')}</b>",
+        "",
+        f"◆ <b>Player:</b> {mention}",
+        f"◆ <b>Universe:</b> {esc(universe_label)}",
+        f"◆ <b>Mode:</b> {mode_label}",
+        "",
+        SECTION_SEPARATOR,
+        "",
+        f"<b>{to_bold_serif_upper('BATTLE RECORD')}</b>",
+        "",
+        f"▸ <b>Battles played:</b> {stats.battles_played}",
+        f"▸ <b>Victories:</b> {stats.victories}",
+        f"▸ <b>Defeats:</b> {stats.defeats}",
+        f"▸ <b>Draws:</b> {stats.draws}",
+        f"▸ <b>Win rate:</b> {rate_str}",
+        f"▸ <b>Current streak:</b> {streak_str}",
+        f"▸ <b>Best win streak:</b> {stats.best_streak}",
+        "",
+        SECTION_SEPARATOR,
+        "",
+        to_small_caps_digits("ROLE PERFORMANCE"),
+        "",
+    ]
+
+    if role_margin is None or not role_margin.has_resolved_roles:
+        lines.append("<i>Role performance and margin data unavailable for this selection.</i>")
+        return clamp_text("\n".join(lines))
+
+    for role in ROLE_ORDER:
+        r_icon = ROLE_ICONS.get(role, "🎭")
+        pct = role_margin.role_win_rates.get(role)
+        pct_str = f"{int(round(pct))}%" if pct is not None else "—"
+        lines.append(f"{r_icon} {esc(role)} — <b>{pct_str}</b>")
+
+    lines.extend(
+        [
+            "",
+            to_small_caps_digits("MARGIN PROFILE"),
+            "",
+            "<pre>"
+            + "\n".join(
+                [
+                    f"{'Margin':<10} {'Won':>4}  {'Lost':>4}",
+                    f"{'Close':<10} {role_margin.close_won:>4}  {role_margin.close_lost:>4}",
+                    f"{'Clear':<10} {role_margin.clear_won:>4}  {role_margin.clear_lost:>4}",
+                    f"{'Dominant':<10} {role_margin.dominant_won:>4}  {role_margin.dominant_lost:>4}",
+                ]
+            )
+            + "</pre>",
+            "",
+            f"▸ Drawn roles: <b>{role_margin.drawn_roles}</b>",
+        ]
     )
+    return clamp_text("\n".join(lines))
 
 
 def render_profile_universe_selection(
@@ -1584,14 +1632,13 @@ def render_profile_history(
     player_names: Mapping[str, str],
 ) -> str:
     mention = format_user_mention(player_id, player_name)
-    u_icon = "🌐" if universe_id == "all" else universe_icon(universe_id)
+    mode_plain = "Ranked" if game_mode == "ranked" else "Friendly"
 
     lines = [
-        f"<b>{to_bold_serif_upper('MATCH HISTORY')}</b>",
+        f"<b>{to_bold_serif_upper('BATTLE HISTORY')}</b>",
+        mention,
         "",
-        f"✦ <b>{mention}</b>",
-        "",
-        f"{u_icon} <b>{esc(universe_label)}</b> · {format_mode_label(game_mode)}",
+        f"{to_small_caps_digits(mode_plain)} · {to_small_caps_digits(universe_label)}",
         "",
         SECTION_SEPARATOR,
         "",
@@ -1600,10 +1647,15 @@ def render_profile_history(
         lines.append("No battles found for this selection.")
         return clamp_text("\n".join(lines))
 
+    dts = [datetime.fromtimestamp(float(r.completed_at), tz=_IST) for r in records]
+    years = {d.year for d in dts}
+    now_year = datetime.now(tz=_IST).year
+    show_year = len(years) > 1 or any(y != now_year for y in years)
+
     last_date_str = ""
-    for idx, rec in enumerate(records, start=1):
-        dt = datetime.fromtimestamp(float(rec.completed_at), tz=_IST)
-        date_str = to_small_caps_digits(dt.strftime("%d %B %Y"))
+    for idx, (rec, dt) in enumerate(zip(records, dts), start=1):
+        date_fmt = "%d %B %Y" if show_year else "%d %B"
+        date_str = to_bold_serif_upper(dt.strftime("%d")) + " " + esc(dt.strftime("%B %Y" if show_year else "%B"))
         if date_str != last_date_str:
             if last_date_str:
                 lines.append("")
@@ -1615,34 +1667,29 @@ def render_profile_history(
         opp_id = rec.player_2_id if rec.player_1_id == player_id else rec.player_1_id
         opp_mention = format_user_mention(opp_id, player_names.get(opp_id))
         m_icon = universe_icon(rec.universe_id)
+        u_title = rec.universe_id.replace("_", " ").title()
 
         if rec.winner_id == player_id:
-            outcome_dot = "🟢"
+            outcome_word = to_bold_sans("Victory")
         elif rec.winner_id is not None:
-            outcome_dot = "🔴"
+            outcome_word = to_bold_sans("Defeat")
         else:
-            outcome_dot = "⚪"
+            outcome_word = to_bold_sans("Draw")
 
         score_badge = ""
         if rec.outcome.resolution is not None and rec.wins_player_1 is not None and rec.wins_player_2 is not None:
             owner_w = rec.wins_player_1 if rec.player_1_id == player_id else rec.wins_player_2
             opp_w = rec.wins_player_2 if rec.player_1_id == player_id else rec.wins_player_1
-            score_badge = f" 〔{to_bold_serif_upper(str(owner_w))} — {to_bold_serif_upper(str(opp_w))}〕"
+            score_badge = f" 〔{owner_w} — {opp_w}〕"
 
         time_str = to_small_caps_digits(dt.strftime("%I:%M %p"))
-        reason_str = to_small_caps_digits(_history_reason_short(rec))
-        num_str = to_bold_serif_upper(f"{idx:02d}")
-        lines.append(f"{outcome_dot} <b>{num_str}.</b> {m_icon} <b>{opp_mention}</b>{score_badge}")
-        lines.append(f"{time_str} · {reason_str}")
+        tie_suffix = f" · {to_small_caps_digits('TIEBREAKER')}" if rec.decided_by == "combined_score" else ""
+        lines.append(f"{idx:02d} · {m_icon} <b>{to_bold_serif_upper(u_title)}</b>")
+        lines.append(f"{outcome_word}{score_badge}")
+        lines.append(f"{to_small_caps_digits('OPPONENT')} : {opp_mention}")
+        lines.append(f"{time_str}{tie_suffix}")
 
-    lines.extend(
-        [
-            "",
-            SECTION_SEPARATOR,
-            "",
-            f"🟢 {STATUS_VICTORY} · 🔴 {STATUS_DEFEAT} · ⚪ {STATUS_DRAW}",
-        ]
-    )
+    lines.extend(["", SECTION_SEPARATOR])
     return clamp_text("\n".join(lines))
 
 
@@ -1733,27 +1780,24 @@ def render_historical_match_details(
         return clamp_text("\n".join([*header_lines, *body, "", ts_str]))
 
     summary = res.summary
-    score_badge = f"〔{to_bold_serif_upper(str(summary.wins_player_1))} — {to_bold_serif_upper(str(summary.wins_player_2))}〕"
     if res.outcome is MatchOutcome.PLAYER_1_WIN:
-        outcome_line = f"✦ <b>{p1_mention}</b> — {STATUS_VICTORY}"
-        winner_mention = p1_mention
+        outcome_line = f"🏆 <b>{p1_mention}</b> wins!"
     elif res.outcome is MatchOutcome.PLAYER_2_WIN:
-        outcome_line = f"✦ <b>{p2_mention}</b> — {STATUS_VICTORY}"
-        winner_mention = p2_mention
+        outcome_line = f"🏆 <b>{p2_mention}</b> wins!"
     else:
-        outcome_line = f"✦ <b>{to_bold_serif_upper('BATTLE DRAW')}</b>"
-        winner_mention = ""
+        outcome_line = f"🤝 <b>{to_bold_serif_upper('MATCH DRAW')}</b>"
 
     if res.decided_by is DecidedBy.MATCHUP_COUNT:
-        explanation = "<i>Victory by role wins.</i>"
+        explanation = "▸ Victory by role wins."
     elif res.decided_by is DecidedBy.COMBINED_SCORE:
-        explanation = f"<i>Both players won an equal number of roles. {winner_mention} wins by a higher total team score.</i>"
+        explanation = "▸ Victory by combined team score."
     else:
-        explanation = "<i>Both players finished with equal role wins and equal team scores.</i>"
+        explanation = "▸ Equal role wins and combined team scores."
 
     lines = [
         *header_lines,
-        f"<b>{p1_mention}</b> {score_badge} <b>{p2_mention}</b>",
+        f"🔵 {p1_mention} 〔{summary.wins_player_1}〕",
+        f"🔴 {p2_mention} 〔{summary.wins_player_2}〕",
         "",
         outcome_line,
         "",
@@ -1763,41 +1807,38 @@ def render_historical_match_details(
 
     for m in res.matchups:
         role_title = m.role.title()
+        r_icon = ROLE_ICONS.get(role_title, "🎭")
         raw_c1 = char_lookup[m.player_1.character_id].name if m.player_1.character_id in char_lookup else m.player_1.character_id
         raw_c2 = char_lookup[m.player_2.character_id].name if m.player_2.character_id in char_lookup else m.player_2.character_id
         c1_name = raw_c1 if len(raw_c1) <= 64 else f"{raw_c1[:63].rstrip()}…"
         c2_name = raw_c2 if len(raw_c2) <= 64 else f"{raw_c2[:63].rstrip()}…"
-        s1 = m.player_1.score
-        s2 = m.player_2.score
+        margin = classify_victory_margin(m.player_1.score, m.player_2.score)
         if m.winner is MatchupWinner.PLAYER_1:
-            role_hdr = f"<b>✦ {esc(role_title)}</b>"
-            matchup_line = f"<b>〔{esc(c1_name)} · {s1}〕</b> — {esc(c2_name)} · {s2}"
+            matchup_line = f"<b>〔{esc(c1_name)}〕</b> — {esc(c2_name)}"
+            margin_line = to_small_caps_digits(margin.value)
         elif m.winner is MatchupWinner.PLAYER_2:
-            role_hdr = f"<b>✦ {esc(role_title)}</b>"
-            matchup_line = f"{esc(c1_name)} · {s1} — <b>〔{esc(c2_name)} · {s2}〕</b>"
+            matchup_line = f"{esc(c1_name)} — <b>〔{esc(c2_name)}〕</b>"
+            margin_line = to_small_caps_digits(margin.value)
         else:
-            role_hdr = f"<b>✦ {esc(role_title)}</b> · {STATUS_DRAW}"
-            matchup_line = f"{esc(c1_name)} · {s1} — {esc(c2_name)} · {s2}"
-        lines.extend([role_hdr, matchup_line, ""])
+            matchup_line = f"{esc(c1_name)} — {esc(c2_name)}"
+            margin_line = STATUS_DRAW
+        lines.extend([f"{r_icon} <b>{esc(role_title)}</b>", matchup_line, margin_line, ""])
 
-    lines.extend(
-        [
-            SECTION_SEPARATOR,
-            "",
-            f"<b>{to_bold_serif_upper('TEAM SCORES')}</b>",
-            "",
-            f"▸ {p1_mention} — <b>{summary.total_player_1}/700</b>",
-            f"▸ {p2_mention} — <b>{summary.total_player_2}/700</b>",
-            "",
-            explanation,
-            "",
-            ts_str,
-        ]
-    )
+    lines.append(SECTION_SEPARATOR)
+    if summary.wins_player_1 == summary.wins_player_2:
+        lines.extend(
+            [
+                "",
+                to_small_caps_digits("TIEBREAKER"),
+                "",
+                f"🔵 {p1_mention} — <b>{summary.total_player_1}/700</b>",
+                f"🔴 {p2_mention} — <b>{summary.total_player_2}/700</b>",
+            ]
+        )
+    lines.extend(["", explanation, "", ts_str])
     rendered = "\n".join(lines)
     if len(rendered) <= 4096:
         return rendered
-    # Preserve complete HTML lines if a message ever exceeds Telegram's 4096-char cap.
     kept: list[str] = []
     total_len = 0
     for line in lines:
@@ -1814,52 +1855,60 @@ def render_historical_battle_breakdown(
     *,
     player_names: Mapping[str, str],
     char_lookup: Mapping[str, CharacterEntry],
+    page: int = 0,
+    universe_name: str = "",
+    public_info_map: Mapping[str, PublicCharacterInfo] | None = None,
 ) -> str:
     res = rec.outcome.resolution
     if res is None:
         return clamp_text(
             f"<b>{to_bold_serif_upper('BATTLE BREAKDOWN')}</b>\n\nDetailed role matchups are unavailable for this match."
         )
-    summary = res.summary
-    p1_mention = format_user_mention(rec.player_1_id, player_names.get(rec.player_1_id))
-    p2_mention = format_user_mention(rec.player_2_id, player_names.get(rec.player_2_id))
+    info_map = public_info_map or {}
+    u_label = universe_name or rec.universe_id.replace("_", " ").title()
+    mode_plain = "Ranked" if rec.game_mode == "ranked" else "Friendly"
+    pg = max(0, min(page, 2))
+    start = pg * 3
+    page_matchups = res.matchups[start : start + 3]
 
     lines = [
         f"<b>{to_bold_serif_upper('BATTLE BREAKDOWN')}</b>",
-        "",
-        f"<b>{p1_mention}</b> 〔{summary.wins_player_1} — {summary.wins_player_2}〕 <b>{p2_mention}</b>",
+        f"◆ {esc(u_label)} · {mode_plain}",
         "",
         SECTION_SEPARATOR,
         "",
-        "<i>Power / Role Fit / Score</i>",
-        "",
     ]
-    for m in res.matchups:
+    for m in page_matchups:
         role_title = m.role.title()
+        r_icon = ROLE_ICONS.get(role_title, "🎭")
         c1_raw = char_lookup[m.player_1.character_id].name if m.player_1.character_id in char_lookup else m.player_1.character_id
         c2_raw = char_lookup[m.player_2.character_id].name if m.player_2.character_id in char_lookup else m.player_2.character_id
         c1_name = c1_raw if len(c1_raw) <= 48 else c1_raw[:47] + "…"
         c2_name = c2_raw if len(c2_raw) <= 48 else c2_raw[:47] + "…"
-        s1_disp = f"<b>〔{m.player_1.score}〕</b>" if m.winner is MatchupWinner.PLAYER_1 else str(m.player_1.score)
-        s2_disp = f"<b>〔{m.player_2.score}〕</b>" if m.winner is MatchupWinner.PLAYER_2 else str(m.player_2.score)
-        role_hdr = (
-            f"◆ <b>{esc(role_title)}</b> ┊ {STATUS_DRAW}"
-            if m.winner is MatchupWinner.DRAW
-            else f"◆ <b>{esc(role_title)}</b>"
+        margin = classify_victory_margin(m.player_1.score, m.player_2.score)
+        if m.winner is MatchupWinner.PLAYER_1:
+            outcome_sub = f"<b>{esc(c1_name)}</b> · {esc(margin.value)}"
+        elif m.winner is MatchupWinner.PLAYER_2:
+            outcome_sub = f"<b>{esc(c2_name)}</b> · {esc(margin.value)}"
+        else:
+            outcome_sub = f"<b>{esc(VictoryMargin.DRAW.value)}</b>"
+        expl = build_dynamic_role_explanation(
+            role=role_title,
+            winner=m.winner,
+            margin=margin,
+            c1_name=c1_name,
+            c2_name=c2_name,
+            c1_info=info_map.get(m.player_1.character_id),
+            c2_info=info_map.get(m.player_2.character_id),
         )
         lines.extend(
             [
-                role_hdr,
-                f"▸ {esc(c1_name)} — {m.player_1.power} / {m.player_1.fit} / {s1_disp}",
-                f"▸ {esc(c2_name)} — {m.player_2.power} / {m.player_2.fit} / {s2_disp}",
+                f"{r_icon} <b>{esc(role_title)}</b>",
+                "",
+                f"🔵 {esc(c1_name)} — {esc(c2_name)} 🔴",
+                outcome_sub,
+                esc(expl),
                 "",
             ]
         )
-    lines.extend(
-        [
-            SECTION_SEPARATOR,
-            "",
-            f"<b>Total Score — {summary.total_player_1} : {summary.total_player_2}</b>",
-        ]
-    )
-    return clamp_text("\n".join(lines))
+    return clamp_text("\n".join(lines).rstrip())

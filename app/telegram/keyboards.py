@@ -390,9 +390,18 @@ def build_match_results_keyboard(
 
 
 def build_detailed_results_keyboard(match_id: str, role_index: int = 0) -> InlineKeyboardMarkup:
+    page = max(0, min(role_index, 2))
+    total_pages = 3
+    prev_p = (page - 1) % total_pages
+    next_p = (page + 1) % total_pages
     return InlineKeyboardMarkup(
         inline_keyboard=[
-            [_btn(f"« {to_bold_sans('Back to Result')}", callback_data=encode_cb("mr", match_id))]
+            [
+                _btn("‹", callback_data=encode_cb("dr", match_id, prev_p)),
+                _btn(to_bold_sans(f"{page + 1} / {total_pages}"), callback_data=encode_cb("noop"), style=STYLE_SUCCESS),
+                _btn("›", callback_data=encode_cb("dr", match_id, next_p)),
+            ],
+            [_btn(f"« {to_bold_sans('Back')}", callback_data=encode_cb("mr", match_id))],
         ]
     )
 
@@ -796,19 +805,11 @@ def build_profile_history_keyboard(
     rows: list[list[InlineKeyboardButton]] = []
     if records:
         num_row: list[InlineKeyboardButton] = []
-        for idx, rec in enumerate(records):
-            winner_id = getattr(rec, "winner_id", None)
-            if winner_id == owner_id:
-                st = STYLE_SUCCESS
-            elif winner_id is not None:
-                st = STYLE_DANGER
-            else:
-                st = None
+        for idx, _rec in enumerate(records):
             num_row.append(
                 _btn(
-                    to_bold_sans(str(idx + 1)),
+                    f"{idx + 1:02d}",
                     callback_data=encode_cb("pf", session_id, revision, "hm", idx),
-                    style=st,
                 )
             )
         rows.append(num_row)
@@ -818,23 +819,22 @@ def build_profile_history_keyboard(
         if page > 0:
             nav.append(
                 _btn(
-                    f"« {to_bold_sans('Prev')}",
+                    "‹",
                     callback_data=encode_cb("pf", session_id, revision, "hp", page - 1),
-                    style=STYLE_PRIMARY,
                 )
             )
         nav.append(
             _btn(
-                to_bold_sans(f"{page + 1}/{total_pages}"),
+                to_bold_sans(f"{page + 1} / {total_pages}"),
                 callback_data=encode_cb("noop"),
+                style=STYLE_SUCCESS,
             )
         )
         if page + 1 < total_pages:
             nav.append(
                 _btn(
-                    f"{to_bold_sans('Next')} »",
+                    "›",
                     callback_data=encode_cb("pf", session_id, revision, "hp", page + 1),
-                    style=STYLE_PRIMARY,
                 )
             )
         rows.append(nav)
@@ -844,12 +844,12 @@ def build_profile_history_keyboard(
     rows.append(
         [
             _btn(
-                f"🏆 {to_bold_sans('Ranked')}",
+                to_bold_sans("Ranked"),
                 callback_data=encode_cb("pf", session_id, revision, "md", "r"),
                 style=STYLE_PRIMARY if is_ranked else None,
             ),
             _btn(
-                f"🤝 {to_bold_sans('Friendly')}",
+                to_bold_sans("Friendly"),
                 callback_data=encode_cb("pf", session_id, revision, "md", "f"),
                 style=STYLE_PRIMARY if not is_ranked else None,
             ),
@@ -860,6 +860,7 @@ def build_profile_history_keyboard(
             _btn(
                 f"{u_icon} {to_bold_sans(universe_label)}",
                 callback_data=encode_cb("pf", session_id, revision, "uv"),
+                style=STYLE_PRIMARY,
             )
         ]
     )
@@ -912,12 +913,26 @@ def build_historical_match_keyboard(
     return InlineKeyboardMarkup(inline_keyboard=rows)
 
 
-def build_historical_breakdown_keyboard(*, session_id: str, revision: int) -> InlineKeyboardMarkup:
+def build_historical_breakdown_keyboard(
+    *,
+    session_id: str,
+    revision: int,
+    page: int = 0,
+    total_pages: int = 3,
+) -> InlineKeyboardMarkup:
+    pg = max(0, min(page, total_pages - 1))
+    prev_p = (pg - 1) % total_pages
+    next_p = (pg + 1) % total_pages
     return InlineKeyboardMarkup(
         inline_keyboard=[
             [
+                _btn("‹", callback_data=encode_cb("pf", session_id, revision, "bp", prev_p)),
+                _btn(to_bold_sans(f"{pg + 1} / {total_pages}"), callback_data=encode_cb("noop"), style=STYLE_SUCCESS),
+                _btn("›", callback_data=encode_cb("pf", session_id, revision, "bp", next_p)),
+            ],
+            [
                 _btn(
-                    f"« {to_bold_sans('Back to Result')}",
+                    f"« {to_bold_sans('Back')}",
                     callback_data=encode_cb("pf", session_id, revision, "bk"),
                 ),
                 _btn(
@@ -925,6 +940,6 @@ def build_historical_breakdown_keyboard(*, session_id: str, revision: int) -> In
                     callback_data=encode_cb("pf", session_id, revision, "cl"),
                     style=STYLE_DANGER,
                 ),
-            ]
+            ],
         ]
     )

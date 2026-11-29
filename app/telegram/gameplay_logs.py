@@ -266,14 +266,17 @@ class GameplayLogger:
                 MatchOutcomeReason.NORMAL_COMBINED_SCORE: "Total team score",
                 MatchOutcomeReason.NORMAL_DRAW: "Equal role wins and team scores",
             }.get(outcome.reason, "Role wins")
+            is_tiebreak = res.summary.wins_player_1 == res.summary.wins_player_2
+            p1_score_txt = f" · <b>Tiebreaker:</b> {res.summary.total_player_1}/700" if is_tiebreak else ""
+            p2_score_txt = f" · <b>Tiebreaker:</b> {res.summary.total_player_2}/700" if is_tiebreak else ""
             lines.extend(
                 [
                     f"🔵 <b>{p1_m}</b> 〔{p1_status}〕 · <code>{_esc(p1_id)}</code>",
-                    f"▸ <b>Score:</b> {res.summary.total_player_1}/700 · <b>Roles won:</b> {res.summary.wins_player_1}",
+                    f"▸ <b>Roles won:</b> {res.summary.wins_player_1}{p1_score_txt}",
                     f"▸ <b>Skips:</b> {p1_skips_used}/2 · <b>Extensions:</b> {p1_ext_used}",
                     "",
                     f"🔴 <b>{p2_m}</b> 〔{p2_status}〕 · <code>{_esc(p2_id)}</code>",
-                    f"▸ <b>Score:</b> {res.summary.total_player_2}/700 · <b>Roles won:</b> {res.summary.wins_player_2}",
+                    f"▸ <b>Roles won:</b> {res.summary.wins_player_2}{p2_score_txt}",
                     f"▸ <b>Skips:</b> {p2_skips_used}/2 · <b>Extensions:</b> {p2_ext_used}",
                     "",
                     f"▸ <b>Drawn roles:</b> {res.summary.draws}",

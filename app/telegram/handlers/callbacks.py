@@ -1297,7 +1297,7 @@ async def handle_arena_callback(
         await coordinator.show_detailed_results(
             match=match,
             viewer_id=user_id,
-            role_index=max(0, min(idx, 6)),
+            role_index=max(0, min(idx, 2)),
             chat_id=chat_id,
             source_message_id=msg_id,
         )
