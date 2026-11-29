@@ -320,12 +320,26 @@ async def cmd_list(message: Message, coordinator: ArenaTelegramCoordinator) -> N
             text="🔒 Testing dataset catalogue is restricted to authorized testers.",
         )
         return
-    universes = coordinator.eligible_universes()
-    await send_message_safe(
-        coordinator.bot,
-        chat_id=message.chat.id,
-        text=render_catalogue_universes(universes),
-        reply_markup=build_catalogue_universes_keyboard(universes),
+    await coordinator.open_archive_home(chat_id=message.chat.id, requester_id=player_id)
+
+
+async def cmd_search(message: Message, coordinator: ArenaTelegramCoordinator) -> None:
+    player_id = coordinator.register_user(message.from_user)
+    if (
+        coordinator.config.dataset_kind is DatasetKind.TEST
+        and not coordinator.config.is_authorized_tester(player_id)
+    ):
+        await send_message_safe(
+            coordinator.bot,
+            chat_id=message.chat.id,
+            text="🔒 Testing dataset search is restricted to authorized testers.",
+        )
+        return
+    raw_text = (message.text or "").strip()
+    parts = raw_text.split(maxsplit=1)
+    query_text = parts[1] if len(parts) > 1 else ""
+    await coordinator.open_archive_search(
+        chat_id=message.chat.id, requester_id=player_id, query_text=query_text
     )
 
 
@@ -484,6 +498,7 @@ def build_commands_router() -> Router:
     r.message.register(cmd_arena, Command("arena"))
     r.message.register(cmd_game, Command("game"))
     r.message.register(cmd_list, Command("list"))
+    r.message.register(cmd_search, Command("search"))
     r.message.register(cmd_profile, Command("profile"))
     r.message.register(cmd_leaderboard, Command("leaderboard"))
     r.message.register(cmd_history, Command("history"))

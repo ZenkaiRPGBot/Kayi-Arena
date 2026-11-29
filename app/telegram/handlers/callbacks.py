@@ -433,6 +433,31 @@ async def handle_arena_callback(
         await answer_callback_safe(query)
         return
 
+    if action == "ar":
+        if len(args) < 3:
+            await answer_callback_safe(query, "Invalid archive action.", show_alert=True)
+            return
+        sid, rev_str, subaction = args[0], args[1], args[2]
+        arg = args[3] if len(args) >= 4 else None
+        rev = _parse_int(rev_str)
+        session = coordinator.get_archive_session(sid)
+        if session is None or rev is None:
+            await answer_callback_safe(query, "This archive session has expired.", show_alert=True)
+            return
+        if user_id != session.requester_id:
+            await answer_callback_safe(query, "Only the requester can navigate this archive.", show_alert=True)
+            return
+        ok, alert_msg = await coordinator.handle_archive_callback(
+            session=session,
+            subaction=subaction,
+            arg=arg,
+            chat_id=chat_id,
+            msg_id=msg_id,
+            expected_revision=rev,
+        )
+        await answer_callback_safe(query, alert_msg, show_alert=bool(alert_msg and not ok))
+        return
+
     if action == "ls":
         target = args[0] if len(args) >= 1 else "menu"
         rarity_filter = code_to_rarity(args[1]) if len(args) >= 2 else "all"

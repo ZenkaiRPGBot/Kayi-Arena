@@ -145,6 +145,28 @@ class ProfileSession:
     closed: bool = False
 
 
+@dataclass
+class ArchiveSession:
+    """Tracks an isolated, revision-protected Character Archive 2.0 session."""
+
+    session_id: str
+    requester_id: str
+    chat_id: str
+    message_id: int
+    is_photo: bool = False
+    revision: int = 1
+    screen: str = "home"
+    origin: str = "home"
+    universe_id: str = ""
+    rarity_filter: str = "all"
+    sort_mode: str = "az"
+    page: int = 0
+    search_query: str = ""
+    collection_ids: tuple[str, ...] = ()
+    char_index: int = 0
+    closed: bool = False
+
+
 class ArenaTelegramCoordinator:
     """Coordinates Telegram rendering, timers, dedup, and MatchManager calls."""
 
@@ -199,6 +221,8 @@ class ArenaTelegramCoordinator:
         self._profile_card_cache = PlayerCardCache(max_entries=64)
         self._profile_sessions: dict[str, ProfileSession] = {}
         self._profile_locks: dict[str, asyncio.Lock] = {}
+        self._archive_sessions: dict[str, ArchiveSession] = {}
+        self._archive_locks: dict[str, asyncio.Lock] = {}
         self._latency_samples: deque[float] = deque(maxlen=100)
 
     def record_latency_ms(self, ms: float) -> None:
@@ -1950,5 +1974,384 @@ class ArenaTelegramCoordinator:
                 return False, "Could not update view. Please try again."
             session.screen = target_screen
             session.page_match_ids = page_ids
+            session.revision = next_rev
+            return True, None
+
+    # ------------------------------------------------------------------
+    # Character Archive 2.0 & Offline Search
+    # ------------------------------------------------------------------
+    def _archive_all_public_characters(
+        self,
+        *,
+        universe_id: str | None = None,
+        rarity_filter: str = "all",
+    ) -> list[CharacterEntry]:
+        summaries = self.browser_service.list_public_universes()
+        out: list[CharacterEntry] = []
+        for s in summaries:
+            if universe_id and s.universe_id != universe_id:
+                continue
+            res = self.browser_service.browse_characters(
+                universe_id=s.universe_id,
+                rarity=None if rarity_filter == "all" else rarity_filter,
+                page=0,
+                page_size=500,
+            )
+            out.extend(res.items)
+        return out
+
+    def _sort_archive_chars(self, chars: list[CharacterEntry], sort_mode: str) -> list[CharacterEntry]:
+        rarity_rank = {"Legendary": 0, "Epic": 1, "Rare": 2, "Uncommon": 3, "Common": 4}
+        if sort_mode == "za":
+            return sorted(chars, key=lambda c: c.name.casefold(), reverse=True)
+        if sort_mode == "rarity":
+            return sorted(chars, key=lambda c: (rarity_rank.get(c.rarity, 9), c.name.casefold()))
+        return sorted(chars, key=lambda c: c.name.casefold())
+
+    def _build_archive_collection_ids(self, session: ArchiveSession) -> tuple[str, ...]:
+        if session.search_query:
+            from app.database.search import search_characters_offline
+
+            all_chars = self._archive_all_public_characters()
+            resp = search_characters_offline(all_chars, session.search_query)
+            chars = list(resp.matches)
+        else:
+            chars = self._archive_all_public_characters(
+                universe_id=session.universe_id,
+                rarity_filter=session.rarity_filter,
+            )
+        sorted_chars = self._sort_archive_chars(chars, session.sort_mode)
+        return tuple(c.character_id for c in sorted_chars)
+
+    def _archive_char_by_id(self, cid: str) -> CharacterEntry | None:
+        return self.browser_service.get_character_detail(cid) or self.db.get_character_entry(cid) if hasattr(self.db, "get_character_entry") else None
+
+    async def open_archive_home(self, *, chat_id: str | int, requester_id: str) -> None:
+        from app.telegram.keyboards import build_archive_home_keyboard
+        from app.telegram.texts import render_archive_home
+
+        sid = uuid.uuid4().hex[:8]
+        summaries = self.browser_service.list_public_universes()
+        text = render_archive_home(summaries)
+        markup = build_archive_home_keyboard(session_id=sid, revision=1, summaries=summaries)
+        sent = await send_message_safe(self.bot, chat_id=chat_id, text=text, reply_markup=markup)
+        if sent is None:
+            return
+        self._archive_sessions[sid] = ArchiveSession(
+            session_id=sid,
+            requester_id=requester_id,
+            chat_id=str(chat_id),
+            message_id=sent.message_id,
+            screen="home",
+            origin="home",
+        )
+        if len(self._archive_sessions) > 256:
+            oldest = next(iter(self._archive_sessions))
+            self._archive_sessions.pop(oldest, None)
+            self._archive_locks.pop(oldest, None)
+
+    async def open_archive_search(
+        self,
+        *,
+        chat_id: str | int,
+        requester_id: str,
+        query_text: str,
+    ) -> None:
+        from app.database.search import search_characters_offline
+        from app.telegram.keyboards import build_archive_character_keyboard, build_archive_collection_keyboard
+        from app.telegram.texts import render_archive_character_profile, render_archive_collection
+
+        q = query_text.strip()
+        if not q:
+            await send_message_safe(
+                self.bot,
+                chat_id=chat_id,
+                text="🔍 Usage: <code>/search &lt;character name&gt;</code>\n\nExample: <code>/search Kakashi</code>",
+            )
+            return
+
+        all_chars = self._archive_all_public_characters()
+        resp = search_characters_offline(all_chars, q)
+        if not resp.matches:
+            await send_message_safe(
+                self.bot,
+                chat_id=chat_id,
+                text=f"🔍 No published characters found matching <b>{html.escape(q)}</b>.",
+            )
+            return
+
+        sid = uuid.uuid4().hex[:8]
+        ids = tuple(c.character_id for c in resp.matches)
+        if resp.exact_unique and len(resp.matches) == 1:
+            ch = resp.matches[0]
+            text = render_archive_character_profile(
+                character=ch,
+                universe_name=self.universe_name(ch.universe_id),
+            )
+            markup = build_archive_character_keyboard(session_id=sid, revision=1, index=0, total_count=1)
+            sent, is_photo = await self._send_archive_character_message(chat_id=chat_id, character=ch, caption=text, markup=markup)
+            if sent is None:
+                return
+            self._archive_sessions[sid] = ArchiveSession(
+                session_id=sid,
+                requester_id=requester_id,
+                chat_id=str(chat_id),
+                message_id=sent.message_id,
+                is_photo=is_photo,
+                screen="character",
+                origin="search",
+                search_query=q,
+                collection_ids=ids,
+                char_index=0,
+            )
+            return
+
+        page_chars = list(resp.matches[:10])
+        total_pages = max(1, (len(resp.matches) + 9) // 10)
+        text = render_archive_collection(
+            universe_name="Search",
+            rarity_filter="all",
+            characters=page_chars,
+            page=0,
+            total_count=len(resp.matches),
+            search_query=q,
+        )
+        markup = build_archive_collection_keyboard(
+            session_id=sid,
+            revision=1,
+            count_on_page=len(page_chars),
+            page=0,
+            total_pages=total_pages,
+            sort_mode="az",
+            offset_start=0,
+        )
+        sent = await send_message_safe(self.bot, chat_id=chat_id, text=text, reply_markup=markup)
+        if sent is None:
+            return
+        self._archive_sessions[sid] = ArchiveSession(
+            session_id=sid,
+            requester_id=requester_id,
+            chat_id=str(chat_id),
+            message_id=sent.message_id,
+            screen="search",
+            origin="search",
+            search_query=q,
+            collection_ids=ids,
+            page=0,
+        )
+
+    async def _send_archive_character_message(
+        self,
+        *,
+        chat_id: str | int,
+        character: CharacterEntry,
+        caption: str,
+        markup: Any,
+    ) -> tuple[Any | None, bool]:
+        if character.image and character.image.url_or_ref:
+            try:
+                sent = await self.media_resolver.send_character_photo(
+                    self.bot,
+                    chat_id=chat_id,
+                    character=character,
+                    caption=caption,
+                    reply_markup=markup,
+                )
+                if sent is not None:
+                    return sent, True
+            except Exception:
+                pass
+        sent = await send_message_safe(self.bot, chat_id=chat_id, text=caption, reply_markup=markup)
+        return sent, False
+
+    def get_archive_session(self, session_id: str) -> ArchiveSession | None:
+        return self._archive_sessions.get(session_id)
+
+    async def handle_archive_callback(
+        self,
+        *,
+        session: ArchiveSession,
+        subaction: str,
+        arg: str | None,
+        chat_id: str,
+        msg_id: int,
+        expected_revision: int,
+    ) -> tuple[bool, str | None]:
+        from app.telegram.callbacks import code_to_rarity
+        from app.telegram.keyboards import (
+            build_archive_character_keyboard,
+            build_archive_collection_keyboard,
+            build_archive_home_keyboard,
+            build_archive_universe_keyboard,
+        )
+        from app.telegram.texts import (
+            render_archive_character_profile,
+            render_archive_collection,
+            render_archive_home,
+            render_archive_universe,
+        )
+
+        lock = self._archive_locks.setdefault(session.session_id, asyncio.Lock())
+        async with lock:
+            if session.closed:
+                return False, "This archive session has been closed."
+            if str(chat_id) != session.chat_id or msg_id != session.message_id:
+                return False, "This archive message is no longer active."
+            if expected_revision != session.revision:
+                return False, "This button is outdated. Please use the latest message."
+
+            if subaction == "cl":
+                session.closed = True
+                await self._delete_or_strip_message(chat_id, session.message_id)
+                return True, None
+
+            target_screen = session.screen
+            if subaction == "un" and arg:
+                session.universe_id = arg
+                session.rarity_filter = "all"
+                session.sort_mode = "az"
+                session.page = 0
+                session.search_query = ""
+                target_screen = "universe"
+            elif subaction == "co" and arg:
+                session.rarity_filter = code_to_rarity(arg)
+                session.sort_mode = "az"
+                session.page = 0
+                session.search_query = ""
+                session.collection_ids = self._build_archive_collection_ids(session)
+                target_screen = "collection"
+            elif subaction == "sr":
+                if session.rarity_filter == "all" and not session.search_query:
+                    order = {"az": "za", "za": "rarity", "rarity": "az"}
+                else:
+                    order = {"az": "za", "za": "az", "rarity": "az"}
+                session.sort_mode = order.get(session.sort_mode, "az")
+                session.page = 0
+                session.collection_ids = self._build_archive_collection_ids(session)
+                target_screen = "search" if session.search_query else "collection"
+            elif subaction == "pg" and arg is not None:
+                try:
+                    pg = int(arg)
+                except ValueError:
+                    return False, "Invalid page."
+                total_pages = max(1, (len(session.collection_ids) + 9) // 10)
+                session.page = max(0, min(pg, total_pages - 1))
+                target_screen = "search" if session.search_query else "collection"
+            elif subaction == "ch" and arg is not None:
+                try:
+                    offset = int(arg)
+                except ValueError:
+                    return False, "Invalid character selection."
+                idx = session.page * 10 + offset
+                if idx < 0 or idx >= len(session.collection_ids):
+                    return False, "This character selection is no longer available."
+                session.char_index = idx
+                target_screen = "character"
+            elif subaction == "pv" and session.collection_ids:
+                session.char_index = (session.char_index - 1) % len(session.collection_ids)
+                target_screen = "character"
+            elif subaction == "nx" and session.collection_ids:
+                session.char_index = (session.char_index + 1) % len(session.collection_ids)
+                target_screen = "character"
+            elif subaction == "bk":
+                if session.screen == "character":
+                    target_screen = "search" if session.search_query else ("collection" if session.collection_ids else "home")
+                elif session.screen == "collection":
+                    target_screen = "universe"
+                elif session.screen in {"universe", "search"}:
+                    session.search_query = ""
+                    target_screen = "home"
+                else:
+                    return False, None
+            else:
+                return False, "Unknown archive action."
+
+            next_rev = session.revision + 1
+            if target_screen == "character":
+                cid = session.collection_ids[session.char_index]
+                ch = self.browser_service.get_character_detail(cid)
+                if ch is None:
+                    return False, "Character details are unavailable."
+                text = render_archive_character_profile(
+                    character=ch,
+                    universe_name=self.universe_name(ch.universe_id),
+                )
+                markup = build_archive_character_keyboard(
+                    session_id=session.session_id,
+                    revision=next_rev,
+                    index=session.char_index,
+                    total_count=len(session.collection_ids),
+                )
+                sent, is_photo = await self._send_archive_character_message(
+                    chat_id=chat_id, character=ch, caption=text, markup=markup
+                )
+                if sent is None:
+                    return False, "Could not display character."
+                old_msg_id = session.message_id
+                session.message_id = sent.message_id
+                session.is_photo = is_photo
+                session.screen = "character"
+                session.revision = next_rev
+                await self._delete_or_strip_message(chat_id, old_msg_id)
+                return True, None
+
+            if target_screen == "home":
+                summaries = self.browser_service.list_public_universes()
+                text = render_archive_home(summaries)
+                markup = build_archive_home_keyboard(
+                    session_id=session.session_id, revision=next_rev, summaries=summaries
+                )
+            elif target_screen == "universe":
+                summary = self.browser_service.get_universe_summary(session.universe_id)
+                if summary is None:
+                    return False, "Universe is no longer available."
+                text = render_archive_universe(summary)
+                markup = build_archive_universe_keyboard(session_id=session.session_id, revision=next_rev)
+            else:
+                total_count = len(session.collection_ids)
+                total_pages = max(1, (total_count + 9) // 10)
+                session.page = max(0, min(session.page, total_pages - 1))
+                slice_ids = session.collection_ids[session.page * 10 : (session.page + 1) * 10]
+                page_chars = [c for c in (self.browser_service.get_character_detail(cid) for cid in slice_ids) if c is not None]
+                text = render_archive_collection(
+                    universe_name="Search" if session.search_query else self.universe_name(session.universe_id),
+                    rarity_filter=session.rarity_filter,
+                    characters=page_chars,
+                    page=session.page,
+                    total_count=total_count,
+                    search_query=session.search_query,
+                )
+                markup = build_archive_collection_keyboard(
+                    session_id=session.session_id,
+                    revision=next_rev,
+                    count_on_page=len(page_chars),
+                    page=session.page,
+                    total_pages=total_pages,
+                    sort_mode=session.sort_mode,
+                    offset_start=session.page * 10,
+                )
+
+            if session.is_photo:
+                sent = await send_message_safe(self.bot, chat_id=chat_id, text=text, reply_markup=markup)
+                if sent is None:
+                    return False, "Could not update archive view."
+                old_msg_id = session.message_id
+                session.message_id = sent.message_id
+                session.is_photo = False
+                session.screen = target_screen
+                session.revision = next_rev
+                await self._delete_or_strip_message(chat_id, old_msg_id)
+                return True, None
+
+            edited = await edit_message_text_safe(
+                self.bot,
+                chat_id=chat_id,
+                message_id=session.message_id,
+                text=text,
+                reply_markup=markup,
+            )
+            if not edited:
+                return False, "Could not update archive view."
+            session.screen = target_screen
             session.revision = next_rev
             return True, None

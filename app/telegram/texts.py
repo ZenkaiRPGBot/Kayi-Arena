@@ -309,13 +309,13 @@ def _build_handbook_chapters() -> dict[str, str]:
                 "",
                 "<b>Example Battle</b>",
                 "",
-                "👑 Captain — <b>80</b> vs 72",
-                "🧠 Strategist — <b>91</b> vs 63",
-                "⚔️ Attacker — 80 vs <b>90</b>",
-                "🛡️ Tank — 60 vs <b>90</b>",
-                "🗡️ Assassin — <b>87</b> vs 80",
-                "✨ Support — 80 vs 80",
-                "💚 Healer — <b>97</b> vs 60",
+                "👑 Captain — Clear Victory",
+                "🧠 Strategist — Dominant Victory",
+                "⚔️ Attacker — Clear Victory (opponent)",
+                "🛡️ Tank — Dominant Victory (opponent)",
+                "🗡️ Assassin — Close Victory",
+                "✨ Support — Draw",
+                "💚 Healer — Dominant Victory",
                 "",
                 "<b>4 — 2</b>",
                 "",
@@ -323,9 +323,17 @@ def _build_handbook_chapters() -> dict[str, str]:
                 "",
                 "4 wins · 2 losses · 1 draw",
                 "",
+                "<b>Victory Margins</b>",
+                "• <b>Close Victory</b>: narrow edge (1–10)",
+                "• <b>Clear Victory</b>: solid advantage (11–30)",
+                "• <b>Dominant Victory</b>: decisive gap (31+)",
+                "",
                 "<b>What happens if both players have equal wins?</b>",
                 "",
-                "The player with the higher total team score wins. If the total scores are also equal, the match ends in a draw.",
+                "Only in a role-win tie are combined team scores (/700) revealed as a tiebreaker. If totals are also equal, the match ends in a draw.",
+                "",
+                "<b>Why are exact ratings hidden?</b>",
+                "Individual Power, Role Fit, and role scores stay hidden so drafting rewards canonical judgment, skip timing, and role synergy rather than memorized numbers.",
             ]
         ),
         "6": "\n".join(
@@ -357,6 +365,10 @@ def _build_handbook_chapters() -> dict[str, str]:
                 "• Assigned characters cannot be replaced.",
                 "• Shuffling and skipping do not reset your timer.",
                 "• Unaccepted challenges expire after 5 minutes.",
+                "",
+                "<b>Character Archive &amp; Search</b>",
+                "• Use /list to browse universes, rarities, and character profiles.",
+                "• Use /search &lt;name&gt; for fast offline lookup (supports aliases, surnames, and typos).",
             ]
         ),
     }
@@ -1386,14 +1398,141 @@ def render_catalogue_page(
         f"Filter: <b>{esc(filter_label)}</b>",
         "",
     ]
-    if not characters:
-        lines.append("No published characters match this filter.")
-    else:
-        for ch in characters:
-            lines.append(f"{rarity_icon(ch.rarity)} {esc(ch.name)}")
-        lines.append("")
-        lines.append(f"Page {page + 1}/{total_pages}")
     return clamp_text("\n".join(lines))
+
+
+def render_archive_home(summaries: Sequence[Any]) -> str:
+    """Render Character Archive 2.0 Home (/list)."""
+    lines = [
+        f"📚 <b>{to_bold_serif_upper('CHARACTER ARCHIVE')}</b>",
+        "",
+        "Explore characters, discover their abilities and prepare your next draft.",
+        "",
+        SECTION_SEPARATOR,
+        "",
+        to_small_caps_digits("AVAILABLE UNIVERSES"),
+        "",
+    ]
+    if not summaries:
+        lines.append("No active universes with published datasets are available yet.")
+    else:
+        for s in summaries:
+            u_icon = universe_icon(s.universe_id)
+            lines.extend([f"{u_icon} <b>{to_bold_serif_upper(s.universe_name)}</b>", f"{s.total_characters} characters", ""])
+    lines.extend(
+        [
+            SECTION_SEPARATOR,
+            "",
+            "🔍 Search using /search &lt;name&gt;",
+        ]
+    )
+    return clamp_text("\n".join(lines))
+
+
+def render_archive_universe(summary: Any) -> str:
+    """Render Universe Archive screen with live rarity counts."""
+    u_icon = universe_icon(summary.universe_id)
+    counts = summary.rarity_counts or {}
+    lines = [
+        f"{u_icon} <b>{to_bold_serif_upper(summary.universe_name + ' ARCHIVE')}</b>",
+        f"{to_small_caps_digits(str(summary.total_characters) + ' CHARACTERS')}",
+        "",
+        SECTION_SEPARATOR,
+        "",
+        to_small_caps_digits("RARITY COLLECTION"),
+        "",
+        f"⚪ Common — {counts.get('Common', 0)}",
+        f"🟢 Uncommon — {counts.get('Uncommon', 0)}",
+        f"🔵 Rare — {counts.get('Rare', 0)}",
+        f"🟣 Epic — {counts.get('Epic', 0)}",
+        f"🟡 Legendary — {counts.get('Legendary', 0)}",
+        "",
+        SECTION_SEPARATOR,
+        "",
+        "Select a collection to explore.",
+    ]
+    return clamp_text("\n".join(lines))
+
+
+def render_archive_collection(
+    *,
+    universe_name: str,
+    rarity_filter: str,
+    characters: Sequence[CharacterEntry],
+    page: int,
+    total_count: int,
+    search_query: str = "",
+) -> str:
+    """Render Character Collection or Search Results (10 per page)."""
+    if search_query:
+        hdr = f"🔍 <b>{to_bold_serif_upper('SEARCH RESULTS')}</b>"
+        sub = f"Query: <b>{esc(search_query)}</b>"
+    else:
+        u_icon = universe_icon(characters[0].universe_id) if characters else "📚"
+        hdr = f"{u_icon} <b>{to_bold_serif_upper(universe_name + ' ARCHIVE')}</b>"
+        if rarity_filter == "all":
+            sub = to_small_caps_digits("ALL CHARACTERS")
+        else:
+            sub = f"{rarity_icon(rarity_filter)} {to_small_caps_digits(rarity_filter + ' COLLECTION')}"
+
+    lines = [
+        hdr,
+        sub,
+        "",
+        to_small_caps_digits(f"{total_count} CHARACTERS"),
+        "",
+        SECTION_SEPARATOR,
+        "",
+    ]
+    if not characters:
+        lines.append("No matching characters found.")
+    else:
+        show_rarity = rarity_filter == "all" or bool(search_query)
+        start_num = page * 10 + 1
+        for offset, ch in enumerate(characters):
+            prefix = f"{start_num + offset:02d}."
+            if show_rarity:
+                lines.append(f"{prefix} {rarity_icon(ch.rarity)} {esc(ch.name)}")
+            else:
+                lines.append(f"{prefix} {esc(ch.name)}")
+        lines.extend(["", SECTION_SEPARATOR, "", "Select a character to view their profile."])
+    return clamp_text("\n".join(lines))
+
+
+def render_archive_character_profile(
+    *,
+    character: CharacterEntry,
+    universe_name: str,
+    public_info: PublicCharacterInfo | None = None,
+) -> str:
+    """Render Character Profile screen (rating-free; omits unavailable fields)."""
+    r_icon = rarity_icon(character.rarity)
+    u_icon = universe_icon(character.universe_id)
+    lines = [
+        f"<b>{to_bold_serif_upper(character.name)}</b>",
+        f"{r_icon} {esc(character.rarity)} · {u_icon} {esc(universe_name)}",
+    ]
+    ver = (
+        public_info.canonical_version_label
+        if public_info and public_info.canonical_version_label
+        else (character.canonical_version if character.canonical_version and character.canonical_version.lower() not in {"resolved", "unknown", "default"} else "")
+    )
+    if ver:
+        lines.extend(["", to_small_caps_digits(ver)])
+
+    if public_info and public_info.approved:
+        if public_info.overview:
+            lines.extend(["", SECTION_SEPARATOR, "", to_small_caps_digits("OVERVIEW"), "", esc(public_info.overview)])
+        if public_info.abilities:
+            lines.extend(["", to_small_caps_digits("ABILITIES"), ""])
+            for ab in public_info.abilities:
+                lines.append(f"▸ {esc(ab)}")
+        if public_info.affiliation:
+            lines.extend(["", to_small_caps_digits("AFFILIATION"), "", esc(public_info.affiliation)])
+    else:
+        lines.extend(["", SECTION_SEPARATOR, "", "<i>Canonical profile overview pending verification.</i>"])
+
+    return clamp_caption("\n".join(lines))
 
 
 def render_profile(profile: PlayerProfileView | None, *, fallback_name: str) -> str:
