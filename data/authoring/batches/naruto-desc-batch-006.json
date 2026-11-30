@@ -1,0 +1,511 @@
+{
+  "batch_id": "naruto-desc-batch-006",
+  "universe": "naruto",
+  "publication_status": "published",
+  "character_count": 26,
+  "complexity_breakdown": {
+    "medium": 10,
+    "high": 16
+  },
+  "authoring_rules": {
+    "word_count_target": "15-30 words",
+    "style": "style_1_direct_capability",
+    "forbidden": [
+      "biographies",
+      "era_summaries",
+      "numerical_ratings",
+      "recommended_roles",
+      "hype_adjectives",
+      "unverified_claims"
+    ]
+  },
+  "output_schema": {
+    "batch_id": "naruto-desc-batch-006",
+    "universe": "naruto",
+    "style": "style_1_direct_capability",
+    "submissions": [
+      {
+        "character_id": "string",
+        "character_name": "string",
+        "proposed_description": "string (15-30 words)",
+        "supporting_references": [
+          "string"
+        ],
+        "verification_notes": "string",
+        "unresolved_claims": [
+          "string"
+        ]
+      }
+    ]
+  },
+  "characters": [
+    {
+      "character_id": "dattebayo:975",
+      "display_name": "Ameyuri Ringo",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Prime Seven Swordsmen of the Mist; no Edo Tensei effects",
+      "available_canonical_research": [
+        "Kiba lightning offense",
+        "One of the Seven Ninja Swordsmen; wields the Kiba twin swords; lightning-enhanced blades."
+      ],
+      "source_references": [
+        "Kiba lightning offense",
+        "One of the Seven Ninja Swordsmen; wields the Kiba twin swords; lightning-enhanced blades."
+      ],
+      "missing_information": [],
+      "research_complexity": "medium",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:1034",
+      "display_name": "Asuma Sarutobi",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Prime Asuma (Hidan and Kakuzu arc): Chakra Blades, Wind Release",
+      "available_canonical_research": [
+        "Hidan and Kakuzu arc: fights Hidan and Kakuzu, leads Team 10"
+      ],
+      "source_references": [
+        "Hidan and Kakuzu arc: fights Hidan and Kakuzu, leads Team 10"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:157",
+      "display_name": "Chukichi",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Fourth War Chūkichi (reanimated): master sensor; Water Release and Hiding in Frost.",
+      "available_canonical_research": [
+        "Master sensor; Water Release; Hiding in Frost (anime)."
+      ],
+      "source_references": [
+        "Master sensor; Water Release; Hiding in Frost (anime)."
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:1364",
+      "display_name": "Fu Yamanaka",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "unresolved",
+      "available_canonical_research": [
+        "Established knowledge, not verified this session"
+      ],
+      "source_references": [
+        "Established knowledge, not verified this session"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:464",
+      "display_name": "Gaku Inuzuka",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "Served as the short-range combat shinobi of Minato's platoon; his team clashed with Kumogakure's A–B Combo, though no individual hit by Gaku is described. Specific short-range combat function is stated; no named offensive technique is supplied. unknown: no demonstrated defense or durability in the supplied source unknown: no demonstrated speed or mobility in the supplied source As the eldest member of his team he regarded Minato as a younger brother, and he informed Minato when the team was pulling back; no command authority is shown. Held the short-range combat role within a platoon that included Dōtō Akimichi and a large-breed ninken; relayed the retreat signal to Minato. unknown: no demonstrated stealth, infiltration, or assassination in the supplied source He communicated the retreat decision to Minato. unknown: no demonstrated medical or healing ability in the supplied source Participated in a Minato-led team action against Kumogakure's A–B Combo and survived to relay a retreat order. The page does not show the outcome of his own attacks; clan techniques are described only as very likely, which is not evidence of use. The source speculates that he likely uses Inuzuka techniques with his large-breed ninken, but this is explicitly not a demonstrated ability.",
+        "Short-range combat specialist",
+        "Team engagement with A–B Combo"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Gaku_Inuzuka",
+        "naruto_batch_005_research.json:dattebayo:464"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:345",
+      "display_name": "Gyuki",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Eight-Tails Gyuki as independent beast (war arc)",
+      "available_canonical_research": [],
+      "source_references": [],
+      "missing_information": [
+        "no_canonical_research",
+        "no_source_references"
+      ],
+      "research_complexity": "high",
+      "source_batch": "initial_60"
+    },
+    {
+      "character_id": "dattebayo:1036",
+      "display_name": "Hiruzen Sarutobi",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Prime Third Hokage; war-era Edo evidence; Shinigami seal excluded",
+      "available_canonical_research": [],
+      "source_references": [],
+      "missing_information": [
+        "no_canonical_research",
+        "no_source_references"
+      ],
+      "research_complexity": "high",
+      "source_batch": "initial_60"
+    },
+    {
+      "character_id": "dattebayo:473",
+      "display_name": "Isago",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "unknown: no demonstrated combat technique or result; his shown contribution is pursuit-unit organization and deployment. unknown: no demonstrated offensive technique in the supplied source. unknown: no demonstrated defense or durability in the supplied source. unknown: no demonstrated speed feat; he departs with the pursuit team, but travel performance is not described. Formed/deployed a pursuit unit on Baki's orders during Gaara's abduction and went out with it to find Kankurō. Coordinated the pursuit of Kankurō as part of Sunagakure's response to the Kazekage's abduction. unknown: no demonstrated stealth or assassination in the supplied source. Concrete mission function: organized a pursuit team and coordinated with Baki before departure; no tracking method named. unknown: no demonstrated medical or healing ability in the supplied source. Baki's right-hand man who helped mount the pursuit after Gaara's abduction. No named jutsu, tracking technique, combat, or result is described; the skill statement is explicitly inferential ('most likely'). unknown: no conditional ability in the supplied source.",
+        "Pursuit-unit deployment and tracking mission"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Isago",
+        "naruto_batch_005_research.json:dattebayo:473"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:1293",
+      "display_name": "Itachi Uchiha",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Akatsuki-era Itachi (illness remains a limit); Edo state excluded",
+      "available_canonical_research": [],
+      "source_references": [],
+      "missing_information": [
+        "no_canonical_research",
+        "no_source_references"
+      ],
+      "research_complexity": "high",
+      "source_batch": "initial_60"
+    },
+    {
+      "character_id": "dattebayo:1359",
+      "display_name": "Kabuto Yakushi",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Part II Kabuto with Sage Mode and Edo Tensei (own ability)",
+      "available_canonical_research": [],
+      "source_references": [],
+      "missing_information": [
+        "no_canonical_research",
+        "no_source_references"
+      ],
+      "research_complexity": "high",
+      "source_batch": "initial_60"
+    },
+    {
+      "character_id": "dattebayo:626",
+      "display_name": "Kidomaru",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Sound Four Kidomaru (Part I)",
+      "available_canonical_research": [
+        "Sasuke Retrieval arc: fights Neji"
+      ],
+      "source_references": [
+        "Sasuke Retrieval arc: fights Neji"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:684",
+      "display_name": "Konan",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Pain's Assault-era Konan: paper techniques",
+      "available_canonical_research": [],
+      "source_references": [],
+      "missing_information": [
+        "no_canonical_research",
+        "no_source_references"
+      ],
+      "research_complexity": "high",
+      "source_batch": "initial_60"
+    },
+    {
+      "character_id": "dattebayo:706",
+      "display_name": "Kumadori",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "unknown: no demonstrated combat effectiveness in the supplied source. unknown: no demonstrated offensive capability in the supplied source. unknown: no demonstrated defensive capability in the supplied source. unknown: no demonstrated speed or mobility feat in the supplied source. unknown: no demonstrated leadership in the supplied source. Analytical contribution: co-determined that the rods on Pain's Animal Path were black receivers, not piercings. unknown: no demonstrated stealth, infiltration, or assassination capability in the supplied source. Analysis Team member assisting Shizune with medical investigation of a captured enemy body. Great medical ninjutsu knowledge is inferred from team selection; the demonstrated act is the autopsy finding about black receivers. Co-identified black receivers during the autopsy of Pain's Animal Path. Medical knowledge and chakra control are page inferences; no treatment technique or combat feat is shown. unknown: no conditional abilities demonstrated in the supplied source.",
+        "Medical analysis of Pain's Animal Path"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Kumadori",
+        "naruto_batch_005_research.json:dattebayo:706"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:754",
+      "display_name": "Maki",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Fourth War Maki: Sunagakure elite jōnin; cloth binding and sealing.",
+      "available_canonical_research": [
+        "Elite jōnin; Cloth Binding Technique; Protective Cloth Dome; Sealing Team."
+      ],
+      "source_references": [
+        "Elite jōnin; Cloth Binding Technique; Protective Cloth Dome; Sealing Team."
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:1283",
+      "display_name": "Misumi Tsurugi",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Part I Misumi Tsurugi: Soft Physique Modification; Chunin Exams preliminaries.",
+      "available_canonical_research": [
+        "Soft Physique Modification; fought Kankurō in the Chunin Exams preliminaries."
+      ],
+      "source_references": [
+        "Soft Physique Modification; fought Kankurō in the Chunin Exams preliminaries."
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:810",
+      "display_name": "Mitate",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "unknown: no demonstrated combat ability in the supplied source; role is medical diagnosis. unknown: no demonstrated offensive technique in the supplied source. unknown: no demonstrated durability in the supplied source. unknown: no demonstrated speed or mobility in the supplied source. unknown: no demonstrated leadership in the supplied source. Recognised the limits of treatable injury and made a direct prognosis to Might Guy. unknown: no demonstrated stealth or infiltration in the supplied source. Anime shows genjutsu-based memory restoration attempts; first aid was given to the Mizuki-injured group. Concrete demonstration: examined Rock Lee after Gaara fight and determined the injuries could not be fully healed; provided first aid in the anime. Diagnosed Lee's career-ending injuries (chapter 87 pages 5-6 lead). Memory restoration failed in the anime; no named healing technique is shown and medical knowledge is described as basic. Genjutsu memory restoration depends on accessing the target's memories; the attempt on Menma did not succeed.",
+        "Medical diagnosis",
+        "Memory-restoration genjutsu (anime)",
+        "First aid deployment (anime)"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Mitate",
+        "naruto_batch_005_research.json:dattebayo:810"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:916",
+      "display_name": "Okisuke",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Naruto-era Land of Iron samurai",
+      "available_canonical_research": [
+        "Identity and debut",
+        "Samurai Sabre and Zetsu kill"
+      ],
+      "source_references": [
+        "Identity and debut",
+        "Samurai Sabre and Zetsu kill"
+      ],
+      "missing_information": [],
+      "research_complexity": "medium",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:920",
+      "display_name": "Omoi",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Omoi, Kumogakure (Part II)",
+      "available_canonical_research": [
+        "Kage Summit and Fourth War arcs"
+      ],
+      "source_references": [
+        "Kage Summit and Fourth War arcs"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:374",
+      "display_name": "Sakura Haruno",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "War-era Sakura (Fourth Great Ninja War arc, up to ch. 700): Tsunade-trained medic with super strength and the Strength of a Hundred Seal.",
+      "available_canonical_research": [
+        "Prepares an antidote for a lethal poison after fighting alongside Chiyo.",
+        "Treats and stabilizes serious Alliance casualties as a leading medic.",
+        "Uses chakra-enhanced strength effectively in combat.",
+        "Limited leadership, durability, stealth and support evidence recalled."
+      ],
+      "source_references": [],
+      "missing_information": [
+        "no_source_references"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "initial_60"
+    },
+    {
+      "character_id": "dattebayo:1019",
+      "display_name": "Samui",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Naruto-era Hidden Cloud shinobi (Boruto material excluded)",
+      "available_canonical_research": [
+        "Backup to Darui in the Gold and Silver fight"
+      ],
+      "source_references": [
+        "Backup to Darui in the Gold and Silver fight"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:1398",
+      "display_name": "Shinku Yūhi",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "Jōnin instructor who placed village youth inside a barrier during the Nine-Tails attack; no combat fight is described. unknown: no demonstrated offensive technique in the supplied source; kenjutsu proficiency is inferred from carrying a sword. Demonstrated protective action by placing younger shinobi inside a barrier tag barrier. unknown: no demonstrated speed or mobility in the supplied source. Oversees training of Konoha genin and chūnin and directed youths to safety during the attack. Prioritised protecting the next generation over engaging the Nine-Tails. unknown: no demonstrated stealth or infiltration in the supplied source. Barrier placement is a concrete protective support action; no other chakra technique is shown. unknown: no demonstrated medical ability in the supplied source. Protected Konoha's younger shinobi during the Nine-Tailed Demon Fox's Attack. The page only infers kenjutsu skill from carrying a sword and instructor status; no actual fight or named technique is shown. Barrier protection relied on pre-placed barrier tags during the village emergency.",
+        "Barrier-tag protection"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Shinku_Yūhi",
+        "naruto_batch_005_research.json:dattebayo:1398"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:1134",
+      "display_name": "Son Goku",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Four-Tails Son Goku as independent beast (war arc)",
+      "available_canonical_research": [],
+      "source_references": [],
+      "missing_information": [
+        "no_canonical_research",
+        "no_source_references"
+      ],
+      "research_complexity": "high",
+      "source_batch": "initial_60"
+    },
+    {
+      "character_id": "dattebayo:5",
+      "display_name": "Third Raikage",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Edo-only: Third Raikage, lightning armor",
+      "available_canonical_research": [],
+      "source_references": [],
+      "missing_information": [
+        "no_canonical_research",
+        "no_source_references"
+      ],
+      "research_complexity": "high",
+      "source_batch": "initial_60"
+    },
+    {
+      "character_id": "dattebayo:1280",
+      "display_name": "Tsunade",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Fifth Hokage-era Tsunade (Pain's Assault arc through the Fourth Great Ninja War arc): medical ninjutsu, super strength, Katsuyu and the Strength of a Hundred Seal.",
+      "available_canonical_research": [
+        "Uses Katsuyu to heal large numbers of wounded in Konoha.",
+        "Leads medical effort and heals allied casualties, supported by the Byakugo seal.",
+        "Fights Orochimaru and Kabuto with super strength and medical skill.",
+        "Acknowledged in canon as the greatest medical ninja.",
+        "Leads Konoha as Hokage through Pain's invasion and the war; discrete leadership decisions need verification.",
+        "Tactical sense recalled but not a defining trait."
+      ],
+      "source_references": [],
+      "missing_information": [
+        "no_source_references"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "initial_60"
+    },
+    {
+      "character_id": "dattebayo:1356",
+      "display_name": "Yahiko",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Young Amegakure shinobi",
+      "available_canonical_research": [
+        "Identity, Akatsuki founding"
+      ],
+      "source_references": [
+        "Identity, Akatsuki founding"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:1428",
+      "display_name": "Zōri",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "Samurai mercenary who executed Kaiza with a slash and later defeated several Naruto shadow clones in the anime. Iaidō provides a one-move killing sword strike; anime shows swordplay against shadow clones and a one-punch knock-out of Tsunami. unknown: no demonstrated durability in the supplied source; he and Waraji were easily threatened by Haku. Iaijutsu is described as a swift attack; no independent speed feat is quantified on the page. Worked as Gatō's bodyguard alongside Waraji and later led a group of kidnappers in the anime; unknown: formal command role. Hostage-taking of Tsunami to pressure Tazuna; took part in the later child kidnapping scheme. Iaidō is explicitly a one-move assassination-style strike; no stealth infiltration is described. unknown: no demonstrated support or control technique in the supplied source. unknown: no demonstrated medical ability in the supplied source. Executed Kaiza on Gatō's orders (chapter 23 lead); served as Gatō's personal bodyguard. Defeated and tied up by Naruto's shadow clones; unnerved by Sasuke and gave up the sword's location under threat. Iaidō depends on drawing the katana for a decisive first strike; effectiveness depends on catching an opponent unprepared.",
+        "Iaidō one-move slash",
+        "Swordsmanship versus shadow clones (anime)",
+        "Unarmed strike (anime)"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Zōri",
+        "naruto_batch_005_research.json:dattebayo:1428"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    }
+  ]
+}

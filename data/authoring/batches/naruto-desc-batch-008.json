@@ -1,0 +1,522 @@
+{
+  "batch_id": "naruto-desc-batch-008",
+  "universe": "naruto",
+  "publication_status": "published",
+  "character_count": 26,
+  "complexity_breakdown": {
+    "high": 16,
+    "medium": 9,
+    "low": 1
+  },
+  "authoring_rules": {
+    "word_count_target": "15-30 words",
+    "style": "style_1_direct_capability",
+    "forbidden": [
+      "biographies",
+      "era_summaries",
+      "numerical_ratings",
+      "recommended_roles",
+      "hype_adjectives",
+      "unverified_claims"
+    ]
+  },
+  "output_schema": {
+    "batch_id": "naruto-desc-batch-008",
+    "universe": "naruto",
+    "style": "style_1_direct_capability",
+    "submissions": [
+      {
+        "character_id": "string",
+        "character_name": "string",
+        "proposed_description": "string (15-30 words)",
+        "supporting_references": [
+          "string"
+        ],
+        "verification_notes": "string",
+        "unresolved_claims": [
+          "string"
+        ]
+      }
+    ]
+  },
+  "characters": [
+    {
+      "character_id": "dattebayo:107",
+      "display_name": "Baki",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Baki, Sand jonin (Part I): wind blade",
+      "available_canonical_research": [
+        "Konoha Invasion arc (Part I): Sand jonin leader"
+      ],
+      "source_references": [
+        "Konoha Invasion arc (Part I): Sand jonin leader"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:135",
+      "display_name": "C (Kumogakure shinobi)",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "C, Kumogakure (Part II)",
+      "available_canonical_research": [
+        "Kage Summit arc: ordered to eliminate Karin, fights Sasuke",
+        "Healing of A shown in an image caption on a secondary ranking page"
+      ],
+      "source_references": [
+        "Kage Summit arc: ordered to eliminate Karin, fights Sasuke",
+        "Healing of A shown in an image caption on a secondary ranking page"
+      ],
+      "missing_information": [],
+      "research_complexity": "medium",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:1093",
+      "display_name": "Danzo Shimura",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Five Kage Summit-era Danzo: borrowed Sharingan, Izanagi, Wood arm",
+      "available_canonical_research": [],
+      "source_references": [],
+      "missing_information": [
+        "no_canonical_research",
+        "no_source_references"
+      ],
+      "research_complexity": "high",
+      "source_batch": "initial_60"
+    },
+    {
+      "character_id": "dattebayo:1145",
+      "display_name": "Fuguki Suikazan",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Prime Seven Swordsmen of the Mist",
+      "available_canonical_research": [
+        "Samehada use and Water Release"
+      ],
+      "source_references": [
+        "Samehada use and Water Release"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:265",
+      "display_name": "Gamaken",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Naruto/Shippuden manga continuity (provisional; primary manga unverified)",
+      "available_canonical_research": [
+        "Personality, Pain's Assault role, Jiraiya summoning context",
+        "Defeat of Animal Path summons alongside Gamabunta and Gamahiro"
+      ],
+      "source_references": [
+        "Personality, Pain's Assault role, Jiraiya summoning context",
+        "Defeat of Animal Path summons alongside Gamabunta and Gamahiro"
+      ],
+      "missing_information": [],
+      "research_complexity": "medium",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:326",
+      "display_name": "Ginkaku",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Living Hidden Cloud prime; reanimation regeneration excluded",
+      "available_canonical_research": [
+        "Tool use and Kyuubi-chakra background",
+        "Sealed in Benihisago after speaking his brother's name",
+        "Nine-Tails chakra gained by consuming its flesh; Version 1/2 cloak documented but not demonstrated in the war."
+      ],
+      "source_references": [
+        "Tool use and Kyuubi-chakra background",
+        "Sealed in Benihisago after speaking his brother's name",
+        "Nine-Tails chakra gained by consuming its flesh; Version 1/2 cloak documented but not demonstrated in the war."
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:363",
+      "display_name": "Han",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Han with Kokuo chakra (Conditional): Steam Armor",
+      "available_canonical_research": [
+        "Part II Akatsuki arc"
+      ],
+      "source_references": [
+        "Part II Akatsuki arc"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:811",
+      "display_name": "Homura Mitokado",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "unresolved",
+      "available_canonical_research": [
+        "Established knowledge, not verified this session"
+      ],
+      "source_references": [
+        "Established knowledge, not verified this session"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:1196",
+      "display_name": "Iwashi Tatami",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Part II Iwashi Tatami: chunin; Flying Thunder Formation Technique with a three-person squad.",
+      "available_canonical_research": [
+        "Chunin; Flying Thunder Formation Technique taught to the Hokage guard squad."
+      ],
+      "source_references": [
+        "Chunin; Flying Thunder Formation Technique taught to the Hokage guard squad."
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:940",
+      "display_name": "Kaguya Otsutsuki",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Rabbit Goddess state (war arc)",
+      "available_canonical_research": [],
+      "source_references": [],
+      "missing_information": [
+        "no_canonical_research",
+        "no_source_references"
+      ],
+      "research_complexity": "high",
+      "source_batch": "initial_60"
+    },
+    {
+      "character_id": "dattebayo:544",
+      "display_name": "Kaiza",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "Civilian fisherman; Tazuna states it took Gatō's entire gang to stop one man, but no technique or fight is described. unknown: no demonstrated offensive technique in the supplied source. Exceptional stamina and physical resolve; withstood the gang's attack long enough to be publicly executed as a warning. Swam through a strong current to reach and close a flood gate; no other mobility feats. Motivated the village and served as Inari's role model; unknown: formal leadership role. Ordered Inari to fetch a rope before entering the flood water; no combat tactics shown. unknown: no demonstrated stealth or assassination in the supplied source. Closed the gate alone to save the village area from flooding. unknown: no demonstrated medical ability in the supplied source. Saved the Land of Waves from a flood by swimming the strong current to close the gate; considered a hero. Civilian with no ninjutsu shown; his arms were mutilated and he was executed in the manga. Feat depends on exceptional stamina and swimming ability in flood conditions.",
+        "Flood-gate swimming feat",
+        "Exceptional stamina and resistance"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Kaiza",
+        "naruto_batch_005_research.json:dattebayo:544"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:637",
+      "display_name": "Kimimaro",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Kimimaro (Part I): Shikotsumyaku; illness limits stamina",
+      "available_canonical_research": [
+        "Sasuke Retrieval arc: fights Rock Lee, Gaara and Shikamaru's group"
+      ],
+      "source_references": [
+        "Sasuke Retrieval arc: fights Rock Lee, Gaara and Shikamaru's group"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:348",
+      "display_name": "Kotetsu Hagane",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "unresolved",
+      "available_canonical_research": [
+        "Established knowledge, not verified this session"
+      ],
+      "source_references": [
+        "Established knowledge, not verified this session"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:729",
+      "display_name": "Kussaku",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "No direct combat action demonstrated; he monitored the battlefield from HQ as a sensor. unknown: no demonstrated offensive capability in the supplied source. No defensive feat demonstrated; killed when the Ten-Tails' Tailed Beast Ball struck HQ. unknown: no demonstrated speed or mobility feat in the supplied source. unknown: no demonstrated leadership in the supplied source. Used the sensing barrier to monitor the Allied Forces versus White Zetsu battle and noticed Killer B entering Tailed Beast Mode. unknown: no demonstrated stealth, infiltration, or assassination capability in the supplied source. Erected an immense Sensing Barrier using Water Release together with others' assistance, allowing monitoring of the war zone. unknown: no demonstrated medical or healing capability in the supplied source. Known for the greatest sensory abilities in Kirigakure and helped establish the Allied Sensor Division's barrier. Barrier setup required others' assistance; the databook mislabels him as an Iwagakure shinobi; no personal combat feat is shown. The Sensing Barrier required Water Release and cooperation with other shinobi.",
+        "Sensing Barrier via Water Release"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Kussaku",
+        "naruto_batch_005_research.json:dattebayo:729"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:429",
+      "display_name": "Mangetsu Hozuki",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Prime Seven Swordsmen of the Mist; Edo Tensei effects excluded",
+      "available_canonical_research": [
+        "Hiramekarei and Hydrification Technique"
+      ],
+      "source_references": [
+        "Hiramekarei and Hydrification Technique"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:818",
+      "display_name": "Mizuki",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "unresolved",
+      "available_canonical_research": [
+        "Established knowledge, not verified this session"
+      ],
+      "source_references": [
+        "Established knowledge, not verified this session"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:820",
+      "display_name": "Mizunoto",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "Fought the Anbu guarding Hiruzen, who was a disguised Kakashi, during the assassination attempt and survived the encounter even though the mission failed. Wields a sword, but unknown: no demonstrated strike or named offensive technique in the supplied source. Survived a battle against Kakashi; no specific defensive technique described. unknown: no demonstrated speed or mobility feat in the supplied source. unknown: no demonstrated command; he acted with nine other Root members. Participated in a ten-member Root assassination mission with disguise as a foreign shinobi to reach the target. Disguised as a foreign shinobi as part of the mission to assassinate Hiruzen; the disguise and approach are demonstrated, the kill is not. unknown: no demonstrated support or control technique in the supplied source. unknown: no demonstrated medical or healing ability in the supplied source. Chosen by Danzō for the Hiruzen assassination team and survived combat against a disguised Kakashi. Mission failed; no named technique; kenjutsu is only indicated by weapon possession, and 'presumably powerful' is inference. Assassination/disguise details are anime-only; Root non-intervention during Pain's Assault is manga-cited.",
+        "Disguised infiltration and combat in the Hiruzen assassination attempt"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Mizunoto",
+        "naruto_batch_005_research.json:dattebayo:820"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:928",
+      "display_name": "Orochimaru",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Part II Orochimaru with restored arms; Edo Tensei user",
+      "available_canonical_research": [],
+      "source_references": [],
+      "missing_information": [
+        "no_canonical_research",
+        "no_source_references"
+      ],
+      "research_complexity": "high",
+      "source_batch": "initial_60"
+    },
+    {
+      "character_id": "dattebayo:949",
+      "display_name": "Pakkun",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Naruto/Shippuden manga continuity (provisional; primary manga unverified)",
+      "available_canonical_research": [
+        "Non-fighter tracker; ninken status",
+        "Speech and autonomy versus Akamaru"
+      ],
+      "source_references": [
+        "Non-fighter tracker; ninken status",
+        "Speech and autonomy versus Akamaru"
+      ],
+      "missing_information": [],
+      "research_complexity": "medium",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:1307",
+      "display_name": "Sasuke Uchiha",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "War-era Sasuke (Fourth Great Ninja War arc, up to ch. 700): Eternal Mangekyo Sharingan, Rinnegan, Susanoo and Chidori variants.",
+      "available_canonical_research": [
+        "Hunts and kills Danzo, wearing down his Izanagi-backed resilience.",
+        "Uses Rinnegan, Susanoo and Amaterasu-class offense against Kaguya alongside Naruto.",
+        "Uses Amenotejikara to rescue and reposition teammates.",
+        "Assembles and leads Team Hebi/Taka, leading by control rather than trust.",
+        "Adapts mid-fight using Susanoo and Amaterasu; tactics remain centered on his own engagement.",
+        "Susanoo is used to shield himself and nearby allies (verify)."
+      ],
+      "source_references": [],
+      "missing_information": [
+        "no_source_references"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "initial_60"
+    },
+    {
+      "character_id": "dattebayo:1077",
+      "display_name": "Shamon — Second Kazekage",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Second Kazekage Shamon: puppet technique and tailed-beast research.",
+      "available_canonical_research": [
+        "Second Kazekage; puppet deployment; tailed-beast research."
+      ],
+      "source_references": [
+        "Second Kazekage; puppet deployment; tailed-beast research."
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:46",
+      "display_name": "Shitō Akimichi",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "Demonstrated use of an Akimichi secret technique against Pain and participation in a four-direction coordinated assault; the group was immediately defeated by Shinra Tensei. Used Partial Multi-Size Technique (expanding his arm) in the fight against Pain and joined a simultaneous assault from four directions. unknown: no demonstrated defense or durability in the supplied source; he was sent flying by Shinra Tensei and by Naruto. unknown: no demonstrated speed or mobility in the supplied source. unknown: no demonstrated leadership in the supplied source. Coordinated a four-direction simultaneous attack with comrades against the Deva Path of Pain; later assigned to guard Naruto's chakra isolation chamber. unknown: no demonstrated stealth or assassination in the supplied source. Assisted in Kakashi's confrontation with Pain and served on the Island Turtle guard detail to keep Naruto confined. unknown: no demonstrated medical healing in the supplied source. Used Partial Multi-Size Technique in combat against Pain; took part in the guard detail on the Island Turtle. The assault was nullified immediately by Shinra Tensei; he and Maruten were sent flying by Naruto; bō skill is only inferred from carrying one. unknown: no demonstrated conditional abilities in the supplied source.",
+        "Partial Multi-Size Technique",
+        "Four-direction coordinated assault",
+        "Island Turtle guard duty"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Shitō_Akimichi",
+        "naruto_batch_005_research.json:dattebayo:46"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:1173",
+      "display_name": "Taiseki",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Third War Taiseki: Hiding with Camouflage; Iwagakure shinobi.",
+      "available_canonical_research": [
+        "Hiding with Camouflage; light manipulation for invisibility."
+      ],
+      "source_references": [
+        "Hiding with Camouflage; light manipulation for invisibility."
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:445",
+      "display_name": "Tokuma Hyuga",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "unresolved",
+      "available_canonical_research": [
+        "Established knowledge, not verified this session"
+      ],
+      "source_references": [
+        "Established knowledge, not verified this session"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:1332",
+      "display_name": "Urushi",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "Primary material demonstrates first aid on the battlefield; Naruto Mobile separately shows taijutsu and good shurikenjutsu skill. Naruto Mobile demonstrates taijutsu and shurikenjutsu; no offensive technique is shown in the primary manga/anime source. unknown: no demonstrated defense or durability in the supplied source unknown: no demonstrated speed or mobility in the supplied source unknown: no demonstrated leadership in the supplied source unknown: no demonstrated tactical decision in the supplied source unknown: no demonstrated stealth, infiltration, or assassination in the supplied source Assisted Nonō and Kabuto in treating Konoha shinobi for money and later aided comrades during the Fourth Shinobi World War. At least competent in first aid; directly seen performing basic first aid on a comrade during the war. Helped care for the wounded boy who became Kabuto, supported the orphanage's paid treatment work, and provided battlefield first aid. The page says not much is known of his abilities; no named medical ninjutsu or combat technique is supplied for primary canon. Combat capability is conditional to Naruto Mobile, where he uses taijutsu and demonstrates good shurikenjutsu.",
+        "Basic first aid",
+        "Taijutsu and shurikenjutsu in Naruto Mobile"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Urushi",
+        "naruto_batch_005_research.json:dattebayo:1332"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:1317",
+      "display_name": "Yashiro Uchiha",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Part I Yashiro Uchiha: Sharingan; Konoha Military Police.",
+      "available_canonical_research": [
+        "Sharingan; Konoha Military Police."
+      ],
+      "source_references": [
+        "Sharingan; Konoha Military Police."
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    }
+  ]
+}

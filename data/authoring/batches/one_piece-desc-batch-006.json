@@ -1,0 +1,551 @@
+{
+  "batch_id": "one_piece-desc-batch-006",
+  "universe": "one_piece",
+  "publication_status": "unpublished_audited",
+  "character_count": 25,
+  "complexity_breakdown": {
+    "low": 21,
+    "medium": 4
+  },
+  "authoring_rules": {
+    "word_count_target": "15-30 words",
+    "style": "style_1_direct_capability",
+    "forbidden": [
+      "biographies",
+      "era_summaries",
+      "numerical_ratings",
+      "recommended_roles",
+      "hype_adjectives",
+      "unverified_claims"
+    ]
+  },
+  "output_schema": {
+    "batch_id": "one_piece-desc-batch-006",
+    "universe": "one_piece",
+    "style": "style_1_direct_capability",
+    "submissions": [
+      {
+        "character_id": "string",
+        "character_name": "string",
+        "proposed_description": "string (15-30 words)",
+        "supporting_references": [
+          "string"
+        ],
+        "verification_notes": "string",
+        "unresolved_claims": [
+          "string"
+        ]
+      }
+    ]
+  },
+  "characters": [
+    {
+      "character_id": "one_piece_arlong",
+      "display_name": "Arlong",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Arlong the Saw is a sawshark fish-man. He was the captain of the all fish-man crew (excluding Nami), the Arlong Pirates, a former member of the Sun Pirates, and the older half-brother of Madam Shyarly. He is also a major inspirational figure for the New Fish-Man Pirates. Arlong the Saw is a sawshark fish-man. He was the captain of the all fish-man crew (excluding Nami), the Arlong Pirates, a former member of the Sun Pirates, and the older half-brother of Madam Shyarly. He is also a major inspirational figure for the New Fish-Man Pirates. Arlong's nose is over a foot long, lined with razor-sharp edges, and more than sturdy enough to use as a melee weapon. By swinging his head back and forth, Arlong defeated Zoro (who was weakened by the wound given to him by Mihawk and his fight with Hatchan) in a sword fight. He is very proud of his nose, which he claims is unbreakable. [Chapter 89] His nose's durability is particularly evident by the fact that he flew directly into the concrete of Arlong Park without damaging it, causing others to look on in shock and comment on its toughness. As a fish-man, he is physically ten times stronger than a common human, and even more so underwater. However, he seems to possess amazing physical strength even for fish-man standards. He lifted a house with his bare hands in pursuit of Usopp, and his powerful shark-like jaws are capable of shattering metal, crushing stone, and ripping through flesh alike. As a fish-man, he is physically ten times stronger than a common human, and even more so underwater. However, he seems to possess amazing physical strength even for fish-man standards. He lifted a house with his bare hands in pursuit of Usopp, and his powerful shark-like jaws are capable of shattering metal, crushing stone, and ripping through flesh alike. unknown: no demonstrated leadership in the inspected source. unknown: no demonstrated tactics in the inspected source. unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. unknown: no conditional ability or transformation was clearly documented in the inspected ability profile.",
+        "Physical Abilities",
+        "Attacks",
+        "Kiribachi",
+        "Nose",
+        "Teeth"
+      ],
+      "source_references": [
+        "{'lead': 'Sawshark nose weapon; fish-man 10x strength', 'ref': 'Ch.89'}",
+        "{'lead': 'Commanded Arlong Pirates; decade of territory control', 'ref': 'Ch.73'}",
+        "{'lead': 'Sawshark nose weapon; fish-man 10x strength', 'ref': 'Ch.89'},{'lead': 'Commanded Arlong Pirates; decade of territory control', 'ref': 'Ch.73'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_bentham",
+      "display_name": "Bentham",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Bentham of the Wild, alias Mr. 2 Bon Kurei, [Chapter 532] is a newkama and former Baroque Works officer agent. He was a major antagonist during the Arabasta Arc, and (along with his fellow Officer Agents) one of the central characters in Miss Goldenweek's \"Operation: Meet Baroque Works\". Bentham of the Wild, alias Mr. 2 Bon Kurei, [Chapter 532] is a newkama and former Baroque Works officer agent. He was a major antagonist during the Arabasta Arc, and (along with his fellow Officer Agents) one of the central characters in Miss Goldenweek's \"Operation: Meet Baroque Works\". Bentham ate the Mane Mane no Mi, a Paramecia-type Devil Fruit that allows him to transform into a physical lookalike of anyone whose face he has touched with his right hand. He transforms himself by touching his own face with his right hand, and changes back to normal by touching his face with his left hand. This ability makes him a perfect master of disguise and deception. Due to his arduous training in Okama Kenpo, which Bentham described as meticulous, Bentham has incredible superhuman physical prowess. He has an extremely high level of agility, able to easily match Sanji, as well as perform a wide variety of acrobatic flips, twirls, somersaults, and cartwheels, including ballet rotation at high speed for increased momentum to enhance the power of his kicks. His immense acrobatic prowess also makes him extremely evasive, able to swiftly counter or evade fast attacks such as Sanji's kicks or Hannyabal's trident thrusts. Due to his arduous training in Okama Kenpo, which Bentham described as meticulous, Bentham has incredible superhuman physical prowess. He has an extremely high level of agility, able to easily match Sanji, as well as perform a wide variety of acrobatic flips, twirls, somersaults, and cartwheels, including ballet rotation at high speed for increased momentum to enhance the power of his kicks. His immense acrobatic prowess also makes him extremely evasive, able to swiftly counter or evade fast attacks such as Sanji's kicks or Hannyabal's trident thrusts. unknown: no demonstrated leadership in the inspected source. unknown: no demonstrated tactics in the inspected source. unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. Devil Fruit: Bentham ate the Mane Mane no Mi, a Paramecia-type Devil Fruit that allows him to transform into a physical lookalike of anyone whose face he has touched with his right hand. He transforms himself by touching his own face with his right hand, and changes back to normal by touching his face with his left hand. This ability makes him a perfect master of disguise and deception.",
+        "Devil Fruit",
+        "Okama Kenpo",
+        "Physical Abilities"
+      ],
+      "source_references": [
+        "{'lead': 'Mane Mane Magellan impersonation enabling mass Impel Down escape', 'ref': 'Ch.548'}",
+        "{'lead': 'Perfect physical mimicry including Nami and Magellan', 'ref': 'Ch.209'}",
+        "{'lead': 'Mane Mane Magellan impersonation enabling mass Impel Down escape', 'ref': 'Ch.548'},{'lead': 'Perfect physical mimicry including Nami and Magellan', 'ref': 'Ch.209'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_buggy",
+      "display_name": "Buggy",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Buggy the Star Clown is the nominal president of Cross Guild, and one of the current Four Emperors dominating the New World. [Chapter 1058] Initially a Roger Pirates apprentice alongside Shanks, Buggy succeeded his disbanded mentors as a career pirate in the East Blue, in time becoming captain of the Buggy Pirates. One of the earliest enemies defeated by Monkey D. Luffy and the Straw Hat Pirates, revenge drove him to an alliance with \"Iron Mace\" Alvida and pursuit into the Grand Line. Buggy the Star Clown is the nominal president of Cross Guild, and one of the current Four Emperors dominating the New World. [Chapter 1058] Initially a Roger Pirates apprentice alongside Shanks, Buggy succeeded his disbanded mentors as a career pirate in the East Blue, in time becoming captain of the Buggy Pirates. One of the earliest enemies defeated by Monkey D. Luffy and the Straw Hat Pirates, revenge drove him to an alliance with \"Iron Mace\" Alvida and pursuit into the Grand Line. Buggy ate the Bara Bara no Mi, a Paramecia-type Devil Fruit that allows him to split his body into pieces and reassemble them at will. This power also makes him immune to slashing attacks. With the exception of his feet, Buggy can make his disassembled body parts levitate and control them telekinetically. Buggy possesses notable physical durability, as he quickly recovered after being hit by a Muggy Ball that Dracule Mihawk rebounded back toward him in Marineford. [Chapter 561] Although he avoided most of the damage by using his men as shields, Buggy was able to survive the explosion from a Buggy Ball that Luffy sent flying back at him and emerged from the wreckage of the collapsed tavern with no injuries. [Chapter 16] Additionally, although he does not have immunity to lightning like Luffy, he was able to quickly get back up after being struck on the Loguetown execution platform and immediately start chasing after Luffy. In Impel Down, he was able to walk through the extreme heat of Level 4 and extreme cold of Level 5 without suffering significant adverse effects. [Chapter 533] [Chapter 536] Buggy also has tremendous willpower despite not being a strong combatant, as shown when he was… Buggy possesses notable physical durability, as he quickly recovered after being hit by a Muggy Ball that Dracule Mihawk rebounded back toward him in Marineford. [Chapter 561] Although he avoided most of the damage by using his men as shields, Buggy was able to survive the explosion from a Buggy Ball that Luffy sent flying back at him and emerged from the wreckage of the collapsed tavern with no injuries. [Chapter 16] Additionally, although he does not have immunity to lightning like Luffy, he was able to quickly get back up after being struck on the Loguetown execution platform and immediately start chasing after Luffy. In Impel Down, he was able to walk through the extreme heat of Level 4 and extreme cold of Level 5 without suffering significant adverse effects. [Chapter 533] [Chapter 536] Buggy also has tremendous willpower despite not being a strong combatant, as shown when he was… unknown: no demonstrated leadership in the inspected source. unknown: no demonstrated tactics in the inspected source. unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. Devil Fruit: Buggy ate the Bara Bara no Mi, a Paramecia-type Devil Fruit that allows him to split his body into pieces and reassemble them at will. This power also makes him immune to slashing attacks. With the exception of his feet, Buggy can make his disassembled body parts levitate and control them telekinetically.",
+        "Devil Fruit",
+        "Physical Abilities",
+        "Blades",
+        "Buggy Balls and Muggy Balls"
+      ],
+      "source_references": [
+        "{'lead': 'Slash immunity from Bara Bara no Mi', 'ref': 'Ch.15'}",
+        "{'lead': 'Cross Guild leadership (mostly nominal)', 'ref': 'Ch.1056'}",
+        "{'lead': 'Slash immunity from Bara Bara no Mi', 'ref': 'Ch.15'},{'lead': 'Cross Guild leadership (mostly nominal)', 'ref': 'Ch.1056'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_charlotte_amande",
+      "display_name": "Charlotte Amande",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "\"Demon Lady\" Charlotte Amande is the third daughter and seventh child of the Charlotte Family, the second quadruplet sister to Mondée, Hachée, and Effilée, and a snakeneck-human hybrid. She also is an officer of the Big Mom Pirates and serves as Totto Land's Minister of Nuts, governing over Nuts Island. \"Demon Lady\" Charlotte Amande is the third daughter and seventh child of the Charlotte Family, the second quadruplet sister to Mondée, Hachée, and Effilée, and a snakeneck-human hybrid. She also is an officer of the Big Mom Pirates and serves as Totto Land's Minister of Nuts, governing over Nuts Island. Amande wields a nodachi called Shirauo. The sword is a Famous Blade, implying that it is of very high quality. Amande is exceptionally proficient with her Nodachi Shirauo and has great cutting ability with it, as she could easily massacre an entire army of armored knights, cut apart the massive tree homie Kingbaum, and cleave through her brother Perospero's Candy Wall. Amande is extremely strong, as the force of her sword strikes can cut down large number of knights equipped with metal armors and shields. While killing Baum, Amande was able to cleanly slice through his giant trunk with great ease, despite cutting him at slow speed to torment him. She also managed to cut through Perospero's extremely hard Candy Wall that is resilient enough to withstand Luffy's Gigant Pistol. Amande is extremely strong, as the force of her sword strikes can cut down large number of knights equipped with metal armors and shields. While killing Baum, Amande was able to cleanly slice through his giant trunk with great ease, despite cutting him at slow speed to torment him. She also managed to cut through Perospero's extremely hard Candy Wall that is resilient enough to withstand Luffy's Gigant Pistol. unknown: no demonstrated leadership in the inspected source. unknown: no demonstrated tactics in the inspected source. unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. unknown: no conditional ability or transformation was clearly documented in the inspected ability profile.",
+        "Physical Abilities",
+        "Swordsmanship"
+      ],
+      "source_references": [
+        "{'lead': 'Shirauo precise slow-cut assassination technique', 'ref': 'Research data'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_charlotte_oven",
+      "display_name": "Charlotte Oven",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Charlotte Oven [Chapter 884] is the fourth son and fifth child of the Charlotte Family and the younger triplet brother of Katakuri and Daifuku. He is also an officer of the Big Mom Pirates and serves as Totto Land's Minister of Browned Food, governing over Yakigashi Island. Due to his actions and role, he is a major antagonist in the Whole Cake Island Arc. Charlotte Oven [Chapter 884] is the fourth son and fifth child of the Charlotte Family and the younger triplet brother of Katakuri and Daifuku. He is also an officer of the Big Mom Pirates and serves as Totto Land's Minister of Browned Food, governing over Yakigashi Island. Due to his actions and role, he is a major antagonist in the Whole Cake Island Arc. Oven ate the Netsu Netsu no Mi, a Paramecia-type Devil Fruit that allows him to emit high heat from his body. He can augment his melee attacks by heating up his body, allowing him to burn whatever he hits. His high heat can also be used defensively, as it deters his enemies for getting too close. Oven has enormous physical strength, as he could block a sword strike from Pedro, a powerful mink who is capable of cutting through metal armor and shields with great ease. Oven effortlessly overpowered Chopper in his Kung-Fu Point form, and though he was surprise-attacked by Vinsmoke Niji, a genetically enhanced superhuman who was empowered by his Raid Suit, he was shown to be unharmed by the kick. His punches are extremely powerful, as he is capable of dealing strong blows against large people like Chiffon and Pound. [Chapter 886] Oven also has tremendous durability, supposedly gifted with the sturdiest body among all the Charlotte sons. Oven has enormous physical strength, as he could block a sword strike from Pedro, a powerful mink who is capable of cutting through metal armor and shields with great ease. Oven effortlessly overpowered Chopper in his Kung-Fu Point form, and though he was surprise-attacked by Vinsmoke Niji, a genetically enhanced superhuman who was empowered by his Raid Suit, he was shown to be unharmed by the kick. His punches are extremely powerful, as he is capable of dealing strong blows against large people like Chiffon and Pound. [Chapter 886] Oven also has tremendous durability, supposedly gifted with the sturdiest body among all the Charlotte sons. unknown: no demonstrated leadership in the inspected source. unknown: no demonstrated tactics in the inspected source. unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. Devil Fruit: Oven ate the Netsu Netsu no Mi, a Paramecia-type Devil Fruit that allows him to emit high heat from his body. He can augment his melee attacks by heating up his body, allowing him to burn whatever he hits. His high heat can also be used defensively, as it deters his enemies for getting too close.",
+        "Devil Fruit",
+        "Physical Abilities"
+      ],
+      "source_references": [
+        "{'lead': 'Netsu Netsu boiled entire sea at Cacao Island', 'ref': 'Ch.896'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_chew",
+      "display_name": "Chew",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Chew is a smelt-whiting fish-man and an officer of the Arlong Pirates. He is also a former member of the Sun Pirates. He is one of the major antagonists of the Arlong Park Arc. Chew is a smelt-whiting fish-man and an officer of the Arlong Pirates. He is also a former member of the Sun Pirates. He is one of the major antagonists of the Arlong Park Arc. *Mizudeppo: Chew spits a shot of water from his mouth at such speed and pressure that it has the same effect on his opponent as being shot by a pistol. This is called Water Gun (and sometimes Lip-o-Blaster) in the VIZ manga and Squirt Gun in the Funimation adaptations, but unnamed in the 4Kids dub. **Hyappatsu Mizudeppo: Chew rapidly fires many shots of Mizudeppo at his target like a machine gun. [Chapter 87] This is called Lipoweritzer in the VIZ manga, Spitfire Soaker in the 4Kids dub, and Squirt Machine Gun in the Funimation adaptations. *Mizu Taiho: Chew sucks up so much water that it causes his body to expand like a balloon. He then spits it all at once in one big shot that explodes like a cannonball on impact. unknown: no demonstrated defense durability in the inspected source. unknown: no demonstrated speed mobility in the inspected source. unknown: no demonstrated leadership in the inspected source. unknown: no demonstrated tactics in the inspected source. unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. unknown: no conditional ability or transformation was clearly documented in the inspected ability profile.",
+        "Abilities and Powers — Techniques"
+      ],
+      "source_references": [
+        "{'lead': 'Arlong Pirate Fish-Man water spray combat', 'ref': 'Research data'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "medium",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_diamante",
+      "display_name": "Diamante",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Diamante is one of the top three officers of the Donquixote Pirates. [Chapter 722] He occupies the Diamond seat of the Donquixote Family and is the leader of the crew's Diamante Army subdivision. [Chapter 732] He was the proprietor of the Corrida Colosseum of Dressrosa, where he earned his title as the \"Hero of the Colosseum\". [Chapter 702] Due to his actions and role, he is one of the major antagonists in the Dressrosa Arc. Diamante is one of the top three officers of the Donquixote Pirates. [Chapter 722] He occupies the Diamond seat of the Donquixote Family and is the leader of the crew's Diamante Army subdivision. [Chapter 732] He was the proprietor of the Corrida Colosseum of Dressrosa, where he earned his title as the \"Hero of the Colosseum\". [Chapter 702] Due to his actions and role, he is one of the major antagonists in the Dressrosa Arc. Diamante is highly skilled at swordsmanship and a competent teacher, considering that he was the one who taught sword skills to a young Trafalgar Law, who is a skilled swordsman himself. His abilities are great enough for him to evenly match Kyros, the previous, undefeated winner of the Corrida Colosseum, and he even managed to push his opponent back at one point. [Chapter 776] Diamante is extremely strong, as he can constantly carry his steel cape, which is dense enough to withstand attacks from fighters as powerful as Kyros and not show any sign of strain. [Chapter 772] His great strength allows him to create slashes of compressed air by simply swinging his sword, leaving deep fissures in the ground from very long distances. [Chapter 776] He is resilient, having quickly recovered from one of Kyros' sword strikes, [Chapter 757] but has a notable weak point on his forehead, which he covers with his hat at all times. Diamante is extremely strong, as he can constantly carry his steel cape, which is dense enough to withstand attacks from fighters as powerful as Kyros and not show any sign of strain. [Chapter 772] His great strength allows him to create slashes of compressed air by simply swinging his sword, leaving deep fissures in the ground from very long distances. [Chapter 776] He is resilient, having quickly recovered from one of Kyros' sword strikes, [Chapter 757] but has a notable weak point on his forehead, which he covers with his hat at all times. unknown: no demonstrated leadership in the inspected source. unknown: no demonstrated tactics in the inspected source. unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. Devil Fruit: Diamante ate the Hira Hira no Mi, a Paramecia-type Devil Fruit that allows him to bestow the properties of fabric onto his own body, as well as any non-living thing he touches. The affected material becomes completely flat, flexible, and foldable; even hardened metal flutters like a flag in the breeze at his command. While anything Diamante touches gains the malleable properties of cloth fabric, all other natural characteristics, such as toughness, strength, or sharpness, are retained by the material, so metal objects can still resist forceful impact from enemies, and blades retain their edge.",
+        "Devil Fruit",
+        "Physical Abilities",
+        "Swordsmanship",
+        "Swordsmanship — Techniques",
+        "Major Battles"
+      ],
+      "source_references": [
+        "{'lead': 'Hira Hira terrain flattening; Dressrosa coliseum control', 'ref': 'Ch.776'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_foxy",
+      "display_name": "Foxy",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Foxy the Silver Fox is the captain of the Foxy Pirates, and the main antagonist of the Long Ring Long Land Arc. In the anime, he is a recurring enemy—and occasional ally—of the Straw Hat Pirates, with major roles in the anime-original Foxy's Return Arc, Spa Island Arc, one installment of the Boss Luffy Historical Special, and the Adventure of Nebulandia special. Foxy the Silver Fox is the captain of the Foxy Pirates, and the main antagonist of the Long Ring Long Land Arc. In the anime, he is a recurring enemy—and occasional ally—of the Straw Hat Pirates, with major roles in the anime-original Foxy's Return Arc, Spa Island Arc, one installment of the Boss Luffy Historical Special, and the Adventure of Nebulandia special. Foxy ate the Noro Noro no Mi, a Paramecia-type Devil Fruit which allows him to emit special unique microscopic photon particles as beams of light. Anything hit by these photons, both living and non-living things, will be trapped in a state of slow motion for 30 seconds (he demonstrates this by slowing down a cannon ball fired at him, only to get hit by the cannonball anyway when he was gloating over his power for too long). Even Foxy himself is not immune to his own power. Despite his unassuming physique, Foxy served as a former champion boxer fifteen years before delving into piracy. His considerable power and boxing expertise proved to match Monkey D. Luffy's Gomu Gomu no Gatling blow-for-blow. [Chapter 317] Despite his unassuming physique, Foxy served as a former champion boxer fifteen years before delving into piracy. His considerable power and boxing expertise proved to match Monkey D. Luffy's Gomu Gomu no Gatling blow-for-blow. [Chapter 317] unknown: no demonstrated leadership in the inspected source. Foxy is a very cunning combatant, willing to exploit his Devil Fruit powers as well as any weapon or tool at his disposal to supplement his cheating. He also seems to have an extraordinary memory and timekeeping sense, enough to keep track of multiple time-slowed cannonballs and even use them as platforms. [Chapter 314] unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. Though having fallen into the water and unable to swim, Foxy was fortunately saved by his crew. [Chapter 313] [Chapter 314] After both his and Luffy's wounds from the match were healed a bit, Foxy decided to honorably congratulate Luffy for the match. Devil Fruit: Foxy ate the Noro Noro no Mi, a Paramecia-type Devil Fruit which allows him to emit special unique microscopic photon particles as beams of light. Anything hit by these photons, both living and non-living things, will be trapped in a state of slow motion for 30 seconds (he demonstrates this by slowing down a cannon ball fired at him, only to get hit by the cannonball anyway when he was gloating over his power for too long). Even Foxy himself is not immune to his own power.",
+        "Devil Fruit",
+        "Physical Abilities",
+        "Tactical Skills"
+      ],
+      "source_references": [
+        "{'lead': 'Noro Noro 30x slow beam; Davy Back planning', 'ref': 'Ch.209'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_helmeppo",
+      "display_name": "Helmeppo",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Lieutenant Commander Helmeppo is a Marine officer and the son of ex-Marine Captain \"Axe-Hand\" Morgan. Once a civilian who shamelessly exploited his father's status, he (together with Koby) underwent extensive training under Vice Admiral Garp to become a full-fledged serviceman, [Chapter 432] currently holding the rank of lieutenant commander. He is also a member of the secret group known as SWORD. Lieutenant Commander Helmeppo is a Marine officer and the son of ex-Marine Captain \"Axe-Hand\" Morgan. Once a civilian who shamelessly exploited his father's status, he (together with Koby) underwent extensive training under Vice Admiral Garp to become a full-fledged serviceman, [Chapter 432] currently holding the rank of lieutenant commander. He is also a member of the secret group known as SWORD. Helmeppo is considerably skilled in swordsmanship. He was able to force Zoro on the defensive for a few seconds before ultimately losing. After the timeskip, his swordsmanship prowess has greatly increased, able to cause considerable damage to a pirate submarine while underwater. In the beginning, Helmeppo was a typical weakling who relied on his father's status to get whatever he wanted. But after a harsh training regimen under Garp, Helmeppo gained great physical prowess. He was able to jump very high while intercepting Zoro. In the beginning, Helmeppo was a typical weakling who relied on his father's status to get whatever he wanted. But after a harsh training regimen under Garp, Helmeppo gained great physical prowess. He was able to jump very high while intercepting Zoro. unknown: no demonstrated leadership in the inspected source. unknown: no demonstrated tactics in the inspected source. unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. unknown: no conditional ability or transformation was clearly documented in the inspected ability profile.",
+        "Physical Abilities",
+        "Swordsmanship"
+      ],
+      "source_references": [
+        "{'lead': 'Marine officer, dual blade user', 'ref': 'Research data'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_inazuma",
+      "display_name": "Inazuma",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Inazuma is a newkama and the deputy commander of the G Army in the Revolutionary Army, serving under Emporio Ivankov as his right hand man/woman. Inazuma is a newkama and the deputy commander of the G Army in the Revolutionary Army, serving under Emporio Ivankov as his right hand man/woman. Inazuma ate the Choki Choki no Mi, a Paramecia-type Devil Fruit which allows him to transform parts of his body into scissors. His scissors can cut through any solid material, no matter how durable, including stone and metal. He can manipulate anything he snips with his scissors as though it were made of paper. [Chapter 540] In addition to simply attacking his opponents with his scissor blades, he can cut through things around him to give himself an advantage, such as by cutting a staircase down so that his enemies cannot follow him. unknown: no demonstrated defense durability in the inspected source. unknown: no demonstrated speed mobility in the inspected source. unknown: no demonstrated leadership in the inspected source. unknown: no demonstrated tactics in the inspected source. unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. Devil Fruit: Inazuma ate the Choki Choki no Mi, a Paramecia-type Devil Fruit which allows him to transform parts of his body into scissors. His scissors can cut through any solid material, no matter how durable, including stone and metal. He can manipulate anything he snips with his scissors as though it were made of paper. [Chapter 540] In addition to simply attacking his opponents with his scissor blades, he can cut through things around him to give himself an advantage, such as by cutting a staircase down so that his enemies cannot follow him.",
+        "Devil Fruit"
+      ],
+      "source_references": [
+        "{'lead': 'Terrain cutting to create Marineford staircase', 'ref': 'Ch.572'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "medium",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_jabra",
+      "display_name": "Jabra",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Jabra is an agent of CP0. He was previously an agent of CP9, being the third strongest of this agency. Jabra is an agent of CP0. He was previously an agent of CP9, being the third strongest of this agency. Jabra ate the Inu Inu no Mi, Model: Wolf, a Zoan-type Devil Fruit which gives him the power to change into a full wolf and a human-wolf hybrid that resembles a werewolf. This greatly increases his physical strength, allowing him to uproot trees, clash with powerful martial artists, and, most notably, deal more damage with his Six Powers techniques, which is further complimented by the sharp nails granted by his transformation. As the third strongest member of CP9, Jabra has immense physical power from his training as a Six Powers master. Even without his Devil Fruit powers, he could perform extremely powerful punches, as he was able to send Usopp crashing into a wall across a far distance, despite having just woken up. Even after being severely beaten and burned by Sanji, he recovered in a relatively short span of time and was able to carry his fellow CP9 agent, Kaku, on his back. As the third strongest member of CP9, Jabra has immense physical power from his training as a Six Powers master. Even without his Devil Fruit powers, he could perform extremely powerful punches, as he was able to send Usopp crashing into a wall across a far distance, despite having just woken up. Even after being severely beaten and burned by Sanji, he recovered in a relatively short span of time and was able to carry his fellow CP9 agent, Kaku, on his back. unknown: no demonstrated leadership in the inspected source. unknown: no demonstrated tactics in the inspected source. unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. Devil Fruit: Jabra ate the Inu Inu no Mi, Model: Wolf, a Zoan-type Devil Fruit which gives him the power to change into a full wolf and a human-wolf hybrid that resembles a werewolf. This greatly increases his physical strength, allowing him to uproot trees, clash with powerful martial artists, and, most notably, deal more damage with his Six Powers techniques, which is further complimented by the sharp nails granted by his transformation.",
+        "Devil Fruit",
+        "Physical Abilities",
+        "Six Powers",
+        "Early Concepts"
+      ],
+      "source_references": [
+        "{'lead': 'Wolf Zoan + Rokushiki CP9 combat', 'ref': 'Ch.407ff'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_kalifa",
+      "display_name": "Kalifa",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Kalifa is an agent of CP0. Before the timeskip, she was an agent of CP9, operating undercover as Iceburg's secretary at the Galley-La Company. She is also Laskey's daughter and the older sister of Alpha. Kalifa is an agent of CP0. Before the timeskip, she was an agent of CP9, operating undercover as Iceburg's secretary at the Galley-La Company. She is also Laskey's daughter and the older sister of Alpha. Kalifa ate the Awa Awa no Mi, a Paramecia-type Devil Fruit, which allows her to create and control soap bubbles. [Chapter 385] The bubbles that Kalifa creates are capable of cleaning anything; they can even \"clean\" the strength off of her opponents. Once an opponent's strength has been \"cleaned\", they are almost completely unable to move. Their strength comes back once the bubbles are no longer on them, though. With a Doriki of 630, Kalifa has a high degree of superhuman strength. She employs a kick-based fighting style when not using Six Powers or Awa Awa no Mi techniques. She possesses formidable leg strength. With a Doriki of 630, Kalifa has a high degree of superhuman strength. She employs a kick-based fighting style when not using Six Powers or Awa Awa no Mi techniques. She possesses formidable leg strength. unknown: no demonstrated leadership in the inspected source. unknown: no demonstrated tactics in the inspected source. unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. Devil Fruit: Kalifa ate the Awa Awa no Mi, a Paramecia-type Devil Fruit, which allows her to create and control soap bubbles. [Chapter 385] The bubbles that Kalifa creates are capable of cleaning anything; they can even \"clean\" the strength off of her opponents. Once an opponent's strength has been \"cleaned\", they are almost completely unable to move. Their strength comes back once the bubbles are no longer on them, though.",
+        "Devil Fruit",
+        "Physical Abilities",
+        "Weapons — Techniques",
+        "Early Concepts"
+      ],
+      "source_references": [
+        "{'lead': 'Awa Awa bubble-slick disabling; CP9 agent', 'ref': 'Ch.407ff'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_kouzuki_momonosuke",
+      "display_name": "Kouzuki Momonosuke",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Kouzuki Momonosuke is the current shogun of Wano Country. A member of the Kouzuki Family, he is the son of the late daimyo of Kuri Kouzuki Oden and his wife Toki, the grandson of the former shogun Sukiyaki, and the older brother of Hiyori. Momonosuke was born 28 years ago while his parents were sailing with the Whitebeard Pirates. Kouzuki Momonosuke is the current shogun of Wano Country. A member of the Kouzuki Family, he is the son of the late daimyo of Kuri Kouzuki Oden and his wife Toki, the grandson of the former shogun Sukiyaki, and the older brother of Hiyori. Momonosuke was born 28 years ago while his parents were sailing with the Whitebeard Pirates. Momonosuke ate Vegapunk's man-made copy of the Uo Uo no Mi, Model: Seiryu, which was created from Kaidou's Lineage Factor, which was altered by the original Mythical Zoan-type Devil Fruit. The Artificial Zoan was deemed a failure by Vegapunk, but that's solely due to the incorrect coloration of Momonosuke's Beast Form (pink instead of blue), and Vegapunk is a perfectionist. [Chapter 1007] This Artificial Devil Fruit allows Momonosuke to transform into a serpentine dragon. Unlike normal Zoan users who physically morph into their Beast Forms, Momonosuke transforms near instantaneously in a poof of yellow smoke. Although he has shown none of the inhuman strength his father had as a child, Momonosuke did manage to survive taking a brutal beating from Kanjuro; this surprised the samurai, who attributed it to Momonosuke having Oden's blood. [Chapter 985] This was shown further after Momonosuke was turned into an adult; he felt no pain after being struck by Hiyori and Nami and appears to have inherited his father's toughness. [Chapter 1052] Although he has shown none of the inhuman strength his father had as a child, Momonosuke did manage to survive taking a brutal beating from Kanjuro; this surprised the samurai, who attributed it to Momonosuke having Oden's blood. [Chapter 985] This was shown further after Momonosuke was turned into an adult; he felt no pain after being struck by Hiyori and Nami and appears to have inherited his father's toughness. [Chapter 1052] unknown: no demonstrated leadership in the inspected source. unknown: no demonstrated tactics in the inspected source. unknown: no demonstrated stealth infiltration assassination in the inspected source. Like his father before him, Momonosuke has the ability to hear the Voice of All Things, [Chapter 817] He was able to communicate with the giant elephant Zunesha as well as see through its eyes and give it orders, which is the only way it can do anything but walk. Should Momonosuke order it to attack, he is in command of a powerful weapon capable of wiping out entire fleets in a single blow. [Chapter 821] He also has a sort of telepathic link with Luffy, as when the pirate was drowning in the ocean after getting beaten by Kaidou, he reassured Momonosuke that he will come back and defeat the emperor no matter what. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. Devil Fruit: Momonosuke ate Vegapunk's man-made copy of the Uo Uo no Mi, Model: Seiryu, which was created from Kaidou's Lineage Factor, which was altered by the original Mythical Zoan-type Devil Fruit. The Artificial Zoan was deemed a failure by Vegapunk, but that's solely due to the incorrect coloration of Momonosuke's Beast Form (pink instead of blue), and Vegapunk is a perfectionist. [Chapter 1007] This Artificial Devil Fruit allows Momonosuke to transform into a serpentine dragon. Unlike normal Zoan users who physically morph into their Beast Forms, Momonosuke transforms near instantaneously in a poof of yellow smoke.",
+        "Devil Fruit",
+        "Haki",
+        "Physical Abilities",
+        "Swordsmanship",
+        "Voice of All Things"
+      ],
+      "source_references": [
+        "{'lead': 'Dragon form flight; carried Luffy in Wano', 'ref': 'Ch.1030'}",
+        "{'lead': 'Shogun declaration rallying Wano population', 'ref': 'Ch.1030'}",
+        "{'lead': 'Dragon form flight; carried Luffy in Wano', 'ref': 'Ch.1030'},{'lead': 'Shogun declaration rallying Wano population', 'ref': 'Ch.1030'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_kurozumi_orochi",
+      "display_name": "Kurozumi Orochi",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Kurozumi Orochi was the former shogun of Wano Country and one of the last members of the Kurozumi Family. Persecuted in his youth due to his grandfather's failed attempt to seize the shogunate from the Kouzuki Family, Orochi encountered some relatives who helped him formulate another attempt to become shogun. This plan succeeded, with Orochi deposing the Kouzuki Family around three decades before the present day after allying with Kaidou of the Four Emperors. Kurozumi Orochi was the former shogun of Wano Country and one of the last members of the Kurozumi Family. Persecuted in his youth due to his grandfather's failed attempt to seize the shogunate from the Kouzuki Family, Orochi encountered some relatives who helped him formulate another attempt to become shogun. This plan succeeded, with Orochi deposing the Kouzuki Family around three decades before the present day after allying with Kaidou of the Four Emperors. In the Flower Capital school, Orochi was lauded as being a powerful swordsman said to utilize a sword-style known as Orochi Two Sword Style, and according to propaganda, he used this style to defeat Kouzuki Oden and his retainers. However, this is all false information to paint him as being a powerful shogun, as it was Kaidou who defeated Oden, with Orochi not even being present during the battle. [Chapter 970] After hearing Toko laughing after his raving about the Kouzuki Family, he used a katana to slice wildly through a thin wall while completely missing Toko, displaying little to no skill in swordsmanship. [Chapter 932] unknown: no demonstrated defense durability in the inspected source. unknown: no demonstrated speed mobility in the inspected source. unknown: no demonstrated leadership in the inspected source. Orochi had an extremely sharp intuition and a strategic cunning, as he orchestrated Kanjuro to infiltrate the Nine Red Scabbards as a mole. Unlike most of his complacent subordinates, Orochi took Toki's prophecy seriously, which allowed him to correctly deduce that Oden's son and retainers were still alive and that certain incidents around Wano Country were connected to Kin'emon. He wholeheartedly believed that they were planning to overthrow him and his ally Kaidou, even though there was no concrete evidence to support his suspicions. [Chapter 932] Through his spy, Orochi received information regarding Kouzuki Hiyori, the time travel of the Nine Red Scabbards, and the assembly location and numbers of the enemy alliance. unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. Devil Fruit: Orochi ate the Hebi Hebi no Mi, Model: Yamata no Orochi, a Mythical Zoan-type Devil Fruit that allowed him to transform into a full eight-headed snake and a human-eight-headed snake hybrid at will. [Chapter 933] He primarily used this power to intimidate people. As a Zoan user, Orochi received a boost to his physical abilities, though he was never seen using his enhanced physical capabilities in battle. In his eight-headed snake form, he was able to deal considerable damage to the room he was in and attack the people who were there with him, though it is unknown exactly how much damage the people took.",
+        "Devil Fruit",
+        "Swordsmanship",
+        "Tactical Skills"
+      ],
+      "source_references": [
+        "{'lead': '20+ year Shogun through Kaidou alliance, Oden betrayal, information control', 'ref': 'Ch.967'}",
+        "{'lead': 'Commanded Wano military; Hebi Hebi Yamata no Orochi Zoan', 'ref': 'Ch.985'}",
+        "{'lead': '20+ year Shogun through Kaidou alliance, Oden betrayal, information control', 'ref': 'Ch.967'},{'lead': 'Commanded Wano military; Hebi Hebi Yamata no Orochi Zoan', 'ref': 'Ch.985'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_minotaurus",
+      "display_name": "Minotaurus",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Minotaurus is one of Impel Down's Jailer Beasts. [Chapter 530] He is an awakened Zoan Devil Fruit user who ate a fruit that allows him to turn into a Holstein cow. [Chapter 544] Due to his actions, he can be considered a supporting antagonist of the Impel Down Arc. Minotaurus is one of Impel Down's Jailer Beasts. [Chapter 530] He is an awakened Zoan Devil Fruit user who ate a fruit that allows him to turn into a Holstein cow. [Chapter 544] Due to his actions, he can be considered a supporting antagonist of the Impel Down Arc. He has eaten an as-of-yet unnamed Zoan type Devil Fruit that allows him to transform into a cow. He has also awakened the fruit but lost his personality in the process, becoming a near mindless beast. [Chapter 1069] Due to being an awakened Zoan, he has increased strength, speed, and resilience and recovers rapidly. [Chapter 532] unknown: no demonstrated defense durability in the inspected source. unknown: no demonstrated speed mobility in the inspected source. unknown: no demonstrated leadership in the inspected source. unknown: no demonstrated tactics in the inspected source. unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. Devil Fruit: He has eaten an as-of-yet unnamed Zoan type Devil Fruit that allows him to transform into a cow. He has also awakened the fruit but lost his personality in the process, becoming a near mindless beast. [Chapter 1069] Due to being an awakened Zoan, he has increased strength, speed, and resilience and recovers rapidly. [Chapter 532]",
+        "Devil Fruit"
+      ],
+      "source_references": [
+        "{'lead': 'Impel Down jailer beast; massive physical force', 'ref': 'Research data'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "medium",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_monkey_d_garp",
+      "display_name": "Monkey D. Garp",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Monkey D. Garp, also known as \"Garp the Fist\", is an extremely famous and powerful Marine Vice Admiral. He is the father of Monkey D. Monkey D. Garp, also known as \"Garp the Fist\", is an extremely famous and powerful Marine Vice Admiral. He is the father of Monkey D. Garp possesses immense mastery in the usage of Supreme King Haki, a rare form of Haki that only one in several million people in the world can use. Most notably, he is among the small \"handful\" of users who are capable of using the advanced application of \"infusing\" his Supreme King Haki into parts of his body or objects, as signified by the thin streams of black lightning emanating from his fist. [Chapter 1080] During his younger days, Garp withstood an attack from Linlin that combined both Zeus and Prometheus, and emerged unscathed after coating his body in Supreme King Haki. [Chapter 1161] Garp displayed advanced application at multiple points, notably during his fight with Kuzan, grabbing him by the face and sending him downward creating a large hole with a powerful Supreme King attack, and once more on Avalo Pizarro, delivering a powerful Supreme King shockwave punch that left a… *Ai aru Kobushi: A gag technique. It is a simple but powerful punch used to strike Luffy on his head. Garp used this on Ace during his childhood as well. *Ai aru Kobushi: A gag technique. It is a simple but powerful punch used to strike Luffy on his head. Garp used this on Ace during his childhood as well. As a Vice Admiral of the Marine Headquarters, Garp has command over all lower-ranking soldiers, as seen when he took two of Ripper's subordinates (Koby and Helmeppo) and made them his own subordinates instead due to his higher rank. Also, as a Vice Admiral, he has the potential to be called upon to be one of five Vice Admirals leading a fleet of ten battleships during a Buster Call. Being a Marine Vice Admiral and the commanding officer of the 153rd Marine Branch, Garp possesses leadership skills and is well respected by many among the Marines, having mentored many other prominent figures in the Marines, including former Admiral Kuzan. Garp is an extremely skilled and experienced user of Observation Haki. He was able to sense and catch Shiryu's attack when he attempted to attack a distracted Koby, despite the former jailer being invisible. When Koby awakened Observation Haki, Dr. unknown: no demonstrated stealth infiltration assassination in the inspected source. Garp possesses the ability to hear the Voice of All Things as seen when he was able to hear a Demonized Rocks' pleas alongside Roger. [Chapter 1164] unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. unknown: no conditional ability or transformation was clearly documented in the inspected ability profile.",
+        "Haki",
+        "Armament Haki",
+        "Observation Haki",
+        "Supreme King Haki",
+        "Leadership",
+        "Physical Abilities"
+      ],
+      "source_references": [
+        "{'lead': 'Threw cannonballs as child matching cannon power', 'ref': 'Ch.431 flashback'}",
+        "{'lead': 'God Valley operation vs Rocks with Roger', 'ref': 'Ch.957'}",
+        "{'lead': 'Hero of Marines; multiple Admiral refusals', 'ref': 'Ch.431'}",
+        "{'lead': 'Threw cannonballs as child matching cannon power', 'ref': 'Ch.431 flashback'},{'lead': 'God Valley operation vs Rocks with Roger', 'ref': 'Ch.957'},{'lead': 'Hero of Marines; multiple Admiral refusals', 'ref': 'Ch.431'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_onimaru",
+      "display_name": "Onimaru",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Onimaru is a komagitsune who was once the companion of the late daimyo of Ringo, Shimotsuki Ushimaru. After the death of his master, he joined forces with Kawamatsu in collecting weapons for the final battle against Kaidou and protecting them from robbers. After Kawamatsu was captured, Onimaru posed as a human known as Gyukimaru on Oihagi Bridge, stealing weapons from people while continuing to guard the graves. Onimaru is a komagitsune who was once the companion of the late daimyo of Ringo, Shimotsuki Ushimaru. After the death of his master, he joined forces with Kawamatsu in collecting weapons for the final battle against Kaidou and protecting them from robbers. After Kawamatsu was captured, Onimaru posed as a human known as Gyukimaru on Oihagi Bridge, stealing weapons from people while continuing to guard the graves. Onimaru ate the Hito Hito no Mi, Model: Onyudo, a Mythical Zoan-type Devil Fruit that allows him to transform into a full monk yokai and a komagitsune-monk hybrid at will. Onimaru is able to transform into a large humanoid, who is known as Gyukimaru. As Gyukimaru, he is capable of human speech. unknown: no demonstrated defense durability in the inspected source. unknown: no demonstrated speed mobility in the inspected source. unknown: no demonstrated leadership in the inspected source. unknown: no demonstrated tactics in the inspected source. unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. Devil Fruit: Onimaru ate the Hito Hito no Mi, Model: Onyudo, a Mythical Zoan-type Devil Fruit that allows him to transform into a full monk yokai and a komagitsune-monk hybrid at will. Onimaru is able to transform into a large humanoid, who is known as Gyukimaru. As Gyukimaru, he is capable of human speech.",
+        "Devil Fruit",
+        "Spearmanship"
+      ],
+      "source_references": [
+        "{'lead': 'Fox guardian of Ringo; swordsman defended cemetery for decades', 'ref': 'Research data'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_polo_marco",
+      "display_name": "Polo Marco",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Polo Marco, better known as Marco the Phoenix, is the former 1st division commander of the Whitebeard Pirates. The son of Whitebeard's partner Polo Gram, Marco started out as an apprentice on the crew following his father's death, and over the next three decades came to be Whitebeard's closest confidant and right-hand man. [Chapter 909] After his captain's death during the Summit War of Marineford, Marco assumed leadership of the Whitebeard Pirates until the crew's disbandment following the Payback War. [Chapter 820] In the year since the disbandment, Marco worked as a doctor in Whitebeard's home village on Sphinx; following the Raid on Onigashima, during which Marco acted as an ally to the Ninja-Pirate-Mink-Samurai Alliance, Marco permanently retired from piracy, returning to his duties as a doctor on Sphinx. [Chapter 1059] Marco is a major ally during the Marineford and Wano Country… Polo Marco, better known as Marco the Phoenix, is the former 1st division commander of the Whitebeard Pirates. The son of Whitebeard's partner Polo Gram, Marco started out as an apprentice on the crew following his father's death, and over the next three decades came to be Whitebeard's closest confidant and right-hand man. [Chapter 909] After his captain's death during the Summit War of Marineford, Marco assumed leadership of the Whitebeard Pirates until the crew's disbandment following the Payback War. [Chapter 820] In the year since the disbandment, Marco worked as a doctor in Whitebeard's home village on Sphinx; following the Raid on Onigashima, during which Marco acted as an ally to the Ninja-Pirate-Mink-Samurai Alliance, Marco permanently retired from piracy, returning to his duties as a doctor on Sphinx. [Chapter 1059] Marco is a major ally during the Marineford and Wano Country… Marco ate the Tori Tori no Mi, Model: Phoenix, a Mythical Zoan-type Devil Fruit that allows him to transform into a phoenix and a human-phoenix hybrid at will. He has a very well-developed mastery over his transformation, allowing him to alter select parts of his body as he needs to. This power is the source of his nickname \"Marco the Phoenix.\" As a Zoan, Marco enjoys a great boost to his physical abilities, gaining enough strength to restrain two extremely powerful Ancient Zoan users at once. Marco possesses immense physical strength. He could clash with marine admirals, blowing Kizaru and Aokiji large distances away using simple kicks (overpowering the former's one-armed guard and breaking the latter's Ice Saber in the act). He easily toppled the Queen Mama Chanter, a gigantic ship, above the Wano waterfall entry in a single blow [Chapter 981] and was later seen clashing head-on against Big Mom while the woman was wielding Prometheus, seemingly matching up to the Emperor's monstrous strength in the process, for a brief time; ultimately though, Big Mom was able to restrain Marco with a one-handed chokehold. [Chapter 995] To King and Queen, Marco has been repeatedly seen dealing powerful melee blows, his phoenix-legged kicks sending the All-Stars flying with great force and drawing blood. Marco possesses immense physical strength. He could clash with marine admirals, blowing Kizaru and Aokiji large distances away using simple kicks (overpowering the former's one-armed guard and breaking the latter's Ice Saber in the act). He easily toppled the Queen Mama Chanter, a gigantic ship, above the Wano waterfall entry in a single blow [Chapter 981] and was later seen clashing head-on against Big Mom while the woman was wielding Prometheus, seemingly matching up to the Emperor's monstrous strength in the process, for a brief time; ultimately though, Big Mom was able to restrain Marco with a one-handed chokehold. [Chapter 995] To King and Queen, Marco has been repeatedly seen dealing powerful melee blows, his phoenix-legged kicks sending the All-Stars flying with great force and drawing blood. unknown: no demonstrated leadership in the inspected source. Marco can use Observation Haki. During the Raid on Onigashima, he was able to sense when Luffy's Devil Fruit Awakening occurred. [Chapter 1044] unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. Devil Fruit: Marco ate the Tori Tori no Mi, Model: Phoenix, a Mythical Zoan-type Devil Fruit that allows him to transform into a phoenix and a human-phoenix hybrid at will. He has a very well-developed mastery over his transformation, allowing him to alter select parts of his body as he needs to. This power is the source of his nickname \"Marco the Phoenix.\" As a Zoan, Marco enjoys a great boost to his physical abilities, gaining enough strength to restrain two extremely powerful Ancient Zoan users at once.",
+        "Devil Fruit",
+        "Armament Haki",
+        "Observation Haki",
+        "Intelligence",
+        "Physical Abilities"
+      ],
+      "source_references": [
+        "{'lead': 'Fought three admirals simultaneously while regenerating', 'ref': 'Ch.564'}",
+        "{'lead': 'Blue Flames healed ally wounds in Wano', 'ref': 'Ch.1001'}",
+        "{'lead': 'Fought three admirals simultaneously while regenerating', 'ref': 'Ch.564'},{'lead': 'Blue Flames healed ally wounds in Wano', 'ref': 'Ch.1001'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_roronoa_zoro",
+      "display_name": "Roronoa Zoro",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Roronoa Zoro, also known as \"Pirate Hunter\" Zoro, is the Swordsman and [[combatant of the Straw Hat Pirates, one of the Senior Officers of the Straw Hat Grand Fleet, and is publicly recognized as the right-hand man and number two of his crew's captain, Monkey D. Luffy. [Chapter 723] [Chapter 995] [Chapter 1093] Formerly a bounty hunter, he is the second member of Luffy's crew and the first to join it, doing so in the Romance Dawn Arc. Born in the East Blue and raised in Shimotsuki Village, Zoro is a descendant of the Shimotsuki Family of Wano Country and the legendary samurai Ryuma; his grandmother Shimotsuki Furiko, the sister of former daimyo Ushimaru, emigrated from Wano to the East Blue. Roronoa Zoro, also known as \"Pirate Hunter\" Zoro, is the Swordsman and [[combatant of the Straw Hat Pirates, one of the Senior Officers of the Straw Hat Grand Fleet, and is publicly recognized as the right-hand man and number two of his crew's captain, Monkey D. Luffy. [Chapter 723] [Chapter 995] [Chapter 1093] Formerly a bounty hunter, he is the second member of Luffy's crew and the first to join it, doing so in the Romance Dawn Arc. Born in the East Blue and raised in Shimotsuki Village, Zoro is a descendant of the Shimotsuki Family of Wano Country and the legendary samurai Ryuma; his grandmother Shimotsuki Furiko, the sister of former daimyo Ushimaru, emigrated from Wano to the East Blue. Zoro possesses immense physical strength [Chapter 194] and frequently spends his time at sea lifting incredibly large and heavy weights to keep growing stronger. [Chapter 490] Zoro's strength plays a large role in his abilities as a swordsman, as his strikes possess a great amount of power and range in their cutting ability. Thanks to his strength, Zoro is capable of clashing equally with superhumanly large and powerful opponents and can send normal-sized opponents flying away with ease. [Chapter 29] Although he initially had trouble cutting Mr. 1's skin due to the latter's Devil Fruit, Zoro's strikes had enough power to knock the powerful martial artist to the ground. [Chapter 194] Zoro could clash with the likes of Kaku, a superhuman assassin whose strength and weight were both dramatically increased by his Zoan powers, and even managed to overpower him after flexing his biceps and… Zoro possesses immense levels of durability and endurance, having survived numerous serious injuries and oftentimes continuing to fight and move around while afflicted with them. One of his greatest assets as a warrior is his inexplicable pain tolerance. [Chapter 485] This was first shown in Orange Town when he kept fighting after being stabbed in the torso by Buggy, even lifting and carrying a large and heavy cage with Luffy in it. After briefly resting, he fought and defeated Buggy's top henchman, Cabaji; despite Cabaji deliberately trying to target his wound, Zoro one-upped him by cutting his wound open more and remaining steadfast despite the blood loss. [Chapter 16] During his battle against Mr. Zoro has demonstrated tremendous speed and agility to pursue opponents and avoid their attacks. Similar to his crewmate Brook, he can cut opponents in the blink of an eye and even unsheathe and re-sheathe the sword before opponents can react. [Chapter 195] [Chapter 997] In his duel with the zombie master swordsman Ryuma, the two of them were able to parry the other's attacks before the onlookers even registered that they had performed attacks, only noticing once the strikes took effect on their surroundings. [Chapter 467] At Whisky Peak, he overwhelmed a hundred bounty hunters at once with his speed and was capable of dodging the many bullets they fired at him. [Chapter 107] Zoro has excellent jumping and climbing power, notably leaping a great distance from one roof to another using a falling ladder as a steppingstone in Whisky Peak. While fighting Braham on Upper Yard, Zoro ran up… Zoro possesses the ability to use Supreme King Haki, a very rare form of Haki whose users are stated to have the qualities of a king. This power was dormant within Zoro for some time; he was first noted to have it by Kaidou after the Emperor was struck by Zoro's Ashura Bakkei: Moja no Tawamure, which left a scarring wound across his chest. Before he even knew he possessed Supreme King Haki, [Chapter 1152] Zoro became capable of infusing it during his battle against King as a method to regulate the sword Enma drawing out his Haki. Zoro typically does not plan out actions and strategies ahead of time. Still, Zoro is shrewd and observant, which greatly aid him in his battles against fearsome enemies on multiple occasions, allowing him to learn all the strengths and weaknesses of an enemy in a short time, and use it to his advantage [Chapter 749] [Chapter 1035] and can formulate plans that give his friends and allies a fighting chance. [Chapter 788] He is also a capable leader, being able to take the lead when Luffy is otherwise preoccupied and able to adapt to just about any situation. During his fight with the bounty hunters of Whisky Peak, Zoro utilized his environment to his advantage by shielding himself with a table and cutting a hole in the floor right at the spot where several hunters attempted to strike from above. [Chapter 108] Zoro's on-the-spot tactical abilities were also shown to a significant degree… unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. unknown: no conditional ability or transformation was clearly documented in the inspected ability profile.",
+        "Armament Haki",
+        "Observation Haki",
+        "Supreme King Haki",
+        "Tactical Skills",
+        "Durability and Endurance",
+        "Speed and Agility"
+      ],
+      "source_references": [
+        "{'lead': \"Conqueror's imbuing Kaidou cut\", 'ref': 'Ch.1003,1010'}",
+        "{'lead': 'King defeat under mortal wounds', 'ref': 'Ch.1035'}",
+        "{'lead': \"Conqueror's imbuing Kaidou cut\", 'ref': 'Ch.1003,1010'},{'lead': 'King defeat under mortal wounds', 'ref': 'Ch.1035'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_sengoku",
+      "display_name": "Sengoku",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Sengoku the Buddha is a former Fleet Admiral of the Marines, succeeding Kong and preceding Sakazuki. He retired from his leadership position after the Summit War of Marineford, but remained in the Marines as an Inspector General. He was also one of the major figures from the time when Gol D. Sengoku the Buddha is a former Fleet Admiral of the Marines, succeeding Kong and preceding Sakazuki. He retired from his leadership position after the Summit War of Marineford, but remained in the Marines as an Inspector General. He was also one of the major figures from the time when Gol D. Sengoku ate the Hito Hito no Mi, Model: Daibutsu, a Mythical Zoan-type Devil Fruit that allows him to transform into a giant golden Buddha and a human-Buddha hybrid at will. This power is the source of his nickname, \"Sengoku the Buddha.\" A number of Marines claimed that they had never seen him use this power before the war. As a Zoan, Sengoku gains an immense boost to his already impressive physical abilities while in his Buddha form. Even without his Zoan Devil Fruit powers, Sengoku has enormous strength, enough to effortlessly hold down an enraged Garp with only one hand. Sengoku is also a tremendously skilled hand-to-hand fighter. Combined with his Mythical Zoan Devil Fruit powers, he could knock away all the members of the Blackbeard Pirates, who are extremely powerful in their own right, sending them flying. Even without his Zoan Devil Fruit powers, Sengoku has enormous strength, enough to effortlessly hold down an enraged Garp with only one hand. Sengoku is also a tremendously skilled hand-to-hand fighter. Combined with his Mythical Zoan Devil Fruit powers, he could knock away all the members of the Blackbeard Pirates, who are extremely powerful in their own right, sending them flying. unknown: no demonstrated leadership in the inspected source. As the former Fleet Admiral of the entire Marine force, Sengoku had absolute power over every action the Marines did, including summoning a Buster Call and granting and removing a Warlord's title at any time, provided they met the criteria for either. The only ones that are above him are Imu (in secret), the Five Elders, and Commander-in-Chief Kong. However, with his resignation, came the loss of such authorities. unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. Devil Fruit: Sengoku ate the Hito Hito no Mi, Model: Daibutsu, a Mythical Zoan-type Devil Fruit that allows him to transform into a giant golden Buddha and a human-Buddha hybrid at will. This power is the source of his nickname, \"Sengoku the Buddha.\" A number of Marines claimed that they had never seen him use this power before the war. As a Zoan, Sengoku gains an immense boost to his already impressive physical abilities while in his Buddha form.",
+        "Devil Fruit",
+        "Haki",
+        "Physical Abilities",
+        "Tactical Skills"
+      ],
+      "source_references": [
+        "{'lead': 'Commanded Marineford War — 100,000 Marines, three admirals', 'ref': 'Ch.552'}",
+        "{'lead': 'Great Buddha shockwave form', 'ref': 'Ch.577'}",
+        "{'lead': 'Fleet Admiral institutional leadership', 'ref': 'Ch.431'}",
+        "{'lead': 'Commanded Marineford War — 100,000 Marines, three admirals', 'ref': 'Ch.552'},{'lead': 'Great Buddha shockwave form', 'ref': 'Ch.577'},{'lead': 'Fleet Admiral institutional leadership', 'ref': 'Ch.431'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_shirahoshi",
+      "display_name": "Shirahoshi",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Princess Shirahoshi, famous in the world as the Mermaid Princess, is a giant smelt-whiting mermaid and the princess of the Ryugu Kingdom, as the youngest of King Neptune's children and the only daughter in the Neptune royal family. [Chapter 613] Having been locked up and raised inside an impregnable tower for most of her childhood thanks to the constant threat of Vander Decken IX, Shirahoshi wishes to know more about the outside world, following the will of her late mother, Queen Otohime. She is also the current incarnation of the Ancient Weapon Poseidon, to the knowledge of very few. [Chapter 650] [Chapter 625] [Chapter 626] Princess Shirahoshi, famous in the world as the Mermaid Princess, is a giant smelt-whiting mermaid and the princess of the Ryugu Kingdom, as the youngest of King Neptune's children and the only daughter in the Neptune royal family. [Chapter 613] Having been locked up and raised inside an impregnable tower for most of her childhood thanks to the constant threat of Vander Decken IX, Shirahoshi wishes to know more about the outside world, following the will of her late mother, Queen Otohime. She is also the current incarnation of the Ancient Weapon Poseidon, to the knowledge of very few. [Chapter 650] [Chapter 625] [Chapter 626] Like her mother before her, Shirahoshi possesses the ability to use Observation Haki, though she has yet to demonstrate any use of it. unknown: no demonstrated defense durability in the inspected source. unknown: no demonstrated speed mobility in the inspected source. unknown: no demonstrated leadership in the inspected source. unknown: no demonstrated tactics in the inspected source. unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. unknown: no conditional ability or transformation was clearly documented in the inspected ability profile.",
+        "Haki"
+      ],
+      "source_references": [
+        "{'lead': 'Ancient Weapon Poseidon — commands Sea Kings; Noah redirection', 'ref': 'Ch.645'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "medium",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_silvers_rayleigh",
+      "display_name": "Silvers Rayleigh",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Silvers Rayleigh, also known as the \"Dark King\", is a legendary retired pirate who served as the first mate of the former Roger Pirates, known as the \"Right Hand of the Pirate King\". He is one of the major figures from the time when Gol D. Roger, the \"Pirate King\", was still alive. Silvers Rayleigh, also known as the \"Dark King\", is a legendary retired pirate who served as the first mate of the former Roger Pirates, known as the \"Right Hand of the Pirate King\". He is one of the major figures from the time when Gol D. Roger, the \"Pirate King\", was still alive. Rayleigh is a tremendously skilled and powerful swordsman with decades of combat experience since his time with the Roger Pirates. He was able to fight on equal grounds with Admiral Kizaru, who himself is a highly skilled swordsman when wielding his Ama no Murakumo, and managed to cut and draw blood from the admiral's face by combining Armament Haki with his swordsmanship. This is even more impressive given that Rayleigh has not used his sword in quite a while due to being retired. [Chapter 512] He can also create powerful compressed air slashes, as shown when he cut the ground to prevent Marines from chasing after Luffy. [Chapter 602] Rayleigh possesses immense physical strength despite his elderly age. He was capable of killing several Sea Kings with his bare hands even after swimming to Amazon Lily from outside the Calm Belt. [Chapter 591] In the anime, he could throw bullets with extreme force and accuracy to destroy cannonballs fired at him. Rayleigh is extremely fast and possesses extraordinary reflexes. Rayleigh possesses immense physical strength despite his elderly age. He was capable of killing several Sea Kings with his bare hands even after swimming to Amazon Lily from outside the Calm Belt. [Chapter 591] In the anime, he could throw bullets with extreme force and accuracy to destroy cannonballs fired at him. Rayleigh is extremely fast and possesses extraordinary reflexes. Rayleigh possesses immense mastery in the usage of Supreme King Haki, a rare form of Haki that only one in several million people in the world can use. His level of skill is enough to render a specific target or entire crowds completely unconscious, as shown when he knocked out Rosward Shalria before disabling an entire hall room full of hostiles. [Chapter 503] Rayleigh's Supreme King Haki was at least twice as potent as Luffy's by the time of the Fish-Man Island Arc; Rayleigh could have knocked out all 100,000 of the New Fish-Man Pirates opposing the Straw Hats, whereas Luffy overwhelmed only half that. Most notably, he is among the small \"handful\" of users who are capable of using the advanced application of this type of Haki, able to \"infuse\" his body or objects with Supreme King Haki to increase his attack power, signified by thin streams of black lightning emanating from his body. Rayleigh is a master of Observation Haki. He could sense that there were five hundred creatures on Rusukaina who were stronger than Luffy before his training had begun and used it to dodge an elephant's attack with his eyes closed. When he arrived at Amazon Lily, Rayleigh was able to sense that Luffy was on the island. [Chapter 591] He also has knowledge of the advanced application of this type of Haki and how high-level users can see into the future. [Chapter 894] unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. unknown: no conditional ability or transformation was clearly documented in the inspected ability profile.",
+        "Haki",
+        "Armament Haki",
+        "Observation Haki",
+        "Supreme King Haki",
+        "Intelligence",
+        "Physical Abilities"
+      ],
+      "source_references": [
+        "{'lead': 'Halted Buster Call single-handedly on Sabaody', 'ref': 'Ch.509'}",
+        "{'lead': 'Even clash with Admiral Kizaru', 'ref': 'Ch.510'}",
+        "{'lead': 'Trained Luffy in Haki; Poneglyph expertise', 'ref': 'Ch.597'}",
+        "{'lead': 'Halted Buster Call single-handedly on Sabaody', 'ref': 'Ch.509'},{'lead': 'Even clash with Admiral Kizaru', 'ref': 'Ch.510'},{'lead': 'Trained Luffy in Haki; Poneglyph expertise', 'ref': 'Ch.597'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_trebol",
+      "display_name": "Trebol",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Trebol [Chapter 768] is one of the top three officers of the Donquixote Pirates, acting as a Staff Officer. [Chapter 722] He occupies the Club seat of the Donquixote Family and is the leader of the crew's Trebol Army subdivision. [Chapter 712] [Chapter 732] He is also personally responsible for fostering Donquixote Doflamingo's cruelty from a young age, making him the indirect cause of an inhumanly large amount of evil and suffering brought about by Doflamingo's wrath. Because of this, he can be considered a major antagonist in the Dressrosa Arc with a greater influence and impact than what is first suggested in his initial appearances. Trebol [Chapter 768] is one of the top three officers of the Donquixote Pirates, acting as a Staff Officer. [Chapter 722] He occupies the Club seat of the Donquixote Family and is the leader of the crew's Trebol Army subdivision. [Chapter 712] [Chapter 732] He is also personally responsible for fostering Donquixote Doflamingo's cruelty from a young age, making him the indirect cause of an inhumanly large amount of evil and suffering brought about by Doflamingo's wrath. Because of this, he can be considered a major antagonist in the Dressrosa Arc with a greater influence and impact than what is first suggested in his initial appearances. Trebol ate the Beta Beta no Mi, a Paramecia-type Devil Fruit, which gives him the ability to create and control mucus. His mucus is very thick and possesses great adhesiveness. Because his mucus is so sticky, he can use it to stick to walls and ceilings and restrain and smother people to restrain them. [Chapter 726] His mucus is even strong enough to restrain whole ships. Trebol is extremely fast and can leap over long distances at impressive speeds. Despite his build, Trebol has a tremendous level of physical strength, as he lifted a giant ship out of a harbor and threw it like a flail, smashing it halfway through the concrete-domed roof of the Officer's Tower, which then caused the entire building to collapse. [Chapter 739] He appeared to take little damage from one of Luffy's kicks, though he was knocked aside. [Chapter 781] Trebol is extremely fast and can leap over long distances at impressive speeds. Despite his build, Trebol has a tremendous level of physical strength, as he lifted a giant ship out of a harbor and threw it like a flail, smashing it halfway through the concrete-domed roof of the Officer's Tower, which then caused the entire building to collapse. [Chapter 739] He appeared to take little damage from one of Luffy's kicks, though he was knocked aside. [Chapter 781] unknown: no demonstrated leadership in the inspected source. unknown: no demonstrated tactics in the inspected source. unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. Devil Fruit: Trebol ate the Beta Beta no Mi, a Paramecia-type Devil Fruit, which gives him the ability to create and control mucus. His mucus is very thick and possesses great adhesiveness. Because his mucus is so sticky, he can use it to stick to walls and ceilings and restrain and smother people to restrain them. [Chapter 726] His mucus is even strong enough to restrain whole ships.",
+        "Devil Fruit",
+        "Marksmanship",
+        "Physical Abilities"
+      ],
+      "source_references": [
+        "{'lead': 'Beta Beta mucus body defense; flammable mucus explosion', 'ref': 'Ch.783'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_vergo",
+      "display_name": "Vergo",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "\"Demon Bamboo\" Vergo [Chapter 673] was one of the four elite officers and the first to occupy the Heart seat of the Donquixote Pirates under the codename Corazon. He was a Marine vice admiral, and head of G-5, who made his debut at Punk Hazard. Due to his duplicitous conduct and allegiances, he can be considered the secondary antagonist of the Punk Hazard Arc. \"Demon Bamboo\" Vergo [Chapter 673] was one of the four elite officers and the first to occupy the Heart seat of the Donquixote Pirates under the codename Corazon. He was a Marine vice admiral, and head of G-5, who made his debut at Punk Hazard. Due to his duplicitous conduct and allegiances, he can be considered the secondary antagonist of the Punk Hazard Arc. Vergo was an extremely skilled user of Armament Haki, having mastered hardening and imbuement, hardening himself and his bamboo stick, and attacking opponents with great offensive power. [Chapter 672] If applied onto his limbs, he could brutalize Law with his hardened fists and elbows, and block Tashigi's Famous Blade, Shigure, with a hardened arm. Vergo has attested that his Armament Haki was far superior to Smoker's, as proven when he broke his hardened Nanashaku Jitte using his bamboo stick, severely wounding Smoker at the same time. [Chapter 690] Caesar Clown and Donquixote Doflamingo have both vouched that his mastery of Armament Haki was not something that an average opponent could handle. [Chapter 689] [Chapter 690] [Chapter 690] He, in particular, is noted as being skilled enough to harden his entire body with it even 13 years prior, drastically improving his offensive and… Vergo was an extremely skilled user of Armament Haki, having mastered hardening and imbuement, hardening himself and his bamboo stick, and attacking opponents with great offensive power. [Chapter 672] If applied onto his limbs, he could brutalize Law with his hardened fists and elbows, and block Tashigi's Famous Blade, Shigure, with a hardened arm. Vergo has attested that his Armament Haki was far superior to Smoker's, as proven when he broke his hardened Nanashaku Jitte using his bamboo stick, severely wounding Smoker at the same time. [Chapter 690] Caesar Clown and Donquixote Doflamingo have both vouched that his mastery of Armament Haki was not something that an average opponent could handle. [Chapter 689] [Chapter 690] [Chapter 690] He, in particular, is noted as being skilled enough to harden his entire body with it even 13 years prior, drastically improving his offensive and… Vergo had an extremely high level of physical durability, endurance, and resilience; he shook off a Diable Jambe-enhanced kick from Sanji to the face (although the attack did cause him to spit out blood), which sent him through a metal wall, followed by an additional barrage of kicks, with few wounds. [Chapter 681] Law's Counter Shock, an attack strong enough to knock a giant unconscious, barely fazed him. On Minion Island, Vergo stayed in a snowy environment without any signs of feeling cold, as he threw off his uniform and then had it draped over his shoulders open after violently beating Rosinante and Law. He possessed immense physical strength, as he could fracture a bone in Sanji's leg with one kick. unknown: no demonstrated leadership in the inspected source. unknown: no demonstrated tactics in the inspected source. unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. unknown: no conditional ability or transformation was clearly documented in the inspected ability profile.",
+        "Haki",
+        "Armament Haki",
+        "Physical Abilities",
+        "Six Powers",
+        "Weapons — Techniques"
+      ],
+      "source_references": [
+        "{'lead': 'Full-body Haki Hardening — defeated Law and Smoker', 'ref': 'Ch.681'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "one_piece_audited"
+    },
+    {
+      "character_id": "one_piece_wanda",
+      "display_name": "Wanda",
+      "universe": "one_piece",
+      "publication_status": "unpublished_audited",
+      "selected_canonical_incarnation": "resolved",
+      "available_canonical_research": [
+        "Wanda is a canine mink [Chapter 805] of the Inuarashi Musketeer Squad, previously also acting as a Kingsbird to both Inuarashi and Nekomamushi. Wanda is a canine mink [Chapter 805] of the Inuarashi Musketeer Squad, previously also acting as a Kingsbird to both Inuarashi and Nekomamushi. As a member of the Inuarashi Musketeer Squad, Wanda possesses a high level of skill in swordsmanship. In the anime, she could hold her own against a large Gifter in a sword fight and even disarm him of his sword. She was only taken off guard when the Gifter used his Artificial Zoan abilities. As a member of the Musketeers, Wanda is a very powerful warrior. [Chapter 808] Like all minks, Wanda can use Electro. [Chapter 809] As a Kingsbird, she possesses very large amounts of stamina, which allows her to be active at all hours of the day. She also possesses considerable resistance to toxins, as demonstrated when she remained able to stand and fight to a degree even after being badly weakened by deadly poisonous gas, whereas most of the other minks were completely debilitated by the lethal Koro gas. [Chapter 811] As a member of the Musketeers, Wanda is a very powerful warrior. [Chapter 808] Like all minks, Wanda can use Electro. [Chapter 809] As a Kingsbird, she possesses very large amounts of stamina, which allows her to be active at all hours of the day. She also possesses considerable resistance to toxins, as demonstrated when she remained able to stand and fight to a degree even after being badly weakened by deadly poisonous gas, whereas most of the other minks were completely debilitated by the lethal Koro gas. [Chapter 811] unknown: no demonstrated leadership in the inspected source. unknown: no demonstrated tactics in the inspected source. unknown: no demonstrated stealth infiltration assassination in the inspected source. unknown: no demonstrated support control in the inspected source. unknown: no demonstrated medical healing in the inspected source. unknown: no explicit limitation recorded in the inspected ability profile. unknown: no conditional ability or transformation was clearly documented in the inspected ability profile.",
+        "Physical Abilities",
+        "Swordsmanship"
+      ],
+      "source_references": [
+        "{'lead': 'Dog Mink Electro combat; Zou guardian', 'ref': 'Research data'}"
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "one_piece_audited"
+    }
+  ]
+}

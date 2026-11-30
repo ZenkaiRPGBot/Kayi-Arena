@@ -1,0 +1,542 @@
+{
+  "batch_id": "naruto-desc-batch-002",
+  "universe": "naruto",
+  "publication_status": "published",
+  "character_count": 27,
+  "complexity_breakdown": {
+    "high": 17,
+    "medium": 9,
+    "low": 1
+  },
+  "authoring_rules": {
+    "word_count_target": "15-30 words",
+    "style": "style_1_direct_capability",
+    "forbidden": [
+      "biographies",
+      "era_summaries",
+      "numerical_ratings",
+      "recommended_roles",
+      "hype_adjectives",
+      "unverified_claims"
+    ]
+  },
+  "output_schema": {
+    "batch_id": "naruto-desc-batch-002",
+    "universe": "naruto",
+    "style": "style_1_direct_capability",
+    "submissions": [
+      {
+        "character_id": "string",
+        "character_name": "string",
+        "proposed_description": "string (15-30 words)",
+        "supporting_references": [
+          "string"
+        ],
+        "verification_notes": "string",
+        "unresolved_claims": [
+          "string"
+        ]
+      }
+    ]
+  },
+  "characters": [
+    {
+      "character_id": "dattebayo:809",
+      "display_name": "Anko Mitarashi",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Anko Mitarashi, special jonin (Part I-II); Twin Snake Mutual Death excluded",
+      "available_canonical_research": [
+        "Chunin Exam and Konoha Invasion arcs: Snake Hands, pursuit of Orochimaru"
+      ],
+      "source_references": [
+        "Chunin Exam and Konoha Invasion arcs: Snake Hands, pursuit of Orochimaru"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:148",
+      "display_name": "Chiyo",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Sasori arc Chiyo: puppets; Selfless Reincarnation excluded (fatal)",
+      "available_canonical_research": [],
+      "source_references": [],
+      "missing_information": [
+        "no_canonical_research",
+        "no_source_references"
+      ],
+      "research_complexity": "high",
+      "source_batch": "initial_60"
+    },
+    {
+      "character_id": "dattebayo:871",
+      "display_name": "Daen Nara",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "Demonstrated aptitude with Shadow Imitation Technique by helping restrain the Ten-Tails for a short time alongside other Nara. unknown: no demonstrated offensive technique in the supplied source. unknown: no demonstrated defense or durability in the supplied source. unknown: no demonstrated speed or mobility in the supplied source. unknown: no demonstrated leadership in the supplied source. Joined Shikamaru and other Nara in pinning the Ten-Tails' shadow while the Allied Shinobi Forces counterattacked. unknown: no demonstrated stealth or assassination in the supplied source. Shadow Imitation Technique used to restrain the Ten-Tails' shadow briefly in coordination with clan members. unknown: no demonstrated medical healing in the supplied source. Helped immobilise the Ten-Tails during the war climax. The restraint lasted only a short amount of time and required the help of other Nara clan members; no other techniques are shown. unknown: no demonstrated conditional abilities in the supplied source.",
+        "Shadow Imitation Technique"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Daen_Nara",
+        "naruto_batch_005_research.json:dattebayo:871"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:644",
+      "display_name": "Dosu Kinuta",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "unresolved",
+      "available_canonical_research": [
+        "Established knowledge, not verified this session"
+      ],
+      "source_references": [
+        "Established knowledge, not verified this session"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:261",
+      "display_name": "Gamabunta",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Boss Toad Gamabunta (Part I-II)",
+      "available_canonical_research": [],
+      "source_references": [],
+      "missing_information": [
+        "no_canonical_research",
+        "no_source_references"
+      ],
+      "research_complexity": "high",
+      "source_batch": "initial_60"
+    },
+    {
+      "character_id": "dattebayo:338",
+      "display_name": "Gōzu",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "Coordinates with Meizu using a shuriken chain to bind and slice enemies, uses poisoned claws, hides undetected near Konoha's gates, and ambushes Team 7 from water. Retractable shuriken chain can bind and slice targets; poisoned gauntlet claws shred foes. unknown: no demonstrated defense or durability in the supplied source Able to launch Meizu forward in the paired attack; no independent speed feat is quantified. unknown: no demonstrated leadership in the supplied source Paragon of coordinated attacking with his twin; uses Water Release hiding to surprise the target and has a release mechanism to fight independently if the chain is neutralised. Skilled in stealth, able to hide right outside Konoha's gates undetected; worked as Zabuza's assassin. Chain binding restrains enemies; mist/water positioning supports ambush control. unknown: no demonstrated medical or healing ability in the supplied source Former Kirigakure chūnin turned mercenary assassin; participated in the attempted killing of Tazuna and briefly made Team 7's apparent killing of Kakashi seem successful. Sasuke broke the chain, Kakashi used Body Replacement Technique to escape, and he was tied up with Meizu and taken into custody. The release mechanism allows individual attacks when the shared shuriken chain is neutralised.",
+        "Coordinated shuriken chain",
+        "Poisoned claw gauntlet",
+        "Water Release: Hiding in Water Technique",
+        "Concealed infiltration near Konoha"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Gōzu",
+        "naruto_batch_005_research.json:dattebayo:338"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:1063",
+      "display_name": "Hashirama Senju",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Prime First Hokage (founding era): Wood Release, Sage Mode",
+      "available_canonical_research": [],
+      "source_references": [],
+      "missing_information": [
+        "no_canonical_research",
+        "no_source_references"
+      ],
+      "research_complexity": "high",
+      "source_batch": "initial_60"
+    },
+    {
+      "character_id": "dattebayo:1365",
+      "display_name": "Ino Yamanaka",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "War-era Ino: Mind Transfer, Mind Body Disturbance, information relay, basic medical training",
+      "available_canonical_research": [
+        "Fourth War arc: mind-transmission relay for the Alliance"
+      ],
+      "source_references": [
+        "Fourth War arc: mind-transmission relay for the Alliance"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:853",
+      "display_name": "Jinpachi Munashi",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Prime Seven Swordsmen of the Mist",
+      "available_canonical_research": [
+        "Shibuki explosive-tag blade"
+      ],
+      "source_references": [
+        "Shibuki explosive-tag blade"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:565",
+      "display_name": "Kamatari",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Kamatari: Temari's sickle-weasel summon; wind techniques and giant sickle.",
+      "available_canonical_research": [
+        "Temari's sickle-weasel summon; giant sickle; Sickle Weasel Technique."
+      ],
+      "source_references": [
+        "Temari's sickle-weasel summon; giant sickle; Sickle Weasel Technique."
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:593",
+      "display_name": "Karin",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Part II Karin: sensor and Heal Bite",
+      "available_canonical_research": [
+        "Heal Bite restores wounds of others, used on Sasuke; ch. 663 cited",
+        "Sasuke Retrieval and war arcs: chakra sensing"
+      ],
+      "source_references": [
+        "Heal Bite restores wounds of others, used on Sasuke; ch. 663 cited",
+        "Sasuke Retrieval and war arcs: chakra sensing"
+      ],
+      "missing_information": [],
+      "research_complexity": "medium",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:653",
+      "display_name": "Kitsuchi",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Naruto-era Iwagakure shinobi",
+      "available_canonical_research": [
+        "Second Division leadership; Earth Release"
+      ],
+      "source_references": [
+        "Second Division leadership; Earth Release"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:716",
+      "display_name": "Kushimaru Kuriarare",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Prime Seven Swordsmen of the Mist",
+      "available_canonical_research": [
+        "Nuibari thread-sword use"
+      ],
+      "source_references": [
+        "Nuibari thread-sword use"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:203",
+      "display_name": "Mawashi Dokuraku",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "Analysis Team shinobi who helped distract the Animal Path during Pain's assault; no personal attack described. unknown: no demonstrated offensive technique in the supplied source. unknown: no demonstrated durability in the supplied source. unknown: no demonstrated speed or mobility in the supplied source. Renowned as the Demon Sergeant of the Analysis Team for a hard leadership style (Fourth Databook lead); no demonstrated command scene. Assisted in intelligence extraction from a captured enemy and helped distract a Pain path to protect the analyst. unknown: no demonstrated stealth or infiltration in the supplied source. Concrete demonstrated support: aided Inoichi Yamanaka's Psycho Mind Transmission of Yūdachi. unknown: no demonstrated medical ability in the supplied source. Facilitated psycho mind transmission that yielded information during Pain's assault. The page states not much has been seen of his abilities; his exact contribution to mind transmission is not detailed. Intel extraction depends on a captured subject and Inoichi's technique; distraction role depended on the Animal Path's attention.",
+        "Psycho Mind Transmission assistance",
+        "Distraction of Animal Path"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Mawashi_Dokuraku",
+        "naruto_batch_005_research.json:dattebayo:203"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:1223",
+      "display_name": "Mei Terumi",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "War-era Fifth Mizukage: Lava and Boil Release",
+      "available_canonical_research": [],
+      "source_references": [],
+      "missing_information": [
+        "no_canonical_research",
+        "no_source_references"
+      ],
+      "research_complexity": "high",
+      "source_batch": "initial_60"
+    },
+    {
+      "character_id": "dattebayo:10",
+      "display_name": "Muta Aburame",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "unresolved",
+      "available_canonical_research": [
+        "Muta uses kikaichu and shokaichu"
+      ],
+      "source_references": [
+        "Muta uses kikaichu and shokaichu"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:882",
+      "display_name": "Natori",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "unknown: no demonstrated combat effectiveness in the supplied source. unknown: no demonstrated offensive capability in the supplied source. unknown: no demonstrated defensive capability in the supplied source. The databook says his speed and accuracy are outstanding compared with the rest of the Aviary; no independent in-scene speed feat is shown. unknown: no demonstrated leadership in the supplied source. Recognised that Suna had sent its fastest messenger bird and immediately called for a cryptology division ninja. unknown: no demonstrated stealth, infiltration, or assassination capability in the supplied source. Concrete aviary mission function: received Suna's message via Takamaru, routed it to Yurika, and flagged that something serious had happened. unknown: no demonstrated medical or healing capability in the supplied source. First to recognise the significance of Sunagakure sending its fastest bird, which reported Gaara's kidnapping. Speed and accuracy are a reported comparative claim rather than a demonstrated feat; no combat capability is shown. His bandaged left arm is described as a perch for birds without damaging his arm; no conditional combat abilities are shown.",
+        "Aviary message handling and cryptology referral"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Natori",
+        "naruto_batch_005_research.json:dattebayo:882"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:967",
+      "display_name": "Rasa",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Prime Rasa (Edo evidence): Gold Dust",
+      "available_canonical_research": [
+        "Fourth War arc (Edo): Gold Dust against the Alliance"
+      ],
+      "source_references": [
+        "Fourth War arc (Edo): Gold Dust against the Alliance"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:987",
+      "display_name": "Ryōkan",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "unknown: no demonstrated combat effectiveness in the supplied source; role is medical support. unknown: no demonstrated offensive capability in the supplied source. unknown: no demonstrated defensive capability in the supplied source. unknown: no demonstrated speed or mobility feat in the supplied source. unknown: no demonstrated leadership in the supplied source. unknown: no demonstrated tactical planning in the supplied source. unknown: no demonstrated stealth, infiltration, or assassination capability in the supplied source. Assisted Sakura Haruno in treating the poisoned Kankurō after his own and Sekka's initial treatment failed. Talented medical-nin: attempted to treat Sasori's poison on Kankurō with Sekka, then aided Sakura's successful poison extraction and antidote work. Part of the medical effort that saved Kankurō alongside Sakura, after his own treatment attempt failed. Unable to help Kankurō unaided; good chakra control is asserted generally and no named technique is demonstrated. unknown: no conditional abilities demonstrated in the supplied source.",
+        "Medical treatment assistance (Kankurō)"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Ryōkan",
+        "https://naruto.fandom.com/wiki/Ry%C5%8Dkan",
+        "naruto_batch_005_research.json:dattebayo:987"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:1015",
+      "display_name": "Sakon and Ukon",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Naruto/Shippuden manga continuity (provisional; primary manga unverified)",
+      "available_canonical_research": [
+        "Body-sharing mechanics, separation weakness; debut chapter 203 given",
+        "Level 2 cursed seal, stealth, taijutsu; debut chapter 115",
+        "Shared-body mechanics and fight outcome",
+        "Combined entry: molecular merge/parasitic possession kekkei genkai; Ukon can enter an opponent's body."
+      ],
+      "source_references": [
+        "Body-sharing mechanics, separation weakness; debut chapter 203 given",
+        "Level 2 cursed seal, stealth, taijutsu; debut chapter 115",
+        "Shared-body mechanics and fight outcome",
+        "Combined entry: molecular merge/parasitic possession kekkei genkai; Ukon can enter an opponent's body."
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:1085",
+      "display_name": "Shigure",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Genin-level Amegakure shinobi",
+      "available_canonical_research": [
+        "Team and death by Gaara",
+        "Profile"
+      ],
+      "source_references": [
+        "Team and death by Gaara",
+        "Profile"
+      ],
+      "missing_information": [],
+      "research_complexity": "medium",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:13",
+      "display_name": "Shino Aburame",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Part II Shino: Kikaichu insects",
+      "available_canonical_research": [
+        "Chunin Exam arc and Part II missions: Kikaichu tracking and chakra drain"
+      ],
+      "source_references": [
+        "Chunin Exam arc and Part II missions: Kikaichu tracking and chakra drain"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:1313",
+      "display_name": "Tekka Uchiha",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Part I Tekka Uchiha: Sharingan and sensor abilities; Konoha Military Police.",
+      "available_canonical_research": [
+        "Sharingan; Konoha Military Police; sensor-type."
+      ],
+      "source_references": [
+        "Sharingan; Konoha Military Police; sensor-type."
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:1236",
+      "display_name": "Tessen Togeito",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "Joined a simultaneous four-direction assault on the Deva Path of Pain as part of Kakashi's confrontation; the group was immediately defeated by Shinra Tensei. Main fighting style uses ninja tools: a special shuriken launcher stored in a scroll that bombards the enemy with a volley of shuriken in an instant. No defensive capability demonstrated; defeated immediately by Shinra Tensei. unknown: no demonstrated speed or mobility feat in the supplied source. unknown: no demonstrated leadership in the supplied source. Coordinated a simultaneous assault from four directions with comrades against the Deva Path. unknown: no demonstrated stealth, infiltration, or assassination capability in the supplied source. unknown: no demonstrated support or control capability in the supplied source. unknown: no demonstrated medical or healing capability in the supplied source. Assisted in Kakashi Hatake's confrontation with the Deva Path of Pain during Pain's assault. His attack contribution ended in immediate defeat by Shinra Tensei; no independent success is recorded. The shuriken launcher is stored in a scroll, so the rapid volley depends on deploying that tool.",
+        "Shuriken-launcher volley"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Tessen_Togeito",
+        "naruto_batch_005_research.json:dattebayo:1236"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:468",
+      "display_name": "Tsume Inuzuka",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "unresolved",
+      "available_canonical_research": [
+        "Established knowledge, not verified this session"
+      ],
+      "source_references": [
+        "Established knowledge, not verified this session"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:1389",
+      "display_name": "Yoshiteru",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "Led a squad to capture the infiltrating Sasuke Uchiha, launched an attack that was repelled, then charged him and was quickly cut down. Two-sword kenjutsu preference plus chakra channeling through swords for extended reach/cutting power and a long-range attack (Samurai Sabre Technique/Flash); the launched attack was repelled by Sasuke's sword. No defensive feat shown; he was quickly cut down by Sasuke. unknown: no demonstrated speed feat in the supplied source; he simply rushed toward Sasuke. Led a squad under Urakaku's orders to seek out and capture Sasuke. Organised a squad search for the infiltrator, but ignored Sasuke's warnings and rushed in without a demonstrated tactical adjustment. unknown: no demonstrated stealth or infiltration capability in the supplied source. unknown: no demonstrated support or control capability in the supplied source. unknown: no demonstrated medical or healing capability in the supplied source. High-ranking samurai officer who led the capture squad against Sasuke Uchiha at the Five Kage Summit. Presumed deceased; his attack was repelled and he was cut down. Kenjutsu experience and proficiency are worded as presumably, so only the actual attack and charge count as demonstrated. Chakra channeled through his swords boosts reach and cutting ability and enables a long-range Flash attack when he wields them.",
+        "Chakra-enhanced sword attack / Flash",
+        "Squad-led capture action"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Yoshiteru",
+        "naruto_batch_005_research.json:dattebayo:1389"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:1409",
+      "display_name": "Yura",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Part II Yūra: Sunagakure jōnin and council member; Sasori's sleeper agent.",
+      "available_canonical_research": [
+        "Jōnin; Suna council member; Sasori's sleeper agent; commanded village defence."
+      ],
+      "source_references": [
+        "Jōnin; Suna council member; Sasori's sleeper agent; commanded village defence."
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    }
+  ]
+}

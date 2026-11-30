@@ -1,0 +1,536 @@
+{
+  "batch_id": "naruto-desc-batch-009",
+  "universe": "naruto",
+  "publication_status": "published",
+  "character_count": 26,
+  "complexity_breakdown": {
+    "high": 16,
+    "medium": 9,
+    "low": 1
+  },
+  "authoring_rules": {
+    "word_count_target": "15-30 words",
+    "style": "style_1_direct_capability",
+    "forbidden": [
+      "biographies",
+      "era_summaries",
+      "numerical_ratings",
+      "recommended_roles",
+      "hype_adjectives",
+      "unverified_claims"
+    ]
+  },
+  "output_schema": {
+    "batch_id": "naruto-desc-batch-009",
+    "universe": "naruto",
+    "style": "style_1_direct_capability",
+    "submissions": [
+      {
+        "character_id": "string",
+        "character_name": "string",
+        "proposed_description": "string (15-30 words)",
+        "supporting_references": [
+          "string"
+        ],
+        "verification_notes": "string",
+        "unresolved_claims": [
+          "string"
+        ]
+      }
+    ]
+  },
+  "characters": [
+    {
+      "character_id": "dattebayo:1035",
+      "display_name": "Biwako Sarutobi",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Biwako Sarutobi: Konoha jōnin and medical-nin; pre-series, limited combat showings.",
+      "available_canonical_research": [
+        "Jōnin and skilled medical-nin; led the midwife team for Kushina's delivery."
+      ],
+      "source_references": [
+        "Jōnin and skilled medical-nin; led the midwife team for Kushina's delivery."
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:146",
+      "display_name": "Chiriku",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "A highly capable fighter who defended and countered simultaneous assaults by Hidan and Kakuzu for a period before being overwhelmed. Mastered the Fire Temple ultimate technique Welcoming Approach: Thousand-Armed Murder; taijutsu counters are shown against two Akatsuki members. Created a powerful Sealed Iron Wall barrier around the Fire Temple and withstood Hidan and Kakuzu's joint assault briefly. unknown: no demonstrated speed or mobility feat in the supplied source. Served as head monk of the Fire Temple and looked after and trained Sora; tactical command in combat unknown. Combined barrier defense, taijutsu counters and sealing; arranged Sora's transfer to Team Yamato for monitoring. unknown: no demonstrated stealth or assassination in the supplied source. Barrier ninjutsu protected the temple; fūinjutsu was used with other monks to suppress Sora's demonic chakra. unknown: no demonstrated medical ability in the supplied source. One of the Twelve Guardian Ninja and sole survivor (with Asuma) of the coup; carried a 30 million ryō bounty (chapter 320 page 3 lead). Eventually killed and his body taken for a bounty; the page gives no chapter-level citation for his named techniques. Fire Temple secret teachings and sealing formulas require monk training; barrier is fixed-site protection.",
+        "Fire Temple secret taijutsu",
+        "Sealed Iron Wall barrier",
+        "Welcoming Approach: Thousand-Armed Murder",
+        "Destruction of Evil Seal"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Chiriku",
+        "naruto_batch_005_research.json:dattebayo:146"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:193",
+      "display_name": "Deidara",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Akatsuki-era Deidara: explosive clay",
+      "available_canonical_research": [],
+      "source_references": [],
+      "missing_information": [
+        "no_canonical_research",
+        "no_source_references"
+      ],
+      "research_complexity": "high",
+      "source_batch": "initial_60"
+    },
+    {
+      "character_id": "dattebayo:230",
+      "display_name": "Fukasaku",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Elder Toad Sage Fukasaku (Part II)",
+      "available_canonical_research": [],
+      "source_references": [],
+      "missing_information": [
+        "no_canonical_research",
+        "no_source_references"
+      ],
+      "research_complexity": "high",
+      "source_batch": "initial_60"
+    },
+    {
+      "character_id": "dattebayo:266",
+      "display_name": "Gamakichi",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Naruto/Shippuden manga continuity (provisional; primary manga unverified)",
+      "available_canonical_research": [
+        "Development, Flame Bullet contribution, adult-stage growth",
+        "Comparative toad context (sibling roster)"
+      ],
+      "source_references": [
+        "Development, Flame Bullet contribution, adult-stage growth",
+        "Comparative toad context (sibling roster)"
+      ],
+      "missing_information": [],
+      "research_complexity": "medium",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:465",
+      "display_name": "Hana Inuzuka",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "unresolved",
+      "available_canonical_research": [
+        "Established knowledge, not verified this session"
+      ],
+      "source_references": [
+        "Established knowledge, not verified this session"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:835",
+      "display_name": "Ibiki Morino",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "unresolved",
+      "available_canonical_research": [
+        "Head of Konoha's Torture and Interrogation Force; master of physical and psychological interrogation."
+      ],
+      "source_references": [
+        "Head of Konoha's Torture and Interrogation Force; master of physical and psychological interrogation."
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:571",
+      "display_name": "Izumo Kamizuki",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "unresolved",
+      "available_canonical_research": [
+        "Established knowledge, not verified this session"
+      ],
+      "source_references": [
+        "Established knowledge, not verified this session"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:545",
+      "display_name": "Kaji",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "unknown: no demonstrated combat ability in the supplied source; civilian ferryman. unknown: no demonstrated offensive technique in the supplied source. unknown: no demonstrated durability in the supplied source. Navigated the Land of Waves waterways; no personal speed feat described. unknown: no demonstrated leadership in the supplied source. Kept the boat motor off to slip in unheard and identified unusable waterways for rerouting. Demonstrated quiet insertion by cutting the motor and warning Naruto not to shout near the bridge; not an assassination role. Concrete specialist capability: ferried Team 7 and Tazuna to the edge of the Land of Waves using local waterway knowledge. unknown: no demonstrated medical ability in the supplied source. Twenty years of ferryman experience across the Land of Waves waterways (First Databook lead). Civilian with no ninjutsu or combat art; refused to go all the way into the Land of Waves. Waterway expertise depends on local conditions; rerouting is needed when a channel is impassable.",
+        "Covert ferry operation",
+        "Waterway navigation"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Kaji",
+        "naruto_batch_005_research.json:dattebayo:545"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:552",
+      "display_name": "Kakko",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Third War Kakkō: Iwagakure jōnin; Earth and Yin Release.",
+      "available_canonical_research": [
+        "Jōnin; excels in ninjutsu, taijutsu and genjutsu; Earth and Yin Release."
+      ],
+      "source_references": [
+        "Jōnin; excels in ninjutsu, taijutsu and genjutsu; Earth and Yin Release."
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:1265",
+      "display_name": "Kin Tsuchi",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "unresolved",
+      "available_canonical_research": [
+        "Established knowledge, not verified this session"
+      ],
+      "source_references": [
+        "Established knowledge, not verified this session"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:641",
+      "display_name": "Kinkaku",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Living Hidden Cloud prime as shown at war; reanimation regeneration excluded",
+      "available_canonical_research": [
+        "Debut chapter and identity (Cloud, Gold and Silver Brothers)",
+        "Cloak triggered when Ginkaku is sealed; Kyuubi chakra via ingestion",
+        "Brothers' ingestion of Kyuubi flesh and Six Paths lineage",
+        "Pseudo-jinchūriki: Nine-Tails chakra cloak and Version 2 form; Six Paths Treasured Tools."
+      ],
+      "source_references": [
+        "Debut chapter and identity (Cloud, Gold and Silver Brothers)",
+        "Cloak triggered when Ginkaku is sealed; Kyuubi chakra via ingestion",
+        "Brothers' ingestion of Kyuubi flesh and Six Paths lineage",
+        "Pseudo-jinchūriki: Nine-Tails chakra cloak and Version 2 form; Six Paths Treasured Tools."
+      ],
+      "missing_information": [],
+      "research_complexity": "low",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:1397",
+      "display_name": "Kurenai Yuhi",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Kurenai Yuhi, genjutsu specialist (Part I-II)",
+      "available_canonical_research": [
+        "Chunin Exam arc and Part I missions: genjutsu use, Team 8 leadership"
+      ],
+      "source_references": [
+        "Chunin Exam arc and Part I missions: genjutsu use, Team 8 leadership"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:1299",
+      "display_name": "Madara Uchiha",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Living Rinnegan Madara (Fourth Great Ninja War arc) before becoming the Ten-Tails jinchuriki: Rinnegan, Perfect Susanoo and Wood Release. Edo Tensei form excluded.",
+      "available_canonical_research": [
+        "Fights the Five Kage and Alliance forces with Perfect Susanoo and large-scale techniques.",
+        "Eye of the Moon Plan and the war's Zetsu army operation show long-range planning and contingency use.",
+        "Directs the Zetsu army and the opposing war effort as its supreme commander.",
+        "Perfect Susanoo and Wood Release regeneration let him withstand combined Kage assaults.",
+        "Rinnegan Chibaku Tensei and Meteor used against the Alliance.",
+        "Hashirama-cell regeneration and Rinne Tensei are self-only; no healing of others recalled."
+      ],
+      "source_references": [],
+      "missing_information": [
+        "no_source_references"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "initial_60"
+    },
+    {
+      "character_id": "dattebayo:771",
+      "display_name": "Matatabi",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Two-Tails Matatabi as independent beast (war arc)",
+      "available_canonical_research": [],
+      "source_references": [],
+      "missing_information": [
+        "no_canonical_research",
+        "no_source_references"
+      ],
+      "research_complexity": "high",
+      "source_batch": "initial_60"
+    },
+    {
+      "character_id": "dattebayo:840",
+      "display_name": "Motoi",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Part II Motoi: Kumogakure chunin tracker; island security and barrier duty.",
+      "available_canonical_research": [
+        "Chunin; expert tracker; stationed on Genbu; barrier duties."
+      ],
+      "source_references": [
+        "Chunin; expert tracker; stationed on Genbu; barrier duties."
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:841",
+      "display_name": "Mozuku",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "Some demonstrated utility: aided Inoichi's mind-reading interrogation and assisted in battle against the Giant Crustacean, but no personal finishing technique is shown. unknown: no demonstrated offensive technique in the supplied source; he took part in the fight against the Giant Crustacean. unknown: no demonstrated defense or durability in the supplied source. unknown: no demonstrated speed or mobility in the supplied source. unknown: no demonstrated leadership in the supplied source. Helped distract the Animal Path so Inoichi and Shizune could analyse the interrogation results; served as an exam proctor watching for cheating. unknown: no demonstrated stealth or assassination in the supplied source. Specific specialist duty: skilled enough to aid Inoichi Yamanaka's Psycho Mind Transmission of Yūdachi to retrieve information from an enemy's mind. unknown: no demonstrated medical healing in the supplied source. Facilitated the interrogation of Yūdachi during Pain's Assault and participated in the Giant Crustacean fight and later war battlefield. The page says 'not much has been seen' of his abilities; his role in mind reading is assisting Inoichi rather than performing the technique alone. unknown: no demonstrated conditional abilities in the supplied source.",
+        "Psycho Mind Transmission assistance",
+        "Exam proctor monitoring",
+        "Distraction and Giant Crustacean battle"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Mozuku",
+        "naruto_batch_005_research.json:dattebayo:841"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:950",
+      "display_name": "Pakura",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Prime Pakura (Edo evidence): Scorch Release",
+      "available_canonical_research": [
+        "Fourth War arc (Edo): Scorch Release against Alliance divisions"
+      ],
+      "source_references": [
+        "Fourth War arc (Edo): Scorch Release against Alliance divisions"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:724",
+      "display_name": "Raiga Kurosuki",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "Highly demonstrated: former Seven Ninja Swordsman and Anbu who fought Team 7 and allies, defeated Tenten, and overwhelmed Naruto, Lee and Neji until given curry; natural lightning lets him fight continuously without tiring. Kiba twin lightning swords, long-distance and area lightning attacks, Rock Avalanche burial, mist-supported ambush, and a single lightning strike that one-shot both Neji and Naruto. Defended against Lee's attacks with Kiba; used area lightning strikes defensively; could destroy his own body with natural lightning when near death, leaving no trace. unknown: no demonstrated speed or mobility feat in the supplied source beyond dexterous sword handling. Led the Kurosuki Family criminal gang and imposed rule over the Katabami Gold Mine village. Fought under Hiding in Mist while Ranmaru negated Neji's Byakugan; lured opponents using Karashi and exploited mist-obscured battlefield conditions. Used Hiding in Mist Technique to blind targets and make them more vulnerable; served as Anbu tasked with finding infiltrating spies. Water Release mist blanketing and rock avalanche served as battlefield control; Ranmaru acted as his eyes and ears in a mutual support arrangement. unknown: no demonstrated medical healing in the supplied source; Ranmaru revived him with chakra, which is not Raiga's own healing. One-shot Neji and Naruto with natural lightning, defeated Tenten in a duel, and survived being knocked from a cliff before killing himself with his own bolt. Was defeated by Naruto's Rasengan and left unconscious; needed Ranmaru to compensate for his limited vision and later awaken him; natural lightning dependence is stated as a condition for endurance. Natural lightning access enables tireless continuous combat; at the verge of death he can annihilate his own body with lightning, leaving no trace.",
+        "Kiba kenjutsu",
+        "Natural lightning manipulation",
+        "Lightning Release: Rock Avalanche",
+        "Water Release and Hiding in Mist Technique",
+        "Self-electrocution body destruction"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Raiga_Kurosuki",
+        "naruto_batch_005_research.json:dattebayo:724"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:1057",
+      "display_name": "Sekka",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "unknown: no demonstrated combat effectiveness in the supplied source; role is medical treatment. unknown: no demonstrated offensive capability in the supplied source. unknown: no demonstrated defensive capability in the supplied source. unknown: no demonstrated speed or mobility feat in the supplied source. unknown: no demonstrated leadership in the supplied source; Ryōkan is identified as his pupil. unknown: no demonstrated tactical capability in the supplied source. unknown: no demonstrated stealth, infiltration, or assassination capability in the supplied source. Attempted to treat the poisoned Kankurō with Ryōkan and later assisted Sakura Haruno's treatment effort. Talented Sunagakure medical-nin said to have saved numerous lives; demonstrated treating Sasori's poison on Kankurō, initially without success, then aiding Sakura's extraction and antidote work. Saved numerous lives in the past per the databook lead; took part in the medical effort that saved Kankurō. Could not counter Sasori's poison unaided; the successful cure depended on Sakura's extraction and antidote, and no named technique is shown. unknown: no conditional abilities demonstrated in the supplied source.",
+        "Medical treatment (Kankurō)"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Sekka",
+        "naruto_batch_005_research.json:dattebayo:1057"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:11",
+      "display_name": "Shibi Aburame",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "unresolved",
+      "available_canonical_research": [
+        "Established knowledge, not verified this session"
+      ],
+      "source_references": [
+        "Established knowledge, not verified this session"
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:879",
+      "display_name": "Suzaku Nara",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "Demonstrated ability to halt Naruto's movement with Shadow Imitation Technique until Nine-Tails Chakra Mode broke the hold. unknown: no demonstrated damage-dealing offensive technique in the supplied source. unknown: no demonstrated defense or durability in the supplied source. unknown: no demonstrated speed or mobility in the supplied source. unknown: no demonstrated leadership; he was assigned to a monitoring team. Assigned to monitor Naruto on the Island Turtle and used shadow binding to stop him leaving the Tailed Beast Temple after he forced past two guards. unknown: no demonstrated stealth or assassination in the supplied source. Bound Naruto's movement with Shadow Imitation Technique before he could escape the temple. unknown: no demonstrated medical healing in the supplied source. Temporarily restrained Naruto Uzumaki during the Island Turtle confinement. The binding was broken once Naruto entered Nine-Tails Chakra Mode; no other techniques are shown. unknown: no demonstrated conditional abilities in the supplied source.",
+        "Shadow Imitation Technique"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Suzaku_Nara",
+        "naruto_batch_005_research.json:dattebayo:879"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:1175",
+      "display_name": "Taji",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Taji: Konoha Anbu medical-nin; pre-series, limited combat showings.",
+      "available_canonical_research": [
+        "Anbu and medical-nin of Konohagakure; present at Kushina's delivery."
+      ],
+      "source_references": [
+        "Anbu and medical-nin of Konohagakure; present at Kushina's delivery."
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:47",
+      "display_name": "Torifu Akimichi",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Warring States/War-era Torifu Akimichi: Akimichi calorie control, staff and shield.",
+      "available_canonical_research": [
+        "Akimichi calorie control; high physical prowess; staff and shield."
+      ],
+      "source_references": [
+        "Akimichi calorie control; high physical prowess; staff and shield."
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    },
+    {
+      "character_id": "dattebayo:1350",
+      "display_name": "Waraji",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "",
+      "available_canonical_research": [
+        "Samurai mercenary who cut through a wall in one fluid motion, killed a giant boar and defeated several shadow clones in the anime. Iaijutsu and kenjutsu with enough force to bisect a wall and a giant boar in single strikes. unknown: no demonstrated durability in the supplied source. Iaijutsu described as one swift fluid motion; the databook claims he can perform the cut from seiza (iai-nuki). Partnered with Zōri under Gatō and later joined a kidnapping group in the anime; unknown: formal command authority. Threatened Inari to pressure Tsunami during the hostage operation; relied on surprise fast draws. Iai-nuki from a seated posture is an assassination-style quick draw; no covert infiltration is shown. unknown: no demonstrated support or control technique in the supplied source. unknown: no demonstrated medical ability in the supplied source. Sliced and killed a giant boar en route to Inari's house (chapter 23 page 16 lead). Defeated by Naruto's shadow clones and later stopped by villagers; outclassed by Haku in an earlier encounter. Iaijutsu depends on a fast draw; the seated iai-nuki variant is only alleged by the databook, not shown.",
+        "Iaijutsu wall cut",
+        "Giant boar kill",
+        "Swordsmanship versus shadow clones (anime)"
+      ],
+      "source_references": [
+        "https://naruto.fandom.com/wiki/Waraji",
+        "naruto_batch_005_research.json:dattebayo:1350"
+      ],
+      "missing_information": [
+        "missing_canonical_incarnation"
+      ],
+      "research_complexity": "medium",
+      "source_batch": "batch_005"
+    },
+    {
+      "character_id": "dattebayo:27",
+      "display_name": "Yoroi Akado",
+      "universe": "naruto",
+      "publication_status": "published",
+      "selected_canonical_incarnation": "Part I Yoroi Akadō: chakra absorption through physical contact; Chunin Exams arc.",
+      "available_canonical_research": [
+        "Chakra absorption through physical contact; Chunin Exams appearance."
+      ],
+      "source_references": [
+        "Chakra absorption through physical contact; Chunin Exams appearance."
+      ],
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
+      "source_batch": "exp_003_004"
+    }
+  ]
+}
