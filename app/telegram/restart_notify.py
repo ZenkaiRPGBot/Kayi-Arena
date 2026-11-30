@@ -385,25 +385,23 @@ class RestartNotifier:
             f" · {now_ist.strftime('%I:%M')} {to_small_caps_letters(now_ist.strftime('%p') + ' IST')}"
         )
 
+        whats_new_hdr = to_small_caps_letters("WHAT'S NEW")
         header_lines = [
-            f"⚔️ <b>{html.escape(to_bold_serif_upper(self.brand_name))}</b>",
-            f"{status_icon} {to_small_caps_letters('BOT RESTARTED')}",
+            f"⚔️ <b>{html.escape(to_bold_serif_upper(self.brand_name))}</b> · {status_icon} {to_small_caps_letters('BOT RESTARTED')}",
             "",
             SECTION_SEPARATOR,
             "",
-            to_small_caps_letters("WHAT'S NEW"),
-            "",
+            f"✨ <b>{whats_new_hdr}</b>",
         ]
         footer_lines = [
             "",
             SECTION_SEPARATOR,
             "",
-            f"▸ Status: {status_text}",
-            f"▸ Build: <code>{html.escape(_short_build(build))}</code>",
+            f"▸ <b>Status:</b> {status_text} · <b>Build:</b> <code>{html.escape(_short_build(build))}</code>",
         ]
         if is_degraded and recovery_report is not None:
-            footer_lines.append(f"▸ Recovery warnings: {len(recovery_report.recovery_errors)}")
-        footer_lines.extend(["", ts_line])
+            footer_lines.append(f"▸ <b>Recovery warnings: {len(recovery_report.recovery_errors)}</b>")
+        footer_lines.extend(["", f"<i>{ts_line}</i>"])
 
         bullet_lines = [f"◆ {html.escape(item)}" for item in bullets]
         full_text = "\n".join([*header_lines, *bullet_lines, *footer_lines])

@@ -66,16 +66,14 @@ async def test_restart_notification_format_and_first_startup(tmp_path: Path) -> 
     assert await notifier.notify_once() is True
     assert [m["chat_id"] for m in bot.sent] == [101, -100202]
     text = str(bot.sent[0]["text"])
-    assert "⚔️ <b>𝐊𝐀𝐘𝐈 𝐀𝐑𝐄𝐍𝐀</b>" in text
-    assert "🟢 ʙᴏᴛ ʀᴇsᴛᴀʀᴛᴇᴅ" in text
+    assert "⚔️ <b>𝐊𝐀𝐘𝐈 𝐀𝐑𝐄𝐍𝐀</b> · 🟢 ʙᴏᴛ ʀᴇsᴛᴀʀᴛᴇᴅ" in text
     assert SECTION_SEPARATOR in text
-    assert "ᴡʜᴀᴛ's ɴᴇᴡ" in text
+    assert "✨ <b>ᴡʜᴀᴛ's ɴᴇᴡ</b>" in text
     assert "◆ Strategic Gameplay 3.0" in text
     assert "◆ Character Archive 2.0" in text
     assert "◆ Intelligent character search" in text
-    assert "▸ Status: Operational" in text
-    assert "▸ Build: <code>fecfc86</code>" in text
-    assert "30 ɴᴏᴠᴇᴍʙᴇʀ 2026 · 11:30 ᴀᴍ ɪsᴛ" in text
+    assert "▸ <b>Status:</b> Operational · <b>Build:</b> <code>fecfc86</code>" in text
+    assert "<i>30 ɴᴏᴠᴇᴍʙᴇʀ 2026 · 11:30 ᴀᴍ ɪsᴛ</i>" in text
 
     persisted = json.loads(state_file.read_text(encoding="utf-8"))
     assert persisted["last_announced_build"] == "fecfc86abcdef"
@@ -154,7 +152,7 @@ async def test_skipped_builds_aggregate_only_unannounced_releases(tmp_path: Path
     assert "◆ Skipped release A" in text
     assert text.count("◆ Shared fix") == 1
     assert "◆ Latest release B" in text
-    assert "▸ Build: <code>3333333</code>" in text
+    assert "<b>Build:</b> <code>3333333</code>" in text
 
 
 @pytest.mark.asyncio
@@ -231,9 +229,9 @@ async def test_missing_metadata_failed_delivery_and_degraded_recovery(tmp_path: 
     text = str(ok_bot.sent[0]["text"])
     assert "◆ Release metadata unavailable for this build." in text
     assert "🟡 ʙᴏᴛ ʀᴇsᴛᴀʀᴛᴇᴅ" in text
-    assert "▸ Status: Degraded" in text
-    assert "▸ Status: Operational" not in text
-    assert "▸ Recovery warnings: 1" in text
+    assert "<b>Status:</b> Degraded" in text
+    assert "<b>Status:</b> Operational" not in text
+    assert "▸ <b>Recovery warnings: 1</b>" in text
     assert "p1" not in text
     assert json.loads(state_file.read_text(encoding="utf-8"))["last_announced_build"] == "9999999"
 
@@ -274,4 +272,4 @@ async def test_oversized_skipped_notes_are_bounded_to_telegram_limit(tmp_path: P
     text = str(bot.sent[0]["text"])
     assert len(text) <= 4096
     assert "more updates" in text
-    assert "▸ Status: Operational" in text
+    assert "<b>Status:</b> Operational" in text
