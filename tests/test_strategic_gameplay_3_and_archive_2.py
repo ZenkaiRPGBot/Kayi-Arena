@@ -293,8 +293,8 @@ def test_archive_2_screens_and_advanced_offline_search() -> None:
 
     uni_kb = build_archive_universe_keyboard(session_id="a1", revision=1)
     assert uni_kb.inline_keyboard[0][0].style == STYLE_PRIMARY  # All Characters blue
-    assert uni_kb.inline_keyboard[1][1].style is None           # Uncommon default
-    assert uni_kb.inline_keyboard[2][0].style is None           # Rare default
+    assert getattr(uni_kb.inline_keyboard[1][1], "style", None) is None  # Uncommon default
+    assert getattr(uni_kb.inline_keyboard[2][0], "style", None) is None  # Rare default
     assert uni_kb.inline_keyboard[4][0].style == STYLE_PRIMARY  # Back blue
 
     col_kb = build_archive_collection_keyboard(session_id="a1", revision=1, count_on_page=32, page=0, total_pages=3, sort_mode="az")
