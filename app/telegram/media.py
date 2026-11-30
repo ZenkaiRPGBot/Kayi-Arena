@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import httpcore
 import ipaddress
 import logging
 import socket
@@ -18,7 +19,12 @@ from io import BytesIO
 from typing import TYPE_CHECKING, Any
 from urllib.parse import urljoin, urlparse
 
+import dns.asyncresolver
+import dns.exception
+import dns.resolver
 import httpx
+import idna
+
 from aiogram import Bot
 from aiogram.exceptions import (
     TelegramAPIError,
@@ -30,7 +36,6 @@ from aiogram.types import BufferedInputFile
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 from app.database import CharacterEntry
-
 if TYPE_CHECKING:
     from app.persistence.store import SqliteMatchStore
 
@@ -55,10 +60,14 @@ _BLOCKED_HOSTNAMES = frozenset(
     }
 )
 _MAX_MEDIA_BYTES = 10 * 1024 * 1024
+_MAX_MEDIA_REQUEST_SECONDS = 20.0
+_MAX_MEDIA_DNS_SECONDS = 8.0
 _MAX_REDIRECTS = 3
+_MEDIA_DOWNLOAD_SEMAPHORE = asyncio.Semaphore(4)
 _DEFAULT_HEADERS = {
     "User-Agent": "KayiArenaMediaBot/1.0",
     "Accept": "*/*",
+    "Accept-Encoding": "identity",
 }
 _FALLBACK_HEADERS = {
     "User-Agent": (
@@ -68,6 +77,7 @@ _FALLBACK_HEADERS = {
     ),
     "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
     "Accept-Language": "en-US,en;q=0.9",
+    "Accept-Encoding": "identity",
 }
 
 
@@ -77,6 +87,154 @@ class UnsafeMediaURLError(ValueError):
 
 class MediaDownloadError(RuntimeError):
     """Raised when downloading or decoding a remote character image fails."""
+
+
+class _PinnedNetworkBackend(httpcore.AsyncNetworkBackend):
+    """Async network backend that only connects to media-validated addresses.
+
+    The media download validates the resolved addresses with bounded DNS and
+    SSRF checks, then pins the accepted addresses on the connection so a DNS
+    rebinding change between validation and connect cannot route the request to
+    a private or loopback address. TLS SNI, certificate validation and the Host
+    header still use the validated hostname.
+    """
+
+    def __init__(self) -> None:
+        self._backend = httpcore.AnyIOBackend()
+        self._pins: dict[tuple[str, int], tuple[str, ...]] = {}
+        self._active_sessions = 0
+        self._required_sessions = 0
+        self.require_pin = False
+
+    def begin_session(self) -> None:
+        """Track one in-flight download that may add pins to this backend."""
+        self._active_sessions += 1
+
+    def mark_required(self) -> None:
+        """Record one download whose connections must use validated pins."""
+        self._required_sessions += 1
+        self.require_pin = True
+
+    def end_session(self, *, required: bool) -> None:
+        """Release a download's pin requirement and clear idle pin state."""
+        if required:
+            self._required_sessions = max(0, self._required_sessions - 1)
+        self._active_sessions = max(0, self._active_sessions - 1)
+        if self._active_sessions == 0:
+            self._pins.clear()
+            self._required_sessions = 0
+        self.require_pin = self._required_sessions > 0
+
+    @staticmethod
+    def _normalize_host(host: str) -> str:
+        return (host or "").strip().lower().rstrip(".")
+
+    def set_pin(self, host: str, port: int, address: str) -> None:
+        key = (self._normalize_host(host), port)
+        addresses = self._pins.get(key) or ()
+        if address not in addresses:
+            self._pins[key] = (*addresses, address)
+
+    def resolve_address(self, host: str, port: int) -> str:
+        addresses = self._pins.get((self._normalize_host(host), port))
+        if not addresses:
+            normalized = self._normalize_host(host)
+            if self.require_pin:
+                raise UnsafeMediaURLError(f"Media address pin missing for {host}:{port}.")
+            return normalized
+        return addresses[0]
+
+    async def connect_tcp(
+        self,
+        host: str,
+        port: int,
+        timeout: float | None = None,
+        local_address: str | None = None,
+        socket_options: Any = None,
+    ) -> Any:
+        addresses = self._pins.get((self._normalize_host(host), port))
+        if addresses:
+            candidates = list(addresses)
+        elif self.require_pin:
+            raise UnsafeMediaURLError(f"Media address pin missing for {host}:{port}.")
+        else:
+            candidates = [self._normalize_host(host)]
+        last_error: Exception | None = None
+        for address in candidates:
+            try:
+                return await self._backend.connect_tcp(
+                    address,
+                    port,
+                    timeout=timeout,
+                    local_address=local_address,
+                    socket_options=socket_options,
+                )
+            except Exception as exc:
+                last_error = exc
+        if last_error is not None:
+            raise last_error
+        raise RuntimeError("Media DNS pin backend could not resolve a route.")
+
+    async def connect_unix_socket(
+        self, path: str, timeout: float | None = None, socket_options: Any = None
+    ) -> Any:
+        return await self._backend.connect_unix_socket(
+            path, timeout=timeout, socket_options=socket_options
+        )
+
+    async def sleep(self, seconds: float) -> None:
+        await self._backend.sleep(seconds)
+
+
+def _pinning_pool(transport: object) -> Any | None:
+    """Return a transport pool that supports address pinning, or ``None``."""
+    pool = getattr(transport, "_pool", None)
+    if pool is None:
+        return None
+    if not hasattr(pool, "_network_backend"):
+        # A real httpx transport without this attribute cannot be pinned. Do not
+        # silently fall back to system DNS if a dependency update renames it.
+        raise MediaDownloadError("Media address pinning backend unavailable.")
+    return pool
+
+
+def _build_media_http_client() -> httpx.AsyncClient:
+    """Create a media client whose connections use SSRF-validated address pins."""
+    transport = httpx.AsyncHTTPTransport()
+    pool = _pinning_pool(transport)
+    if pool is None:
+        raise MediaDownloadError("Media address pinning backend unavailable.")
+    pool._network_backend = _PinnedNetworkBackend()  # type: ignore[attr-defined]
+    return httpx.AsyncClient(
+        transport=transport,
+        timeout=httpx.Timeout(15.0, connect=8.0),
+        headers=_DEFAULT_HEADERS,
+    )
+
+
+def _attach_pinned_backend(
+    client: httpx.AsyncClient, backend: _PinnedNetworkBackend
+) -> _PinnedNetworkBackend:
+    """Attach a pinned network backend when the client uses a real transport."""
+    mounts = getattr(client, "_mounts", {}) or {}
+    if any(mounted is not None for mounted in mounts.values()):
+        # httpx prefers mounted transports over the client transport. Pinning
+        # only the default transport would leave mounted routes on system DNS.
+        raise MediaDownloadError("Media client with mounted transports is not supported.")
+    transport = getattr(client, "_transport", None)
+    pool = _pinning_pool(transport)
+    if pool is None:
+        if isinstance(transport, httpx.AsyncHTTPTransport):
+            raise MediaDownloadError("Media address pinning backend unavailable.")
+        # Mock transports perform no network resolution and cannot be pinned.
+        return backend
+    existing = getattr(pool, "_network_backend", None)
+    if isinstance(existing, _PinnedNetworkBackend):
+        # Reuse the backend the client already uses so per-download pins and
+        # state stay attached to the connections that serve this client.
+        return existing
+    pool._network_backend = backend  # type: ignore[attr-defined]
+    return backend
 
 
 def _is_global_ip(ip_str: str) -> bool:
@@ -93,6 +251,27 @@ def _is_global_ip(ip_str: str) -> bool:
         and not addr.is_reserved
         and not addr.is_unspecified
     )
+
+
+def _canonical_media_host(host: str) -> str:
+    """Return the ASCII hostname form used by httpx and DNS lookups.
+
+    ASCII hosts are passed through unchanged: the `idna` package rejects valid
+    DNS labels containing underscores, while the synchronous validator accepts
+    them. Unicode hosts are encoded with the same package httpx uses.
+    """
+    normalized = (host or "").strip().lower().rstrip(".")
+    if not normalized or normalized.isascii():
+        return normalized
+    return idna.encode(normalized).decode("ascii")
+
+
+def _media_port(parsed: Any, default_port: int) -> int:
+    """Read a URL port with the media error contract for malformed values."""
+    try:
+        return parsed.port or default_port
+    except ValueError as exc:
+        raise UnsafeMediaURLError(f"Invalid media URL port: {exc}") from exc
 
 
 def validate_media_url(url: str, *, resolve_dns: bool = True) -> str:
@@ -122,7 +301,9 @@ def validate_media_url(url: str, *, resolve_dns: bool = True) -> str:
         return cleaned
 
     if resolve_dns:
-        port = parsed.port or (443 if parsed.scheme.lower() == "https" else 80)
+        port = _media_port(
+            parsed, 443 if parsed.scheme.lower() == "https" else 80
+        )
         try:
             infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
         except socket.gaierror as exc:
@@ -130,6 +311,79 @@ def validate_media_url(url: str, *, resolve_dns: bool = True) -> str:
         resolved_ips = {str(info[4][0]) for info in infos if info[4]}
         if not resolved_ips or any(not _is_global_ip(ip) for ip in resolved_ips):
             raise UnsafeMediaURLError(f"Hostname {host} resolved to non-public IP address.")
+    return cleaned
+
+
+async def validate_media_addresses_async(
+    url: str, *, resolve_dns: bool = True
+) -> tuple[str, tuple[str, ...]]:
+    """Validate a media URL and return the cleaned URL plus resolved global IPs.
+
+    Async DNS validation uses bounded per-query lifetimes. A timed-out lookup is
+    cancelled by the surrounding request deadline instead of leaving a worker
+    thread occupied. The synchronous helper remains for callers that are not
+    inside the download deadline.
+    """
+    cleaned = validate_media_url(url, resolve_dns=False)
+    parsed = urlparse(cleaned)
+    # Reject an invalid port before any DNS work; a redirect can introduce one
+    # after the original URL has already been validated.
+    _media_port(parsed, 443 if parsed.scheme.lower() == "https" else 80)
+    if not resolve_dns:
+        return cleaned, ()
+
+    host = (parsed.hostname or "").strip().lower().rstrip(".")
+    try:
+        literal_ip = ipaddress.ip_address(host)
+    except ValueError:
+        pass
+    else:
+        if not _is_global_ip(str(literal_ip)):
+            raise UnsafeMediaURLError(
+                f"Hostname {host} resolved to non-public IP address."
+            )
+        return cleaned, (str(literal_ip),)
+
+    try:
+        ascii_host = _canonical_media_host(host)
+    except UnicodeError as exc:
+        raise UnsafeMediaURLError(f"Invalid hostname: {host}") from exc
+
+    resolver = dns.asyncresolver.Resolver()
+    resolver.timeout = _MAX_MEDIA_DNS_SECONDS
+    resolver.lifetime = _MAX_MEDIA_DNS_SECONDS
+    resolved: set[str] = set()
+    for rdtype in ("A", "AAAA"):
+        try:
+            answer = await resolver.resolve(
+                ascii_host,
+                rdtype,
+                raise_on_no_answer=False,
+                lifetime=_MAX_MEDIA_DNS_SECONDS,
+            )
+        except dns.resolver.NXDOMAIN as exc:
+            raise MediaDownloadError(
+                f"DNS resolution failed for {host}: NXDOMAIN"
+            ) from exc
+        except dns.exception.Timeout as exc:
+            raise MediaDownloadError(
+                f"DNS resolution timed out for {host}"
+            ) from exc
+        except dns.exception.DNSException as exc:
+            raise MediaDownloadError(
+                f"DNS resolution failed for {host}: {type(exc).__name__}"
+            ) from exc
+        if answer.rrset is not None:
+            resolved.update(str(rdata) for rdata in answer.rrset)
+
+    if not resolved or any(not _is_global_ip(ip) for ip in resolved):
+        raise UnsafeMediaURLError(f"Hostname {host} resolved to non-public IP address.")
+    return cleaned, tuple(sorted(resolved))
+
+
+async def validate_media_url_async(url: str, *, resolve_dns: bool = True) -> str:
+    """Async DNS validation with per-query timeouts and no shared thread pool."""
+    cleaned, _addresses = await validate_media_addresses_async(url, resolve_dns=resolve_dns)
     return cleaned
 
 
@@ -185,57 +439,138 @@ class MediaPipeline:
         client: httpx.AsyncClient | None = None,
         resolve_dns: bool = True,
     ) -> tuple[bytes, str]:
-        current_url = validate_media_url(url, resolve_dns=resolve_dns)
+        current_url = url
         owns_client = client is None
+        pinned_backend = _PinnedNetworkBackend()
         if client is None:
-            client = httpx.AsyncClient(
-                timeout=httpx.Timeout(15.0, connect=8.0),
-                headers=_DEFAULT_HEADERS,
+            client = _build_media_http_client()
+        pinned_backend = _attach_pinned_backend(client, pinned_backend)
+
+        pinned_backend.begin_session()
+        pin_required = False
+
+        async def _validate_url(target: str) -> tuple[str, tuple[str, ...]]:
+            # Async DNS queries are cancellable by the overall request deadline
+            # and do not occupy a shared worker pool.
+            return await validate_media_addresses_async(target, resolve_dns=resolve_dns)
+
+        async def _pin_target(target: str, addresses: tuple[str, ...]) -> None:
+            # Connect only to addresses that passed the SSRF validation for this
+            # URL, while preserving the validated hostname for SNI/Host/TLS.
+            nonlocal pin_required
+            if not addresses:
+                # SSRF validation was disabled for this hop; no pin is required.
+                return
+            parsed_target = urlparse(target)
+            host = (parsed_target.hostname or "").strip().lower().rstrip(".")
+            port = _media_port(
+                parsed_target, 443 if parsed_target.scheme.lower() == "https" else 80
             )
-        try:
-            response: httpx.Response | None = None
-            for _ in range(_MAX_REDIRECTS + 1):
-                resp = await client.get(
-                    current_url,
-                    follow_redirects=False,
-                    headers=_DEFAULT_HEADERS,
+            try:
+                ascii_host = _canonical_media_host(host)
+            except UnicodeError as exc:
+                raise UnsafeMediaURLError(f"Invalid hostname: {host}") from exc
+            if not pin_required:
+                pinned_backend.mark_required()
+                pin_required = True
+            for address in addresses:
+                pinned_backend.set_pin(ascii_host, port, address)
+
+        async def _stream_once(
+            stream_url: str, headers: dict[str, str]
+        ) -> tuple[int, str, bytes, str]:
+            # Stream instead of buffering response.content so an oversized body
+            # is rejected as soon as the limit is crossed.
+            async with client.stream(
+                "GET",
+                stream_url,
+                follow_redirects=False,
+                headers=headers,
+            ) as response:
+                content_type = response.headers.get("content-type", "").lower()
+                location = response.headers.get("location", "").strip()
+                if response.status_code in {301, 302, 303, 307, 308}:
+                    return response.status_code, content_type, b"", location
+                if response.status_code >= 400:
+                    return response.status_code, content_type, b"", location
+                if content_type and not content_type.startswith("image/"):
+                    return response.status_code, content_type, b"", location
+                content_encoding = (
+                    response.headers.get("content-encoding", "").strip().lower()
                 )
-                if resp.status_code == 403:
+                if content_encoding and content_encoding != "identity":
+                    # httpx decodes a compressed read before our byte counter
+                    # sees it, so reject encoded bodies before reading.
+                    raise MediaDownloadError(
+                        f"Unsupported content-encoding: {content_encoding}"
+                    )
+                chunks: list[bytes] = []
+                total = 0
+                async for chunk in response.aiter_bytes():
+                    total += len(chunk)
+                    if total > max_bytes:
+                        raise MediaDownloadError(
+                            f"Media exceeds {max_bytes} bytes limit."
+                        )
+                    chunks.append(chunk)
+                return response.status_code, content_type, b"".join(chunks), location
+
+        async def _download_chain() -> bytes:
+            nonlocal current_url
+            # DNS validation is offloaded so it cannot block the event loop, and
+            # is included in the same bounded request deadline.
+            current_url, addresses = await _validate_url(url)
+            final_bytes = b""
+            for _ in range(_MAX_REDIRECTS + 1):
+                await _pin_target(current_url, addresses)
+                status, content_type, payload, location = await _stream_once(
+                    current_url, _DEFAULT_HEADERS
+                )
+                if status == 403:
                     retry_headers = dict(_FALLBACK_HEADERS)
                     host = (urlparse(current_url).hostname or "").lower()
                     if "wikia.nocookie.net" in host or "fandom.com" in host:
                         retry_headers["Referer"] = "https://naruto.fandom.com/"
-                    resp = await client.get(
-                        current_url,
-                        follow_redirects=False,
-                        headers=retry_headers,
+                    status, content_type, payload, location = await _stream_once(
+                        current_url, retry_headers
                     )
-                if resp.status_code in {301, 302, 303, 307, 308}:
-                    location = resp.headers.get("location", "").strip()
+                if status in {301, 302, 303, 307, 308}:
                     if not location:
                         raise MediaDownloadError("Redirect missing Location header.")
-                    current_url = validate_media_url(
-                        urljoin(current_url, location),
-                        resolve_dns=resolve_dns,
-                    )
+                    current_url, addresses = await _validate_url(urljoin(current_url, location))
                     continue
-                response = resp
+                if status >= 400:
+                    raise MediaDownloadError(f"HTTP {status} downloading media.")
+                if content_type and not content_type.startswith("image/"):
+                    raise MediaDownloadError(f"Unexpected content-type: {content_type}")
+                final_bytes = payload
                 break
-            if response is None:
+            else:
                 raise MediaDownloadError("Too many redirects while downloading media.")
-            if response.status_code >= 400:
-                raise MediaDownloadError(f"HTTP {response.status_code} downloading media.")
-            content_type = response.headers.get("content-type", "").lower()
-            if content_type and not content_type.startswith("image/"):
-                raise MediaDownloadError(f"Unexpected content-type: {content_type}")
-            raw_bytes = response.content
-            if not raw_bytes:
+            if not final_bytes:
                 raise MediaDownloadError("Downloaded empty media payload.")
-            if len(raw_bytes) > max_bytes:
-                raise MediaDownloadError(f"Media exceeds {max_bytes} bytes limit.")
+            return final_bytes
+
+        async def _download_with_slot() -> bytes:
+            # Hold a bounded download slot for the entire lookup+request chain,
+            # including DNS resolution, so stalled lookups cannot accumulate.
+            async with _MEDIA_DOWNLOAD_SEMAPHORE:
+                return await _download_chain()
+
+        try:
+            # One overall deadline covers both waiting for a download slot and
+            # the request chain, so queued calls cannot exceed the bound.
+            raw_bytes = await asyncio.wait_for(
+                _download_with_slot(), timeout=_MAX_MEDIA_REQUEST_SECONDS
+            )
+        except asyncio.TimeoutError as exc:
+            raise MediaDownloadError("Media download timed out.") from exc
         except httpx.HTTPError as exc:
-            raise MediaDownloadError(f"HTTP download error ({type(exc).__name__}): {exc}") from exc
+            raise MediaDownloadError(
+                f"HTTP download error ({type(exc).__name__}): {exc}"
+            ) from exc
         finally:
+            pinned_backend.end_session(required=pin_required)
             if owns_client:
                 await client.aclose()
 
@@ -488,10 +823,7 @@ class MediaPipeline:
                 result.error_counts[reason[:80]] = len(entries)
                 return result
 
-        async with httpx.AsyncClient(
-            timeout=httpx.Timeout(15.0, connect=8.0),
-            headers=_DEFAULT_HEADERS,
-        ) as client:
+        async with _build_media_http_client() as client:
             for entry in entries:
                 raw_ref = entry.image.url_or_ref.strip()
                 if not raw_ref:

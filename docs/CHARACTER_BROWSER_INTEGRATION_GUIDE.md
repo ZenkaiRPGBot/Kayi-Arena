@@ -76,7 +76,7 @@ page = coordinator.browser_service.search_characters(
   "page": 0,
   "total_pages": 1,
   "total_matching": 1,
-  "catalogue_version": "63eb7d449e506675",
+  "catalogue_version": "ds63eb7d449e50:ctx1a2b3c4d5e6f",
   "item_tokens": ["15d7570de307"],
   "items": [
     {
@@ -114,6 +114,13 @@ page = coordinator.browser_service.search_characters(
 
 When a user clicks a numbered button from a paginated list, encode `(character_id, page.catalogue_version, page.token_for(idx))` or store them in the browser session, then validate on lookup:
 
+`page.catalogue_version` has the format `ds<12 hex>:ctx<12 hex>` (30 characters,
+for example `ds63eb7d449e50:ctx1a2b3c4d5e6f`). Adding the 12-character
+selection token and the `character_id` can approach Telegram's 64-byte
+`callback_data` limit, after which `encode_cb` rejects the payload. Store the
+version in the browser session and send only the token when callback length is
+tight.
+
 ```python
 detail = coordinator.browser_service.get_character_detail(
     "naruto_c00",
@@ -122,6 +129,11 @@ detail = coordinator.browser_service.get_character_detail(
     selection_token=page.token_for(0),
 )
 ```
+
+`expected_catalogue_version` may also come from a combined page created with
+`universe_id=None`. A universe-scoped detail lookup accepts that combined
+snapshot while every active published dataset is unchanged; the selection is
+rejected after any dataset publication changes.
 
 **Actual isolated fixture response (`detail.to_public_dict()`):**
 ```json

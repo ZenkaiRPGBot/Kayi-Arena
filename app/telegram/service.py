@@ -1009,8 +1009,15 @@ class ArenaTelegramCoordinator:
             self.schedule_challenge_expiry(chl)
 
         prompted_ids = {m.match_id for m in inactivity_prompted}
-        for match in restored_matches:
+        for restored_match in restored_matches:
+            # A webhook update may have replaced this match's UI references and
+            # advanced it during recovery. Read the current match before
+            # restoring UI state or scheduling timers so the startup snapshot
+            # cannot overwrite newer messages.
+            match = self.manager.get_match(restored_match.match_id) or restored_match
             self._restore_match_ui_from_refs(match)
+            if match.status is not MatchLifecycleStatus.DRAFTING:
+                continue
             if match.match_id in prompted_ids:
                 await self.sync_match_ui(
                     match,
@@ -1018,11 +1025,17 @@ class ArenaTelegramCoordinator:
                     update_board=True,
                     update_card=True,
                 )
-                self.schedule_claim_window_timeout(match)
-            elif match.inactivity_claim_offered_to is not None:
-                self.schedule_claim_window_timeout(match)
+            # A webhook-driven UI sync can advance this match and arm a newer
+            # timer while the sync above awaits; re-read before arming the next.
+            current = self.manager.get_match(match.match_id) or match
+            if current.status is not MatchLifecycleStatus.DRAFTING:
+                continue
+            if match.match_id in prompted_ids:
+                self.schedule_claim_window_timeout(current)
+            elif current.inactivity_claim_offered_to is not None:
+                self.schedule_claim_window_timeout(current)
             else:
-                self.schedule_turn_timeout(match)
+                self.schedule_turn_timeout(current)
 
         for match in abandoned_matches:
             self._restore_match_ui_from_refs(match)

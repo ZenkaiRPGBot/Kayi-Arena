@@ -588,9 +588,19 @@ class CharacterBrowserService:
         rarity: str | None,
         norm_query: str,
     ) -> str:
-        parts = [f"{i.universe.universe_id}:{i.dataset_version}" for i in indexes]
-        raw = f"{'|'.join(parts)}::{universe_id or 'all'}::{rarity or 'all'}::{norm_query}"
-        return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+        scope = "combined" if universe_id is None else f"universe:{universe_id}"
+        dataset_raw = f"scope:{scope}|" + "|".join(
+            f"{i.universe.universe_id}:{i.dataset_version}" for i in indexes
+        )
+        context_raw = (
+            f"{dataset_raw}::{universe_id or 'all'}::{rarity or 'all'}::{norm_query}"
+        )
+        dataset_digest = hashlib.sha256(dataset_raw.encode("utf-8")).hexdigest()[:12]
+        context_digest = hashlib.sha256(context_raw.encode("utf-8")).hexdigest()[:12]
+        # Prefix separates the immutable dataset snapshot from filter context so
+        # detail lookups can reject stale catalogues without needing the caller's
+        # original search filters.
+        return f"ds{dataset_digest}:ctx{context_digest}"
 
     def browse_characters(
         self,
@@ -700,6 +710,39 @@ class CharacterBrowserService:
                 return None
 
         indexes = self._active_universe_indexes(universe_id=universe_id)
+        if expected_catalogue_version is not None:
+            expected_snapshot = expected_catalogue_version.split(":", 1)[0]
+            if universe_id is None:
+                # Legacy callers may omit the universe; accept a token from any
+                # currently published catalogue snapshot.
+                current_snapshots = {
+                    self._compute_catalogue_version(
+                        (idx,), universe_id=idx.universe.universe_id,
+                        rarity=None, norm_query=""
+                    ).split(":", 1)[0]
+                    for idx in indexes
+                }
+                current_snapshots.add(
+                    self._compute_catalogue_version(
+                        indexes, universe_id=None, rarity=None, norm_query=""
+                    ).split(":", 1)[0]
+                )
+                if expected_snapshot not in current_snapshots:
+                    return None
+            else:
+                current_snapshot = self._compute_catalogue_version(
+                    indexes, universe_id=universe_id, rarity=None, norm_query=""
+                ).split(":", 1)[0]
+                if expected_snapshot != current_snapshot:
+                    # A page may span all active universes while the detail
+                    # lookup is scoped to one universe. Accept the combined
+                    # snapshot when every active dataset is unchanged.
+                    all_indexes = self._active_universe_indexes()
+                    combined_snapshot = self._compute_catalogue_version(
+                        all_indexes, universe_id=None, rarity=None, norm_query=""
+                    ).split(":", 1)[0]
+                    if expected_snapshot != combined_snapshot:
+                        return None
         for idx in indexes:
             found = idx.by_id.get(character_id)
             if found is not None:

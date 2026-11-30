@@ -49,6 +49,9 @@ if TYPE_CHECKING:
     from app.persistence.store import SqliteMatchStore
 
 _VALID_GAME_MODES = frozenset({"ranked", "friendly"})
+_TERMINAL_RUNTIME_TTL_SECONDS = 600.0
+_MAX_RETAINED_TERMINAL_MATCHES = 64
+_MAX_RETAINED_CLOSED_CHALLENGES = 64
 
 
 class MatchManager:
@@ -84,6 +87,75 @@ class MatchManager:
     def _persist_challenge(self, challenge: ChallengeRecord) -> None:
         if self._store is not None:
             self._store.save_challenge(challenge)
+        self.prune_runtime_state()
+
+    def prune_runtime_state(self, *, now: float | None = None) -> dict[str, int]:
+        """Bound in-memory runtime state without touching durable history.
+
+        Active matches are always retained. Terminal matches and closed
+        challenges are retained only for a short bounded window for UI lookup;
+        historical retrieval remains the store's responsibility.
+        """
+        current = self.clock() if now is None else now
+        terminal = [
+            match
+            for match in self._matches.values()
+            if match.status in TERMINAL_MATCH_STATUSES
+        ]
+        # Without a store there is no durable fallback; terminal results must
+        # remain available for idempotent lookups even if runtime grows.
+        stale_ids: set[str] = set()
+        if self._store is not None:
+            stale_ids = {
+                match.match_id
+                for match in terminal
+                if current - match.updated_at > _TERMINAL_RUNTIME_TTL_SECONDS
+            }
+            if len(terminal) > _MAX_RETAINED_TERMINAL_MATCHES:
+                recent = sorted(terminal, key=lambda m: m.updated_at, reverse=True)
+                stale_ids.update(
+                    match.match_id
+                    for match in recent[_MAX_RETAINED_TERMINAL_MATCHES:]
+                )
+        for match_id in stale_ids:
+            self._matches.pop(match_id, None)
+
+        closed = [
+            challenge
+            for challenge in self._challenges.values()
+            if challenge.status is not ChallengeStatus.OPEN
+        ]
+        stale_challenges: set[str] = set()
+        if self._store is not None:
+            stale_challenges = {
+                challenge.challenge_id
+                for challenge in closed
+                if current - challenge.created_at > _TERMINAL_RUNTIME_TTL_SECONDS
+            }
+            if len(closed) > _MAX_RETAINED_CLOSED_CHALLENGES:
+                recent_challenges = sorted(
+                    closed, key=lambda c: c.created_at, reverse=True
+                )
+                stale_challenges.update(
+                    c.challenge_id
+                    for c in recent_challenges[_MAX_RETAINED_CLOSED_CHALLENGES:]
+                )
+        for challenge_id in stale_challenges:
+            self._challenges.pop(challenge_id, None)
+
+        for match_id in list(self._match_locks):
+            match = self._matches.get(match_id)
+            if match is None or match.status in TERMINAL_MATCH_STATUSES:
+                self._match_locks.pop(match_id, None)
+        for player_id, match_id in list(self._active_match_by_player.items()):
+            match = self._matches.get(match_id)
+            if match is None or match.status is not MatchLifecycleStatus.DRAFTING:
+                self._active_match_by_player.pop(player_id, None)
+        return {
+            "retained_matches": len(self._matches),
+            "retained_challenges": len(self._challenges),
+            "retained_match_locks": len(self._match_locks),
+        }
 
     def _persist_match(
         self,
@@ -142,6 +214,7 @@ class MatchManager:
         # Always clear persistent locks for a terminal match, even when history
         # already exists (e.g. reconciliation recreated locks from a stale snapshot).
         self._store.release_match_locks(match.match_id)
+        self.prune_runtime_state()
 
     def _persist_terminal_match(
         self,
@@ -157,6 +230,8 @@ class MatchManager:
                 release_players=release_players,
                 expected_generation=expected_generation,
             )
+            self._matches[match.match_id] = match
+            self.prune_runtime_state()
         except PersistenceConflictError:
             stored = self._matches.get(match.match_id)
             if (
@@ -506,7 +581,7 @@ class MatchManager:
         expected_generation: int | None = None,
     ) -> ChallengeOperationResult:
         async with self._global_lock:
-            chl = self._challenges.get(challenge_id)
+            chl = self.get_challenge(challenge_id)
             if chl is None:
                 return ChallengeOperationResult(
                     accepted=False,
@@ -555,7 +630,7 @@ class MatchManager:
         expected_generation: int | None = None,
     ) -> ChallengeOperationResult:
         async with self._global_lock:
-            chl = self._challenges.get(challenge_id)
+            chl = self.get_challenge(challenge_id)
             if chl is None:
                 return ChallengeOperationResult(
                     accepted=False,
@@ -699,7 +774,7 @@ class MatchManager:
 
     async def expire_challenge(self, challenge_id: str) -> ChallengeOperationResult:
         async with self._global_lock:
-            chl = self._challenges.get(challenge_id)
+            chl = self.get_challenge(challenge_id)
             if chl is None:
                 return ChallengeOperationResult(
                     accepted=False,
@@ -1043,7 +1118,7 @@ class MatchManager:
         expected_generation: int | None = None,
     ) -> MatchOperationResult:
         async with self._lock_for_match(match_id):
-            match = self._matches.get(match_id)
+            match = self.get_match(match_id)
             if match is None:
                 return MatchOperationResult(
                     accepted=False,
@@ -1244,7 +1319,7 @@ class MatchManager:
         expected_generation: int | None = None,
     ) -> MatchOperationResult:
         async with self._lock_for_match(match_id):
-            match = self._matches.get(match_id)
+            match = self.get_match(match_id)
             if (
                 match is not None
                 and match.status is MatchLifecycleStatus.INACTIVITY_WIN
@@ -1269,6 +1344,18 @@ class MatchManager:
                     match=match,
                 )
 
+            now = self.clock()
+            if (
+                match.inactivity_claim_expires_at is None
+                or now >= match.inactivity_claim_expires_at
+            ):
+                return MatchOperationResult(
+                    accepted=False,
+                    error_code=MatchManagementErrorCode.NO_INACTIVITY_CLAIM_PENDING,
+                    message="Inactivity claim window has expired",
+                    match=match,
+                )
+
             inactive_player = (
                 match.players[1] if match.players[0] == player_id else match.players[0]
             )
@@ -1288,7 +1375,6 @@ class MatchManager:
                 resolution=None,
                 terminal_record=term_res.terminal_record,
             )
-            now = self.clock()
             updated = ManagedMatch(
                 **{
                     **{f: getattr(match, f) for f in match.__slots__},
@@ -1318,7 +1404,7 @@ class MatchManager:
     ) -> MatchOperationResult:
         """Abandon match without winner when opponent also fails to respond."""
         async with self._lock_for_match(match_id):
-            match = self._matches.get(match_id)
+            match = self.get_match(match_id)
             if match is None:
                 return MatchOperationResult(
                     accepted=False,
@@ -1396,7 +1482,7 @@ class MatchManager:
         caller_reference: str = "",
     ) -> MatchOperationResult:
         async with self._lock_for_match(match_id):
-            match = self._matches.get(match_id)
+            match = self.get_match(match_id)
             if match is None:
                 return MatchOperationResult(
                     accepted=False,
@@ -1467,7 +1553,9 @@ class MatchManager:
     async def resolve_match_now(self, match_id: str) -> MatchOperationResult:
         """Idempotent resolution lookup; explicitly rejects terminated matches."""
         async with self._lock_for_match(match_id):
-            match = self._matches.get(match_id)
+            # Idempotent lookups must survive bounded runtime eviction; fall back
+            # to the durable store before declaring the match missing.
+            match = self.get_match(match_id)
             if match is None:
                 return MatchOperationResult(
                     accepted=False,
@@ -1627,6 +1715,22 @@ class MatchManager:
             return StartupRecoveryReport(), [], [], [], [], []
 
         now = self.clock()
+
+        async def _load_pinned_manifest(version: str) -> None:
+            # A transient manifest-read failure must not permanently mark
+            # readiness unhealthy; retry a small bounded number of times without
+            # blocking the event loop during backoff.
+            for attempt in range(3):
+                try:
+                    # CharacterDatabase uses a thread-bound SQLite connection, so
+                    # the read stays on this thread while backoff uses async sleep.
+                    self.db.load_manifest(version)
+                    return
+                except Exception:
+                    if attempt == 2:
+                        raise
+                    await asyncio.sleep(0.05 * (attempt + 1))
+
         pending_challenges: list[tuple[ChallengeRecord, str | None]] = []
         expired_challenges: list[tuple[ChallengeRecord, str | None]] = []
         restored_matches: list[ManagedMatch] = []
@@ -1655,12 +1759,32 @@ class MatchManager:
 
             for match in self._store.load_active_matches():
                 try:
-                    self.db.load_manifest(match.dataset_version)
+                    await _load_pinned_manifest(match.dataset_version)
                 except Exception as exc:
+                    current = self._store.load_match(match.match_id)
+                    if current is None or current.status is not MatchLifecycleStatus.DRAFTING:
+                        if current is not None:
+                            self._store.release_match_locks(current.match_id)
+                        continue
                     errors.append(
                         f"Match {match.match_id}: pinned dataset {match.dataset_version!r} unavailable ({type(exc).__name__})"
                     )
                     continue
+
+                # The manifest check may have awaited while a webhook update
+                # finalized this match. Re-read before restoring any cache state.
+                fresh = self._store.load_match(match.match_id)
+                if fresh is None:
+                    continue
+                if fresh.status is not MatchLifecycleStatus.DRAFTING:
+                    self._store.release_match_locks(fresh.match_id)
+                    continue
+                if fresh.dataset_version != match.dataset_version:
+                    continue
+                match = fresh
+                # Manifest retries advance the real clock; refresh before any
+                # deadline checks or new claim windows are derived.
+                now = self.clock()
 
                 if match.inactivity_claim_offered_to is not None:
                     if (

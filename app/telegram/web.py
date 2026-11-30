@@ -102,8 +102,14 @@ async def start_http_server(
     """Start the aiohttp AppRunner + TCPSite and return both for graceful cleanup."""
     runner = web.AppRunner(app)
     await runner.setup()
-    site = web.TCPSite(runner, host=host, port=port)
-    await site.start()
+    try:
+        site = web.TCPSite(runner, host=host, port=port)
+        await site.start()
+    except BaseException:
+        # The caller never receives the runner when site startup fails, so
+        # close it here rather than leaking the partially initialized server.
+        await runner.cleanup()
+        raise
     return runner, site
 
 
