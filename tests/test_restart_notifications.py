@@ -68,11 +68,7 @@ async def test_restart_notification_format_and_first_startup(tmp_path: Path) -> 
     text = str(bot.sent[0]["text"])
     assert "⚔️ <b>𝐊𝐀𝐘𝐈 𝐀𝐑𝐄𝐍𝐀</b>" in text
     assert "🟢 ʙᴏᴛ ʀᴇsᴛᴀʀᴛᴇᴅ · <b>Operational</b>" in text
-    assert "<blockquote><b>ᴡʜᴀᴛ's ɴᴇᴡ</b>" in text
-    assert "◆ Strategic Gameplay 3.0" in text
-    assert "◆ Character Archive 2.0" in text
-    assert "◆ Intelligent character search" in text
-    assert "</blockquote>" in text
+    assert "<blockquote><b>ᴡʜᴀᴛ's ɴᴇᴡ</b>\n\n◆ Strategic Gameplay 3.0\n\n◆ Character Archive 2.0\n\n◆ Intelligent character search</blockquote>" in text
     assert "⚙️ <code>fecfc86</code> · <i>30 ɴᴏᴠᴇᴍʙᴇʀ 2026 · 11:30 ᴀᴍ ɪsᴛ</i>" in text
 
     persisted = json.loads(state_file.read_text(encoding="utf-8"))

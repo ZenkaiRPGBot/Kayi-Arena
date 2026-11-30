@@ -386,11 +386,9 @@ class RestartNotifier:
         )
 
         whats_new_hdr = to_small_caps_letters("WHAT'S NEW")
-        header_lines = [
+        top_lines = [
             f"⚔️ <b>{html.escape(to_bold_serif_upper(self.brand_name))}</b>",
             f"{status_icon} {to_small_caps_letters('BOT RESTARTED')} · <b>{status_text}</b>",
-            "",
-            f"<blockquote><b>{whats_new_hdr}</b>",
         ]
         footer_lines = []
         if is_degraded and recovery_report is not None:
@@ -400,8 +398,8 @@ class RestartNotifier:
         bullet_lines = [f"◆ {html.escape(item)}" for item in bullets]
 
         def _assemble(kept_bullets: list[str]) -> str:
-            block = "\n".join([*header_lines, *kept_bullets]) + "</blockquote>"
-            return "\n".join([block, "", *footer_lines])
+            block = "\n\n".join([f"<blockquote><b>{whats_new_hdr}</b>", *kept_bullets]) + "</blockquote>"
+            return "\n".join([*top_lines, "", block, "", *footer_lines])
 
         full_text = _assemble(bullet_lines)
         if len(full_text) <= MAX_MESSAGE_LENGTH:
