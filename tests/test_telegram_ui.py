@@ -964,8 +964,12 @@ async def test_restart_notifier_follows_kayi_conventions(tmp_path: Path) -> None
     assert sent is True
     assert len(bot.sent_messages) == 2
     text = bot.sent_messages[0]["text"]
-    assert "Kayi Arena Online 🟢" in text
-    assert "Module 6 Telegram UI deployed" in text
+    assert "𝐊𝐀𝐘𝐈 𝐀𝐑𝐄𝐍𝐀" in text
+    assert "ʙᴏᴛ ʀᴇsᴛᴀʀᴛᴇᴅ" in text
+    assert "ᴡʜᴀᴛ's ɴᴇᴡ" in text
+    assert "◆ Module 6 Telegram UI deployed" in text
+    assert "▸ Status: Operational" in text
+    assert "▸ Build:" in text
     assert "restored" not in text.lower()
     assert not reason_file.exists()
     # Second call in same process is suppressed

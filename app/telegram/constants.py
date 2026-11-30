@@ -108,6 +108,11 @@ _SMALL_CAPS_ALPHA = str.maketrans(
 )
 
 
+def to_small_caps_letters(text: str) -> str:
+    """Convert ASCII letters to small-caps while keeping digits and punctuation unchanged."""
+    return text.lower().translate(_SMALL_CAPS_ALPHA)
+
+
 def to_small_caps_digits(text: str) -> str:
     """Convert ASCII lowercase/uppercase letters to small-caps and digits to monospace."""
     out: list[str] = []

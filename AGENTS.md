@@ -5,7 +5,8 @@
 For every future development assignment in this repository, follow this exact sequence:
 
 1. **Implementation** — Write modular, type-safe code preserving approved gameplay rules, character evaluations, and UI layouts.
-2. **Tests** — Add or update targeted unit and integration tests for all new behavior and bug fixes.
+2. **Release Notes** — When implementing a user-facing feature or meaningful fix, add a concise release entry to `data/release_notes.json` (with a new `release_id`, `date`, `title`, and short `notes` bullets; keep `build: ""` for the upcoming commit or record prior commits in `commits`).
+3. **Tests** — Add or update targeted unit and integration tests for all new behavior and bug fixes.
 3. **CodeRabbit Review** — Run CodeRabbit CLI review on Windows (locate `coderabbit` in `PATH` or `%LOCALAPPDATA%\Programs\coderabbit\coderabbit.exe`):
    - Verify auth: `"<cli_path>" auth status --agent`
    - Review changes: `"<cli_path>" review --agent --base-commit <commit>` (or `--uncommitted`)

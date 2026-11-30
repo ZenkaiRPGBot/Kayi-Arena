@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "releases": [
+    {
+      "release_id": "2026.11.29-sg3-archive2",
+      "date": "2026-11-29",
+      "build": "fecfc86",
+      "commits": [
+        "9681a8f",
+        "8021441",
+        "a8ab604",
+        "fecfc86"
+      ],
+      "title": "Strategic Gameplay 3.0 & Character Archive 2.0",
+      "notes": [
+        "Strategic Gameplay 3.0",
+        "Character Archive 2.0",
+        "Intelligent character search",
+        "Dynamic Battle Breakdown",
+        "Redesigned Match History",
+        "Role performance and margin statistics"
+      ]
+    },
+    {
+      "release_id": "2026.11.30-restart-notifications",
+      "date": "2026-11-30",
+      "build": "",
+      "commits": [],
+      "title": "Intelligent Restart Notifications",
+      "notes": [
+        "Intelligent restart notifications with release-note diffs",
+        "Versioned release-notes manifest and build persistence",
+        "Accurate startup status and rollback reporting"
+      ]
+    }
+  ]
+}
