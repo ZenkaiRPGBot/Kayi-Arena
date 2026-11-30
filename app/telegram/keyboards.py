@@ -572,15 +572,15 @@ def build_archive_universe_keyboard(
             [_btn(to_bold_sans("All Characters"), callback_data=encode_cb("ar", session_id, revision, "co", "a"), style=STYLE_PRIMARY)],
             [
                 _btn("⚪ Common", callback_data=encode_cb("ar", session_id, revision, "co", "c")),
-                _btn("🟢 Uncommon", callback_data=encode_cb("ar", session_id, revision, "co", "u"), style=STYLE_SUCCESS),
+                _btn("🟢 Uncommon", callback_data=encode_cb("ar", session_id, revision, "co", "u")),
             ],
             [
-                _btn("🔵 Rare", callback_data=encode_cb("ar", session_id, revision, "co", "r"), style=STYLE_PRIMARY),
+                _btn("🔵 Rare", callback_data=encode_cb("ar", session_id, revision, "co", "r")),
                 _btn("🟣 Epic", callback_data=encode_cb("ar", session_id, revision, "co", "e")),
             ],
             [_btn("🟡 Legendary", callback_data=encode_cb("ar", session_id, revision, "co", "l"))],
             [
-                _btn(f"« {to_bold_sans('Back')}", callback_data=encode_cb("ar", session_id, revision, "bk")),
+                _btn(f"« {to_bold_sans('Back')}", callback_data=encode_cb("ar", session_id, revision, "bk"), style=STYLE_PRIMARY),
                 _btn(f"✕ {to_bold_sans('Close')}", callback_data=encode_cb("ar", session_id, revision, "cl"), style=STYLE_DANGER),
             ],
         ]
