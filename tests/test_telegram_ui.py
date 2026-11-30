@@ -968,8 +968,8 @@ async def test_restart_notifier_follows_kayi_conventions(tmp_path: Path) -> None
     assert "ʙᴏᴛ ʀᴇsᴛᴀʀᴛᴇᴅ" in text
     assert "ᴡʜᴀᴛ's ɴᴇᴡ" in text
     assert "◆ Module 6 Telegram UI deployed" in text
-    assert "<b>Status:</b> Operational" in text
-    assert "<b>Build:</b>" in text
+    assert "<b>Operational</b>" in text
+    assert "<code>" in text
     assert "restored" not in text.lower()
     assert not reason_file.exists()
     # Second call in same process is suppressed

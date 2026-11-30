@@ -387,24 +387,23 @@ class RestartNotifier:
 
         whats_new_hdr = to_small_caps_letters("WHAT'S NEW")
         header_lines = [
-            f"⚔️ <b>{html.escape(to_bold_serif_upper(self.brand_name))}</b> · {status_icon} {to_small_caps_letters('BOT RESTARTED')}",
+            f"⚔️ <b>{html.escape(to_bold_serif_upper(self.brand_name))}</b>",
+            f"{status_icon} {to_small_caps_letters('BOT RESTARTED')} · <b>{status_text}</b>",
             "",
-            SECTION_SEPARATOR,
-            "",
-            f"✨ <b>{whats_new_hdr}</b>",
+            f"<blockquote><b>{whats_new_hdr}</b>",
         ]
-        footer_lines = [
-            "",
-            SECTION_SEPARATOR,
-            "",
-            f"▸ <b>Status:</b> {status_text} · <b>Build:</b> <code>{html.escape(_short_build(build))}</code>",
-        ]
+        footer_lines = []
         if is_degraded and recovery_report is not None:
-            footer_lines.append(f"▸ <b>Recovery warnings: {len(recovery_report.recovery_errors)}</b>")
-        footer_lines.extend(["", f"<i>{ts_line}</i>"])
+            footer_lines.append(f"⚠️ <b>Recovery warnings: {len(recovery_report.recovery_errors)}</b>")
+        footer_lines.append(f"⚙️ <code>{html.escape(_short_build(build))}</code> · <i>{ts_line}</i>")
 
         bullet_lines = [f"◆ {html.escape(item)}" for item in bullets]
-        full_text = "\n".join([*header_lines, *bullet_lines, *footer_lines])
+
+        def _assemble(kept_bullets: list[str]) -> str:
+            block = "\n".join([*header_lines, *kept_bullets]) + "</blockquote>"
+            return "\n".join([block, "", *footer_lines])
+
+        full_text = _assemble(bullet_lines)
         if len(full_text) <= MAX_MESSAGE_LENGTH:
             return full_text
 
@@ -412,16 +411,15 @@ class RestartNotifier:
         omitted = len(bullet_lines)
         for idx, line in enumerate(bullet_lines):
             remaining = len(bullet_lines) - (idx + 1)
-            summary_line = [f"◆ ... and {remaining} more updates"] if remaining > 0 else []
-            candidate = "\n".join([*header_lines, *kept, line, *summary_line, *footer_lines])
-            if len(candidate) <= MAX_MESSAGE_LENGTH:
+            probe = [*kept, line] + ([f"◆ ... and {remaining} more updates"] if remaining > 0 else [])
+            if len(_assemble(probe)) <= MAX_MESSAGE_LENGTH:
                 kept.append(line)
                 omitted = remaining
             else:
                 break
         if omitted > 0:
             kept.append(f"◆ ... and {omitted} more updates")
-        return "\n".join([*header_lines, *kept, *footer_lines])[:MAX_MESSAGE_LENGTH]
+        return _assemble(kept)[:MAX_MESSAGE_LENGTH]
 
     async def notify_once(
         self, *, recovery_report: StartupRecoveryReport | None = None
