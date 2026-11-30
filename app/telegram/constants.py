@@ -65,6 +65,22 @@ LEADERBOARD_PER_PAGE = 10
 RANDOM_UNIVERSE_ID = "random"
 
 
+def to_bold_serif(text: str) -> str:
+    """Convert ASCII Latin letters and digits to Mathematical Bold Serif, preserving case."""
+    out: list[str] = []
+    for ch in text:
+        code = ord(ch)
+        if 0x41 <= code <= 0x5A:  # A-Z
+            out.append(chr(0x1D400 + (code - 0x41)))
+        elif 0x61 <= code <= 0x7A:  # a-z
+            out.append(chr(0x1D41A + (code - 0x61)))
+        elif 0x30 <= code <= 0x39:  # 0-9
+            out.append(chr(0x1D7CE + (code - 0x30)))
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
 def to_bold_serif_upper(text: str) -> str:
     """Convert ASCII Latin letters and digits to Mathematical Bold Serif (preserving Unicode)."""
     out: list[str] = []

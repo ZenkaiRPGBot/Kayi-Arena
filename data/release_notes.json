@@ -24,13 +24,31 @@
     {
       "release_id": "2026.11.30-restart-notifications",
       "date": "2026-11-30",
-      "build": "",
-      "commits": [],
+      "build": "8505d5d",
+      "commits": [
+        "fc981b2",
+        "1ad3104",
+        "85b0677",
+        "8505d5d"
+      ],
       "title": "Intelligent Restart Notifications",
       "notes": [
         "Intelligent restart notifications with release-note diffs",
         "Versioned release-notes manifest and build persistence",
         "Accurate startup status and rollback reporting"
+      ]
+    },
+    {
+      "release_id": "2026.11.30-ui-refinement",
+      "date": "2026-11-30",
+      "build": "",
+      "commits": [],
+      "title": "UI Refinement Implementation",
+      "notes": [
+        "Compact 32-per-page Character Archive with two-column layout",
+        "Dedicated Sort and Filter menus in Character Archive",
+        "Official /info character lookup with ability-focused profiles",
+        "Retired public /history command and Battle Breakdown UI"
       ]
     }
   ]

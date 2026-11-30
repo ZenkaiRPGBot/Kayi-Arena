@@ -43,7 +43,7 @@ PUBLIC_BOT_COMMANDS: tuple[BotCommand, ...] = (
     BotCommand(command="profile", description="View your player profile"),
     BotCommand(command="leaderboard", description="View player rankings"),
     BotCommand(command="list", description="Open Character Archive"),
-    BotCommand(command="search", description="Search characters by name"),
+    BotCommand(command="info", description="View character abilities and info"),
     BotCommand(command="help", description="Learn how to play"),
     BotCommand(command="ping", description="Check bot response time"),
 )

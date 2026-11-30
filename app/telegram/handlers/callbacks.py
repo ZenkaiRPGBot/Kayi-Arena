@@ -316,7 +316,7 @@ async def handle_arena_callback(
         if session is None:
             await answer_callback_safe(
                 query,
-                "This profile session has expired. Use /profile or /history to open a fresh view.",
+                "This profile session has expired. Use /profile to open a fresh view.",
                 show_alert=True,
             )
             return
@@ -337,7 +337,7 @@ async def handle_arena_callback(
         if session.closed or chat_id != session.chat_id or msg_id != session.message_id or rev != session.revision:
             await answer_callback_safe(
                 query,
-                "This profile interface is outdated. Use /profile or /history to open a fresh view.",
+                "This profile interface is outdated. Use /profile to open a fresh view.",
                 show_alert=True,
             )
             return
@@ -1303,30 +1303,11 @@ async def handle_arena_callback(
     # Results: Battle Breakdown (Screen 11) & Back to Result
     # ------------------------------------------------------------------
     if action == "dr":
-        if len(args) < 2:
-            await answer_callback_safe(query, "Invalid details request.", show_alert=True)
-            return
-        match_id = args[0]
-        idx = _parse_int(args[1])
-        match = coordinator.manager.get_match(match_id)
-        if match is None or idx is None:
-            await answer_callback_safe(query, "Match details unavailable.", show_alert=True)
-            return
-        if user_id not in match.players:
-            await answer_callback_safe(
-                query,
-                "Only match participants can view Battle Breakdown.",
-                show_alert=True,
-            )
-            return
-        await coordinator.show_detailed_results(
-            match=match,
-            viewer_id=user_id,
-            role_index=max(0, min(idx, 2)),
-            chat_id=chat_id,
-            source_message_id=msg_id,
+        await answer_callback_safe(
+            query,
+            "Battle Breakdown has been retired. Use Arena Results for match outcomes.",
+            show_alert=True,
         )
-        await answer_callback_safe(query)
         return
 
     if action == "mr":

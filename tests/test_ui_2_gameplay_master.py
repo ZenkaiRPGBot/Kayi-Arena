@@ -672,7 +672,7 @@ async def test_ui_2_1_board_spacing_bullets_and_fresh_conclusion_message() -> No
     await coord.sync_match_ui(done_match, update_board=True, update_card=True)
     assert len(bot.sent_messages) == sent_before + 1
 
-    # Battle Breakdown & Back to Result edit the newly sent result message
+    # Retired Battle Breakdown callback answers gracefully; Back to Result edits the newly sent result message
     await dp.feed_update(
         bot,
         _make_callback_update(
@@ -685,8 +685,7 @@ async def test_ui_2_1_board_spacing_bullets_and_fresh_conclusion_message() -> No
             recorder=bot,
         ),
     )
-    assert bot.edited_messages[-1]["message_id"] == fresh_result_id
-    assert "𝐁𝐀𝐓𝐓𝐋𝐄 𝐁𝐑𝐄𝐀𝐊𝐃𝐎𝐖𝐍" in bot.edited_messages[-1]["text"]
+    assert "retired" in (bot.callback_answers[-1]["text"] or "").lower()
 
     await dp.feed_update(
         bot,

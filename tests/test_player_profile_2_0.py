@@ -370,9 +370,7 @@ async def test_profile_2_0_stats_history_navigation_security_and_immutability(tm
             recorder=bot,
         ),
     )
-    assert "𝐁𝐀𝐓𝐓𝐋𝐄 𝐁𝐑𝐄𝐀𝐊𝐃𝐎𝐖𝐍" in bot.edited_messages[-1]["text"]
-    assert "Power / Role Fit / Score" not in bot.edited_messages[-1]["text"]
-    assert "👑 <b>Captain</b>" in bot.edited_messages[-1]["text"]
+    assert "retired" in (bot.callback_answers[-1]["text"] or "").lower()
 
     # Mutate character ratings & publish new dataset -> historical details MUST stay immutable!
     c0 = db.list_characters(universe_id="naruto")[0]
@@ -396,13 +394,25 @@ async def test_profile_2_0_stats_history_navigation_security_and_immutability(tm
             recorder=bot,
         ),
     )
+    await dp.feed_update(
+        bot,
+        _make_callback_update(
+            15,
+            chat_id=-1001800918110,
+            chat_type="supergroup",
+            message_id=hist_msg_id,
+            user=u1,
+            data=encode_cb("pf", session.session_id, session.revision, "hm", 1),
+            recorder=bot,
+        ),
+    )
     assert bot.edited_messages[-1]["text"] == detail_before_pub
 
     # Close dismisses the interface and invalidates session
     await dp.feed_update(
         bot,
         _make_callback_update(
-            15,
+            16,
             chat_id=-1001800918110,
             chat_type="supergroup",
             message_id=hist_msg_id,
@@ -457,8 +467,8 @@ async def test_profile_2_0_authorization_policy_owner_vs_admin_and_ordinary_user
     assert s_ord.requester_id == "101"
     assert s_ord.owner_id == "101"
 
-    # 2. Admin (999) who is NOT owner_id replying with /history -> MUST still open 999's own history!
-    upd2 = _with_reply(_make_message_update(2, chat_id=-1001800918110, chat_type="supergroup", user=u_admin, text="/history"))
+    # 2. Admin (999) who is NOT owner_id replying with /profile -> MUST still open 999's own profile!
+    upd2 = _with_reply(_make_message_update(2, chat_id=-1001800918110, chat_type="supergroup", user=u_admin, text="/profile"))
     await dp.feed_update(bot, upd2)
     s_adm = list(coord._profile_sessions.values())[-1]
     assert s_adm.requester_id == "999"

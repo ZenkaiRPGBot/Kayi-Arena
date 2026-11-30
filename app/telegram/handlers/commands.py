@@ -386,29 +386,6 @@ async def cmd_leaderboard(message: Message, coordinator: ArenaTelegramCoordinato
     )
 
 
-async def cmd_history(message: Message, coordinator: ArenaTelegramCoordinator) -> None:
-    requester_id = coordinator.register_user(message.from_user)
-    target_user = (
-        message.reply_to_message.from_user
-        if (
-            coordinator.config.is_owner(requester_id)
-            and message.reply_to_message is not None
-            and message.reply_to_message.from_user is not None
-            and not message.reply_to_message.from_user.is_bot
-        )
-        else message.from_user
-    )
-    owner_id = coordinator.resolve_profile_target(
-        requester_id, coordinator.register_user(target_user)
-    )
-    await coordinator.open_profile_session(
-        chat_id=message.chat.id,
-        requester_id=requester_id,
-        owner_id=owner_id,
-        start_screen="history",
-    )
-
-
 async def cmd_help(message: Message, coordinator: ArenaTelegramCoordinator) -> None:
     from app.telegram.constants import MAX_CAPTION_LENGTH
 
@@ -498,10 +475,10 @@ def build_commands_router() -> Router:
     r.message.register(cmd_arena, Command("arena"))
     r.message.register(cmd_game, Command("game"))
     r.message.register(cmd_list, Command("list"))
+    r.message.register(cmd_search, Command("info"))
     r.message.register(cmd_search, Command("search"))
     r.message.register(cmd_profile, Command("profile"))
     r.message.register(cmd_leaderboard, Command("leaderboard"))
-    r.message.register(cmd_history, Command("history"))
     r.message.register(cmd_help, Command("help"))
     r.message.register(cmd_ping, Command("ping"))
     return r
