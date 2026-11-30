@@ -554,16 +554,19 @@ def build_archive_home_keyboard(
 ) -> InlineKeyboardMarkup:
     rows: list[list[InlineKeyboardButton]] = []
     for i in range(0, len(summaries), 2):
-        rows.append(
-            [
+        row: list[InlineKeyboardButton] = []
+        for offset, s in enumerate(summaries[i : i + 2]):
+            idx = i + offset
+            raw_cb = f"ar:{session_id}:{revision}:un:{s.universe_id}"
+            un_token: str | int = s.universe_id if len(raw_cb.encode("utf-8")) <= 64 else idx
+            row.append(
                 _btn(
                     f"{universe_icon(s.universe_id)} {s.name}",
-                    callback_data=encode_cb("ar", session_id, revision, "un", s.universe_id),
+                    callback_data=encode_cb("ar", session_id, revision, "un", un_token),
                     style=STYLE_PRIMARY,
                 )
-                for s in summaries[i : i + 2]
-            ]
-        )
+            )
+        rows.append(row)
     rows.append(
         [_btn(f"✕ {to_bold_sans('Close')}", callback_data=encode_cb("ar", session_id, revision, "cl"), style=STYLE_DANGER)]
     )

@@ -886,7 +886,7 @@ def render_revealed_character_card(
         else (character.canonical_version if character.canonical_version and character.canonical_version.lower() not in {"resolved", "unknown", "default"} else "")
     )
     if ver_label:
-        lines.extend(["", to_small_caps_digits(ver_label)])
+        lines.extend(["", esc(to_small_caps_digits(ver_label))])
 
     desc = (
         public_info.draft_description
@@ -1398,6 +1398,12 @@ def render_catalogue_page(
         f"Filter: <b>{esc(filter_label)}</b>",
         "",
     ]
+    if not characters:
+        lines.append("No matching characters found.")
+    else:
+        for ch in characters:
+            lines.append(f"• {rarity_icon(ch.rarity)} <b>{esc(ch.name)}</b>")
+        lines.extend(["", f"Page {page + 1}/{max(1, total_pages)}"])
     return clamp_text("\n".join(lines))
 
 
@@ -1518,7 +1524,7 @@ def render_archive_character_profile(
         else (character.canonical_version if character.canonical_version and character.canonical_version.lower() not in {"resolved", "unknown", "default"} else "")
     )
     if ver:
-        lines.extend(["", to_small_caps_digits(ver)])
+        lines.extend(["", esc(to_small_caps_digits(ver))])
 
     if public_info and public_info.approved:
         if public_info.overview:

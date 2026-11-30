@@ -8,9 +8,11 @@ gameplay state strictly inside the application layer.
 from __future__ import annotations
 
 import asyncio
+import html
 import logging
 import secrets
 import time
+import uuid
 from collections import OrderedDict, deque
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Mapping, Sequence
@@ -163,6 +165,7 @@ class ArchiveSession:
     page: int = 0
     search_query: str = ""
     collection_ids: tuple[str, ...] = ()
+    page_char_ids: tuple[str, ...] = ()
     char_index: int = 0
     closed: bool = False
 
@@ -1991,13 +1994,18 @@ class ArenaTelegramCoordinator:
         for s in summaries:
             if universe_id and s.universe_id != universe_id:
                 continue
-            res = self.browser_service.browse_characters(
-                universe_id=s.universe_id,
-                rarity=None if rarity_filter == "all" else rarity_filter,
-                page=0,
-                page_size=500,
-            )
-            out.extend(res.items)
+            page = 0
+            while True:
+                res = self.browser_service.browse_characters(
+                    universe_id=s.universe_id,
+                    rarity=None if rarity_filter == "all" else rarity_filter,
+                    page=page,
+                    page_size=500,
+                )
+                out.extend(res.items)
+                if not res.items or not res.has_next:
+                    break
+                page += 1
         return out
 
     def _sort_archive_chars(self, chars: list[CharacterEntry], sort_mode: str) -> list[CharacterEntry]:
@@ -2008,19 +2016,33 @@ class ArenaTelegramCoordinator:
             return sorted(chars, key=lambda c: (rarity_rank.get(c.rarity, 9), c.name.casefold()))
         return sorted(chars, key=lambda c: c.name.casefold())
 
-    def _build_archive_collection_ids(self, session: ArchiveSession) -> tuple[str, ...]:
-        if session.search_query:
+    def _register_archive_session(self, session: ArchiveSession) -> None:
+        self._archive_sessions[session.session_id] = session
+        while len(self._archive_sessions) > 256:
+            oldest = next(iter(self._archive_sessions))
+            self._archive_sessions.pop(oldest, None)
+            self._archive_locks.pop(oldest, None)
+
+    def _build_archive_collection_ids(
+        self,
+        *,
+        universe_id: str,
+        rarity_filter: str,
+        sort_mode: str,
+        search_query: str,
+    ) -> tuple[str, ...]:
+        if search_query:
             from app.database.search import search_characters_offline
 
             all_chars = self._archive_all_public_characters()
-            resp = search_characters_offline(all_chars, session.search_query)
+            resp = search_characters_offline(all_chars, search_query)
             chars = list(resp.matches)
         else:
             chars = self._archive_all_public_characters(
-                universe_id=session.universe_id,
-                rarity_filter=session.rarity_filter,
+                universe_id=universe_id,
+                rarity_filter=rarity_filter,
             )
-        sorted_chars = self._sort_archive_chars(chars, session.sort_mode)
+        sorted_chars = self._sort_archive_chars(chars, sort_mode)
         return tuple(c.character_id for c in sorted_chars)
 
     def _archive_char_by_id(self, cid: str) -> CharacterEntry | None:
@@ -2037,18 +2059,16 @@ class ArenaTelegramCoordinator:
         sent = await send_message_safe(self.bot, chat_id=chat_id, text=text, reply_markup=markup)
         if sent is None:
             return
-        self._archive_sessions[sid] = ArchiveSession(
-            session_id=sid,
-            requester_id=requester_id,
-            chat_id=str(chat_id),
-            message_id=sent.message_id,
-            screen="home",
-            origin="home",
+        self._register_archive_session(
+            ArchiveSession(
+                session_id=sid,
+                requester_id=requester_id,
+                chat_id=str(chat_id),
+                message_id=sent.message_id,
+                screen="home",
+                origin="home",
+            )
         )
-        if len(self._archive_sessions) > 256:
-            oldest = next(iter(self._archive_sessions))
-            self._archive_sessions.pop(oldest, None)
-            self._archive_locks.pop(oldest, None)
 
     async def open_archive_search(
         self,
@@ -2089,20 +2109,24 @@ class ArenaTelegramCoordinator:
                 universe_name=self.universe_name(ch.universe_id),
             )
             markup = build_archive_character_keyboard(session_id=sid, revision=1, index=0, total_count=1)
-            sent, is_photo = await self._send_archive_character_message(chat_id=chat_id, character=ch, caption=text, markup=markup)
+            sent, is_photo = await self._send_archive_character_message(
+                chat_id=chat_id, character_id=ch.character_id, caption=text, markup=markup
+            )
             if sent is None:
                 return
-            self._archive_sessions[sid] = ArchiveSession(
-                session_id=sid,
-                requester_id=requester_id,
-                chat_id=str(chat_id),
-                message_id=sent.message_id,
-                is_photo=is_photo,
-                screen="character",
-                origin="search",
-                search_query=q,
-                collection_ids=ids,
-                char_index=0,
+            self._register_archive_session(
+                ArchiveSession(
+                    session_id=sid,
+                    requester_id=requester_id,
+                    chat_id=str(chat_id),
+                    message_id=sent.message_id,
+                    is_photo=is_photo,
+                    screen="character",
+                    origin="search",
+                    search_query=q,
+                    collection_ids=ids,
+                    char_index=0,
+                )
             )
             return
 
@@ -2128,39 +2152,47 @@ class ArenaTelegramCoordinator:
         sent = await send_message_safe(self.bot, chat_id=chat_id, text=text, reply_markup=markup)
         if sent is None:
             return
-        self._archive_sessions[sid] = ArchiveSession(
-            session_id=sid,
-            requester_id=requester_id,
-            chat_id=str(chat_id),
-            message_id=sent.message_id,
-            screen="search",
-            origin="search",
-            search_query=q,
-            collection_ids=ids,
-            page=0,
+        self._register_archive_session(
+            ArchiveSession(
+                session_id=sid,
+                requester_id=requester_id,
+                chat_id=str(chat_id),
+                message_id=sent.message_id,
+                screen="search",
+                origin="search",
+                search_query=q,
+                collection_ids=ids,
+                page_char_ids=tuple(c.character_id for c in page_chars),
+                page=0,
+            )
         )
 
     async def _send_archive_character_message(
         self,
         *,
         chat_id: str | int,
-        character: CharacterEntry,
+        character_id: str,
         caption: str,
         markup: Any,
     ) -> tuple[Any | None, bool]:
-        if character.image and character.image.url_or_ref:
+        rec = self.get_character_entry(character_id)
+        if rec is not None:
             try:
-                sent = await self.media_resolver.send_character_photo(
-                    self.bot,
-                    chat_id=chat_id,
-                    character=character,
-                    caption=caption,
-                    reply_markup=markup,
-                )
-                if sent is not None:
-                    return sent, True
-            except Exception:
-                pass
+                photo = await self._character_media_photo_async(rec)
+                if photo is not None:
+                    sent, is_photo = await send_photo_or_text_safe(
+                        self.bot,
+                        chat_id=chat_id,
+                        photo=photo,
+                        caption=caption,
+                        reply_markup=markup,
+                    )
+                    if sent is not None:
+                        if is_photo and getattr(sent, "photo", None):
+                            self.media_resolver.record_telegram_file_id(rec, sent.photo[-1].file_id)
+                        return sent, is_photo
+            except Exception as exc:
+                logger.warning("Archive character photo send failed for %s: %s", character_id, type(exc).__name__)
         sent = await send_message_safe(self.bot, chat_id=chat_id, text=caption, reply_markup=markup)
         return sent, False
 
@@ -2202,76 +2234,127 @@ class ArenaTelegramCoordinator:
 
             if subaction == "cl":
                 session.closed = True
+                self._archive_sessions.pop(session.session_id, None)
+                self._archive_locks.pop(session.session_id, None)
                 await self._delete_or_strip_message(chat_id, session.message_id)
                 return True, None
 
+            cand_universe_id = session.universe_id
+            cand_rarity_filter = session.rarity_filter
+            cand_sort_mode = session.sort_mode
+            cand_page = session.page
+            cand_search_query = session.search_query
+            cand_collection_ids = session.collection_ids
+            cand_page_char_ids = session.page_char_ids
+            cand_char_index = session.char_index
+
             target_screen = session.screen
-            if subaction == "un" and arg:
-                session.universe_id = arg
-                session.rarity_filter = "all"
-                session.sort_mode = "az"
-                session.page = 0
-                session.search_query = ""
+            if subaction == "un" and arg is not None:
+                resolved_uid = arg
+                if arg.isdigit():
+                    summaries = self.browser_service.list_public_universes()
+                    uidx = int(arg)
+                    if 0 <= uidx < len(summaries):
+                        resolved_uid = summaries[uidx].universe_id
+                cand_universe_id = resolved_uid
+                cand_rarity_filter = "all"
+                cand_sort_mode = "az"
+                cand_page = 0
+                cand_search_query = ""
                 target_screen = "universe"
             elif subaction == "co" and arg:
-                session.rarity_filter = code_to_rarity(arg)
-                session.sort_mode = "az"
-                session.page = 0
-                session.search_query = ""
-                session.collection_ids = self._build_archive_collection_ids(session)
+                cand_rarity_filter = code_to_rarity(arg)
+                cand_sort_mode = "az"
+                cand_page = 0
+                cand_search_query = ""
+                cand_collection_ids = self._build_archive_collection_ids(
+                    universe_id=cand_universe_id,
+                    rarity_filter=cand_rarity_filter,
+                    sort_mode=cand_sort_mode,
+                    search_query=cand_search_query,
+                )
                 target_screen = "collection"
             elif subaction == "sr":
-                if session.rarity_filter == "all" and not session.search_query:
+                if cand_rarity_filter == "all" and not cand_search_query:
                     order = {"az": "za", "za": "rarity", "rarity": "az"}
                 else:
                     order = {"az": "za", "za": "az", "rarity": "az"}
-                session.sort_mode = order.get(session.sort_mode, "az")
-                session.page = 0
-                session.collection_ids = self._build_archive_collection_ids(session)
-                target_screen = "search" if session.search_query else "collection"
+                cand_sort_mode = order.get(cand_sort_mode, "az")
+                cand_page = 0
+                cand_collection_ids = self._build_archive_collection_ids(
+                    universe_id=cand_universe_id,
+                    rarity_filter=cand_rarity_filter,
+                    sort_mode=cand_sort_mode,
+                    search_query=cand_search_query,
+                )
+                target_screen = "search" if cand_search_query else "collection"
             elif subaction == "pg" and arg is not None:
                 try:
                     pg = int(arg)
                 except ValueError:
                     return False, "Invalid page."
-                total_pages = max(1, (len(session.collection_ids) + 9) // 10)
-                session.page = max(0, min(pg, total_pages - 1))
-                target_screen = "search" if session.search_query else "collection"
+                total_pages = max(1, (len(cand_collection_ids) + 9) // 10)
+                cand_page = max(0, min(pg, total_pages - 1))
+                target_screen = "search" if cand_search_query else "collection"
             elif subaction == "ch" and arg is not None:
                 try:
                     offset = int(arg)
                 except ValueError:
                     return False, "Invalid character selection."
-                idx = session.page * 10 + offset
-                if idx < 0 or idx >= len(session.collection_ids):
-                    return False, "This character selection is no longer available."
-                session.char_index = idx
+                if cand_page_char_ids:
+                    if offset < 0 or offset >= len(cand_page_char_ids):
+                        return False, "This character selection is no longer available."
+                    target_cid = cand_page_char_ids[offset]
+                    try:
+                        cand_char_index = cand_collection_ids.index(target_cid)
+                    except ValueError:
+                        return False, "This character selection is no longer available."
+                else:
+                    idx = cand_page * 10 + offset
+                    if idx < 0 or idx >= len(cand_collection_ids):
+                        return False, "This character selection is no longer available."
+                    cand_char_index = idx
                 target_screen = "character"
-            elif subaction == "pv" and session.collection_ids:
-                session.char_index = (session.char_index - 1) % len(session.collection_ids)
+            elif subaction == "pv" and cand_collection_ids:
+                cand_char_index = (cand_char_index - 1) % len(cand_collection_ids)
                 target_screen = "character"
-            elif subaction == "nx" and session.collection_ids:
-                session.char_index = (session.char_index + 1) % len(session.collection_ids)
+            elif subaction == "nx" and cand_collection_ids:
+                cand_char_index = (cand_char_index + 1) % len(cand_collection_ids)
                 target_screen = "character"
             elif subaction == "bk":
                 if session.screen == "character":
-                    target_screen = "search" if session.search_query else ("collection" if session.collection_ids else "home")
+                    target_screen = "search" if cand_search_query else ("collection" if cand_collection_ids else "home")
                 elif session.screen == "collection":
                     target_screen = "universe"
                 elif session.screen in {"universe", "search"}:
-                    session.search_query = ""
+                    cand_search_query = ""
                     target_screen = "home"
                 else:
                     return False, None
             else:
                 return False, "Unknown archive action."
 
+            def _commit_candidate(msg_id_new: int, is_photo_new: bool) -> None:
+                session.message_id = msg_id_new
+                session.is_photo = is_photo_new
+                session.screen = target_screen
+                session.revision = next_rev
+                session.universe_id = cand_universe_id
+                session.rarity_filter = cand_rarity_filter
+                session.sort_mode = cand_sort_mode
+                session.page = cand_page
+                session.search_query = cand_search_query
+                session.collection_ids = cand_collection_ids
+                session.page_char_ids = cand_page_char_ids
+                session.char_index = cand_char_index
+
             next_rev = session.revision + 1
             if target_screen == "character":
-                cid = session.collection_ids[session.char_index]
-                ch = self.browser_service.get_character_detail(cid)
-                if ch is None:
+                cid = cand_collection_ids[cand_char_index]
+                detail = self.browser_service.get_character_detail(cid)
+                if detail is None:
                     return False, "Character details are unavailable."
+                ch = detail.summary
                 text = render_archive_character_profile(
                     character=ch,
                     universe_name=self.universe_name(ch.universe_id),
@@ -2279,19 +2362,16 @@ class ArenaTelegramCoordinator:
                 markup = build_archive_character_keyboard(
                     session_id=session.session_id,
                     revision=next_rev,
-                    index=session.char_index,
-                    total_count=len(session.collection_ids),
+                    index=cand_char_index,
+                    total_count=len(cand_collection_ids),
                 )
                 sent, is_photo = await self._send_archive_character_message(
-                    chat_id=chat_id, character=ch, caption=text, markup=markup
+                    chat_id=chat_id, character_id=cid, caption=text, markup=markup
                 )
                 if sent is None:
                     return False, "Could not display character."
                 old_msg_id = session.message_id
-                session.message_id = sent.message_id
-                session.is_photo = is_photo
-                session.screen = "character"
-                session.revision = next_rev
+                _commit_candidate(sent.message_id, is_photo)
                 await self._delete_or_strip_message(chat_id, old_msg_id)
                 return True, None
 
@@ -2302,33 +2382,39 @@ class ArenaTelegramCoordinator:
                     session_id=session.session_id, revision=next_rev, summaries=summaries
                 )
             elif target_screen == "universe":
-                summary = self.browser_service.get_universe_summary(session.universe_id)
+                summary = self.browser_service.get_universe_summary(cand_universe_id)
                 if summary is None:
                     return False, "Universe is no longer available."
                 text = render_archive_universe(summary)
                 markup = build_archive_universe_keyboard(session_id=session.session_id, revision=next_rev)
             else:
-                total_count = len(session.collection_ids)
+                total_count = len(cand_collection_ids)
                 total_pages = max(1, (total_count + 9) // 10)
-                session.page = max(0, min(session.page, total_pages - 1))
-                slice_ids = session.collection_ids[session.page * 10 : (session.page + 1) * 10]
-                page_chars = [c for c in (self.browser_service.get_character_detail(cid) for cid in slice_ids) if c is not None]
+                cand_page = max(0, min(cand_page, total_pages - 1))
+                slice_ids = cand_collection_ids[cand_page * 10 : (cand_page + 1) * 10]
+                surviving = [
+                    (cid, detail.summary)
+                    for cid in slice_ids
+                    if (detail := self.browser_service.get_character_detail(cid)) is not None
+                ]
+                cand_page_char_ids = tuple(cid for cid, _ in surviving)
+                page_chars = [s for _, s in surviving]
                 text = render_archive_collection(
-                    universe_name="Search" if session.search_query else self.universe_name(session.universe_id),
-                    rarity_filter=session.rarity_filter,
+                    universe_name="Search" if cand_search_query else self.universe_name(cand_universe_id),
+                    rarity_filter=cand_rarity_filter,
                     characters=page_chars,
-                    page=session.page,
+                    page=cand_page,
                     total_count=total_count,
-                    search_query=session.search_query,
+                    search_query=cand_search_query,
                 )
                 markup = build_archive_collection_keyboard(
                     session_id=session.session_id,
                     revision=next_rev,
                     count_on_page=len(page_chars),
-                    page=session.page,
+                    page=cand_page,
                     total_pages=total_pages,
-                    sort_mode=session.sort_mode,
-                    offset_start=session.page * 10,
+                    sort_mode=cand_sort_mode,
+                    offset_start=cand_page * 10,
                 )
 
             if session.is_photo:
@@ -2336,10 +2422,7 @@ class ArenaTelegramCoordinator:
                 if sent is None:
                     return False, "Could not update archive view."
                 old_msg_id = session.message_id
-                session.message_id = sent.message_id
-                session.is_photo = False
-                session.screen = target_screen
-                session.revision = next_rev
+                _commit_candidate(sent.message_id, False)
                 await self._delete_or_strip_message(chat_id, old_msg_id)
                 return True, None
 
@@ -2352,6 +2435,5 @@ class ArenaTelegramCoordinator:
             )
             if not edited:
                 return False, "Could not update archive view."
-            session.screen = target_screen
-            session.revision = next_rev
+            _commit_candidate(session.message_id, False)
             return True, None

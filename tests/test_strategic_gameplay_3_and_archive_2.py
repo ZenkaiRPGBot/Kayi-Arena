@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from app.database.models import CharacterEntry, EvaluationStatus, ImageMetadata, ImageValidationStatus, SpeciesKind, Universe
 from app.database.search import search_characters_offline
 from app.database.browser import PublicUniverseSummary
@@ -312,3 +314,132 @@ def test_archive_2_screens_and_advanced_offline_search() -> None:
     assert "Power" not in prof_txt and "Fit" not in prof_txt and len(prof_txt) <= 1024
     help_5 = render_help_topic("5")
     assert "80" not in help_5 and "Close Victory" in help_5
+
+
+@pytest.mark.asyncio
+async def test_archive_2_e2e_coordinator_navigation_and_search() -> None:
+    from app.database import CharacterDatabase
+    from app.database.models import DatasetKind
+    from app.matches import MatchManager
+    from app.telegram import BotConfig, create_dispatcher
+    from app.telegram.callbacks import encode_cb
+    from tests.test_telegram_ui import (
+        MockBotRecorder,
+        _make_callback_update,
+        _make_message_update,
+        _make_user,
+        _seed_naruto_db,
+    )
+
+    db = CharacterDatabase(":memory:")
+    _seed_naruto_db(db)
+    mgr = MatchManager(db, dataset_kind=DatasetKind.PRODUCTION)
+    bot = MockBotRecorder()
+    cfg = BotConfig(bot_token="fake:token", bot_username="KayiArenaBot")
+    dp, coordinator = create_dispatcher(bot=bot, config=cfg, db=db, manager=mgr)
+    user = _make_user(101, "Alex")
+
+    # /list opens Character Archive Home
+    await dp.feed_update(bot, _make_message_update(1, chat_id=101, chat_type="private", user=user, text="/list"))
+    home_msg = bot.sent_messages[-1]
+    assert "𝐂𝐇𝐀𝐑𝐀𝐂𝐓𝐄𝐑 𝐀𝐑𝐂𝐇𝐈𝐕𝐄" in home_msg["text"]
+    un_cb = home_msg["reply_markup"].inline_keyboard[0][0].callback_data
+    session = next(iter(coordinator._archive_sessions.values()))
+    sid = session.session_id
+    home_msg_id = session.message_id
+
+    # Universe Archive -> All Characters -> Sort -> Character Profile -> Next -> Close
+    await dp.feed_update(
+        bot,
+        _make_callback_update(
+            2, chat_id=101, chat_type="private", message_id=home_msg_id, user=user, data=un_cb, recorder=bot
+        ),
+    )
+    assert "𝐍𝐀𝐑𝐔𝐓𝐎 𝐀𝐑𝐂𝐇𝐈𝐕𝐄" in bot.edited_messages[-1]["text"]
+
+    await dp.feed_update(
+        bot,
+        _make_callback_update(
+            3,
+            chat_id=101,
+            chat_type="private",
+            message_id=home_msg_id,
+            user=user,
+            data=encode_cb("ar", sid, 2, "co", "a"),
+            recorder=bot,
+        ),
+    )
+    assert "01." in bot.edited_messages[-1]["text"]
+
+    await dp.feed_update(
+        bot,
+        _make_callback_update(
+            4,
+            chat_id=101,
+            chat_type="private",
+            message_id=home_msg_id,
+            user=user,
+            data=encode_cb("ar", sid, 3, "sr"),
+            recorder=bot,
+        ),
+    )
+    assert "01." in bot.edited_messages[-1]["text"]
+
+    await dp.feed_update(
+        bot,
+        _make_callback_update(
+            5,
+            chat_id=101,
+            chat_type="private",
+            message_id=home_msg_id,
+            user=user,
+            data=encode_cb("ar", sid, 4, "ch", 0),
+            recorder=bot,
+        ),
+    )
+    char_msg = bot.sent_photos[-1] if session.is_photo else bot.sent_messages[-1]
+    assert "𝐍𝐈𝐍𝐉𝐀" in (char_msg.get("text") or char_msg.get("caption") or "")
+    char_msg_id = session.message_id
+
+    await dp.feed_update(
+        bot,
+        _make_callback_update(
+            6,
+            chat_id=101,
+            chat_type="private",
+            message_id=char_msg_id,
+            user=user,
+            data=encode_cb("ar", sid, 5, "nx"),
+            recorder=bot,
+        ),
+    )
+    char_msg_2 = bot.sent_photos[-1] if session.is_photo else bot.sent_messages[-1]
+    assert (char_msg_2.get("text") or char_msg_2.get("caption")) != (char_msg.get("text") or char_msg.get("caption"))
+    char_msg_2_id = session.message_id
+
+    await dp.feed_update(
+        bot,
+        _make_callback_update(
+            7,
+            chat_id=101,
+            chat_type="private",
+            message_id=char_msg_2_id,
+            user=user,
+            data=encode_cb("ar", sid, 6, "cl"),
+            recorder=bot,
+        ),
+    )
+    assert coordinator.get_archive_session(sid) is None
+
+    # /search empty, unmatched, and matched
+    await dp.feed_update(bot, _make_message_update(8, chat_id=101, chat_type="private", user=user, text="/search"))
+    assert "Usage:" in bot.sent_messages[-1]["text"]
+    await dp.feed_update(bot, _make_message_update(9, chat_id=101, chat_type="private", user=user, text="/search zzznone"))
+    assert "No published characters found" in bot.sent_messages[-1]["text"]
+    photos_before = len(bot.sent_photos)
+    await dp.feed_update(bot, _make_message_update(10, chat_id=101, chat_type="private", user=user, text="/search Ninja 01"))
+    search_hit = bot.sent_photos[-1] if len(bot.sent_photos) > photos_before else bot.sent_messages[-1]
+    assert "𝐍𝐈𝐍𝐉𝐀 𝟎𝟏" in (search_hit.get("text") or search_hit.get("caption") or "")
+
+    await coordinator.shutdown()
+    db.close()
