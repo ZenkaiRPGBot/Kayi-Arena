@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kayi Arena — UI/UX Redesign Visual Preview (Telegram Dark Mode)</title>
+<style>
+  :root {
+    --tg-bg: #0e1621;
+    --tg-panel: #17212b;
+    --tg-bubble: #182533;
+    --tg-text: #f5f5f5;
+    --tg-muted: #8b9bb0;
+    --tg-link: #6ab2f2;
+    --tg-quote-bg: rgba(106, 178, 242, 0.10);
+    --tg-quote-bar: #6ab2f2;
+    --tg-code-bg: rgba(0, 0, 0, 0.32);
+    --btn-default: rgba(255, 255, 255, 0.10);
+    --btn-primary: #2f6ea5;
+    --btn-success: #2e7d32;
+    --btn-danger: #b71c1c;
+    --border: rgba(255, 255, 255, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--tg-bg);
+    color: var(--tg-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.45;
+  }
+  header {
+    background: var(--tg-panel);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  header h1 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    letter-spacing: 0.3px;
+  }
+  header p {
+    margin: 0;
+    color: var(--tg-muted);
+    font-size: 13px;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .tab {
+    background: var(--btn-default);
+    color: var(--tg-text);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .tab.active {
+    background: var(--btn-primary);
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+  main {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 24px;
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+  .section-title {
+    font-size: 20px;
+    margin: 0 0 6px;
+  }
+  .section-sub {
+    color: var(--tg-muted);
+    font-size: 13px;
+    margin: 0 0 20px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+  .card-wrap {
+    background: var(--tg-panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .card-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .badge-rec {
+    background: var(--btn-success);
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .badge-alt {
+    background: var(--btn-default);
+    color: var(--tg-muted);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .tg-msg {
+    background: var(--tg-bubble);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .tg-msg blockquote {
+    margin: 6px 0;
+    padding: 8px 10px;
+    background: var(--tg-quote-bg);
+    border-left: 3px solid var(--tg-quote-bar);
+    border-radius: 4px 8px 8px 4px;
+    white-space: pre-wrap;
+  }
+  .tg-msg pre {
+    margin: 6px 0;
+    padding: 8px 10px;
+    background: var(--tg-code-bg);
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    overflow-x: auto;
+  }
+  .tg-msg code {
+    background: var(--tg-code-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+  }
+  .tg-msg a {
+    color: var(--tg-link);
+    text-decoration: none;
+  }
+  .kb {
+    margin-top: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .kb-row {
+    display: flex;
+    gap: 5px;
+  }
+  .kb-btn {
+    flex: 1;
+    text-align: center;
+    padding: 8px 6px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    background: var(--btn-default);
+    color: #fff;
+    border: none;
+  }
+  .kb-btn.primary { background: var(--btn-primary); }
+  .kb-btn.success { background: var(--btn-success); }
+  .kb-btn.danger { background: var(--btn-danger); }
+  .notes {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--tg-muted);
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚔️ Kayi Arena — UI/UX Redesign Visual Preview (Telegram Dark Mode)</h1>
+  <p>Side-by-side comparison of candidate redesigns for Character Archive (/list), Search (/info &amp; /search), Match History, and Battle Breakdown.</p>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('archive', this)">1. Character Archive (/list + Sort)</button>
+    <button class="tab" onclick="showTab('search', this)">2. Search &amp; Info (/info, /search)</button>
+    <button class="tab" onclick="showTab('history', this)">3. Match History</button>
+    <button class="tab" onclick="showTab('breakdown', this)">4. Battle Breakdown</button>
+  </div>
+</header>
+
+<main>
+  <!-- SECTION 1: CHARACTER ARCHIVE -->
+  <section id="archive" class="section active">
+    <h2 class="section-title">1. Character Archive (/list) &amp; Dedicated Sort Menu</h2>
+    <p class="section-sub">High-density catalogue with zero per-row rarity emojis, zero 01–10 numbered buttons, /info &amp; /search guidance, and a dedicated Sort menu.</p>
+    <div class="grid">
+      <div class="card-wrap">
+        <div class="card-label"><span>Option A: Compact Rarity-Tiered Catalogue (25/page)</span><span class="badge-rec">RECOMMENDED</span></div>
+        <div class="tg-msg">🍥 <b>𝐍𝐀𝐑𝐔𝐓𝐎 𝐀𝐑𝐂𝐇𝐈𝐕𝐄</b>
+ᴀʟʟ ᴄʜᴀʀᴀᴄᴛᴇʀs · 236 ᴛᴏᴛᴀʟ · sᴏʀᴛ: ᴀ–ᴢ
+
+<blockquote><b>01.</b> Abumi Zaku · <i>Common</i>
+<b>02.</b> Akamaru · <i>Common</i>
+<b>03.</b> Akimichi Choji · <i>Uncommon</i>
+<b>04.</b> Akimichi Choza · <i>Uncommon</i>
+<b>05.</b> Ao · <i>Uncommon</i>
+<b>06.</b> Asuma Sarutobi · <i>Rare</i>
+<b>07.</b> Baki · <i>Common</i>
+<b>08.</b> Chiriku · <i>Uncommon</i>
+<b>09.</b> Chiyo · <i>Rare</i>
+<b>10.</b> Dan Kato · <i>Uncommon</i>
+<b>11.</b> Danzo Shimura · <i>Rare</i>
+<b>12.</b> Darui · <i>Rare</i>
+<b>13.</b> Deidara · <i>Rare</i>
+<b>14.</b> Gaara · <i>Epic</i>
+<b>15.</b> Hashirama Senju · <i>Legendary</i>
+<i>… (up to 25 per page; 35 when rarity-filtered)</i></blockquote>
+🔍 <i>Use <code>/info &lt;name&gt;</code> or <code>/search &lt;name&gt;</code> to inspect any character.</i></div>
+        <div class="kb">
+          <div class="kb-row"><div class="kb-btn">‹</div><div class="kb-btn success">1 / 10</div><div class="kb-btn">›</div></div>
+          <div class="kb-row"><div class="kb-btn primary">↕ Sort: A–Z</div><div class="kb-btn">🎯 Filter: All</div></div>
+          <div class="kb-row"><div class="kb-btn">« Universes</div><div class="kb-btn danger">✕ Close</div></div>
+        </div>
+        <div class="notes">2.5×–3.5× higher density than current /list. Clean mobile wrapping.</div>
+      </div>
+
+      <div class="card-wrap">
+        <div class="card-label"><span>Option B: Dual-Column Monospace Directory (36/page)</span><span class="badge-alt">Alternative</span></div>
+        <div class="tg-msg">🍥 <b>𝐍𝐀𝐑𝐔𝐓𝐎 𝐀𝐑𝐂𝐇𝐈𝐕𝐄</b>
+ʀᴀʀᴇ ᴄᴏʟʟᴇᴄᴛɪᴏɴ · 32 ᴄʜᴀʀᴀᴄᴛᴇʀs · ᴀ–ᴢ
+
+<pre>01. Asuma Sarutobi   17. Kimimaro
+02. Chiyo            18. Kinkaku
+03. Danzo Shimura    19. Kisame Hoshigaki
+04. Darui            20. Konan
+05. Deidara          21. Kurotsuchi
+06. Fu               22. Mei Terumi
+07. Fugaku Uchiha    23. Mifune
+08. Ginkaku          24. Mu
+09. Han              25. Onoki
+10. Hidan            26. Rasa</pre>
+🔍 <i>Inspect abilities: <code>/info &lt;name&gt;</code></i></div>
+        <div class="kb">
+          <div class="kb-row"><div class="kb-btn">‹</div><div class="kb-btn success">1 / 1</div><div class="kb-btn">›</div></div>
+          <div class="kb-row"><div class="kb-btn primary">↕ Sort</div><div class="kb-btn">🎯 Rarity</div></div>
+          <div class="kb-row"><div class="kb-btn">« Universes</div><div class="kb-btn danger">✕ Close</div></div>
+        </div>
+        <div class="notes">Max density on desktop, but &lt;pre&gt; columns risk wrapping on narrow mobile phones.</div>
+      </div>
+
+      <div class="card-wrap">
+        <div class="card-label"><span>Dedicated Sorting Menu (Shared)</span><span class="badge-rec">ALL OPTIONS</span></div>
+        <div class="tg-msg">↕ <b>𝐒𝐎𝐑𝐓 𝐂𝐎𝐋𝐋𝐄𝐂𝐓𝐈𝐎𝐍</b>
+🍥 Naruto · All Characters
+
+Select how characters should be ordered:
+
+▸ Current: <b>Name: A–Z</b></div>
+        <div class="kb">
+          <div class="kb-row"><div class="kb-btn success">✓ Name: A–Z</div><div class="kb-btn">Name: Z–A</div></div>
+          <div class="kb-row"><div class="kb-btn">Rarity: Low → High</div><div class="kb-btn">Rarity: High → Low</div></div>
+          <div class="kb-row"><div class="kb-btn">« Back to List</div><div class="kb-btn danger">✕ Close</div></div>
+        </div>
+        <div class="notes">Replaces cycling button. Preserves universe &amp; rarity filter; active option highlighted green.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SEARCH & INFO -->
+  <section id="search" class="section">
+    <h2 class="section-title">2. Character Search &amp; Information (/info &amp; /search)</h2>
+    <p class="section-sub">Recommended command menu entry: <code>/info</code> (with <code>/search</code> as full alias). Capability-focused descriptions, zero ratings or recommended roles.</p>
+    <div class="grid">
+      <div class="card-wrap">
+        <div class="card-label"><span>Option 1A: Capability-First Profile (/info Kakashi)</span><span class="badge-rec">RECOMMENDED</span></div>
+        <div class="tg-msg">⚡ <b>𝐊𝐀𝐊𝐀𝐒𝐇𝐈 𝐇𝐀𝐓𝐀𝐊𝐄</b>
+🟣 Epic · 🍥 Naruto
+
+<blockquote><b>ᴀʙɪʟɪᴛɪᴇs &amp; ᴄᴀᴘᴀʙɪʟɪᴛɪᴇs</b>
+
+◆ Copies and counters techniques with Sharingan perception and Raikiri piercing strikes.
+
+◆ Coordinates squad formations using Earth-style terrain control and summoned ninja hounds.
+
+◆ Unleashes Kamui space-time warp for long-range interception and precision removal.</blockquote>
+<i>Version: Fourth Shinobi World War Era</i></div>
+        <div class="notes">Focuses on demonstrated combat techniques &amp; tactical capabilities; version is subtle secondary text.</div>
+      </div>
+
+      <div class="card-wrap">
+        <div class="card-label"><span>Option 1B: Multi-Match Picker (/info Uchiha)</span><span class="badge-rec">RECOMMENDED</span></div>
+        <div class="tg-msg">🔍 <b>𝐒𝐄𝐀𝐑𝐂𝐇 𝐑𝐄𝐒𝐔𝐋𝐓𝐒</b>
+Query: <b>Uchiha</b> · 6 matches
+
+<blockquote><b>01.</b> Fugaku Uchiha · <i>Rare</i> · 🍥 Naruto
+<b>02.</b> Itachi Uchiha · <i>Epic</i> · 🍥 Naruto
+<b>03.</b> Madara Uchiha · <i>Legendary</i> · 🍥 Naruto
+<b>04.</b> Obito Uchiha · <i>Legendary</i> · 🍥 Naruto
+<b>05.</b> Sasuke Uchiha · <i>Legendary</i> · 🍥 Naruto
+<b>06.</b> Shisui Uchiha · <i>Rare</i> · 🍥 Naruto</blockquote>
+<i>Tap a number below or refine with <code>/info &lt;full name&gt;</code>.</i></div>
+        <div class="kb">
+          <div class="kb-row"><div class="kb-btn">01</div><div class="kb-btn">02</div><div class="kb-btn">03</div><div class="kb-btn">04</div><div class="kb-btn">05</div></div>
+          <div class="kb-row"><div class="kb-btn">06</div></div>
+          <div class="kb-row"><div class="kb-btn danger">✕ Close</div></div>
+        </div>
+      </div>
+
+      <div class="card-wrap">
+        <div class="card-label"><span>Option 1C &amp; 1D: Fuzzy Suggestion &amp; No Result</span><span class="badge-rec">RECOMMENDED</span></div>
+        <div class="tg-msg">🔍 <b>𝐃𝐈𝐃 𝐘𝐎𝐔 𝐌𝐄𝐀𝐍?</b>
+No exact match for <b>saske</b>. Closest matches:
+
+<blockquote><b>01.</b> Sasuke Uchiha · 🍥 Naruto
+<b>02.</b> Asuma Sarutobi · 🍥 Naruto</blockquote>
+<i>Tap a match below or try <code>/info &lt;name&gt;</code>.</i></div>
+        <div class="kb">
+          <div class="kb-row"><div class="kb-btn">01</div><div class="kb-btn">02</div><div class="kb-btn danger">✕ Close</div></div>
+        </div>
+        <div class="tg-msg" style="margin-top:12px;">🔍 <b>𝐍𝐎 𝐌𝐀𝐓𝐂𝐇 𝐅𝐎𝐔𝐍𝐃</b>
+Query: <b>goku</b>
+
+No published character matched that name or alias.
+
+<i>Tips: Try a surname (e.g. <code>Uchiha</code>) or browse <code>/list</code>.</i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: MATCH HISTORY -->
+  <section id="history" class="section">
+    <h2 class="section-title">3. Match History Redesign</h2>
+    <p class="section-sub">Retains linked player names, IST timestamps, default 01–05 selection buttons, green page indicator, and mode/universe filters.</p>
+    <div class="grid">
+      <div class="card-wrap">
+        <div class="card-label"><span>Option A+B Hybrid: Date Blockquote Ledger</span><span class="badge-rec">RECOMMENDED</span></div>
+        <div class="tg-msg">📜 <b>𝐁𝐀𝐓𝐓𝐋𝐄 𝐇𝐈𝐒𝐓𝐎𝐑𝐘</b>
+<a href="#">Alex</a> · <b>Ranked</b> · All Universes
+
+<blockquote><b>📅 30 Nov 2026</b>
+
+<b>01.</b> 🟢 <b>Victory</b> 〔4 — 3〕 · 🍥 Naruto
+▸ vs <a href="#">Kiyomi</a> · <i>11:30 AM IST</i>
+
+<b>02.</b> 🔴 <b>Defeat</b> 〔3 — 4〕 · 🏴‍☠️ One Piece · <i>⚖️ Tiebreaker</i>
+▸ vs <a href="#">Obito</a> · <i>09:15 AM IST</i>
+
+<b>03.</b> 🟢 <b>Victory</b> · 🍥 Naruto · <i>🏳️ Forfeit</i>
+▸ vs <a href="#">Zoro</a> · <i>08:02 AM IST</i></blockquote>
+<blockquote><b>📅 29 Nov 2026</b>
+
+<b>04.</b> 🟡 <b>Draw</b> 〔3 — 3〕 · 🍥 Naruto
+▸ vs <a href="#">Kiyomi</a> · <i>10:44 PM IST</i></blockquote>
+<i>Tap a match number below to inspect full details.</i></div>
+        <div class="kb">
+          <div class="kb-row"><div class="kb-btn">01</div><div class="kb-btn">02</div><div class="kb-btn">03</div><div class="kb-btn">04</div><div class="kb-btn">05</div></div>
+          <div class="kb-row"><div class="kb-btn">‹</div><div class="kb-btn success">1 / 4</div><div class="kb-btn">›</div></div>
+          <div class="kb-row"><div class="kb-btn primary">Ranked</div><div class="kb-btn">Friendly</div><div class="kb-btn">🍥 Naruto</div></div>
+          <div class="kb-row"><div class="kb-btn">« Back</div><div class="kb-btn danger">✕ Close</div></div>
+        </div>
+      </div>
+
+      <div class="card-wrap">
+        <div class="card-label"><span>Option B: Divided Timeline</span><span class="badge-alt">Alternative</span></div>
+        <div class="tg-msg">📜 <b>𝐁𝐀𝐓𝐓𝐋𝐄 𝐇𝐈𝐒𝐓𝐎𝐑𝐘</b>
+<a href="#">Alex</a> · ʀᴀɴᴋᴇᴅ · ᴀʟʟ ᴜɴɪᴠᴇʀsᴇs
+
+──────── ✦ ────────
+
+<b>30 November</b>
+
+<b>01</b> · 🍥 Naruto · <b>Victory</b> 〔4 — 3〕
+▸ vs <a href="#">Kiyomi</a> · 11:30 AM IST
+
+<b>02</b> · 🏴‍☠️ One Piece · <b>Defeat</b> 〔3 — 4〕 · <code>TIEBREAKER</code>
+▸ vs <a href="#">Obito</a> · 09:15 AM IST
+
+<b>03</b> · 🍥 Naruto · <b>Victory</b> · <code>FORFEIT</code>
+▸ vs <a href="#">Zoro</a> · 08:02 AM IST</div>
+      </div>
+
+      <div class="card-wrap">
+        <div class="card-label"><span>Option C: Ultra-Dense Single Row (8/page)</span><span class="badge-alt">Alternative</span></div>
+        <div class="tg-msg">📜 <b>𝐁𝐀𝐓𝐓𝐋𝐄 𝐇𝐈𝐒𝐓𝐎𝐑𝐘</b> · <a href="#">Alex</a>
+<b>Ranked</b> · All Universes · <i>IST</i>
+
+<b>30 Nov</b>
+<b>01</b> 🟢 <b>4–3</b> 🍥 vs <a href="#">Kiyomi</a> · 11:30a
+<b>02</b> 🔴 <b>3–4</b> 🏴‍☠️ vs <a href="#">Obito</a> · 09:15a ⚖️
+<b>03</b> 🟢 <b>FF</b> 🍥 vs <a href="#">Zoro</a> · 08:02a
+
+<b>29 Nov</b>
+<b>04</b> 🟡 <b>3–3</b> 🍥 vs <a href="#">Kiyomi</a> · 10:44p
+<b>05</b> 🔴 <b>2–5</b> 🍥 vs <a href="#">Itachi</a> · 07:19p</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: BATTLE BREAKDOWN -->
+  <section id="breakdown" class="section">
+    <h2 class="section-title">4. Battle Breakdown Redesign</h2>
+    <p class="section-sub">Replaces repetitive Arena Results mirroring with deterministic strategic insights, turning points, concessions, and capability-backed takeaways.</p>
+    <div class="grid">
+      <div class="card-wrap">
+        <div class="card-label"><span>Option A (Page 1/2): Strategic Match Analysis</span><span class="badge-rec">RECOMMENDED</span></div>
+        <div class="tg-msg">📊 <b>𝐁𝐀𝐓𝐓𝐋𝐄 𝐁𝐑𝐄𝐀𝐊𝐃𝐎𝐖𝐍</b>
+🍥 Naruto · Ranked · 🔵 Alex 〔4〕 — 〔3〕 🔴 Kiyomi
+
+<blockquote><b>⚡ ᴍᴀᴛᴄʜ ᴘᴜʟsᴇ</b>
+<b>Outcome:</b> Alex edged out Kiyomi in a <b>4–3</b> contest decided by narrow role margins.
+<b>Spread:</b> 2 Dominant · 2 Clear · 3 Close</blockquote>
+<b>🔥 ᴅᴇᴄɪsɪᴠᴇ ᴀᴅᴠᴀɴᴛᴀɢᴇs</b>
+◆ <b>Captain (Alex):</b> Hashirama Senju overpowered Zabuza Momochi with a <i>Dominant Victory</i>.
+◆ <b>Healer (Alex):</b> Tsunade outclassed Karin (<i>Clear Victory</i>), locking down sustain.
+
+<b>⚖️ ʀᴀᴢᴏʀ-ᴛʜɪɴ ᴄᴏɴᴛᴇsᴛs</b>
+◆ <b>Assassin (Alex):</b> Minato Namikaze edged out Shisui Uchiha in a <i>Close Victory</i>—the swing role.
+
+<b>🛡️ ᴄᴏɴᴄᴇssɪᴏɴs &amp; ʟᴇssᴏɴs</b>
+◆ <b>Attacker &amp; Tank</b> went to Kiyomi (<i>Dominant</i> on Madara vs Kiba).
+◆ <b>Takeaway:</b> Winning 1 swing <i>Close Victory</i> offset two conceded frontline roles.</div>
+        <div class="kb">
+          <div class="kb-row"><div class="kb-btn">‹</div><div class="kb-btn success">1 / 2</div><div class="kb-btn">›</div></div>
+          <div class="kb-row"><div class="kb-btn">« Back</div><div class="kb-btn danger">✕ Close</div></div>
+        </div>
+      </div>
+
+      <div class="card-wrap">
+        <div class="card-label"><span>Option A (Page 2/2): Capability &amp; Role Ledger</span><span class="badge-rec">RECOMMENDED</span></div>
+        <div class="tg-msg">📊 <b>𝐁𝐀𝐓𝐓𝐋𝐄 𝐁𝐑𝐄𝐀𝐊𝐃𝐎𝐖𝐍</b>
+🍥 Naruto · Ranked · ᴄᴀᴘᴀʙɪʟɪᴛʏ ʟᴇᴅɢᴇʀ
+
+<blockquote><b>👑 Captain</b> · <b>Hashirama Senju</b> (Dominant)
+<i>Overwhelms battlefields with Wood Style constructs, Sage healing, and command presence.</i>
+
+<b>🧠 Strategist</b> · <b>Shikamaru Nara</b> (Close)
+<i>Controls tempo through Shadow Possession traps and multi-step tactical contingencies.</i>
+
+<b>⚔️ Attacker</b> · <b>Madara Uchiha</b> (Dominant)
+<i>Applies relentless area pressure via Susanoo, Fire Style, and Rinnegan techniques.</i>
+
+<b>🗡️ Assassin</b> · <b>Minato Namikaze</b> (Close)
+<i>Strikes instantaneously using Flying Raijin teleportation seals and Rasengan precision.</i>
+
+<b>💚 Healer</b> · <b>Tsunade</b> (Clear)
+<i>Sustains allies under heavy pressure via Creation Rebirth and Katsuyu support.</i></blockquote></div>
+      </div>
+
+      <div class="card-wrap">
+        <div class="card-label"><span>Option B: Single-Page Coach Report</span><span class="badge-alt">Alternative</span></div>
+        <div class="tg-msg">📊 <b>𝐏𝐎𝐒𝐓-𝐌𝐀𝐓𝐂𝐇 𝐑𝐄𝐏𝐎𝐑𝐓</b>
+🍥 Naruto · Ranked · 🔵 Alex 〔4〕 — 〔3〕 🔴 Kiyomi
+
+<blockquote><b>✅ ᴡʜᴇʀᴇ ᴛʜᴇ ᴍᴀᴛᴄʜ ᴡᴀs ᴡᴏɴ</b>
+◆ <b>Dominant anchor:</b> Captain (Hashirama Senju)
+◆ <b>Decisive margin:</b> Healer (Tsunade · Clear)
+◆ <b>Clutch swing:</b> Assassin (Minato Namikaze · Close)</blockquote>
+<blockquote><b>⚠️ ᴡʜᴇʀᴇ ᴘʀᴇssᴜʀᴇ ᴡᴀs ᴄᴏɴᴄᴇᴅᴇᴅ</b>
+◆ <b>Attacker:</b> Kiba Inuzuka fell to Madara Uchiha (Dominant)
+◆ <b>Tank:</b> Choji Akimichi fell to Gaara (Clear)</blockquote>
+<blockquote><b>🧭 ɴᴇxᴛ-ᴅʀᴀꜰᴛ ꜰᴏᴄᴜs</b>
+◆ <b>3 roles</b> finished within a <i>Close Victory</i> margin—small slot optimizations could flip similar series.</blockquote></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
