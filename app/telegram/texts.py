@@ -36,6 +36,7 @@ from app.telegram.constants import (
     rarity_icon,
     role_label,
     to_bold_sans,
+    to_bold_serif,
     to_bold_serif_upper,
     to_small_caps_digits,
     universe_icon,
@@ -366,9 +367,9 @@ def _build_handbook_chapters() -> dict[str, str]:
                 "• Shuffling and skipping do not reset your timer.",
                 "• Unaccepted challenges expire after 5 minutes.",
                 "",
-                "<b>Character Archive &amp; Search</b>",
-                "• Use /list to browse universes, rarities, and character profiles.",
-                "• Use /search &lt;name&gt; for fast offline lookup (supports aliases, surnames, and typos).",
+                "<b>Character Archive &amp; Info</b>",
+                "• Use /list to browse universes, rarities, and character collections.",
+                "• Use /info &lt;name&gt; for fast offline lookup (supports aliases, surnames, and typos).",
             ]
         ),
     }
@@ -880,17 +881,10 @@ def render_revealed_character_card(
     lines = [
         f"✦ <b>{to_bold_serif_upper(character.name)}</b> · {r_icon} {esc(character.rarity)}",
     ]
-    ver_label = (
-        public_info.canonical_version_label
-        if public_info and public_info.canonical_version_label
-        else (character.canonical_version if character.canonical_version and character.canonical_version.lower() not in {"resolved", "unknown", "default"} else "")
-    )
-    if ver_label:
-        lines.extend(["", esc(to_small_caps_digits(ver_label))])
 
     desc = (
-        public_info.draft_description
-        if public_info and public_info.approved and public_info.draft_description
+        (public_info.draft_description or public_info.overview)
+        if public_info and public_info.approved and (public_info.draft_description or public_info.overview)
         else ""
     )
     if desc:
@@ -1429,7 +1423,7 @@ def render_archive_home(summaries: Sequence[Any]) -> str:
         [
             SECTION_SEPARATOR,
             "",
-            "🔍 Search using /search &lt;name&gt;",
+            "🔍 Use /info &lt;name&gt; to inspect any character.",
         ]
     )
     return clamp_text("\n".join(lines))
@@ -1468,41 +1462,138 @@ def render_archive_collection(
     page: int,
     total_count: int,
     search_query: str = "",
+    sort_mode: str = "az",
+    page_size: int = 32,
 ) -> str:
-    """Render Character Collection or Search Results (10 per page)."""
+    """Render compact Character Archive collection (30-36/page) or /info search results."""
+    sort_labels = {
+        "az": "NAME: A–Z",
+        "za": "NAME: Z–A",
+        "rl": "RARITY: LOW–HIGH",
+        "rh": "RARITY: HIGH–LOW",
+    }
     if search_query:
         hdr = f"🔍 <b>{to_bold_serif_upper('SEARCH RESULTS')}</b>"
-        sub = f"Query: <b>{esc(search_query)}</b>"
+        sub = f"Query: <b>{esc(search_query)}</b> · {to_small_caps_digits(f'{total_count} MATCHES')}"
     else:
         u_icon = universe_icon(characters[0].universe_id) if characters else "📚"
         hdr = f"{u_icon} <b>{to_bold_serif_upper(universe_name + ' ARCHIVE')}</b>"
-        if rarity_filter == "all":
-            sub = to_small_caps_digits("ALL CHARACTERS")
-        else:
-            sub = f"{rarity_icon(rarity_filter)} {to_small_caps_digits(rarity_filter + ' COLLECTION')}"
+        rarity_part = (
+            "ALL CHARACTERS" if rarity_filter == "all" else f"{rarity_filter.upper()} COLLECTION"
+        )
+        sort_part = sort_labels.get(sort_mode, "NAME: A–Z")
+        sub = to_small_caps_digits(f"{rarity_part} · {total_count} CHARACTERS · {sort_part}")
 
     lines = [
         hdr,
         sub,
-        "",
-        to_small_caps_digits(f"{total_count} CHARACTERS"),
         "",
         SECTION_SEPARATOR,
         "",
     ]
     if not characters:
         lines.append("No matching characters found.")
-    else:
-        show_rarity = rarity_filter == "all" or bool(search_query)
-        start_num = page * 10 + 1
+        return clamp_text("\n".join(lines))
+
+    start_num = page * page_size + 1
+    if search_query:
         for offset, ch in enumerate(characters):
-            prefix = f"{start_num + offset:02d}."
-            if show_rarity:
-                lines.append(f"{prefix} {rarity_icon(ch.rarity)} {esc(ch.name)}")
+            lines.append(f"<b>{start_num + offset:02d}.</b> {esc(ch.name)} · <i>{esc(ch.rarity)}</i>")
+        lines.extend(
+            [
+                "",
+                SECTION_SEPARATOR,
+                "",
+                "Select a character below or refine with <code>/info &lt;name&gt;</code>.",
+            ]
+        )
+        return clamp_text("\n".join(lines))
+
+    max_num_w = len(str(start_num + len(characters) - 1))
+    num_w = max(2, max_num_w)
+    max_name_len = max((len(ch.name) for ch in characters), default=0)
+    col_entry_w = num_w + 2 + max_name_len  # e.g. "01. " + name
+    # Use 2 columns in <pre> when two entries + 2-space gap fit comfortably on mobile (~36 cols)
+    if len(characters) >= 4 and (col_entry_w * 2 + 2) <= 36:
+        half = (len(characters) + 1) // 2
+        pre_rows: list[str] = []
+        for i in range(half):
+            left_num = f"{start_num + i:0{num_w}d}."
+            left_cell = f"{left_num} {characters[i].name}"
+            right_idx = i + half
+            if right_idx < len(characters):
+                right_num = f"{start_num + right_idx:0{num_w}d}."
+                right_cell = f"{right_num} {characters[right_idx].name}"
+                pre_rows.append(f"{esc(left_cell.ljust(col_entry_w))}  {esc(right_cell)}")
             else:
-                lines.append(f"{prefix} {esc(ch.name)}")
-        lines.extend(["", SECTION_SEPARATOR, "", "Select a character to view their profile."])
+                pre_rows.append(esc(left_cell))
+        lines.append("<pre>" + "\n".join(pre_rows) + "</pre>")
+    else:
+        for offset, ch in enumerate(characters):
+            disp_name = ch.name if len(ch.name) <= 80 else ch.name[:79] + "…"
+            lines.append(f"<b>{start_num + offset:0{num_w}d}.</b> {esc(disp_name)}")
+
+    lines.extend(
+        [
+            "",
+            SECTION_SEPARATOR,
+            "",
+            "🔍 Use <code>/info &lt;name&gt;</code> to inspect any character.",
+        ]
+    )
     return clamp_text("\n".join(lines))
+
+
+def render_archive_sort_menu(
+    *,
+    universe_name: str,
+    rarity_filter: str,
+    sort_mode: str,
+) -> str:
+    sort_names = {
+        "az": "Name: A–Z",
+        "za": "Name: Z–A",
+        "rl": "Rarity: Low to High",
+        "rh": "Rarity: High to Low",
+    }
+    rarity_txt = "All Characters" if rarity_filter == "all" else rarity_filter
+    return clamp_text(
+        "\n".join(
+            [
+                f"↕ <b>{to_bold_serif_upper('SORT COLLECTION')}</b>",
+                to_small_caps_digits(f"{universe_name} · {rarity_txt}"),
+                "",
+                SECTION_SEPARATOR,
+                "",
+                f"▸ <b>Current:</b> {esc(sort_names.get(sort_mode, 'Name: A–Z'))}",
+                "",
+                "Select a sorting order below.",
+            ]
+        )
+    )
+
+
+def render_archive_filter_menu(
+    *,
+    universe_name: str,
+    rarity_filter: str,
+    sort_mode: str,
+) -> str:
+    rarity_txt = "All Characters" if rarity_filter == "all" else rarity_filter
+    return clamp_text(
+        "\n".join(
+            [
+                f"🎯 <b>{to_bold_serif_upper('FILTER BY RARITY')}</b>",
+                to_small_caps_digits(f"{universe_name}"),
+                "",
+                SECTION_SEPARATOR,
+                "",
+                f"▸ <b>Current:</b> {esc(rarity_txt)}",
+                "",
+                "Select a rarity filter below.",
+            ]
+        )
+    )
 
 
 def render_archive_character_profile(
@@ -1511,32 +1602,23 @@ def render_archive_character_profile(
     universe_name: str,
     public_info: PublicCharacterInfo | None = None,
 ) -> str:
-    """Render Character Profile screen (rating-free; omits unavailable fields)."""
-    r_icon = rarity_icon(character.rarity)
-    u_icon = universe_icon(character.universe_id)
+    """Render concise ability-focused Character Profile (/info)."""
     lines = [
-        f"<b>{to_bold_serif_upper(character.name)}</b>",
-        f"{r_icon} {esc(character.rarity)} · {u_icon} {esc(universe_name)}",
+        f"<b>{to_bold_serif(character.name)}</b>",
+        esc(to_small_caps_digits(f"{character.rarity} · {universe_name}")),
+        "",
+        SECTION_SEPARATOR,
+        "",
     ]
-    ver = (
-        public_info.canonical_version_label
-        if public_info and public_info.canonical_version_label
-        else (character.canonical_version if character.canonical_version and character.canonical_version.lower() not in {"resolved", "unknown", "default"} else "")
+    desc = (
+        (public_info.draft_description or public_info.overview)
+        if public_info and public_info.approved and (public_info.draft_description or public_info.overview)
+        else ""
     )
-    if ver:
-        lines.extend(["", esc(to_small_caps_digits(ver))])
-
-    if public_info and public_info.approved:
-        if public_info.overview:
-            lines.extend(["", SECTION_SEPARATOR, "", to_small_caps_digits("OVERVIEW"), "", esc(public_info.overview)])
-        if public_info.abilities:
-            lines.extend(["", to_small_caps_digits("ABILITIES"), ""])
-            for ab in public_info.abilities:
-                lines.append(f"▸ {esc(ab)}")
-        if public_info.affiliation:
-            lines.extend(["", to_small_caps_digits("AFFILIATION"), "", esc(public_info.affiliation)])
+    if desc:
+        lines.append(esc(desc))
     else:
-        lines.extend(["", SECTION_SEPARATOR, "", "<i>Canonical profile overview pending verification.</i>"])
+        lines.append("<i>Verified ability profile is not yet available for this character.</i>")
 
     return clamp_caption("\n".join(lines))
 

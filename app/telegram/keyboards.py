@@ -374,19 +374,8 @@ def build_match_results_keyboard(
     *,
     player_names: Mapping[str, str] | None = None,
 ) -> InlineKeyboardMarkup | None:
-    if match.outcome is None or match.outcome.resolution is None:
-        return None
-    return InlineKeyboardMarkup(
-        inline_keyboard=[
-            [
-                _btn(
-                    to_bold_sans("Battle Breakdown"),
-                    callback_data=encode_cb("dr", match.match_id, 0),
-                    style=STYLE_PRIMARY,
-                )
-            ]
-        ]
-    )
+    """Arena Results no longer exposes Battle Breakdown."""
+    return None
 
 
 def build_detailed_results_keyboard(match_id: str, role_index: int = 0) -> InlineKeyboardMarkup:
@@ -607,9 +596,10 @@ def build_archive_collection_keyboard(
     total_pages: int,
     sort_mode: str,
     offset_start: int = 0,
+    is_search: bool = False,
 ) -> InlineKeyboardMarkup:
     rows: list[list[InlineKeyboardButton]] = []
-    if count_on_page > 0:
+    if is_search and count_on_page > 0:
         btns = [
             _btn(f"{offset_start + i + 1:02d}", callback_data=encode_cb("ar", session_id, revision, "ch", i))
             for i in range(count_on_page)
@@ -617,48 +607,104 @@ def build_archive_collection_keyboard(
         rows.append(btns[:5])
         if len(btns) > 5:
             rows.append(btns[5:])
-    if total_pages > 1:
-        nav: list[InlineKeyboardButton] = []
-        if page > 0:
-            nav.append(_btn("‹", callback_data=encode_cb("ar", session_id, revision, "pg", page - 1)))
-        nav.append(_btn(to_bold_sans(f"{page + 1} / {total_pages}"), callback_data=encode_cb("noop"), style=STYLE_SUCCESS))
-        if page + 1 < total_pages:
-            nav.append(_btn("›", callback_data=encode_cb("ar", session_id, revision, "pg", page + 1)))
-        rows.append(nav)
-    sort_labels = {"az": "↕ Sort: A–Z", "za": "↕ Sort: Z–A", "rarity": "↕ Sort: Rarity"}
-    rows.append([_btn(sort_labels.get(sort_mode, "↕ Sort: A–Z"), callback_data=encode_cb("ar", session_id, revision, "sr"), style=STYLE_PRIMARY)])
+    if is_search:
+        if total_pages > 1:
+            nav: list[InlineKeyboardButton] = []
+            if page > 0:
+                nav.append(_btn("‹", callback_data=encode_cb("ar", session_id, revision, "pg", page - 1)))
+            nav.append(_btn(to_bold_sans(f"{page + 1} / {total_pages}"), callback_data=encode_cb("noop"), style=STYLE_SUCCESS))
+            if page + 1 < total_pages:
+                nav.append(_btn("›", callback_data=encode_cb("ar", session_id, revision, "pg", page + 1)))
+            rows.append(nav)
+        rows.append([_btn(f"✕ {to_bold_sans('Close')}", callback_data=encode_cb("ar", session_id, revision, "cl"), style=STYLE_DANGER)])
+        return InlineKeyboardMarkup(inline_keyboard=rows)
+
+    nav_row: list[InlineKeyboardButton] = []
+    if page > 0:
+        nav_row.append(_btn("‹ Previous", callback_data=encode_cb("ar", session_id, revision, "pg", page - 1)))
+    nav_row.append(_btn(to_bold_sans(f"{page + 1} / {max(1, total_pages)}"), callback_data=encode_cb("noop"), style=STYLE_SUCCESS))
+    if page + 1 < total_pages:
+        nav_row.append(_btn("Next ›", callback_data=encode_cb("ar", session_id, revision, "pg", page + 1)))
+    rows.append(nav_row)
     rows.append(
         [
-            _btn(f"« {to_bold_sans('Back')}", callback_data=encode_cb("ar", session_id, revision, "bk")),
+            _btn(f"↕ {to_bold_sans('Sort')}", callback_data=encode_cb("ar", session_id, revision, "sm"), style=STYLE_PRIMARY),
+            _btn(f"🎯 {to_bold_sans('Filter')}", callback_data=encode_cb("ar", session_id, revision, "fm"), style=STYLE_PRIMARY),
+        ]
+    )
+    rows.append(
+        [
+            _btn(f"« {to_bold_sans('Back')}", callback_data=encode_cb("ar", session_id, revision, "bk"), style=STYLE_PRIMARY),
             _btn(f"✕ {to_bold_sans('Close')}", callback_data=encode_cb("ar", session_id, revision, "cl"), style=STYLE_DANGER),
         ]
     )
     return InlineKeyboardMarkup(inline_keyboard=rows)
+
+
+def build_archive_sort_keyboard(
+    *,
+    session_id: str,
+    revision: int,
+    sort_mode: str,
+) -> InlineKeyboardMarkup:
+    def _opt(label: str, code: str) -> InlineKeyboardButton:
+        return _btn(
+            label,
+            callback_data=encode_cb("ar", session_id, revision, "ss", code),
+            style=STYLE_SUCCESS if sort_mode == code else None,
+        )
+
+    return InlineKeyboardMarkup(
+        inline_keyboard=[
+            [_opt("Name: A–Z", "az"), _opt("Name: Z–A", "za")],
+            [_opt("Rarity: Low to High", "rl"), _opt("Rarity: High to Low", "rh")],
+            [
+                _btn(f"« {to_bold_sans('Back')}", callback_data=encode_cb("ar", session_id, revision, "bk"), style=STYLE_PRIMARY),
+                _btn(f"✕ {to_bold_sans('Close')}", callback_data=encode_cb("ar", session_id, revision, "cl"), style=STYLE_DANGER),
+            ],
+        ]
+    )
+
+
+def build_archive_filter_keyboard(
+    *,
+    session_id: str,
+    revision: int,
+    rarity_filter: str,
+) -> InlineKeyboardMarkup:
+    def _opt(label: str, code: str, value: str) -> InlineKeyboardButton:
+        return _btn(
+            label,
+            callback_data=encode_cb("ar", session_id, revision, "sf", code),
+            style=STYLE_SUCCESS if rarity_filter == value else None,
+        )
+
+    return InlineKeyboardMarkup(
+        inline_keyboard=[
+            [_opt("All Characters", "a", "all")],
+            [_opt("Common", "c", "Common"), _opt("Uncommon", "u", "Uncommon")],
+            [_opt("Rare", "r", "Rare"), _opt("Epic", "e", "Epic"), _opt("Legendary", "l", "Legendary")],
+            [
+                _btn(f"« {to_bold_sans('Back')}", callback_data=encode_cb("ar", session_id, revision, "bk"), style=STYLE_PRIMARY),
+                _btn(f"✕ {to_bold_sans('Close')}", callback_data=encode_cb("ar", session_id, revision, "cl"), style=STYLE_DANGER),
+            ],
+        ]
+    )
 
 
 def build_archive_character_keyboard(
     *,
     session_id: str,
     revision: int,
-    index: int,
-    total_count: int,
+    index: int = 0,
+    total_count: int = 1,
+    show_back: bool = False,
 ) -> InlineKeyboardMarkup:
-    rows: list[list[InlineKeyboardButton]] = []
-    if total_count > 1:
-        rows.append(
-            [
-                _btn("‹ Previous", callback_data=encode_cb("ar", session_id, revision, "pv")),
-                _btn(to_bold_sans(f"{index + 1:02d} / {total_count}"), callback_data=encode_cb("noop"), style=STYLE_SUCCESS),
-                _btn("Next ›", callback_data=encode_cb("ar", session_id, revision, "nx")),
-            ]
-        )
-    rows.append(
-        [
-            _btn(f"« {to_bold_sans('Back')}", callback_data=encode_cb("ar", session_id, revision, "bk")),
-            _btn(f"✕ {to_bold_sans('Close')}", callback_data=encode_cb("ar", session_id, revision, "cl"), style=STYLE_DANGER),
-        ]
-    )
-    return InlineKeyboardMarkup(inline_keyboard=rows)
+    row: list[InlineKeyboardButton] = []
+    if show_back:
+        row.append(_btn(f"« {to_bold_sans('Back')}", callback_data=encode_cb("ar", session_id, revision, "bk"), style=STYLE_PRIMARY))
+    row.append(_btn(f"✕ {to_bold_sans('Close')}", callback_data=encode_cb("ar", session_id, revision, "cl"), style=STYLE_DANGER))
+    return InlineKeyboardMarkup(inline_keyboard=[row])
 
 
 def build_help_keyboard(topic: str = "menu") -> InlineKeyboardMarkup:
@@ -999,33 +1045,23 @@ def build_historical_match_keyboard(
     *,
     session_id: str,
     revision: int,
-    has_breakdown: bool,
+    has_breakdown: bool = False,
 ) -> InlineKeyboardMarkup:
-    rows: list[list[InlineKeyboardButton]] = []
-    if has_breakdown:
-        rows.append(
+    return InlineKeyboardMarkup(
+        inline_keyboard=[
             [
                 _btn(
-                    to_bold_sans("Battle Breakdown"),
-                    callback_data=encode_cb("pf", session_id, revision, "bd"),
-                    style=STYLE_PRIMARY,
-                )
+                    f"« {to_bold_sans('Back')}",
+                    callback_data=encode_cb("pf", session_id, revision, "bk"),
+                ),
+                _btn(
+                    f"✕ {to_bold_sans('Close')}",
+                    callback_data=encode_cb("pf", session_id, revision, "cl"),
+                    style=STYLE_DANGER,
+                ),
             ]
-        )
-    rows.append(
-        [
-            _btn(
-                f"« {to_bold_sans('Back')}",
-                callback_data=encode_cb("pf", session_id, revision, "bk"),
-            ),
-            _btn(
-                f"✕ {to_bold_sans('Close')}",
-                callback_data=encode_cb("pf", session_id, revision, "cl"),
-                style=STYLE_DANGER,
-            ),
         ]
     )
-    return InlineKeyboardMarkup(inline_keyboard=rows)
 
 
 def build_historical_breakdown_keyboard(

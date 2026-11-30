@@ -266,7 +266,7 @@ def test_public_commands_use_arena_not_draft() -> None:
         ("profile", "View your player profile"),
         ("leaderboard", "View player rankings"),
         ("list", "Open Character Archive"),
-        ("search", "Search characters by name"),
+        ("info", "View character abilities and info"),
         ("help", "Learn how to play"),
         ("ping", "Check bot response time"),
     ]
@@ -276,7 +276,7 @@ def test_public_commands_use_arena_not_draft() -> None:
         "profile",
         "leaderboard",
         "list",
-        "search",
+        "info",
         "help",
         "ping",
     ]
@@ -354,8 +354,9 @@ async def test_register_bot_commands_scopes_and_profile_history() -> None:
     )
     assert "𝐁𝐀𝐓𝐓𝐋𝐄 𝐇𝐈𝐒𝐓𝐎𝐑𝐘" in bot.sent_messages[-1]["text"]
 
+    sent_before = len(bot.sent_messages)
     await dp.feed_update(bot, _make_message_update(3, chat_id=101, chat_type="private", user=alex, text="/history"))
-    assert "𝐁𝐀𝐓𝐓𝐋𝐄 𝐇𝐈𝐒𝐓𝐎𝐑𝐘" in bot.sent_messages[-1]["text"]
+    assert len(bot.sent_messages) == sent_before
     await coordinator.shutdown()
     db.close()
 
@@ -727,7 +728,7 @@ async def test_start_arena_challenge_and_full_e2e_match() -> None:
     assert match.outcome is not None
     assert match.outcome.resolution is not None
 
-    # 5. Viewer-specific Detailed Results
+    # 5. Retired Battle Breakdown callback handled gracefully
     upd_id += 1
     await dp.feed_update(
         bot,
@@ -741,12 +742,7 @@ async def test_start_arena_challenge_and_full_e2e_match() -> None:
             recorder=bot,
         ),
     )
-    detail_text = bot.edited_messages[-1]["text"]
-    assert "𝐁𝐀𝐓𝐓𝐋𝐄 𝐁𝐑𝐄𝐀𝐊𝐃𝐎𝐖𝐍" in detail_text
-    assert "Power / Role Fit / Score" not in detail_text
-    assert "Total Score —" not in detail_text
-    assert "👑 <b>Captain</b>" in detail_text
-    assert any(label in detail_text for label in ("Draw", "Close Victory", "Clear Victory", "Dominant Victory"))
+    assert "retired" in (bot.callback_answers[-1]["text"] or "").lower()
 
     await coordinator.shutdown()
     db.close()

@@ -1855,7 +1855,7 @@ class ArenaTelegramCoordinator:
                 or msg_id != session.message_id
                 or (expected_revision is not None and expected_revision != session.revision)
             ):
-                return False, "This profile interface is outdated. Use /profile or /history to open a fresh view."
+                return False, "This profile interface is outdated. Use /profile to open a fresh view."
 
             if subaction == "cl":
                 session.closed = True
@@ -1914,20 +1914,8 @@ class ArenaTelegramCoordinator:
                     return False, "This match selection is no longer available."
                 session.selected_match_id = session.page_match_ids[idx]
                 target_screen = "detail"
-            elif subaction == "bd":
-                if not session.selected_match_id:
-                    return False, "Match details are unavailable."
-                session.breakdown_page = 0
-                target_screen = "breakdown"
-            elif subaction == "bp":
-                if not session.selected_match_id:
-                    return False, "Match details are unavailable."
-                try:
-                    pg = int(arg)
-                except ValueError:
-                    return False, "Invalid page."
-                session.breakdown_page = max(0, min(pg, 2))
-                target_screen = "breakdown"
+            elif subaction in {"bd", "bp"}:
+                return False, "Battle Breakdown has been retired."
             elif subaction == "bk":
                 if session.screen == "breakdown":
                     target_screen = "detail"
@@ -2022,11 +2010,14 @@ class ArenaTelegramCoordinator:
         return out
 
     def _sort_archive_chars(self, chars: list[CharacterEntry], sort_mode: str) -> list[CharacterEntry]:
-        rarity_rank = {"Legendary": 0, "Epic": 1, "Rare": 2, "Uncommon": 3, "Common": 4}
+        rarity_low = {"Common": 0, "Uncommon": 1, "Rare": 2, "Epic": 3, "Legendary": 4}
+        rarity_high = {"Legendary": 0, "Epic": 1, "Rare": 2, "Uncommon": 3, "Common": 4}
         if sort_mode == "za":
             return sorted(chars, key=lambda c: c.name.casefold(), reverse=True)
-        if sort_mode == "rarity":
-            return sorted(chars, key=lambda c: (rarity_rank.get(c.rarity, 9), c.name.casefold()))
+        if sort_mode == "rl":
+            return sorted(chars, key=lambda c: (rarity_low.get(c.rarity, 9), c.name.casefold()))
+        if sort_mode in {"rh", "rarity"}:
+            return sorted(chars, key=lambda c: (rarity_high.get(c.rarity, 9), c.name.casefold()))
         return sorted(chars, key=lambda c: c.name.casefold())
 
     def _register_archive_session(self, session: ArchiveSession) -> None:
@@ -2099,7 +2090,7 @@ class ArenaTelegramCoordinator:
             await send_message_safe(
                 self.bot,
                 chat_id=chat_id,
-                text="🔍 Usage: <code>/search &lt;character name&gt;</code>\n\nExample: <code>/search Kakashi</code>",
+                text="🔍 Usage: <code>/info &lt;character name&gt;</code>\n\nExample: <code>/info Kakashi</code>",
             )
             return
 
@@ -2121,7 +2112,7 @@ class ArenaTelegramCoordinator:
                 character=ch,
                 universe_name=self.universe_name(ch.universe_id),
             )
-            markup = build_archive_character_keyboard(session_id=sid, revision=1, index=0, total_count=1)
+            markup = build_archive_character_keyboard(session_id=sid, revision=1, index=0, total_count=1, show_back=False)
             sent, is_photo = await self._send_archive_character_message(
                 chat_id=chat_id, character_id=ch.character_id, caption=text, markup=markup
             )
@@ -2161,6 +2152,7 @@ class ArenaTelegramCoordinator:
             total_pages=total_pages,
             sort_mode="az",
             offset_start=0,
+            is_search=True,
         )
         sent = await send_message_safe(self.bot, chat_id=chat_id, text=text, reply_markup=markup)
         if sent is None:
@@ -2226,13 +2218,17 @@ class ArenaTelegramCoordinator:
         from app.telegram.keyboards import (
             build_archive_character_keyboard,
             build_archive_collection_keyboard,
+            build_archive_filter_keyboard,
             build_archive_home_keyboard,
+            build_archive_sort_keyboard,
             build_archive_universe_keyboard,
         )
         from app.telegram.texts import (
             render_archive_character_profile,
             render_archive_collection,
+            render_archive_filter_menu,
             render_archive_home,
+            render_archive_sort_menu,
             render_archive_universe,
         )
 
@@ -2287,11 +2283,36 @@ class ArenaTelegramCoordinator:
                     search_query=cand_search_query,
                 )
                 target_screen = "collection"
+            elif subaction == "sm":
+                target_screen = "sort_menu"
+            elif subaction == "ss" and arg in {"az", "za", "rl", "rh"}:
+                cand_sort_mode = arg
+                cand_page = 0
+                cand_collection_ids = self._build_archive_collection_ids(
+                    universe_id=cand_universe_id,
+                    rarity_filter=cand_rarity_filter,
+                    sort_mode=cand_sort_mode,
+                    search_query=cand_search_query,
+                )
+                target_screen = "search" if cand_search_query else "collection"
+            elif subaction == "fm":
+                target_screen = "filter_menu"
+            elif subaction == "sf" and arg:
+                cand_rarity_filter = code_to_rarity(arg)
+                cand_page = 0
+                cand_search_query = ""
+                cand_collection_ids = self._build_archive_collection_ids(
+                    universe_id=cand_universe_id,
+                    rarity_filter=cand_rarity_filter,
+                    sort_mode=cand_sort_mode,
+                    search_query=cand_search_query,
+                )
+                target_screen = "collection"
             elif subaction == "sr":
                 if cand_rarity_filter == "all" and not cand_search_query:
-                    order = {"az": "za", "za": "rarity", "rarity": "az"}
+                    order = {"az": "za", "za": "rl", "rl": "rh", "rh": "az", "rarity": "az"}
                 else:
-                    order = {"az": "za", "za": "az", "rarity": "az"}
+                    order = {"az": "za", "za": "az", "rl": "az", "rh": "az", "rarity": "az"}
                 cand_sort_mode = order.get(cand_sort_mode, "az")
                 cand_page = 0
                 cand_collection_ids = self._build_archive_collection_ids(
@@ -2306,7 +2327,8 @@ class ArenaTelegramCoordinator:
                     pg = int(arg)
                 except ValueError:
                     return False, "Invalid page."
-                total_pages = max(1, (len(cand_collection_ids) + 9) // 10)
+                per_page = 10 if cand_search_query else 32
+                total_pages = max(1, (len(cand_collection_ids) + per_page - 1) // per_page)
                 cand_page = max(0, min(pg, total_pages - 1))
                 target_screen = "search" if cand_search_query else "collection"
             elif subaction == "ch" and arg is not None:
@@ -2337,6 +2359,8 @@ class ArenaTelegramCoordinator:
             elif subaction == "bk":
                 if session.screen == "character":
                     target_screen = "search" if cand_search_query else ("collection" if cand_collection_ids else "home")
+                elif session.screen in {"sort_menu", "filter_menu"}:
+                    target_screen = "search" if cand_search_query else "collection"
                 elif session.screen == "collection":
                     target_screen = "universe"
                 elif session.screen in {"universe", "search"}:
@@ -2377,6 +2401,7 @@ class ArenaTelegramCoordinator:
                     revision=next_rev,
                     index=cand_char_index,
                     total_count=len(cand_collection_ids),
+                    show_back=bool(cand_search_query),
                 )
                 sent, is_photo = await self._send_archive_character_message(
                     chat_id=chat_id, character_id=cid, caption=text, markup=markup
@@ -2400,11 +2425,36 @@ class ArenaTelegramCoordinator:
                     return False, "Universe is no longer available."
                 text = render_archive_universe(summary)
                 markup = build_archive_universe_keyboard(session_id=session.session_id, revision=next_rev)
+            elif target_screen == "sort_menu":
+                u_label = "Search" if cand_search_query else self.universe_name(cand_universe_id)
+                text = render_archive_sort_menu(
+                    universe_name=u_label,
+                    rarity_filter=cand_rarity_filter,
+                    sort_mode=cand_sort_mode,
+                )
+                markup = build_archive_sort_keyboard(
+                    session_id=session.session_id,
+                    revision=next_rev,
+                    sort_mode=cand_sort_mode,
+                )
+            elif target_screen == "filter_menu":
+                text = render_archive_filter_menu(
+                    universe_name=self.universe_name(cand_universe_id),
+                    rarity_filter=cand_rarity_filter,
+                    sort_mode=cand_sort_mode,
+                )
+                markup = build_archive_filter_keyboard(
+                    session_id=session.session_id,
+                    revision=next_rev,
+                    rarity_filter=cand_rarity_filter,
+                )
             else:
+                is_search = bool(cand_search_query)
+                per_page = 10 if is_search else 32
                 total_count = len(cand_collection_ids)
-                total_pages = max(1, (total_count + 9) // 10)
+                total_pages = max(1, (total_count + per_page - 1) // per_page)
                 cand_page = max(0, min(cand_page, total_pages - 1))
-                slice_ids = cand_collection_ids[cand_page * 10 : (cand_page + 1) * 10]
+                slice_ids = cand_collection_ids[cand_page * per_page : (cand_page + 1) * per_page]
                 surviving = [
                     (cid, detail.summary)
                     for cid in slice_ids
@@ -2413,12 +2463,14 @@ class ArenaTelegramCoordinator:
                 cand_page_char_ids = tuple(cid for cid, _ in surviving)
                 page_chars = [s for _, s in surviving]
                 text = render_archive_collection(
-                    universe_name="Search" if cand_search_query else self.universe_name(cand_universe_id),
+                    universe_name="Search" if is_search else self.universe_name(cand_universe_id),
                     rarity_filter=cand_rarity_filter,
                     characters=page_chars,
                     page=cand_page,
                     total_count=total_count,
                     search_query=cand_search_query,
+                    sort_mode=cand_sort_mode,
+                    page_size=per_page,
                 )
                 markup = build_archive_collection_keyboard(
                     session_id=session.session_id,
@@ -2427,7 +2479,8 @@ class ArenaTelegramCoordinator:
                     page=cand_page,
                     total_pages=total_pages,
                     sort_mode=cand_sort_mode,
-                    offset_start=cand_page * 10,
+                    offset_start=cand_page * per_page,
+                    is_search=is_search,
                 )
 
             if session.is_photo:

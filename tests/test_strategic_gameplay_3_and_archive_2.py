@@ -286,7 +286,7 @@ def test_archive_2_screens_and_advanced_offline_search() -> None:
         artwork_available_count=236,
     )
     home_txt = render_archive_home([s])
-    assert "236 characters" in home_txt and "/search" in home_txt
+    assert "236 characters" in home_txt and "/info" in home_txt and "/search" not in home_txt
     home_kb = build_archive_home_keyboard(session_id="a1", revision=1, summaries=[s])
     assert home_kb.inline_keyboard[0][0].style == STYLE_PRIMARY
     assert home_kb.inline_keyboard[1][0].style == STYLE_DANGER
@@ -295,23 +295,42 @@ def test_archive_2_screens_and_advanced_offline_search() -> None:
     assert uni_kb.inline_keyboard[0][0].style == STYLE_PRIMARY  # All Characters blue
     assert uni_kb.inline_keyboard[1][1].style == STYLE_SUCCESS  # Uncommon green
 
-    col_kb = build_archive_collection_keyboard(session_id="a1", revision=1, count_on_page=8, page=0, total_pages=3, sort_mode="az")
-    assert col_kb.inline_keyboard[2][0].style == STYLE_SUCCESS  # Current page green
-    assert col_kb.inline_keyboard[3][0].style == STYLE_PRIMARY  # Sort blue
+    col_kb = build_archive_collection_keyboard(session_id="a1", revision=1, count_on_page=32, page=0, total_pages=3, sort_mode="az")
+    assert col_kb.inline_keyboard[0][0].style == STYLE_SUCCESS  # Current page green
+    assert col_kb.inline_keyboard[1][0].style == STYLE_PRIMARY  # Sort blue
+    assert col_kb.inline_keyboard[1][1].style == STYLE_PRIMARY  # Filter blue
+    assert col_kb.inline_keyboard[2][0].style == STYLE_PRIMARY  # Back blue
+    assert col_kb.inline_keyboard[2][1].style == STYLE_DANGER   # Close red
+
+    # Two-column layout when short names fit; single-column fallback when long names present
+    from dataclasses import replace
+
+    short_chars = [replace(roster[0], character_id=f"s{i}", name=f"Shinobi {i}") for i in range(6)]
+    two_col_txt = render_archive_collection(
+        universe_name="Naruto", rarity_filter="all", characters=short_chars, page=1, total_count=40, page_size=32
+    )
+    assert "<pre>" in two_col_txt and "33." in two_col_txt and "⚪" not in two_col_txt and "/info" in two_col_txt
+    long_chars = [replace(roster[3], name="Fourth Raikage (A) Extended")]
+    one_col_txt = render_archive_collection(
+        universe_name="Naruto", rarity_filter="Epic", characters=long_chars, page=0, total_count=1, page_size=32
+    )
+    assert "<pre>" not in one_col_txt and "01." in one_col_txt and "ᴇᴘɪᴄ ᴄᴏʟʟᴇᴄᴛɪᴏɴ" in one_col_txt
 
     prof_txt = render_archive_character_profile(
         character=roster[3],
         universe_name="Naruto",
         public_info=PublicCharacterInfo(
             character_id="n4",
-            overview="Copy Ninja tactician.",
-            abilities=("Sharingan", "Lightning Blade"),
-            affiliation="Hidden Leaf Village",
+            draft_description="A versatile ninja who uses the Sharingan, lightning techniques and Kamui to counter opponents and control the battlefield.",
             canonical_version_label="Fourth Shinobi World War Era",
             approved=True,
         ),
     )
+    assert "𝐊𝐚𝐤𝐚𝐬𝐡𝐢 𝐇𝐚𝐭𝐚𝐤𝐞" in prof_txt and "ᴇᴘɪᴄ · ɴᴀʀᴜᴛᴏ" in prof_txt
+    assert "Fourth Shinobi World War Era" not in prof_txt
     assert "Power" not in prof_txt and "Fit" not in prof_txt and len(prof_txt) <= 1024
+    unverified_txt = render_archive_character_profile(character=roster[3], universe_name="Naruto", public_info=None)
+    assert "Verified ability profile is not yet available" in unverified_txt
     help_5 = render_help_topic("5")
     assert "80" not in help_5 and "Close Victory" in help_5
 
@@ -348,7 +367,7 @@ async def test_archive_2_e2e_coordinator_navigation_and_search() -> None:
     sid = session.session_id
     home_msg_id = session.message_id
 
-    # Universe Archive -> All Characters -> Sort -> Character Profile -> Next -> Close
+    # Universe Archive -> All Characters -> Sort Menu -> Filter Menu -> Close
     await dp.feed_update(
         bot,
         _make_callback_update(
@@ -370,7 +389,9 @@ async def test_archive_2_e2e_coordinator_navigation_and_search() -> None:
         ),
     )
     assert "01." in bot.edited_messages[-1]["text"]
+    assert "/info" in bot.edited_messages[-1]["text"]
 
+    # Open dedicated Sort menu -> select Rarity: Low to High
     await dp.feed_update(
         bot,
         _make_callback_update(
@@ -379,12 +400,11 @@ async def test_archive_2_e2e_coordinator_navigation_and_search() -> None:
             chat_type="private",
             message_id=home_msg_id,
             user=user,
-            data=encode_cb("ar", sid, 3, "sr"),
+            data=encode_cb("ar", sid, 3, "sm"),
             recorder=bot,
         ),
     )
-    assert "01." in bot.edited_messages[-1]["text"]
-
+    assert "𝐒𝐎𝐑𝐓 𝐂𝐎𝐋𝐋𝐄𝐂𝐓𝐈𝐎𝐍" in bot.edited_messages[-1]["text"]
     await dp.feed_update(
         bot,
         _make_callback_update(
@@ -393,53 +413,72 @@ async def test_archive_2_e2e_coordinator_navigation_and_search() -> None:
             chat_type="private",
             message_id=home_msg_id,
             user=user,
-            data=encode_cb("ar", sid, 4, "ch", 0),
+            data=encode_cb("ar", sid, 4, "ss", "rl"),
             recorder=bot,
         ),
     )
-    char_msg = bot.sent_photos[-1] if session.is_photo else bot.sent_messages[-1]
-    assert "𝐍𝐈𝐍𝐉𝐀" in (char_msg.get("text") or char_msg.get("caption") or "")
-    char_msg_id = session.message_id
+    assert "ʀᴀʀɪᴛʏ: ʟᴏᴡ–ʜɪɢʜ" in bot.edited_messages[-1]["text"]
 
+    # Open dedicated Filter menu -> select Epic
     await dp.feed_update(
         bot,
         _make_callback_update(
             6,
             chat_id=101,
             chat_type="private",
-            message_id=char_msg_id,
+            message_id=home_msg_id,
             user=user,
-            data=encode_cb("ar", sid, 5, "nx"),
+            data=encode_cb("ar", sid, 5, "fm"),
             recorder=bot,
         ),
     )
-    char_msg_2 = bot.sent_photos[-1] if session.is_photo else bot.sent_messages[-1]
-    assert (char_msg_2.get("text") or char_msg_2.get("caption")) != (char_msg.get("text") or char_msg.get("caption"))
-    char_msg_2_id = session.message_id
-
+    assert "𝐅𝐈𝐋𝐓𝐄𝐑 𝐁𝐘 𝐑𝐀𝐑𝐈𝐓𝐘" in bot.edited_messages[-1]["text"]
     await dp.feed_update(
         bot,
         _make_callback_update(
             7,
             chat_id=101,
             chat_type="private",
-            message_id=char_msg_2_id,
+            message_id=home_msg_id,
             user=user,
-            data=encode_cb("ar", sid, 6, "cl"),
+            data=encode_cb("ar", sid, 6, "sf", "e"),
+            recorder=bot,
+        ),
+    )
+    assert "ᴇᴘɪᴄ ᴄᴏʟʟᴇᴄᴛɪᴏɴ" in bot.edited_messages[-1]["text"]
+
+    await dp.feed_update(
+        bot,
+        _make_callback_update(
+            8,
+            chat_id=101,
+            chat_type="private",
+            message_id=home_msg_id,
+            user=user,
+            data=encode_cb("ar", sid, 7, "cl"),
             recorder=bot,
         ),
     )
     assert coordinator.get_archive_session(sid) is None
 
-    # /search empty, unmatched, and matched
-    await dp.feed_update(bot, _make_message_update(8, chat_id=101, chat_type="private", user=user, text="/search"))
-    assert "Usage:" in bot.sent_messages[-1]["text"]
-    await dp.feed_update(bot, _make_message_update(9, chat_id=101, chat_type="private", user=user, text="/search zzznone"))
+    # /info primary command + /search unadvertised alias + /history retired
+    await dp.feed_update(bot, _make_message_update(9, chat_id=101, chat_type="private", user=user, text="/info"))
+    assert "Usage: <code>/info" in bot.sent_messages[-1]["text"]
+    await dp.feed_update(bot, _make_message_update(10, chat_id=101, chat_type="private", user=user, text="/info zzznone"))
     assert "No published characters found" in bot.sent_messages[-1]["text"]
     photos_before = len(bot.sent_photos)
-    await dp.feed_update(bot, _make_message_update(10, chat_id=101, chat_type="private", user=user, text="/search Ninja 01"))
-    search_hit = bot.sent_photos[-1] if len(bot.sent_photos) > photos_before else bot.sent_messages[-1]
-    assert "𝐍𝐈𝐍𝐉𝐀 𝟎𝟏" in (search_hit.get("text") or search_hit.get("caption") or "")
+    await dp.feed_update(bot, _make_message_update(11, chat_id=101, chat_type="private", user=user, text="/info Ninja 01"))
+    info_hit = bot.sent_photos[-1] if len(bot.sent_photos) > photos_before else bot.sent_messages[-1]
+    assert "𝐍𝐢𝐧𝐣𝐚 𝟎𝟏" in (info_hit.get("text") or info_hit.get("caption") or "")
+
+    photos_before = len(bot.sent_photos)
+    await dp.feed_update(bot, _make_message_update(12, chat_id=101, chat_type="private", user=user, text="/search Ninja 02"))
+    alias_hit = bot.sent_photos[-1] if len(bot.sent_photos) > photos_before else bot.sent_messages[-1]
+    assert "𝐍𝐢𝐧𝐣𝐚 𝟎𝟐" in (alias_hit.get("text") or alias_hit.get("caption") or "")
+
+    sent_before_hist = len(bot.sent_messages)
+    await dp.feed_update(bot, _make_message_update(13, chat_id=101, chat_type="private", user=user, text="/history"))
+    assert len(bot.sent_messages) == sent_before_hist
 
     await coordinator.shutdown()
     db.close()
