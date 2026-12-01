@@ -1,0 +1,421 @@
+{
+  "batch_id": "naruto-desc-batch-005",
+  "universe": "naruto",
+  "style": "style_1_direct_capability",
+  "submissions": [
+    {
+      "character_id": "dattebayo:29",
+      "character_name": "Akamaru",
+      "proposed_description": "An Inuzuka ninja hound who tracks targets by scent, transforms to mimic his partner and performs spinning Fang Over Fang strikes.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Akamaru"
+      ],
+      "verification_notes": "Verified Man Beast Clone, Dynamic Marking, and Fang Over Fang.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:81",
+      "character_name": "Aoda",
+      "proposed_description": "A giant, fast-moving snake summon who navigates hazardous terrain, shields riders with his massive scales and obeys Sasuke's commands.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Aoda"
+      ],
+      "verification_notes": "Verified giant snake summon mobility and shielding.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Sparse named techniques beyond giant serpent mobility."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:42",
+      "character_name": "Choza Akimichi",
+      "proposed_description": "An Akimichi veteran who uses Multi-Size Expansion and Butterfly Mode to crush massive enemies with colossal, chakra-fueled physical blows.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Ch%C5%8Dza_Akimichi",
+        "Fourth War arc"
+      ],
+      "verification_notes": "Verified Multi-Size Technique and Akimichi physical combat.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:221",
+      "character_name": "Fu",
+      "proposed_description": "A Seven-Tails jinchuriki who sprouts insect wings for high-speed flight, emits blinding scale-powder and channels Chomei's chakra.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/F%C5%AB",
+        "Part II Akatsuki and War arcs"
+      ],
+      "verification_notes": "Verified Chomei wings, scale powder, and jinchuriki abilities.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:251",
+      "character_name": "Furui",
+      "proposed_description": "A Kumogakure shinobi who wielded heavy weighted chains alongside teammates in an effort to restrain the rampaging Eight-Tails.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Furui",
+        "naruto_batch_005_research.json:dattebayo:251"
+      ],
+      "verification_notes": "Verified weighted-chain restraint while excluding anime-only Lightning Release.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Anime-only Lightning Release halting the Eight-Tails excluded per manga-first policy."
+      ],
+      "non_blocking_notes": [
+        "Group subdual effort; phrasing notes teammate coordination."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1110",
+      "character_name": "Genma Shiranui",
+      "proposed_description": "A Konoha tokubetsu jonin and Hokage guard who spits steel senbon at lethal speed and coordinates the Flying Thunder Formation.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Genma_Shiranui"
+      ],
+      "verification_notes": "Verified senbon projection and Flying Thunder Formation.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Batch incarnation was 'unresolved'; Part I-II Hokage guard."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:388",
+      "character_name": "Hidan",
+      "proposed_description": "An immortal Akatsuki member who wields a triple-bladed scythe and links his body to targets via a ritual to inflict shared wounds.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Hidan",
+        "Hidan and Kakuzu arc"
+      ],
+      "verification_notes": "Verified immortality, triple-bladed scythe, and Jashin blood ritual.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:441",
+      "character_name": "Iroha Hyūga",
+      "proposed_description": "A Hyuga clan shinobi who uses the Byakugan's long-range telescopic and X-ray vision to monitor distant movements and relay warnings.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Iroha_Hy%C5%ABga",
+        "naruto_batch_005_research.json:dattebayo:441"
+      ],
+      "verification_notes": "Verified Byakugan reconnaissance for the Kumo Barrier Team.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Incarnation uncited war-arc; scoped strictly to verified Byakugan scouting."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:480",
+      "character_name": "Isobu",
+      "proposed_description": "The Three-Tails giant turtle, who defends with an armored spiked shell, rolls at high speed and unleashes Water Release waves.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Isobu"
+      ],
+      "verification_notes": "Verified armored shell, rolling attacks, Water Release, and Tailed Beast Bomb.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Anime-only hallucination mist excluded unless manga-confirmed."
+      ],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:521",
+      "character_name": "Jugo",
+      "proposed_description": "A natural-energy absorber who morphs his body into armored, jet-boosted weapons and shields using Curse Mark transformations.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/J%C5%ABgo",
+        "Part II"
+      ],
+      "verification_notes": "Verified Sage Transformation, natural energy absorption, and Curse Mark origin.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:466",
+      "character_name": "Kiba Inuzuka",
+      "proposed_description": "An Inuzuka tracker who fights alongside Akamaru using enhanced smell, Beast-Man transformations and high-speed Fang Over Fang drills.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kiba_Inuzuka",
+        "Part II"
+      ],
+      "verification_notes": "Verified Fang Over Fang, Two-Headed Wolf, and tracking.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1374",
+      "character_name": "Kokage Yanagikage",
+      "proposed_description": "A Konoha shinobi who uses Wind Release: Great Breakthrough and fires concealed kunai from his mouth in coordinated assaults.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kokage_Yanagikage",
+        "naruto_batch_005_research.json:dattebayo:1374"
+      ],
+      "verification_notes": "Verified Wind Release: Great Breakthrough and mouth-fired kunai.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:669",
+      "character_name": "Kokuo",
+      "proposed_description": "The Five-Tails dolphin-horse beast who uses Boil Release steam bursts for explosive physical charges and fires Tailed Beast Bombs.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Koku%C5%8D"
+      ],
+      "verification_notes": "Verified Boil Release Unrivalled Strength and Tailed Beast Bomb.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:753",
+      "character_name": "Mahiru",
+      "proposed_description": "An Iwagakure jonin who combines fast swordsmanship and Earth Release concealment with up to twenty shadow clones to overwhelm foes.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Mahiru"
+      ],
+      "verification_notes": "Verified kenjutsu, twenty shadow clones, and Earth Release.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:210",
+      "character_name": "Might Duy",
+      "proposed_description": "A Konoha genin who mastered all Eight Inner Gates through twenty years of training, unleashing overwhelming taijutsu to protect allies.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Might_Duy",
+        "naruto_batch_005_research.json:dattebayo:210"
+      ],
+      "verification_notes": "Verified Eight Gates mastery while excluding anime-only kill count.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Anime-only Four Swordsmen kill count excluded per manga-first policy."
+      ],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:865",
+      "character_name": "Minato Namikaze",
+      "proposed_description": "The Fourth Hokage, who teleports instantaneously to marked seals using Flying Thunder God and strikes with Rasengan and Sage Mode.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Minato_Namikaze"
+      ],
+      "verification_notes": "Verified Flying Thunder God, Rasengan, and Sage Mode.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Reaper Death Seal excluded per selected incarnation."
+      ],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1303",
+      "character_name": "Obito Uchiha",
+      "proposed_description": "A Rinnegan and Mangekyo Sharingan user who phases through attacks with Kamui, commands Wood Release and controls Tailed Beasts.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Obito_Uchiha"
+      ],
+      "verification_notes": "Verified Kamui intangibility, Wood Release, and Rinnegan control.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Ten-Tails jinchuriki state excluded per selected incarnation."
+      ],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:911",
+      "character_name": "Oboro",
+      "proposed_description": "An Amegakure genin who conceals his team underground and projects Haze Clone illusions to exhaust and ambush opponents.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Oboro"
+      ],
+      "verification_notes": "Verified Haze Clone Technique and underground ambush tactics.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1009",
+      "character_name": "Saiken",
+      "proposed_description": "The Six-Tails giant slug who secretes corrosive alkali, emits toxic gas clouds and fires Tailed Beast Bombs.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Saiken"
+      ],
+      "verification_notes": "Verified corrosive alkali, toxic gas, and Tailed Beast Bomb.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:563",
+      "character_name": "Saisu Kamano",
+      "proposed_description": "A Konoha shinobi trained in kusarigama chain-sickle combat who joins coordinated multi-angle assaults during village defense.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Saisu_Kamano",
+        "naruto_batch_005_research.json:dattebayo:563"
+      ],
+      "verification_notes": "Verified manga kusarigama specialty and Pain's Assault participation.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Anime collapsible kama variant excluded in favor of manga kusarigama."
+      ],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1094",
+      "character_name": "Shin",
+      "proposed_description": "A Root shinobi skilled with a tanto and hand-to-hand taijutsu whose reanimated body housed explosive clay traps.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Shin",
+        "naruto_batch_005_research.json:dattebayo:1094"
+      ],
+      "verification_notes": "Verified Root tanto kenjutsu, taijutsu, and Deidara clay trap context.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Edo Tensei regeneration noted as reanimation-specific."
+      ],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1127",
+      "character_name": "Shukaku",
+      "proposed_description": "The One-Tail raccoon beast who commands vast sand waves, Magnet Release sealing curse marks and compressed Wind Release air bullets.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Shukaku"
+      ],
+      "verification_notes": "Verified sand manipulation, Magnet Release sealing, and Wind Release: Drilling Air Bullet.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:621",
+      "character_name": "Third Kazekage",
+      "proposed_description": "The Third Kazekage, who converts chakra into magnetic fields to shape lethal waves and spikes of Iron Sand.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Third_Kazekage"
+      ],
+      "verification_notes": "Verified Magnet Release Iron Sand techniques.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1264",
+      "character_name": "Tsubusa",
+      "proposed_description": "A Sunagakure patrol shinobi with keen long-range eyesight, spotting approaching aerial threats miles away from village gates.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Tsubusa",
+        "naruto_batch_005_research.json:dattebayo:1264"
+      ],
+      "verification_notes": "Verified honest scout/lookout description without inventing combat techniques.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Sparse abilities beyond sharp eyesight."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:591",
+      "character_name": "Yagura Karatachi",
+      "proposed_description": "The Fourth Mizukage and Three-Tails jinchuriki, who uses Water Mirror reflections to counter attacks and channels Coral Palm sealing strikes.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Yagura_Karatachi"
+      ],
+      "verification_notes": "Verified Water Mirror Technique and Isobu Coral Palm.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1418",
+      "character_name": "Zaji",
+      "proposed_description": "A Konoha sensor-type shinobi assigned to Fifth Division units to detect hidden enemies and relay battlefield positions.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Zaji"
+      ],
+      "verification_notes": "Verified Fifth Division sensory capabilities.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "universe": "naruto",
+  "total_characters": 236,
+  "total_batches": 9,
+  "style": "style_1_direct_capability",
+  "publication_approved": false,
+  "batches": [
+    {
+      "batch_id": "naruto-desc-batch-001",
+      "file": "data/authoring/submissions/naruto-desc-batch-001-verified.json",
+      "count": 27,
+      "min_words": 15,
+      "max_words": 24,
+      "provenance": "claude_authored_independently_verified",
+      "verification_status": "verified_pending_approval",
+      "approved": false
+    },
+    {
+      "batch_id": "naruto-desc-batch-002",
+      "file": "data/authoring/submissions/naruto-desc-batch-002-verified.json",
+      "count": 27,
+      "min_words": 17,
+      "max_words": 28,
+      "provenance": "claude_authored_independently_verified",
+      "verification_status": "verified_pending_approval",
+      "approved": false
+    },
+    {
+      "batch_id": "naruto-desc-batch-003",
+      "file": "data/authoring/submissions/naruto-desc-batch-003-verified.json",
+      "count": 26,
+      "min_words": 18,
+      "max_words": 23,
+      "provenance": "directly_authored_and_verified",
+      "verification_status": "verified_pending_approval",
+      "approved": false
+    },
+    {
+      "batch_id": "naruto-desc-batch-004",
+      "file": "data/authoring/submissions/naruto-desc-batch-004-verified.json",
+      "count": 26,
+      "min_words": 16,
+      "max_words": 21,
+      "provenance": "directly_authored_and_verified",
+      "verification_status": "verified_pending_approval",
+      "approved": false
+    },
+    {
+      "batch_id": "naruto-desc-batch-005",
+      "file": "data/authoring/submissions/naruto-desc-batch-005-verified.json",
+      "count": 26,
+      "min_words": 16,
+      "max_words": 22,
+      "provenance": "directly_authored_and_verified",
+      "verification_status": "verified_pending_approval",
+      "approved": false
+    },
+    {
+      "batch_id": "naruto-desc-batch-006",
+      "file": "data/authoring/submissions/naruto-desc-batch-006-verified.json",
+      "count": 26,
+      "min_words": 16,
+      "max_words": 22,
+      "provenance": "directly_authored_and_verified",
+      "verification_status": "verified_pending_approval",
+      "approved": false
+    },
+    {
+      "batch_id": "naruto-desc-batch-007",
+      "file": "data/authoring/submissions/naruto-desc-batch-007-verified.json",
+      "count": 26,
+      "min_words": 15,
+      "max_words": 22,
+      "provenance": "directly_authored_and_verified",
+      "verification_status": "verified_pending_approval",
+      "approved": false
+    },
+    {
+      "batch_id": "naruto-desc-batch-008",
+      "file": "data/authoring/submissions/naruto-desc-batch-008-verified.json",
+      "count": 26,
+      "min_words": 16,
+      "max_words": 20,
+      "provenance": "directly_authored_and_verified",
+      "verification_status": "verified_pending_approval",
+      "approved": false
+    },
+    {
+      "batch_id": "naruto-desc-batch-009",
+      "file": "data/authoring/submissions/naruto-desc-batch-009-verified.json",
+      "count": 26,
+      "min_words": 15,
+      "max_words": 22,
+      "provenance": "directly_authored_and_verified",
+      "verification_status": "verified_pending_approval",
+      "approved": false
+    }
+  ]
+}
