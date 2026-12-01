@@ -4,12 +4,14 @@
   "publication_status": "published",
   "character_count": 26,
   "complexity_breakdown": {
-    "high": 17,
-    "medium": 9
+    "high": 20,
+    "medium": 3,
+    "low": 3
   },
   "authoring_rules": {
     "word_count_target": "15-30 words",
     "style": "style_1_direct_capability",
+    "civilian_non_combatant_rule": "Describe canonical trade, craft, or specialist role honestly without inventing combat moves.",
     "forbidden": [
       "biographies",
       "era_summaries",
@@ -44,6 +46,7 @@
       "display_name": "Ao",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Ao, Hidden Mist (Part II): stolen Byakugan",
       "available_canonical_research": [
         "Kage Summit arc: Byakugan tracking"
@@ -62,6 +65,7 @@
       "display_name": "Chojuro",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "War-era Chojuro: Hiramekarei",
       "available_canonical_research": [
         "Kage Summit and Fourth War arcs: Hiramekarei"
@@ -80,6 +84,7 @@
       "display_name": "Darui",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Darui, Fourth War arc: Black Lightning, First Division commander",
       "available_canonical_research": [
         "Commander of the First (Mid-Range Battle) Division",
@@ -98,6 +103,7 @@
       "display_name": "Ebisu",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Ebisu, elite jonin tutor (Part I-II)",
       "available_canonical_research": [
         "Chunin Exam arc and Part II appearances"
@@ -116,11 +122,13 @@
       "display_name": "Gari",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Fourth War Gari (reanimated): Explosion Release kekkei genkai.",
       "available_canonical_research": [
         "Explosion Release kekkei genkai; Landmine Fist; reanimated in the Fourth War."
       ],
       "source_references": [
+        "https://naruto.fandom.com/wiki/Gari",
         "Explosion Release kekkei genkai; Landmine Fist; reanimated in the Fourth War."
       ],
       "missing_information": [
@@ -134,6 +142,7 @@
       "display_name": "Hayate Gekko",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "unresolved",
       "available_canonical_research": [
         "Established knowledge, not verified this session"
@@ -152,6 +161,7 @@
       "display_name": "Hinata Hyuga",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "War-era Hinata: Byakugan, Gentle Fist, Twin Lion Fists",
       "available_canonical_research": [
         "Pain's Assault arc: attacks Pain and takes a blow meant for Naruto",
@@ -170,6 +180,7 @@
       "display_name": "Inoichi Yamanaka",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Prime Inoichi (Fourth War arc): Mind Transfer, Mind Reading, sensor network",
       "available_canonical_research": [
         "Fourth War arc: Alliance headquarters mind network"
@@ -188,6 +199,7 @@
       "display_name": "Jiraiya",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Pain's Assault-era Jiraiya: Sage Mode, toad summons, spy network",
       "available_canonical_research": [],
       "source_references": [],
@@ -203,6 +215,7 @@
       "display_name": "Kankuro",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Part II Kankuro: puppetry and poison",
       "available_canonical_research": [
         "Sasori arc (Part II): fights alongside Sakura and Chiyo"
@@ -221,19 +234,19 @@
       "display_name": "Kasuga Nara",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Manga (Fourth Shinobi World War: Climax), uncited",
       "available_canonical_research": [
-        "Demonstrated aptitude with Shadow Imitation Technique by helping restrain the Ten-Tails briefly with other Nara. unknown: no demonstrated offensive technique in the supplied source. unknown: no demonstrated defense or durability in the supplied source. unknown: no demonstrated speed or mobility in the supplied source. unknown: no demonstrated leadership in the supplied source. Part of the group pinning the Ten-Tails' tail shadow so the Allied Shinobi Forces could counterattack. unknown: no demonstrated stealth or assassination in the supplied source. Shadow Imitation Technique used to restrain the Ten-Tails' tail shadow in coordination with Shikamaru and other Nara. unknown: no demonstrated medical healing in the supplied source. Helped immobilise the Ten-Tails during the war climax. The restraint was brief and dependent on cooperation with other Nara; no other techniques are shown. unknown: no demonstrated conditional abilities in the supplied source.",
-        "Shadow Imitation Technique"
+        "Used Nara shadow manipulation to help restrain the Ten-Tails' tail for a short time with other Nara, pinning it during the allied counteroffensive."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Kasuga_Nara",
         "naruto_batch_005_research.json:dattebayo:874"
       ],
       "missing_information": [
-        "missing_canonical_incarnation"
+        "sparse_ability_evidence"
       ],
-      "research_complexity": "medium",
+      "research_complexity": "high",
       "source_batch": "batch_005"
     },
     {
@@ -241,11 +254,13 @@
       "display_name": "Ko Hyuga",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Part II Kō Hyūga: Byakugan and Gentle Fist; Hinata's bodyguard.",
       "available_canonical_research": [
         "Byakugan and Gentle Fist; tasked with protecting Hinata."
       ],
       "source_references": [
+        "https://naruto.fandom.com/wiki/K%C5%8D_Hy%C5%ABga",
         "Byakugan and Gentle Fist; tasked with protecting Hinata."
       ],
       "missing_information": [
@@ -259,6 +274,7 @@
       "display_name": "Kushina Uzumaki",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Flashback-era Kushina: Adamantine Sealing Chains, jinchuriki",
       "available_canonical_research": [],
       "source_references": [],
@@ -274,22 +290,20 @@
       "display_name": "Meizu",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "manga",
       "available_canonical_research": [
-        "Coordinates with Gōzu using a shared shuriken chain to bind and slice enemies, uses poisoned claws, hides undetected near Konoha's gates, and ambushes Team 7 from water. Retractable shuriken chain can bind and slice targets; poisoned gauntlet claws shred foes. unknown: no demonstrated defense or durability in the supplied source Launched by Gōzu as part of the twins' opening attack; no independent speed feat is quantified. unknown: no demonstrated leadership in the supplied source Uses coordinated twin attacking and Water Release concealment to surprise opponents; Gōzu's release mechanism permits independent fighting if the chain is neutralised. Skilled in stealth, capable of hiding right outside Konoha's gates without being noticed; worked as Zabuza's assassin. Chain binding restrains enemies; puddle positioning supports ambush control. unknown: no demonstrated medical or healing ability in the supplied source Former Kirigakure chūnin turned mercenary assassin; took part in the attempted killing of Tazuna and the apparent killing of Kakashi. Sasuke broke the connecting chain, Kakashi's Body Replacement Technique negated the first strike, and Meizu was tied up and taken into custody. Independent attacks become available when Gōzu releases him after the shuriken chain is neutralised.",
-        "Coordinated shuriken chain",
-        "Poisoned claw gauntlet",
-        "Water Release: Hiding in Water Technique",
-        "Concealed infiltration near Konoha"
+        "His metal gauntlet houses the retractable shuriken chain running between the twins, used to bind an enemy and slice them to pieces.",
+        "Uses sharp poisoned claws on his gauntlet to shred foes.",
+        "Can appear out of puddles or hide in them with Gōzu, used to surprise Team 7.",
+        "Skilled in stealth, capable of hiding right outside Konoha's gates without being noticed."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Meizu",
         "naruto_batch_005_research.json:dattebayo:779"
       ],
-      "missing_information": [
-        "missing_canonical_incarnation"
-      ],
-      "research_complexity": "medium",
+      "missing_information": [],
+      "research_complexity": "low",
       "source_batch": "batch_005"
     },
     {
@@ -297,6 +311,7 @@
       "display_name": "Might Guy",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "War-era Might Guy: Gates through the Seventh; Eighth Gate excluded",
       "available_canonical_research": [],
       "source_references": [],
@@ -312,6 +327,7 @@
       "display_name": "Nagato",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Pain's Assault arc: Six Paths of Pain through the Rinnegan; Rinne Tensei excluded",
       "available_canonical_research": [],
       "source_references": [],
@@ -327,6 +343,7 @@
       "display_name": "Neji Hyuga",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "War-era Neji (Fourth War arc, until his death): Byakugan, Gentle Fist, Eight Trigrams Heavenly Spin",
       "available_canonical_research": [
         "Fourth War arc: shields and intercepts an attack for Naruto and Hinata",
@@ -345,6 +362,7 @@
       "display_name": "Roshi",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Roshi with Son Goku chakra (Conditional): Lava Release",
       "available_canonical_research": [
         "Part II Akatsuki arc and Fourth War arc"
@@ -363,21 +381,19 @@
       "display_name": "Sabu",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Manga canon Part II (Five Kage Summit arc)",
       "available_canonical_research": [
-        "Confronted Kisame alongside Killer B, landed a strike opportunity and rushed to aid B; the page notes limited combat ability in a game profile. Wielded an enormous axe many times his size with ease and attacked Kisame using the Yosaku Cut. Freed from Kisame's water dome prison; no independent durability feat described. unknown: no demonstrated speed or mobility in the supplied source. Acts as Killer B's enka music instructor; combat leadership unknown. Observed that Samehada was absorbing B's chakra and accounted for it when assessing the fight. unknown: no demonstrated stealth or infiltration in the supplied source. Battlefield observation identified the enemy weapon's chakra-absorption effect. unknown: no demonstrated medical ability in the supplied source. Participated in the fight against Kisame during the Five Kage Summit arc (chapters 470-471 leads). His strikes were blocked by Samehada; the page notes a Naruto Mobile profile calling his combat abilities very limited. Great strength is tied to wielding his oversized axe; observational insight depends on witnessing chakra absorption.",
-        "Great strength / enormous axe handling",
-        "Yosaku Cut",
-        "Chakra-absorption observation"
+        "Wielded an enormous axe many times his own size with great ease and dexterity.",
+        "Attacked Kisame with a named axe technique during the Five Kage Summit encounter.",
+        "Determined that Samehada was absorbing Killer B's chakra and weakening his attacks."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Sabu",
         "naruto_batch_005_research.json:dattebayo:1000"
       ],
-      "missing_information": [
-        "missing_canonical_incarnation"
-      ],
-      "research_complexity": "medium",
+      "missing_information": [],
+      "research_complexity": "low",
       "source_batch": "batch_005"
     },
     {
@@ -385,17 +401,19 @@
       "display_name": "Shikaku Nara",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Prime Shikaku (Fourth War arc): Shadow Possession family, Chief Strategist of the Allied Shinobi Forces",
       "available_canonical_research": [
-        "Chief Strategist of the Allied Shinobi Forces; redesigns formations around ch. 525",
         "Fourth War arc: headquarters planning"
       ],
       "source_references": [
         "Chief Strategist of the Allied Shinobi Forces; redesigns formations around ch. 525",
         "Fourth War arc: headquarters planning"
       ],
-      "missing_information": [],
-      "research_complexity": "medium",
+      "missing_information": [
+        "sparse_ability_evidence"
+      ],
+      "research_complexity": "high",
       "source_batch": "exp_003_004"
     },
     {
@@ -403,6 +421,7 @@
       "display_name": "Shisui Uchiha",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Prime Shisui (flashback)",
       "available_canonical_research": [],
       "source_references": [],
@@ -418,6 +437,7 @@
       "display_name": "Temari",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Part II Temari: Wind Release with giant fan",
       "available_canonical_research": [
         "Chunin Exam arc and Part II/war arcs: fan-based wind techniques"
@@ -436,23 +456,21 @@
       "display_name": "Tonbo Tobitake",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Naruto manga and anime (Part I/II), with databook lead",
       "available_canonical_research": [
-        "Physical speed and strength let him close on Komaza in a blink, restrain him with one arm and knock him into a wall; later helped distract the Animal Path and (anime) assisted against the Giant Snake-Tailed Chameleon. One-arm restraint and wall impact against Komaza; no named offensive technique. unknown: no demonstrated durability in the supplied source. Able to rush toward Komaza 'in the blink of an eye' with cited manga support. unknown: no demonstrated leadership in the supplied source. Keen observation as examiner, asserting elite chūnin would not miss any cheating; monitored and tracked examinees precisely. unknown: no demonstrated stealth or assassination in the supplied source. Aided Inoichi Yamanaka's Psycho Mind Transmission of Yūdachi and helped distract the Animal Path so analysis could continue. unknown: no demonstrated medical ability in the supplied source. Caught Komaza cheating five times; assisted intelligence extraction during Pain's assault; anime assist against a Pain summon. No named ninjutsu is given; abilities are described as mostly unseen; his eyes and upper face are covered by bandages, noted ironically against his observation reputation. Functions as part of the Analysis Team alongside Inoichi; anime-only chameleon battle assistance; examiner duties rely on observation.",
-        "High-speed rush and one-arm restraint",
-        "Examiner observation",
-        "Psycho Mind Transmission assistance",
-        "Distraction of the Animal Path",
-        "Battle against Giant Snake-Tailed Chameleon (anime)"
+        "Rushed toward Komaza in the blink of an eye, restrained him with a single arm and knocked him into a wall.",
+        "Observation ability so keen he did not miss a single blink of the examinees and could accurately track each cheating instance.",
+        "Aided Inoichi in delving into Yūdachi's mind during Pain's assault.",
+        "Along with Shimon and Mawashi, distracted the Animal Path so Inoichi could analyse the extracted information.",
+        "In the anime, assisted in battle against the Giant Snake-Tailed Chameleon before Pain dispersed it."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Tonbo_Tobitake",
         "naruto_batch_005_research.json:dattebayo:1232"
       ],
-      "missing_information": [
-        "missing_canonical_incarnation"
-      ],
-      "research_complexity": "medium",
+      "missing_information": [],
+      "research_complexity": "low",
       "source_batch": "batch_005"
     },
     {
@@ -460,11 +478,13 @@
       "display_name": "Urakaku",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Fourth War Urakaku: Land of Iron samurai; kenjutsu and Mifune's guard.",
       "available_canonical_research": [
         "Samurai; kenjutsu; sharp reflexes; Mifune's bodyguard."
       ],
       "source_references": [
+        "https://naruto.fandom.com/wiki/Urakaku",
         "Samurai; kenjutsu; sharp reflexes; Mifune's bodyguard."
       ],
       "missing_information": [
@@ -478,19 +498,19 @@
       "display_name": "Yurika",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Manga and anime",
       "available_canonical_research": [
-        "unknown: no demonstrated combat effectiveness in the supplied source. unknown: no demonstrated offensive capability in the supplied source. unknown: no demonstrated defensive capability in the supplied source. unknown: no demonstrated speed or mobility feat in the supplied source. unknown: no demonstrated leadership in the supplied source. Converted an intercepted coded message into actionable intelligence about Gaara's kidnapping. unknown: no demonstrated stealth, infiltration, or assassination capability in the supplied source. Concrete cryptology mission function: decoded Sunagakure's message delivered via the Konoha Aviary. unknown: no demonstrated medical or healing capability in the supplied source. Decoded the report of Gaara's abduction by Akatsuki and passed it to Tsunade (told her directly in manga, handed her the message in anime). No combat capability or other technique is demonstrated; she works in cryptology rather than direct combat. unknown: no conditional abilities demonstrated in the supplied source.",
-        "Code decryption"
+        "Highly skilled decoder called the best in Konohagakure; decoded the Suna message reporting Gaara's kidnapping and reported its contents to Tsunade."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Yurika",
         "naruto_batch_005_research.json:dattebayo:1410"
       ],
       "missing_information": [
-        "missing_canonical_incarnation"
+        "sparse_ability_evidence"
       ],
-      "research_complexity": "medium",
+      "research_complexity": "high",
       "source_batch": "batch_005"
     },
     {
@@ -498,6 +518,7 @@
       "display_name": "Zabuza Momochi",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Prime Zabuza (Land of Waves arc): Executioner's Blade, Hidden Mist, Silent Killing",
       "available_canonical_research": [
         "Land of Waves arc: fights Kakashi, Silent Killing and Hidden Mist"

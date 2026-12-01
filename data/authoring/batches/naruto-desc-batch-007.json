@@ -4,13 +4,14 @@
   "publication_status": "published",
   "character_count": 26,
   "complexity_breakdown": {
-    "high": 16,
-    "low": 1,
-    "medium": 9
+    "high": 17,
+    "low": 5,
+    "medium": 4
   },
   "authoring_rules": {
     "word_count_target": "15-30 words",
     "style": "style_1_direct_capability",
+    "civilian_non_combatant_rule": "Describe canonical trade, craft, or specialist role honestly without inventing combat moves.",
     "forbidden": [
       "biographies",
       "era_summaries",
@@ -45,11 +46,13 @@
       "display_name": "Atsui",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Naruto-era Hidden Cloud shinobi",
       "available_canonical_research": [
         "Backup to Darui in the Gold and Silver fight"
       ],
       "source_references": [
+        "https://thetvdb.com/series/naruto-shippuden/episodes/4346841",
         "Backup to Darui in the Gold and Silver fight"
       ],
       "missing_information": [
@@ -63,6 +66,7 @@
       "display_name": "Blue B",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Prime Eight-Tails jinchuriki with accessible Version-2; Edo Tensei horn restoration and regeneration excluded",
       "available_canonical_research": [
         "Identity, jinchuriki predecessor, A's cousin",
@@ -70,8 +74,11 @@
         "Former Eight-Tails jinchūriki; tailed-beast chakra cloak and chakra arms; fought Killer B while reanimated."
       ],
       "source_references": [
+        "https://myanimelist.net/character/77433",
         "Identity, jinchuriki predecessor, A's cousin",
+        "https://wiki.sportskeeda.com/naruto/kumogakure",
         "Described as high-ranking Cloud shinobi and former Eight-Tails host",
+        "https://naruto.fandom.com/wiki/Blue_B",
         "Former Eight-Tails jinchūriki; tailed-beast chakra cloak and chakra arms; fought Killer B while reanimated."
       ],
       "missing_information": [],
@@ -83,21 +90,19 @@
       "display_name": "Bunpuku",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Manga Part II flashback canon for jinchūriki status; anime-only (Shippūden) for demonstrated fūinjutsu",
       "available_canonical_research": [
-        "First jinchūriki of Shukaku with strong chakra reserves, but the page states he never mastered Shukaku's power himself. Access to Shukaku-related sand manipulation is described as a jinchūriki attribute; no offensive use by Bunpuku is shown. Contained Shukaku for a long period without a cage and resisted the mental degradation associated with the beast. unknown: no demonstrated speed or mobility in the supplied source. unknown: no demonstrated leadership in the supplied source. Maintained a relationship with Shukaku that kept the beast controlled without restraints. unknown: no demonstrated stealth or assassination in the supplied source. Anime shows sealing Shukaku into a tea kettle; also credited with moulding currents and a Dharma Power Sealing Technique by Hōichi. unknown: no demonstrated medical ability in the supplied source. First Shukaku jinchūriki; his fūinjutsu was later mastered by Hōichi (anime episode 411 lead). Died when Shukaku was extracted; never mastered the tailed beast's combat power; much of the technique detail is anime-only and hearsay from Hōichi. Jinchūriki access to Shukaku's sand and chakra is conditional on the beast's presence; the biwa skill is only called highly plausible by the page.",
-        "Sealing Shukaku in a tea kettle (anime)",
-        "Tailed-beast containment",
-        "Dharma Power Sealing Technique: Sen no Rikyū (attributed)"
+        "Sealed Shukaku into a tea kettle, described as a powerful fūinjutsu feat.",
+        "Kept Shukaku under control for a long period without a containing cage.",
+        "Hōichi credits him with moulding currents and using this sealing technique."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Bunpuku",
         "naruto_batch_005_research.json:dattebayo:131"
       ],
-      "missing_information": [
-        "missing_canonical_incarnation"
-      ],
-      "research_complexity": "medium",
+      "missing_information": [],
+      "research_complexity": "low",
       "source_batch": "batch_005"
     },
     {
@@ -105,6 +110,7 @@
       "display_name": "Dan Kato",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Dan Kato (flashback only)",
       "available_canonical_research": [
         "Tsunade's lover and Shizune's uncle; died of battle injuries"
@@ -123,6 +129,7 @@
       "display_name": "Fugaku Uchiha",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "unresolved",
       "available_canonical_research": [
         "Established knowledge, not verified this session"
@@ -141,13 +148,16 @@
       "display_name": "Gamahiro",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Naruto/Shippuden manga continuity (provisional; primary manga unverified)",
       "available_canonical_research": [
         "Debut chapter 124; anime episode 73; Pain's Assault role; size inconsistency",
         "Konoha Crush summoning and Pain's Assault role"
       ],
       "source_references": [
+        "https://naruto.fandom.com/wiki/Gamahiro",
         "Debut chapter 124; anime episode 73; Pain's Assault role; size inconsistency",
+        "https://www.sportskeeda.com/naruto/gamahiro-in-naruto",
         "Konoha Crush summoning and Pain's Assault role"
       ],
       "missing_information": [],
@@ -159,6 +169,7 @@
       "display_name": "Haku",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Haku (Land of Waves arc): Ice Release",
       "available_canonical_research": [
         "Land of Waves arc: Crystal Ice Mirrors fight against Naruto and Sasuke"
@@ -177,11 +188,13 @@
       "display_name": "Hizashi Hyuga",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "unresolved",
       "available_canonical_research": [
         "Hizashi volunteered as body double; cursed seal"
       ],
       "source_references": [
+        "https://naruto.fandom.com/wiki/Neji_Hy%C5%ABga",
         "Hizashi volunteered as body double; cursed seal"
       ],
       "missing_information": [
@@ -195,11 +208,13 @@
       "display_name": "Ittan",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Part II Iwagakure shinobi, Surprise Attack Division",
       "available_canonical_research": [
         "Identity, debut, abilities"
       ],
       "source_references": [
+        "https://naruto.fandom.com/wiki/Ittan",
         "Identity, debut, abilities"
       ],
       "missing_information": [
@@ -213,22 +228,20 @@
       "display_name": "Jūzō Biwa",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "mixed",
       "available_canonical_research": [
-        "One of the most powerful shinobi Kirigakure produced, a Seven Ninja Swordsman, an Akatsuki member, and a lethal Kubikiribōchō wielder with major battle feats. Wields the regenerative Kubikiribōchō with enough skill and brutality to dye battlefields red, strikes down most of Yagura's hunter-nin, and fights with Water Release clones and mist. Survived Might Duy's Eight Gates Released Formation; could carry and wield the huge sword for long periods; failed to deflect Yagura's Tailed Beast Ball and was mortally wounded. unknown: no specific speed feat is demonstrated in the supplied source Loyal to Akatsuki orders and patient with newcomers, but no command role is stated. Meticulous and professional about missions, created formations to synchronize with Itachi, partnered with Itachi on missions, and attempted a sword deflection against Yagura's Tailed Beast Ball. As an Akatsuki member and former missing-nin he undertook missions with Itachi, but no specific stealth or assassination technique is described. Water clones and thick mist provide battlefield control and concealment. unknown: no demonstrated medical or healing ability in the supplied source Became the Kubikiribōchō wielder among the Seven Ninja Swordsmen, survived Duy's Eight Gates sacrifice, joined Akatsuki, partnered with Itachi, and killed most of the hunter-nin team. His Tailed Beast Ball deflection failed and left him mortally wounded; his hatred of the Land of Water affected mission willingness. Kubikiribōchō regeneration depends on iron harvested from victims' blood; water clones and mist are anime-supported abilities.",
-        "Kubikiribōchō kenjutsu",
-        "Survival against Eight Gates Released Formation",
-        "Water Release clones and hiding in mist",
-        "Akatsuki partnership combat coordination"
+        "Wields the huge regenerative sword with lethal effect, using it across battlefields and attempting to deflect Yagura's Tailed Beast Ball.",
+        "He survived Might Duy's Eight Gates Released Formation encounter that allowed Guy's team to escape.",
+        "A skilled Water Release user able to create water clones and envelop his surroundings in thick mist.",
+        "Completed missions with Itachi and created formations to synchronize with his partner for better combat results."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Jūzō_Biwa",
         "naruto_batch_005_research.json:dattebayo:122"
       ],
-      "missing_information": [
-        "missing_canonical_incarnation"
-      ],
-      "research_complexity": "medium",
+      "missing_information": [],
+      "research_complexity": "low",
       "source_batch": "batch_005"
     },
     {
@@ -236,11 +249,13 @@
       "display_name": "Kagami Uchiha",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Warring States/War-era Kagami Uchiha: Sharingan; member of Tobirama's unit.",
       "available_canonical_research": [
         "Sharingan; powerful chakra; member of Tobirama's unit."
       ],
       "source_references": [
+        "https://naruto.fandom.com/wiki/Kagami_Uchiha",
         "Sharingan; powerful chakra; member of Tobirama's unit."
       ],
       "missing_information": [
@@ -254,6 +269,7 @@
       "display_name": "Killer B",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "War-era Killer B with Gyuki partnership (Conditional)",
       "available_canonical_research": [],
       "source_references": [],
@@ -269,6 +285,7 @@
       "display_name": "Konohamaru Sarutobi",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Part II Konohamaru: Rasengan, Shadow Clones",
       "available_canonical_research": [
         "Part II: Rasengan and Pain's Assault arc contributions"
@@ -287,6 +304,7 @@
       "display_name": "Kurama",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Kurama as an independent character, reconciled and cooperating with Naruto in the Fourth Great Ninja War arc: full chakra, Tailed Beast Bombs and regeneration. Naruto's personal feats excluded.",
       "available_canonical_research": [
         "The attack devastated Konoha and required Minato's sacrifice to stop.",
@@ -294,13 +312,21 @@
         "Provides chakra and senses malice, enabling Naruto and the Alliance.",
         "Regeneration and mass absorb heavy attacks; the chakra cloak shields Naruto.",
         "Gives Naruto tactical advice in several fights.",
-        "Limited coordination of other tailed beasts recalled."
+        "Limited coordination of other tailed beasts recalled.",
+        "No stealth or targeted elimination recalled.",
+        "Absent zero for an enormous, noisy fighter.",
+        "No healing of others recalled.",
+        "Unevidenced zero."
       ],
-      "source_references": [],
-      "missing_information": [
-        "no_source_references"
+      "source_references": [
+        "Naruto (manga), Masashi Kishimoto — Konoha attack flashback (arc-level; chapter numbers not verified)",
+        "Naruto (manga), Masashi Kishimoto — Fourth Great Ninja War arc (arc-level; chapter numbers not verified)",
+        "Naruto (manga), Masashi Kishimoto — Part II arcs (arc-level; chapter numbers not verified)",
+        "Naruto (manga), Masashi Kishimoto — Whole manga (targeted search) (arc-level; chapter numbers not verified)",
+        "Naruto (manga), Masashi Kishimoto — Whole manga (targeted search, incomplete) (arc-level; chapter numbers not verified)"
       ],
-      "research_complexity": "medium",
+      "missing_information": [],
+      "research_complexity": "low",
       "source_batch": "initial_60"
     },
     {
@@ -308,6 +334,7 @@
       "display_name": "Manda",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Manda, Orochimaru's boss snake (Part I-II)",
       "available_canonical_research": [],
       "source_references": [],
@@ -323,11 +350,13 @@
       "display_name": "Mito Uzumaki",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "unresolved",
       "available_canonical_research": [
         "Exceptional fūinjutsu; sealed Kurama within herself; powerful unique chakra."
       ],
       "source_references": [
+        "https://naruto.fandom.com/wiki/Mito_Uzumaki",
         "Exceptional fūinjutsu; sealed Kurama within herself; powerful unique chakra."
       ],
       "missing_information": [
@@ -341,19 +370,17 @@
       "display_name": "Mitoku",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Manga canon Part II (Pain's Assault)",
       "available_canonical_research": [
-        "unknown: no demonstrated combat ability in the supplied source. unknown: no demonstrated offensive ability in the supplied source. unknown: no demonstrated durability in the supplied source. unknown: no demonstrated speed or mobility in the supplied source. Head of the Konoha Cryptanalysis Team, directing day-to-day division work under the Hokage; no field command shown. Analysed the circumstances of Jiraiya's message and redirected Shikamaru toward someone who knew Jiraiya personally. unknown: no demonstrated stealth or infiltration in the supplied source. Concrete specialist capability: recognised at a glance that Jiraiya's code matched no known Konoha algorithm. unknown: no demonstrated medical ability in the supplied source. Identified Jiraiya's message as non-standard and set the team on the correct decryption path (chapter 406 page 5 lead). No combat ability shown; personality notes describe him as somewhat lackadaisical about staying late. Code analysis relies on knowledge of Konoha's cipher systems and the sender's circumstances.",
-        "Cryptographic recognition",
-        "Investigative guidance"
+        "Determined from a glance that Jiraiya's code did not conform to any known Konoha algorithm.",
+        "Advised Shikamaru to consult someone close to Jiraiya based on the situation in which the message was left."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Mitoku",
         "naruto_batch_005_research.json:dattebayo:812"
       ],
-      "missing_information": [
-        "missing_canonical_incarnation"
-      ],
+      "missing_information": [],
       "research_complexity": "medium",
       "source_batch": "batch_005"
     },
@@ -362,6 +389,7 @@
       "display_name": "Onoki",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "War-era Third Tsuchikage: Dust Release",
       "available_canonical_research": [],
       "source_references": [],
@@ -377,19 +405,19 @@
       "display_name": "Oyone",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Manga and anime",
       "available_canonical_research": [
-        "unknown: no demonstrated combat effectiveness in the supplied source. unknown: no demonstrated offensive capability in the supplied source. unknown: no demonstrated defensive capability in the supplied source. unknown: no demonstrated speed or mobility feat in the supplied source. unknown: no demonstrated leadership in the supplied source. Analytical contribution: co-determined that the black rods on Pain's Animal Path were black receivers rather than body piercings. unknown: no demonstrated stealth, infiltration, or assassination capability in the supplied source. Analysis Team member performing medical investigation of a captured enemy body alongside Shizune and Kumadori. Great medical ninjutsu knowledge is inferred from being selected for Shizune's analysis team; the concrete demonstrated act is the autopsy finding about black receivers. Co-identified black receivers on the Animal Path, a key intelligence result after Pain's assault. Medical knowledge and chakra control are page inferences using proves and must; no healing technique or combat feat is shown. unknown: no conditional abilities demonstrated in the supplied source.",
-        "Medical analysis of Pain's Animal Path"
+        "Selected with Kumadori to assist Shizune's autopsy of the captured Animal Path and determined that the apparent body-piercing rods were actually black receivers."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Oyone",
         "naruto_batch_005_research.json:dattebayo:948"
       ],
       "missing_information": [
-        "missing_canonical_incarnation"
+        "sparse_ability_evidence"
       ],
-      "research_complexity": "medium",
+      "research_complexity": "high",
       "source_batch": "batch_005"
     },
     {
@@ -397,19 +425,17 @@
       "display_name": "Santa Yamanaka",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Manga (Fourth Shinobi World War: Confrontation)",
       "available_canonical_research": [
-        "Demonstrated battlefield contribution through full body swap with Kakashi and precise positioning in low-visibility mist to set up a strike on Zabuza. No direct offensive technique of his own is shown; he enabled Kakashi's strike, which was intercepted by Haku. unknown: no demonstrated defense or durability in the supplied source. unknown: no demonstrated speed or mobility in the supplied source. unknown: no demonstrated leadership; Kakashi is described as his captain. Integrated into Kakashi's strategy: switched bodies with Kakashi and used sensing to place Kakashi's body behind Zabuza before cancelling the technique. Used sensor-guided positioning for a surprise strike from behind in thick mist; no assassination is confirmed. Mind Body Switch Technique (full body exchange rather than consciousness-only transfer) and Sensing Technique used despite absent sight. unknown: no demonstrated medical healing in the supplied source. Executed the body-exchange/sensing component of Kakashi's plan against the reincarnated Zabuza; also fought Jinin Akebino in the anime. The planned strike was intercepted by Haku; his contribution is supportive and no independent finishing technique is shown. Keen sensor noted to excel in battle even without sight, which mattered because mist made visibility very low.",
-        "Mind Body Switch Technique",
-        "Sensing Technique"
+        "Used the Yamanaka technique to exchange bodies with Kakashi Hatake entirely, rather than only transferring his consciousness.",
+        "Used sensory perception to position Kakashi's body behind Zabuza despite the mist-obscured battlefield, then cancelled the swap so Kakashi could strike."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Santa_Yamanaka",
         "naruto_batch_005_research.json:dattebayo:1370"
       ],
-      "missing_information": [
-        "missing_canonical_incarnation"
-      ],
+      "missing_information": [],
       "research_complexity": "medium",
       "source_batch": "batch_005"
     },
@@ -418,6 +444,7 @@
       "display_name": "Sasori",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Sasori arc: puppeteer with the Third Kazekage puppet",
       "available_canonical_research": [],
       "source_references": [],
@@ -433,21 +460,19 @@
       "display_name": "Shinobu Mibu",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Manga and anime",
       "available_canonical_research": [
-        "Attempted to defend Konoha's entrance against Orochimaru's giant snakes with little effect and later assisted against the revived shinobi during the second invasion. Carried a sword while confronting Kirigakure's Cypher Division; no swing or named technique is shown, so actual kenjutsu remains implied. Participated in gate defense against the snakes; the effort did little to no good and Jiraiya's summon saved them. unknown: no demonstrated speed or mobility feat in the supplied source. Shouted orders to intercept Furido's squad head-on; Genma Shiranui reprimanded him for sending men into the fray that way. Ordered a head-on interception (poorly judged) and later took part in scouting/infiltration reporting. Anime: infiltrated an underground Akatsuki hideout as a Nijū Shōtai member and searched it, reporting no findings. Reported intelligence after the hideout infiltration and escorted a hostile Karin into the Intelligence Division. unknown: no demonstrated medical or healing ability in the supplied source. Participated in the Cypher Division interception, Konoha Crush defense, second-invasion battle, and Akatsuki hideout infiltration. No named techniques; combat against the snakes was ineffective and his interception orders were criticized as foolish. Sword-related skill is only implied by carrying a sword in the anime; infiltration and reporting are explicitly anime scenes.",
-        "Gate defense against Orochimaru's snakes",
-        "Head-on interception orders",
-        "Akatsuki hideout infiltration and report"
+        "Guarded a village entrance with Ibiki and later attempted to fend off Orochimaru's giant snakes alongside teammates, with little effect.",
+        "Shouted orders to intercept Furido's squad before it entered through the main gate, sending shinobi head-on into the fray.",
+        "Infiltrated and searched an underground Akatsuki hideout as part of the Nijū Shōtai, then reported that no one and nothing was found."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Shinobu_Mibu",
         "naruto_batch_005_research.json:dattebayo:787"
       ],
-      "missing_information": [
-        "missing_canonical_incarnation"
-      ],
-      "research_complexity": "medium",
+      "missing_information": [],
+      "research_complexity": "low",
       "source_batch": "batch_005"
     },
     {
@@ -455,6 +480,7 @@
       "display_name": "Suigetsu Hozuki",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Part II Suigetsu: Hydrification, sword",
       "available_canonical_research": [
         "Sasuke Retrieval arc and Part II: Hydrification and sword fighting"
@@ -473,6 +499,7 @@
       "display_name": "Tobirama Senju",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Prime Second Hokage (founding era): Water Release, Flying Thunder God",
       "available_canonical_research": [],
       "source_references": [],
@@ -488,19 +515,17 @@
       "display_name": "Ugatsu",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Manga and anime",
       "available_canonical_research": [
-        "Attempted to assassinate Pain alongside two other Amegakure remnants; the outcome is not confirmed. No named offensive technique is given; the concrete action is an attempted killing of Pain. unknown: no demonstrated defensive capability in the supplied source. unknown: no demonstrated speed or mobility feat in the supplied source. unknown: no demonstrated leadership in the supplied source; he acted with two other remnants. Sneaked back into Amegakure with two companions to strike Pain in a revenge mission after Hanzō's death. Said to be very skilled in infiltration and actually infiltrated Amegakure with two others to attempt Pain's assassination. unknown: no demonstrated support or control capability in the supplied source. unknown: no demonstrated medical or healing capability in the supplied source. Amegakure remnant who infiltrated the village in an attempt to kill Pain after Hanzō was overthrown. The attempt failed and his death is only presumed; no combat technique or specific infiltration method is shown. unknown: no conditional abilities demonstrated in the supplied source.",
-        "Infiltration",
-        "Assassination attempt on Pain"
+        "Described as very skilled in infiltration; he and two other Amegakure remnants snuck back into the village to attack Pain.",
+        "Joined two remnants in trying to kill Pain in revenge for Hanzō's death; the source says he was presumably killed during the failed attempt."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Ugatsu",
         "naruto_batch_005_research.json:dattebayo:1319"
       ],
-      "missing_information": [
-        "missing_canonical_incarnation"
-      ],
+      "missing_information": [],
       "research_complexity": "medium",
       "source_batch": "batch_005"
     },
@@ -509,6 +534,7 @@
       "display_name": "Yashamaru",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Sunagakure jonin",
       "available_canonical_research": [
         "Assassination attempt on Gaara; explosive-based attack"

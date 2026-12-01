@@ -5,11 +5,13 @@
   "character_count": 26,
   "complexity_breakdown": {
     "high": 17,
-    "medium": 9
+    "low": 5,
+    "medium": 4
   },
   "authoring_rules": {
     "word_count_target": "15-30 words",
     "style": "style_1_direct_capability",
+    "civilian_non_combatant_rule": "Describe canonical trade, craft, or specialist role honestly without inventing combat moves.",
     "forbidden": [
       "biographies",
       "era_summaries",
@@ -44,6 +46,7 @@
       "display_name": "Aoba Yamashiro",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "unresolved",
       "available_canonical_research": [
         "Established knowledge, not verified this session"
@@ -62,6 +65,7 @@
       "display_name": "Chomei",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Seven-Tails Chomei as independent beast (war arc)",
       "available_canonical_research": [],
       "source_references": [],
@@ -77,22 +81,20 @@
       "display_name": "Ebizō",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Naruto Part II and Blank Period (manga/novel; databook lead d3)",
       "available_canonical_research": [
-        "No personal combat is shown; his demonstrated contribution is strategic counsel during the Kazekage Rescue operation and calm assessment in a crisis. unknown: no demonstrated offensive technique in the supplied source. unknown: no demonstrated durability in the supplied source. unknown: no demonstrated speed or mobility in the supplied source. Long-serving head of the Suna Council, highly revered in Sunagakure; joined a support team during the Kazekage Rescue Mission and urged measured conduct. Strong analytical mind used in past shinobi wars; warned Temari and other Suna-nin not to panic or rush blindly into enemy territory, and recounted the chaos after the Third Kazekage's disappearance to prevent a repeat. unknown: no demonstrated stealth or assassination in the supplied source. Supported the Kazekage Rescue Team, supplied historical intelligence about the Third Kazekage and argued for patience to avoid total annihilation. unknown: no demonstrated healing in the supplied source; he only observed Sakura healing Kankurō. Analytical and strategic service to Sunagakure across previous wars and into old age; helped steer the rescue effort's thinking and later led the Suna Council before stepping down. The page says little is known of his skills; no named technique, direct combat action or personal combat result is supplied, and the analytical trait is a databook lead. His value is situational: analytic counsel and crisis de-escalation in council or mission contexts; the wartime service claim is asserted rather than depicted.",
-        "Analytical strategic counsel",
-        "Historical intelligence and risk assessment",
-        "Suna Council leadership"
+        "Stated to have a strong and analytical mind that served Sunagakure in previous wars; urged Temari and others to keep a level head during Gaara's kidnapping.",
+        "Shared the story of the Third Kazekage's disappearance and the chaos that followed, using it to argue against panic and for patience in the Gaara kidnapping.",
+        "Headed the Suna Council, pressed Gaara to marry for succession reasons, and eventually stepped down from the post."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Ebizō",
         "https://naruto.fandom.com/wiki/Ebiz%C5%8D",
         "naruto_batch_005_research.json:dattebayo:213"
       ],
-      "missing_information": [
-        "missing_canonical_incarnation"
-      ],
-      "research_complexity": "medium",
+      "missing_information": [],
+      "research_complexity": "low",
       "source_batch": "batch_005"
     },
     {
@@ -100,6 +102,7 @@
       "display_name": "Fourth Raikage",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "War-era Fourth Raikage (A): lightning armor",
       "available_canonical_research": [],
       "source_references": [],
@@ -115,6 +118,7 @@
       "display_name": "Gengetsu Hozuki",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Edo-only: Second Mizukage, Steam Release (living prime inferred)",
       "available_canonical_research": [],
       "source_references": [],
@@ -130,11 +134,13 @@
       "display_name": "Hiashi Hyuga",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "unresolved",
       "available_canonical_research": [
         "Clan head; twin of Hizashi; father of Hinata"
       ],
       "source_references": [
+        "https://myanimelist.net/character/15039",
         "Clan head; twin of Hizashi; father of Hinata"
       ],
       "missing_information": [
@@ -148,13 +154,16 @@
       "display_name": "Hoheto Hyuga",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Part II Konoha Hyūga, Surprise Attack Division",
       "available_canonical_research": [
         "Identity and debut",
         "Byakugan scouting"
       ],
       "source_references": [
+        "https://myanimelist.net/character/62635",
         "Identity and debut",
+        "https://naruto.fandom.com/wiki/Kish%C5%AB_Butai",
         "Byakugan scouting"
       ],
       "missing_information": [],
@@ -166,6 +175,7 @@
       "display_name": "Iruka Umino",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Iruka Umino, chunin and Academy teacher (Part I-II)",
       "available_canonical_research": [
         "Land of Waves to Part II: protects Naruto, teaches and mentors"
@@ -184,6 +194,7 @@
       "display_name": "Jirobo",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Sound Four Jirobo (Part I)",
       "available_canonical_research": [
         "Sasuke Retrieval arc: fights Choji"
@@ -202,6 +213,7 @@
       "display_name": "Karui",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Karui, Kumogakure (Part II)",
       "available_canonical_research": [
         "Kage Summit and Fourth War arcs"
@@ -220,19 +232,21 @@
       "display_name": "Katsuyu",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Katsuyu in the Pain's Assault and Fourth Great Ninja War arcs: Slug Sage summon that divides into many bodies for healing and communication.",
       "available_canonical_research": [
         "Divides to heal and tend large numbers of wounded in the village.",
         "Divisions link and heal Alliance members; attribution to Katsuyu versus Tsunade to verify.",
         "Divisions relay information between locations.",
-        "Limited direct combat shown; Power rated from sparse evidence.",
         "No leadership, strategy or stealth evidence recalled."
       ],
-      "source_references": [],
-      "missing_information": [
-        "no_source_references"
+      "source_references": [
+        "Naruto (manga), Masashi Kishimoto — Pain's Assault arc (arc-level; chapter numbers not verified)",
+        "Naruto (manga), Masashi Kishimoto — Fourth Great Ninja War arc (arc-level; chapter numbers not verified)",
+        "Naruto (manga), Masashi Kishimoto — Whole manga (targeted search) (arc-level; chapter numbers not verified)"
       ],
-      "research_complexity": "medium",
+      "missing_information": [],
+      "research_complexity": "low",
       "source_batch": "initial_60"
     },
     {
@@ -240,6 +254,7 @@
       "display_name": "Koharu Utatane",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "unresolved",
       "available_canonical_research": [
         "Established knowledge, not verified this session"
@@ -258,6 +273,7 @@
       "display_name": "Mabui",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Mabui, Raikage's assistant (Part II)",
       "available_canonical_research": [
         "Kage Summit and Fourth War arcs: administrative roles"
@@ -276,13 +292,16 @@
       "display_name": "Mifune",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Naruto-era samurai general",
       "available_canonical_research": [
         "General of the samurai; Hanzo encounter",
         "Master iaijutsu; speed prevents hand seals; leader of the Land of Iron samurai."
       ],
       "source_references": [
+        "https://comicvine.gamespot.com/mifune/4005-76697/",
         "General of the samurai; Hanzo encounter",
+        "https://naruto.fandom.com/wiki/Mifune",
         "Master iaijutsu; speed prevents hand seals; leader of the Land of Iron samurai."
       ],
       "missing_information": [],
@@ -294,6 +313,7 @@
       "display_name": "Mikoto Uchiha",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "unresolved",
       "available_canonical_research": [
         "Established knowledge, not verified this session"
@@ -312,11 +332,13 @@
       "display_name": "Nono Yakushi",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Naruto/Shippuden manga continuity (provisional; primary manga unverified)",
       "available_canonical_research": [
         "Jōnin; captain of the Konoha Medic Corps; former Root Anbu; skilled medical-nin."
       ],
       "source_references": [
+        "https://naruto.fandom.com/wiki/Non%C5%8D_Yakushi",
         "Jōnin; captain of the Konoha Medic Corps; former Root Anbu; skilled medical-nin."
       ],
       "missing_information": [
@@ -330,21 +352,19 @@
       "display_name": "Nonota",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Manga canon Part II (Fourth Shinobi World War) with anime-only additions",
       "available_canonical_research": [
-        "Sunagakure shinobi who defended against Toroi's shuriken and sealed the regenerating reincarnated enemy. Cloth Binding Technique restrains opponents; sealing tags provide the finishing containment. Defended himself against Toroi's shuriken with fast reflexes; was magnetised by Toroi's attack. Fast reflexes demonstrated by defending against shuriken (chapter 546 page 2 panel 2 lead). unknown: no demonstrated leadership in the supplied source. Waited for Toroi's regeneration and then applied the seal; reacted defensively to Musai's joke with a kunai. unknown: no demonstrated stealth or infiltration in the supplied source. Concrete demonstrated support/control: bound and sealed Toroi using Cloth Binding Technique and a Sealing Tag. unknown: no demonstrated medical ability in the supplied source. Sealed the reincarnated Toroi after Naruto's Rasengan created the opening. Needed rescue by Naruto and Killer B after being magnetised; prone to panic in the described encounter. Sealing requires an opening created by an ally; effectiveness against regenerating enemies depends on a successful tag application.",
-        "Cloth Binding Technique",
-        "Sealing Tag application",
-        "Shuriken defense"
+        "Used cloth binding to restrain an opponent as part of sealing Toroi.",
+        "Sealed the regenerating Toroi after Naruto's Rasengan struck him.",
+        "Defended against Toroi's shuriken with fast reflexes."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Nonota",
         "naruto_batch_005_research.json:dattebayo:905"
       ],
-      "missing_information": [
-        "missing_canonical_incarnation"
-      ],
-      "research_complexity": "medium",
+      "missing_information": [],
+      "research_complexity": "low",
       "source_batch": "batch_005"
     },
     {
@@ -352,19 +372,17 @@
       "display_name": "Sagan",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Manga canon Part II (Fourth Shinobi World War) with anime-only naming",
       "available_canonical_research": [
-        "Sensor-type shinobi who survived Madara's assault on the Fourth Division and continued tracking enemies; no personal attack shown. unknown: no demonstrated offensive technique in the supplied source. One of the few Fourth Division shinobi to survive Madara's assault (chapter 561 lead). unknown: no demonstrated speed or mobility feat in the supplied source. unknown: no demonstrated leadership in the supplied source. Relayed enemy locations and the Tsuchikage's condition to nearby shinobi during the war. unknown: no demonstrated stealth or infiltration in the supplied source. Concrete specialist capability: detected Madara Uchiha and Mū and alerted other shinobi on the battlefield. unknown: no demonstrated medical ability in the supplied source; the page notes he is not a medic but deduced injury from observation. Detected two high-value targets during the Fourth Shinobi World War (chapter 561 page 12 lead). No attack or defensive jutsu of his own is shown; the page describes him feeling outclassed during the Kage battle. Sensory detection requires proximity to the targets and was shown specifically for Madara and Mū.",
-        "Sensor detection and alert",
-        "Injury deduction"
+        "Detected Madara Uchiha's and Mū's locations and alerted the shinobi present.",
+        "Deduced from observation that the Tsuchikage was alive but gravely injured."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Sagan",
         "naruto_batch_005_research.json:dattebayo:1005"
       ],
-      "missing_information": [
-        "missing_canonical_incarnation"
-      ],
+      "missing_information": [],
       "research_complexity": "medium",
       "source_batch": "batch_005"
     },
@@ -373,6 +391,7 @@
       "display_name": "Sai",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Part II Sai: Super Beast Scroll ink art, former Root",
       "available_canonical_research": [
         "Part II Team Kakashi arcs and Fourth War arc: ink techniques"
@@ -391,6 +410,7 @@
       "display_name": "Shikamaru Nara",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "War-era Shikamaru (Fourth Great Ninja War arc, up to ch. 700): Shadow Possession family and tactical command role.",
       "available_canonical_research": [
         "Devises and executes the plan that defeats the immortal Hidan by trapping and burying him.",
@@ -400,11 +420,14 @@
         "No durability or healing capability recalled.",
         "Traps and ambushes recalled, but not a stealth or elimination specialty."
       ],
-      "source_references": [],
-      "missing_information": [
-        "no_source_references"
+      "source_references": [
+        "Naruto (manga), Masashi Kishimoto — Hidan and Kakuzu arc (arc-level; chapter numbers not verified)",
+        "Naruto (manga), Masashi Kishimoto — Chunin Exam arc (Part I) (arc-level; chapter numbers not verified)",
+        "Naruto (manga), Masashi Kishimoto — Fourth Great Ninja War arc (arc-level; chapter numbers not verified)",
+        "Naruto (manga), Masashi Kishimoto — Part II arcs (arc-level; chapter numbers not verified)"
       ],
-      "research_complexity": "medium",
+      "missing_information": [],
+      "research_complexity": "low",
       "source_batch": "initial_60"
     },
     {
@@ -412,6 +435,7 @@
       "display_name": "Shizune",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Part II Shizune: medical ninjutsu, poison needles",
       "available_canonical_research": [
         "Part II Konoha arcs: medical work as Tsunade's apprentice"
@@ -430,6 +454,7 @@
       "display_name": "Tenten",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Part II Tenten: Weapon Summoning and Rising Twin Dragons",
       "available_canonical_research": [
         "Chunin Exam arc and Part II/war arcs: weapon summoning barrages"
@@ -448,13 +473,16 @@
       "display_name": "Torune Aburame",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "unresolved",
       "available_canonical_research": [
         "Rinkaichu use; Root membership; debut chapter 454",
         "Ranks Torune as Aburame's most fearsome shinobi"
       ],
       "source_references": [
+        "https://naruto.fandom.com/wiki/File:Torune_Online.png",
         "Rinkaichu use; Root membership; debut chapter 454",
+        "https://fandomwire.com/naruto-every-major-konoha-clan-strongest-member-ranked-by-power/",
         "Ranks Torune as Aburame's most fearsome shinobi"
       ],
       "missing_information": [],
@@ -466,6 +494,7 @@
       "display_name": "Utakata",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Utakata with Saiken chakra (Conditional): bubble techniques",
       "available_canonical_research": [
         "Part II Akatsuki arc"
@@ -484,23 +513,21 @@
       "display_name": "Yūgao Uzuki",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "anime",
       "available_canonical_research": [
-        "Anime demonstrates kenjutsu combat against reincarnated Hayate, Anbu apprehension of Sora, and protection duties; manga skill level is not displayed. Uses Dance of the Crescent Moon and Hazy Moon Night in kenjutsu, striking with speed and complex movements and piercing reincarnated Hayate. No durability feat is given; she and another Anbu are injured trying to stop Sora's demonic arm attack. Her kenjutsu strikes are described as fast and hard to react to; she can track stolen KIA thieves. Acts within Anbu squads on assignments; no command role is stated. Uses Anbu coordination, sealing of corpses, tracking, and a delayed confrontation with Hayate's reincarnation to complete the KIA scroll recovery. Anbu membership and catching Sora while he spies in a ceiling are shown, but no named stealth or assassination technique is supplied. Seals objects and shinobi corpses into scrolls, assists with basic medical care, tracks thieves, and protects Tsunade. Assists in basic medical care while assigned to the Logistical Support and Medical Division; depth of medical skill is not shown. Selected for Anbu as a child for kenjutsu and sensory talent, found Sasuke after the Uchiha downfall, helped save Kakashi and Kinoe from Danzō's punishment, and helped recover the stolen KIA scroll. Hayate's death caused a combat-related emotional block requiring Sakura to force the issue; manga competence in kenjutsu is explicitly unknown. Most capabilities are anime-only expansions; combat effectiveness improves once she overcomes her reluctance to fight Hayate's reincarnation.",
-        "Enclosing Technique for corpse storage",
-        "Sensing and tracking",
-        "Dance of the Crescent Moon and Hazy Moon Night",
-        "Anbu identification and apprehension",
-        "Basic medical assistance"
+        "Her scroll-sealing skill leads to assignment to the Logistical Support and Medical Division, where she seals away shinobi corpses carrying intel.",
+        "She is a proficient tracker and sensor, explicitly requested to help retrieve stolen KIA material and able to track the thieves down.",
+        "Anime kenjutsu techniques allowing fast, complex strikes that are difficult to react to; she clashes with Hayate and later pierces him.",
+        "She catches Sora spying in a ceiling and helps apprehend him, then attempts with another Anbu to stop his demonic-arm attack on Asuma.",
+        "While aiding the Logistical Support and Medical Division she assists in basic medical care."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Yūgao_Uzuki",
         "naruto_batch_005_research.json:dattebayo:1337"
       ],
-      "missing_information": [
-        "missing_canonical_incarnation"
-      ],
-      "research_complexity": "medium",
+      "missing_information": [],
+      "research_complexity": "low",
       "source_batch": "batch_005"
     },
     {
@@ -508,6 +535,7 @@
       "display_name": "Zaku Abumi",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "unresolved",
       "available_canonical_research": [
         "Established knowledge, not verified this session"

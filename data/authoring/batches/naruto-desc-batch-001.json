@@ -4,13 +4,14 @@
   "publication_status": "published",
   "character_count": 27,
   "complexity_breakdown": {
-    "high": 17,
-    "medium": 9,
-    "low": 1
+    "high": 20,
+    "medium": 4,
+    "low": 3
   },
   "authoring_rules": {
     "word_count_target": "15-30 words",
     "style": "style_1_direct_capability",
+    "civilian_non_combatant_rule": "Describe canonical trade, craft, or specialist role honestly without inventing combat moves.",
     "forbidden": [
       "biographies",
       "era_summaries",
@@ -45,6 +46,7 @@
       "display_name": "Akatsuchi",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Naruto-era Iwagakure shinobi",
       "available_canonical_research": [
         "Earth Release golem techniques"
@@ -63,6 +65,7 @@
       "display_name": "Black Zetsu",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "War-era Black Zetsu",
       "available_canonical_research": [],
       "source_references": [],
@@ -78,6 +81,7 @@
       "display_name": "Choji Akimichi",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Part II Choji: Expansion jutsu and Butterfly Mode via non-fatal pills; fatal Chili pill excluded (review: Butterfly Mode without pills, ch.533)",
       "available_canonical_research": [
         "Sasuke Retrieval arc: Jirobo fight (fatal pill, excluded)",
@@ -96,11 +100,13 @@
       "display_name": "Dodai",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Fourth War Dodai: Lava Release rubber; Kumogakure jōnin and division commander.",
       "available_canonical_research": [
         "Lava Release rubber; Rubber Wall; jōnin and division commander."
       ],
       "source_references": [
+        "https://naruto.fandom.com/wiki/Dodai",
         "Lava Release rubber; Rubber Wall; jōnin and division commander."
       ],
       "missing_information": [
@@ -114,6 +120,7 @@
       "display_name": "Gaara",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "War-era Gaara after Shukaku extraction: sand control without Shukaku-only abilities",
       "available_canonical_research": [],
       "source_references": [],
@@ -129,10 +136,10 @@
       "display_name": "Genzō",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Manga and anime",
       "available_canonical_research": [
-        "unknown: no combat effectiveness demonstrated in the supplied source; he is a civilian. unknown: no offensive capability demonstrated in the supplied source. unknown: no defensive capability demonstrated in the supplied source. unknown: no demonstrated speed or mobility feat in the supplied source. unknown: no demonstrated leadership in the supplied source. unknown: no demonstrated tactical capability in the supplied source. unknown: no demonstrated stealth, infiltration, or assassination capability in the supplied source. Concrete specialist capability as Konohagakure's photographer: produced top-quality photographs regardless of subject and took Academy graduation profile pictures. unknown: no demonstrated medical or healing capability in the supplied source. Noted as the greatest photographer in Konohagakure; was charged with photographing Team Minato years earlier. Civilian with no shinobi combat, mobility, or medical capability shown; his only demonstrated capability is photography. unknown: no conditional abilities demonstrated in the supplied source.",
-        "Photography"
+        "Concrete specialist capability: called Konoha's greatest photographer and able to produce top-quality photographs regardless of subject; photographed Team Minato and Academy students for their ninja profiles."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Genzō",
@@ -140,9 +147,9 @@
         "naruto_batch_005_research.json:dattebayo:305"
       ],
       "missing_information": [
-        "missing_canonical_incarnation"
+        "sparse_ability_evidence"
       ],
-      "research_complexity": "medium",
+      "research_complexity": "high",
       "source_batch": "batch_005"
     },
     {
@@ -150,6 +157,7 @@
       "display_name": "Hanzo",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Prime Hanzo of the Salamander (flashback and Edo evidence)",
       "available_canonical_research": [],
       "source_references": [],
@@ -165,11 +173,13 @@
       "display_name": "Inabi Uchiha",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Part I Inabi Uchiha: Sharingan; Konoha Military Police.",
       "available_canonical_research": [
         "Sharingan; Konoha Military Police."
       ],
       "source_references": [
+        "https://naruto.fandom.com/wiki/Inabi_Uchiha",
         "Sharingan; Konoha Military Police."
       ],
       "missing_information": [
@@ -183,6 +193,7 @@
       "display_name": "Jinin Akebino",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Prime Seven Swordsmen of the Mist",
       "available_canonical_research": [
         "Kabutowari wielder, Seven Swordsmen membership"
@@ -201,6 +212,7 @@
       "display_name": "Kakashi Hatake",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "War-era Kakashi (Fourth Great Ninja War arc): Sharingan with Kamui, Raikiri and ninken. Borrowed Obito power-ups excluded unless independently demonstrated by Kakashi.",
       "available_canonical_research": [
         "Uses Kamui to rescue and relocate allies and reposition against Obito.",
@@ -208,13 +220,17 @@
         "ANBU background supports stealth and targeted elimination.",
         "Leads Team 7 and Konoha forces; formal war-era command to verify.",
         "Tactical adaptation across several fights.",
-        "No healing capability recalled."
+        "No healing capability recalled.",
+        "Kamui intangibility is mostly self-protective."
       ],
-      "source_references": [],
-      "missing_information": [
-        "no_source_references"
+      "source_references": [
+        "Naruto (manga), Masashi Kishimoto — Fourth Great Ninja War arc (arc-level; chapter numbers not verified)",
+        "Naruto (manga), Masashi Kishimoto — ANBU period flashbacks (arc-level; chapter numbers not verified)",
+        "Naruto (manga), Masashi Kishimoto — Team 7 and Alliance periods (arc-level; chapter numbers not verified)",
+        "Naruto (manga), Masashi Kishimoto — Part II arcs (arc-level; chapter numbers not verified)"
       ],
-      "research_complexity": "medium",
+      "missing_information": [],
+      "research_complexity": "low",
       "source_batch": "initial_60"
     },
     {
@@ -222,6 +238,7 @@
       "display_name": "Kakuzu",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Akatsuki-era Kakuzu with multiple hearts",
       "available_canonical_research": [],
       "source_references": [],
@@ -237,6 +254,7 @@
       "display_name": "Kiri — Allied Shinobi Forces",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Allied Shinobi Forces Kiri: Kirigakure medical-nin; Fifth Division.",
       "available_canonical_research": [
         "Strategy assistance role",
@@ -244,8 +262,10 @@
         "Medical-nin from Kirigakure; serves in the Allied Shinobi Forces; heals wounded."
       ],
       "source_references": [
+        "https://naruto.fandom.com/wiki/Kish%C5%AB_Butai",
         "Strategy assistance role",
         "Medical treatment scene",
+        "https://naruto.fandom.com/wiki/Kiri_(ninja)",
         "Medical-nin from Kirigakure; serves in the Allied Shinobi Forces; heals wounded."
       ],
       "missing_information": [],
@@ -257,6 +277,7 @@
       "display_name": "Kisame Hoshigaki",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Akatsuki-era Kisame with Samehada",
       "available_canonical_research": [],
       "source_references": [],
@@ -272,15 +293,14 @@
       "display_name": "Kurotsuchi",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Naruto-era Iwagakure jonin",
-      "available_canonical_research": [
-        "Lava Release and war command roles"
-      ],
+      "available_canonical_research": [],
       "source_references": [
         "Lava Release and war command roles"
       ],
       "missing_information": [
-        "sparse_ability_evidence"
+        "no_canonical_research"
       ],
       "research_complexity": "high",
       "source_batch": "exp_003_004"
@@ -290,19 +310,19 @@
       "display_name": "Maen Nara",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Manga (Fourth Shinobi World War: Climax), uncited; Fourth Databook for service history",
       "available_canonical_research": [
-        "Demonstrated aptitude with Shadow Imitation Technique by helping restrain the Ten-Tails briefly with other Nara. unknown: no demonstrated offensive technique in the supplied source. unknown: no demonstrated defense or durability in the supplied source. unknown: no demonstrated speed or mobility in the supplied source. unknown: no demonstrated leadership in the supplied source; long military service is stated but not detailed. Joined Shikamaru and other Nara in pinning the Ten-Tails' tail shadow while the Allied Shinobi Forces counterattacked. unknown: no demonstrated stealth or assassination in the supplied source. Shadow Imitation Technique used to restrain the Ten-Tails in cooperation with Daen, Kasuga and other clan members. unknown: no demonstrated medical healing in the supplied source. Helped immobilise the Ten-Tails during the war climax; tokubetsu jōnin rank and military history are noted. The restraint was brief and required multiple Nara; no independent technique or solo feat is shown. unknown: no demonstrated conditional abilities in the supplied source.",
-        "Shadow Imitation Technique"
+        "Used Nara shadow manipulation to help restrain the Ten-Tails for a short time with other Nara, pinning its tail while the Allied Shinobi Forces counterattacked."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Maen_Nara",
         "naruto_batch_005_research.json:dattebayo:875"
       ],
       "missing_information": [
-        "missing_canonical_incarnation"
+        "sparse_ability_evidence"
       ],
-      "research_complexity": "medium",
+      "research_complexity": "high",
       "source_batch": "batch_005"
     },
     {
@@ -310,11 +330,13 @@
       "display_name": "Matsuri",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Part II Matsuri: Sunagakure genin; jōhyō (anime) and above-average strength.",
       "available_canonical_research": [
         "Above-average strength; jōhyō training (anime)."
       ],
       "source_references": [
+        "https://naruto.fandom.com/wiki/Matsuri",
         "Above-average strength; jōhyō training (anime)."
       ],
       "missing_information": [
@@ -328,6 +350,7 @@
       "display_name": "Mu",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Edo-only: First Tsuchikage, Particle Style (living prime inferred)",
       "available_canonical_research": [],
       "source_references": [],
@@ -343,20 +366,25 @@
       "display_name": "Naruto Uzumaki",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "War-era Naruto (Fourth Great Ninja War arc, up to ch. 700): bonded with Kurama, with Sage Mode, Kurama chakra modes and Six Paths Sage Mode. Baryon Mode excluded.",
       "available_canonical_research": [
         "Defeats Pain's bodies through Sage Mode, clone tactics and Rasenshuriken, then ends the invasion by persuading Nagato.",
         "Fights with Kurama chakra modes and Tailed Beast Bombs against Obito and later opponents, absorbing heavy damage and recovering through Kurama's chakra.",
         "Shares Kurama's chakra with allies and senses malice through Kurama Mode.",
-        "Rallies and coordinates Allied shinobi; no formal command role is established in the war arc.",
         "Uses Six Paths Sage Mode in the final phase against Kaguya after receiving the grant.",
-        "Only Shadow Clone scouting recalled for stealth or targeted elimination."
+        "Only Shadow Clone scouting recalled for stealth or targeted elimination.",
+        "No healing of others recalled.",
+        "Unevidenced zero, not an absent zero."
       ],
-      "source_references": [],
-      "missing_information": [
-        "no_source_references"
+      "source_references": [
+        "Naruto (manga), Masashi Kishimoto — Pain's Assault arc (arc-level; chapter numbers not verified)",
+        "Naruto (manga), Masashi Kishimoto — Fourth Great Ninja War arc (arc-level; chapter numbers not verified)",
+        "Naruto (manga), Masashi Kishimoto — Whole manga (targeted search) (arc-level; chapter numbers not verified)",
+        "Naruto (manga), Masashi Kishimoto — Whole manga (targeted search, incomplete) (arc-level; chapter numbers not verified)"
       ],
-      "research_complexity": "medium",
+      "missing_information": [],
+      "research_complexity": "low",
       "source_batch": "initial_60"
     },
     {
@@ -364,6 +392,7 @@
       "display_name": "Raido Namiashi",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "unresolved",
       "available_canonical_research": [
         "Established knowledge, not verified this session"
@@ -382,6 +411,7 @@
       "display_name": "Rin Nohara",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Rin Nohara, Team Minato medic (Kakashi Gaiden); Three-Tails host state excluded",
       "available_canonical_research": [
         "Medical ninja on Team Minato; implants Obito's Sharingan into Kakashi; carries a medical kit",
@@ -400,19 +430,17 @@
       "display_name": "Shibito Azuma",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Naruto Part I (Third Shinobi World War background; no explicit version marker in source)",
       "available_canonical_research": [
-        "Led a battalion of Iwagakure shinobi against Konoha's and almost broke through Konoha's defences before Minato Namikaze defeated him. Offensive command of a battalion in battle; no personal technique is named. unknown: no demonstrated personal durability in the supplied source. unknown: no demonstrated speed or mobility in the supplied source. Demonstrated battlefield leadership of an Iwa battalion during the Third Shinobi World War. Pushed an offensive nearly to the point of breaking Konoha's defensive line; also directed comrades to toy with surviving Konoha-nin. unknown: no demonstrated stealth or assassination in the supplied source. unknown: no demonstrated support or control ability in the supplied source. unknown: no demonstrated medical ability in the supplied source. Nearly broke through Konoha's defences with his battalion, a concrete battlefield result stated on the page. Defeated once Minato arrived; no technique, personal duel or durability feat is supplied; no canonical citation is given. His effectiveness is described in the context of leading a battalion against Konoha's forces, not in a lone duel.",
-        "Battalion command in the Third Shinobi World War",
-        "Near breakthrough of Konoha's defences"
+        "Led a battalion of Iwa shinobi against Konoha's forces.",
+        "Almost broke through Konoha's defences before being defeated by Minato Namikaze."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Shibito_Azuma",
         "naruto_batch_005_research.json:dattebayo:103"
       ],
-      "missing_information": [
-        "missing_canonical_incarnation"
-      ],
+      "missing_information": [],
       "research_complexity": "medium",
       "source_batch": "batch_005"
     },
@@ -421,6 +449,7 @@
       "display_name": "Shima",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Elder Toad Sage Shima (Part II)",
       "available_canonical_research": [],
       "source_references": [],
@@ -436,19 +465,19 @@
       "display_name": "Tajiki",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Manga and anime",
       "available_canonical_research": [
-        "Shown closing with a reincarnated Akatsuki shinobi (Gari) as a Third Division fighter, using his large-fist taijutsu; the attempt failed when he was blown apart before connecting. Uses colossal fists as weapons in taijutsu; attempted a strike on Gari in battle. No defensive technique demonstrated; he was blown to bits by Gari's Explosion Release: Landmine Fist before landing his hit. unknown: no demonstrated speed or mobility feat in the supplied source; only a large physique is described. unknown: no demonstrated leadership in the supplied source. unknown: no demonstrated tactical planning in the supplied source; only division assignment is given. unknown: no demonstrated stealth, infiltration, or assassination capability in the supplied source. unknown: no demonstrated support or control ability in the supplied source. unknown: no demonstrated medical or healing capability in the supplied source. Engaged a reincarnated Akatsuki shinobi during the Fourth Shinobi World War; no successful combat outcome is recorded. Overconfidence is noted; he attacked before landing a hit and was blown to bits. unknown: no conditional abilities demonstrated in the supplied source.",
-        "Colossal-fist taijutsu"
+        "Preferred taijutsu leveraging his size and enormous fists as weapons; attempted to land a hit on Gari during the war."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Tajiki",
         "naruto_batch_005_research.json:dattebayo:1176"
       ],
       "missing_information": [
-        "missing_canonical_incarnation"
+        "sparse_ability_evidence"
       ],
-      "research_complexity": "medium",
+      "research_complexity": "high",
       "source_batch": "batch_005"
     },
     {
@@ -456,6 +485,7 @@
       "display_name": "Tayuya",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Sound Four Tayuya (Part I)",
       "available_canonical_research": [
         "Sasuke Retrieval arc: fights Shikamaru's team"
@@ -474,11 +504,13 @@
       "display_name": "Toroi",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Fourth War Toroi (reanimated): Magnet Release shuriken.",
       "available_canonical_research": [
         "Magnet Release; magnetised shuriken; famed Kumo shinobi."
       ],
       "source_references": [
+        "https://naruto.fandom.com/wiki/Toroi",
         "Magnet Release; magnetised shuriken; famed Kumo shinobi."
       ],
       "missing_information": [
@@ -492,6 +524,7 @@
       "display_name": "Yamato",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Yamato, Wood Release user (Part II, Hashirama-cell implant is permanent)",
       "available_canonical_research": [
         "Sasuke Retrieval and Pain's Assault arcs: Wood Release, Kurama suppression",
@@ -510,6 +543,7 @@
       "display_name": "Yugito Nii",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Yugito Nii with Matatabi chakra (Conditional)",
       "available_canonical_research": [
         "Part II Akatsuki arc: captured by Hidan and Kakuzu"

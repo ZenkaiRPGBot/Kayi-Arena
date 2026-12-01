@@ -4,12 +4,14 @@
   "publication_status": "published",
   "character_count": 26,
   "complexity_breakdown": {
-    "medium": 10,
-    "high": 16
+    "medium": 5,
+    "high": 18,
+    "low": 3
   },
   "authoring_rules": {
     "word_count_target": "15-30 words",
     "style": "style_1_direct_capability",
+    "civilian_non_combatant_rule": "Describe canonical trade, craft, or specialist role honestly without inventing combat moves.",
     "forbidden": [
       "biographies",
       "era_summaries",
@@ -44,13 +46,16 @@
       "display_name": "Akamaru",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Naruto/Shippuden manga continuity (provisional; primary manga unverified)",
       "available_canonical_research": [
         "Exam fights, finals knockout, and antidote episode; Sakon/Ukon battle",
         "Inuzuka ninken roster and lifespan notes"
       ],
       "source_references": [
+        "https://naruto.fandom.com/wiki/File:Akamaru_p1.png",
         "Exam fights, finals knockout, and antidote episode; Sakon/Ukon battle",
+        "https://breezewiki.discard.no/naruto/wiki/Ninken",
         "Inuzuka ninken roster and lifespan notes"
       ],
       "missing_information": [],
@@ -62,6 +67,7 @@
       "display_name": "Aoda",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Independent sentient summon (giant snake)",
       "available_canonical_research": [
         "Giant snake summon"
@@ -80,6 +86,7 @@
       "display_name": "Choza Akimichi",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Prime Choza (Fourth War arc): Expansion jutsu",
       "available_canonical_research": [
         "Fourth War arc: fights alongside Shikaku and Inoichi"
@@ -98,6 +105,7 @@
       "display_name": "Fu",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Fu with Chomei chakra (Conditional)",
       "available_canonical_research": [
         "Part II Akatsuki arc and war arc"
@@ -116,19 +124,17 @@
       "display_name": "Furui",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Anime (Lightning Release); weighted-chain restraint unversioned in supplied wikitext",
       "available_canonical_research": [
-        "Demonstrated restraint utility: halted the Eight-Tails' movements with Lightning Release and helped hold it down with a weighted chain; was ultimately killed by the beast. unknown: no demonstrated offensive technique in the supplied source; Lightning Release was used to stop movement, not to attack. unknown: no demonstrated defensive technique or durability feat; he was impaled and killed by one of the Eight-Tails' horns. unknown: no demonstrated speed or mobility feat in the supplied source. In the anime, rallied teammates to continue restraining the Eight-Tails because failure would mean Kumogakure's destruction; no other command role demonstrated. Coordinated with teammates so they could move in and subdue the beast after he halted it; deeper tactical detail unknown. unknown: no demonstrated stealth or assassination in the supplied source. Used a chain with a weight on the end to hold down the Eight-Tails; anime Lightning Release stopped the beast's movement for the team's subdual effort. unknown: no demonstrated medical or healing ability in the supplied source. Selected by the Third Raikage for the Eight-Tails Subduing Team and participated in restraining the rampaging beast. Killed by the Eight-Tails about thirty years before the Fourth Shinobi World War; no named jutsu, range, or duration is given. Lightning Release restraint is specifically an anime expansion; version status of the weighted-chain feat is not given in the supplied source.",
-        "Weighted chain restraint",
-        "Lightning Release movement halt"
+        "Used a chain with a weight on the end as a weapon to hold down the Eight-Tails.",
+        "Anime-only: used Lightning Release techniques skillfully enough to halt the Eight-Tails' movements, enabling teammates to subdue it."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Furui",
         "naruto_batch_005_research.json:dattebayo:251"
       ],
-      "missing_information": [
-        "missing_canonical_incarnation"
-      ],
+      "missing_information": [],
       "research_complexity": "medium",
       "source_batch": "batch_005"
     },
@@ -137,6 +143,7 @@
       "display_name": "Genma Shiranui",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "unresolved",
       "available_canonical_research": [
         "Established knowledge, not verified this session"
@@ -155,6 +162,7 @@
       "display_name": "Hidan",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Akatsuki-era Hidan: Jashin ritual and immortality, scythe",
       "available_canonical_research": [
         "Hidan and Kakuzu arc: fights Asuma, defeated by Shikamaru's plan"
@@ -173,19 +181,20 @@
       "display_name": "Iroha Hyūga",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Uncited Part II war arc; Fourth Databook ref applies to personality only",
       "available_canonical_research": [
-        "unknown: no demonstrated combat effectiveness in the supplied source. unknown: no demonstrated offensive technique in the supplied source. unknown: no demonstrated defense or durability in the supplied source. unknown: no demonstrated speed or mobility in the supplied source. unknown: no demonstrated leadership in the supplied source. Assigned to the Kumo Barrier Team and reported the escape progress of Naruto and Killer B to the team. unknown: no demonstrated stealth or assassination in the supplied source. Used his Byakugan to follow Naruto and Killer B as they escaped the island and reported their progress; Byakugan grants near-360-degree vision and x-ray vision per the page. unknown: no demonstrated medical healing in the supplied source. Tracked the escapees' progress through the Thirty-Six Layer Self-Repairing Barrier incident and relayed it to the barrier team. He is noted as unable to deal well with abnormal situations; no combat application of the Byakugan is shown. unknown: no demonstrated conditional abilities in the supplied source.",
-        "Byakugan reconnaissance and reporting"
+        "Possesses the Byakugan (near-360-degree vision, seeing through solid objects) and used it to follow the progress of Naruto and Killer B escaping the island, then reported to the Kumo Barrier Team."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Iroha_Hyūga",
         "naruto_batch_005_research.json:dattebayo:441"
       ],
       "missing_information": [
-        "missing_canonical_incarnation"
+        "sparse_ability_evidence",
+        "ambiguous_or_uncited_canonical_incarnation"
       ],
-      "research_complexity": "medium",
+      "research_complexity": "high",
       "source_batch": "batch_005"
     },
     {
@@ -193,6 +202,7 @@
       "display_name": "Isobu",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Three-Tails Isobu as independent beast (war arc)",
       "available_canonical_research": [],
       "source_references": [],
@@ -208,6 +218,7 @@
       "display_name": "Jugo",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Part II Jugo: natural energy and Curse Mark transformations (berserk risk)",
       "available_canonical_research": [
         "Sasuke Retrieval arc and Part II: transformations"
@@ -226,6 +237,7 @@
       "display_name": "Kiba Inuzuka",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Part II Kiba with Akamaru: Fang Over Fang",
       "available_canonical_research": [
         "Part II Akamaru-based missions and the Sasuke Retrieval arc"
@@ -244,21 +256,19 @@
       "display_name": "Kokage Yanagikage",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Naruto Part II manga (Pain's Assault)",
       "available_canonical_research": [
-        "Took part in a coordinated four-direction assault on the Deva Path of Pain alongside Kakashi's group, but was defeated immediately by Shinra Tensei. Used Wind Release: Great Breakthrough in the assault; his clan researches concealed weapons and his mouth-fired kunai are stronger than hand-thrown ones. unknown: no demonstrated defense or durability in the supplied source; he was quickly defeated by Shinra Tensei. unknown: no demonstrated speed or mobility in the supplied source. unknown: no demonstrated leadership in the supplied source. Participated in a simultaneous attack from four directions to overwhelm the Deva Path. Clan specialises in concealed weapons; mouth-fired kunai give a covert delivery method, though no stealth mission is shown. unknown: no demonstrated support or control ability in the supplied source. unknown: no demonstrated medical ability in the supplied source. Assisted Kakashi Hatake's confrontation with the Deva Path of Pain as part of a small shinobi group. The whole group was immediately defeated by Shinra Tensei; no independent success or durability feat is recorded. Wind Release and the concealed-weapon specialty are clan-based; mouth-fired kunai are described as more powerful than hand-thrown ones.",
-        "Wind Release: Great Breakthrough",
-        "Coordinated four-direction assault",
-        "Mouth-fired kunai / concealed weapons specialty"
+        "Capable of Wind Release nature transformation and displayed Wind Release: Great Breakthrough during the assault on the Deva Path.",
+        "Along with comrades, launched a simultaneous assault on the Deva Path from four directions.",
+        "His clan researches concealed weapons; kunai fired from his mouth are stronger than those thrown by hand."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Kokage_Yanagikage",
         "naruto_batch_005_research.json:dattebayo:1374"
       ],
-      "missing_information": [
-        "missing_canonical_incarnation"
-      ],
-      "research_complexity": "medium",
+      "missing_information": [],
+      "research_complexity": "low",
       "source_batch": "batch_005"
     },
     {
@@ -266,6 +276,7 @@
       "display_name": "Kokuo",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Five-Tails Kokuo as independent beast (war arc)",
       "available_canonical_research": [],
       "source_references": [],
@@ -281,11 +292,13 @@
       "display_name": "Mahiru",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Third War Mahiru: kenjutsu, Shadow Clone Technique, Earth Release.",
       "available_canonical_research": [
         "Kenjutsu; up to twenty shadow clones; Earth Release; fast swordsman."
       ],
       "source_references": [
+        "https://naruto.fandom.com/wiki/Mahiru",
         "Kenjutsu; up to twenty shadow clones; Earth Release; fast swordsman."
       ],
       "missing_information": [
@@ -299,21 +312,19 @@
       "display_name": "Might Duy",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Naruto manga and Naruto: Shippūden anime (anime-only kills)",
       "available_canonical_research": [
-        "Despite remaining a genin his whole career, he mastered all Eight Gates over twenty years and used them to fend off the entire Seven Ninja Swordsmen of the Mist. Eight Gates Released Formation; in the anime his efforts killed four members of the Seven Ninja Swordsmen of the Mist. Extensively trained body with high stamina and physique sufficient to withstand the Eight Gates; protected his son and teammates from a far stronger group. unknown: no explicitly described speed feat in the supplied source beyond Eight Gates enhancement. Taught the Eight Gates kinjutsu to his son Guy and inspired later generations; protected Ebisu and Genma alongside Guy. Chose to use the Eight Gates only under the condition he created: defending someone precious to him. unknown: no demonstrated stealth or assassination in the supplied source. Rescued Guy, Ebisu and Genma from the Seven Ninja Swordsmen of the Mist. unknown: no demonstrated medical ability in the supplied source. Perfected all Eight Gates after twenty years of secret nightly training; fended off the Seven Ninja Swordsmen and (anime) killed four of them; passed the technique to Guy. Anime states he could not use ninjutsu or genjutsu and failed simple missions; the Eight Gates weaken the user for a prolonged period; his sacrifice ended his life. Eight Gates use is bound to his self-created rule of protecting someone precious; the four kills are anime-only; Naruto Mobile data comparing his strength to an elite jōnin comes from a game profile, not the manga/anime narrative.",
-        "Eight Gates Released Formation (all Eight Gates)",
-        "Fending off the Seven Ninja Swordsmen of the Mist",
-        "Instruction of the Eight Gates to Guy"
+        "After twenty years of training, perfected and used all Eight Gates to protect his son and teammates.",
+        "Used his Eight Gates abilities to fend off the entire group; in the anime, his efforts killed four members.",
+        "Taught the kinjutsu to his son, who later passed it to Rock Lee."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Might_Duy",
         "naruto_batch_005_research.json:dattebayo:210"
       ],
-      "missing_information": [
-        "missing_canonical_incarnation"
-      ],
-      "research_complexity": "medium",
+      "missing_information": [],
+      "research_complexity": "low",
       "source_batch": "batch_005"
     },
     {
@@ -321,6 +332,7 @@
       "display_name": "Minato Namikaze",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Prime Fourth Hokage: Flying Thunder God, Rasengan; Reaper Death Seal excluded",
       "available_canonical_research": [],
       "source_references": [],
@@ -336,6 +348,7 @@
       "display_name": "Obito Uchiha",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "War-era Obito before the Ten-Tails jinchuriki state: Kamui, Wood Release, Rinnegan",
       "available_canonical_research": [],
       "source_references": [],
@@ -351,13 +364,16 @@
       "display_name": "Oboro",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Genin-level Amegakure shinobi",
       "available_canonical_research": [
         "Genjutsu and team defeated by Naruto",
         "Haze clones used by team"
       ],
       "source_references": [
+        "https://myanimelist.net/character/17619",
         "Genjutsu and team defeated by Naruto",
+        "https://naruto.fandom.com/wiki/The_Path_That_Should_Be_Followed%E2%80%A6!!_(volume)",
         "Haze clones used by team"
       ],
       "missing_information": [],
@@ -369,6 +385,7 @@
       "display_name": "Saiken",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Six-Tails Saiken as independent beast (war arc)",
       "available_canonical_research": [],
       "source_references": [],
@@ -384,19 +401,17 @@
       "display_name": "Saisu Kamano",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Manga and anime",
       "available_canonical_research": [
-        "Joined a four-direction simultaneous assault on the Deva Path alongside Kakashi's group and was immediately defeated by Shinra Tensei. Manga: wielded a collapsible kusarigama; anime: wielded a collapsible kama; participated in a coordinated attack from four directions. unknown: no demonstrated defensive technique or durability beyond being defeated by Shinra Tensei. unknown: no demonstrated speed or mobility feat in the supplied source. unknown: no demonstrated leadership; he fought as part of a small group. Coordinated a simultaneous four-direction attack with fellow shinobi during Pain's Assault. unknown: no demonstrated stealth or assassination in the supplied source. Assisted Kakashi Hatake's confrontation with the Deva Path as one of the supporting attackers. unknown: no demonstrated medical or healing ability in the supplied source. Academy-era spar with Itachi (lost) and participation in the group assault during Pain's Assault. Immediately defeated by Shinra Tensei; abilities are described as mostly unknown and no named technique is given. Weapon depiction is version-dependent: kusarigama in manga, kama in anime.",
-        "Collapsible kama/kusarigama wielding",
-        "Four-direction assault on the Deva Path"
+        "Trained from Academy days in a collapsible kama (anime) / kusarigama (manga), consistent with his clan's weapon specialty.",
+        "Joined comrades in a simultaneous attack from four directions to assist Kakashi against Pain's Deva Path; all were repelled by Shinra Tensei."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Saisu_Kamano",
         "naruto_batch_005_research.json:dattebayo:563"
       ],
-      "missing_information": [
-        "missing_canonical_incarnation"
-      ],
+      "missing_information": [],
       "research_complexity": "medium",
       "source_batch": "batch_005"
     },
@@ -405,22 +420,20 @@
       "display_name": "Shin",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Manga (Fourth Shinobi World War) with anime-only death backstory",
       "available_canonical_research": [
-        "Demonstrated kenjutsu swift slashes and taijutsu that easily defeated multiple Anbu shadow clones; as a reincarnation he engaged Omoi and Kankurō's Sasori puppet and obstructed Sai's team. Root tantō kenjutsu with swift slashes; explosive clay packed in his reincarnated stomach served as a detonation threat. His broken neck regenerated after Sai's ambush; he avoided attacks from Omoi and the Sasori puppet, and was later contained by Kankurō's Sanshōuo puppet which stifled the blast. Swift slashes are described; he pursued the Infiltration and Reconnaissance Party atop Deidara's clay bird and dove toward enemies. unknown: no demonstrated leadership in the supplied source; he was assigned as support to the Surprise Attack and Diversion Platoon. Remained vigilant over the booby-trapped Muta Aburame, dove to attack after detecting the enemy evaded the blast, and briefly engaged Sai to obstruct the enemy team. Serving as Root support on a surprise attack/diversion; no successful stealth kill is shown. Acted as platoon support and obstruction during the pursuit; no support technique of his own is named. unknown: no demonstrated medical healing of others in the supplied source; regeneration came from Impure World Reincarnation. Easily defeated multiple Anbu shadow clones with taijutsu and was deemed capable enough to be reincarnated for the war; his soul was freed when Sai's drawing complemented him. Was ambushed and driven into the ground by Sai with a broken neck, captured and contained by Kankurō's puppet, and his explosive payload was stifled; he died of illness in life. Reincarnation granted neck regeneration; his stomach was packed with explosive clay, and detonation could be suppressed by capturing him in the Sanshōuo puppet.",
-        "Tantō kenjutsu",
-        "Taijutsu against Anbu shadow clones",
-        "Explosive clay payload (reincarnated state)",
-        "Regeneration via Impure World Reincarnation"
+        "Skilled with the standard Root tantō, delivering swift slashes at opponents during the war.",
+        "Easily defeated multiple Anbu shadow clones using ordinary taijutsu.",
+        "His stomach was packed with explosive clay; Hoheto Hyūga alerted the team, and Kankurō's Sanshōuo puppet captured him and stifled the blast.",
+        "His broken neck regenerated after Sai's ambush, and he reformed after the puppet-assisted containment."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Shin",
         "naruto_batch_005_research.json:dattebayo:1094"
       ],
-      "missing_information": [
-        "missing_canonical_incarnation"
-      ],
-      "research_complexity": "medium",
+      "missing_information": [],
+      "research_complexity": "low",
       "source_batch": "batch_005"
     },
     {
@@ -428,6 +441,7 @@
       "display_name": "Shukaku",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "One-Tail Shukaku as independent beast (war arc)",
       "available_canonical_research": [],
       "source_references": [],
@@ -443,6 +457,7 @@
       "display_name": "Third Kazekage",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Edo-only: Third Kazekage, iron sand",
       "available_canonical_research": [],
       "source_references": [],
@@ -458,19 +473,19 @@
       "display_name": "Tsubusa",
       "universe": "naruto",
       "publication_status": "published",
-      "selected_canonical_incarnation": "",
+      "character_profile_type": "combatant",
+      "selected_canonical_incarnation": "Manga and anime",
       "available_canonical_research": [
-        "unknown: no demonstrated combat effectiveness in the supplied source; role is long-range detection and gate patrol. unknown: no demonstrated offensive capability in the supplied source. No defensive capability demonstrated; killed by Yūra before an alert could be raised. unknown: no demonstrated speed or mobility feat in the supplied source. unknown: no demonstrated leadership in the supplied source. Assigned to guard Sunagakure's main entrance; reported approaching Akatsuki members to Yūra. Long-range visual detection of enemy forces several miles away is a reconnaissance capability, not demonstrated stealth or assassination. Served as an early-warning sentinel at the village gate using exceptional eyesight. unknown: no demonstrated medical or healing capability in the supplied source. First to detect Sasori and Deidara approaching Sunagakure despite jōnin and Anbu also being present. Killed with the other guards by Yūra before he could raise the alert; no combat technique shown. Detection range is specified as several miles and depends on his excellent eyes.",
-        "Long-range visual detection"
+        "Excellent eyes allowed discovery of enemy forces several miles away; he was the first to spot Sasori and Deidara approaching the village while on gate patrol."
       ],
       "source_references": [
         "https://naruto.fandom.com/wiki/Tsubusa",
         "naruto_batch_005_research.json:dattebayo:1264"
       ],
       "missing_information": [
-        "missing_canonical_incarnation"
+        "sparse_ability_evidence"
       ],
-      "research_complexity": "medium",
+      "research_complexity": "high",
       "source_batch": "batch_005"
     },
     {
@@ -478,6 +493,7 @@
       "display_name": "Yagura Karatachi",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Yagura Karatachi as Isobu host, uncontrolled prime inferred",
       "available_canonical_research": [
         "Mist backstory in the war arc and Obito flashbacks"
@@ -496,12 +512,14 @@
       "display_name": "Zaji",
       "universe": "naruto",
       "publication_status": "published",
+      "character_profile_type": "combatant",
       "selected_canonical_incarnation": "Fourth War Zaji: Konohagakure sensor; Fifth Division.",
       "available_canonical_research": [
         "Identity, sensor ability",
         "Konoha sensor assigned to the Fifth Division; distinct from Zaji the gambler."
       ],
       "source_references": [
+        "https://naruto.fandom.com/wiki/Zaji",
         "Identity, sensor ability",
         "Konoha sensor assigned to the Fifth Division; distinct from Zaji the gambler."
       ],

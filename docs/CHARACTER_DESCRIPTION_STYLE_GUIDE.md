@@ -37,6 +37,7 @@ Every character description MUST satisfy all of the following rules:
 - **Fast draft scanning:** Players immediately recognize what the character *does* in 2 seconds.
 - **Zero role-leakage:** Describes capabilities objectively without hinting at internal role-fit scores.
 - **Minor-character friendly:** Works cleanly even for characters with only 1–2 canon techniques (e.g., *"A sound ninja who uses arm-mounted resonance tubes to disrupt opponents' balance with focused sonic waves."* — 16 words).
+- **Civilian & Non-Combatant Specialists:** For non-combatant characters (chefs, builders, scholars, administrators, messengers), describe their **canonical trade, craft, or specialist utility** honestly without inventing combat abilities (e.g., *"A skilled ramen chef who runs Ichiraku Ramen, preparing nourishing meals and offering steady support to Konoha's shinobi."* — 18 words).
 
 ---
 

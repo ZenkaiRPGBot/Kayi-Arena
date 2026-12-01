@@ -1,0 +1,96 @@
+"""Tests for the Character Description Authoring Foundation and submission validator."""
+
+from __future__ import annotations
+
+import json
+import zipfile
+from pathlib import Path
+
+from scripts.validate_authoring_submissions import validate_submission_payload
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_authoring_batches_manifest_zip_and_quality_gates() -> None:
+    manifest = json.loads((REPO_ROOT / "docs" / "CHARACTER_DESCRIPTION_BATCH_MANIFEST.json").read_text(encoding="utf-8"))
+    assert manifest["naruto_total"] == 236
+    assert manifest["one_piece_audited_total"] == 178
+    assert manifest["total_batches"] == 16
+
+    for entry in manifest["batches"]:
+        b_path = REPO_ROOT / entry["file"]
+        assert b_path.exists()
+        batch = json.loads(b_path.read_text(encoding="utf-8"))
+        for ch in batch["characters"]:
+            # Zero leaked ratings / evaluation fields
+            for forbidden in ("power", "fit", "scores", "rationale"):
+                assert forbidden not in ch
+            # No placeholder canonical incarnation like "resolved"
+            assert ch["selected_canonical_incarnation"].lower() not in {"resolved", "unknown", "default"}
+            if not ch["selected_canonical_incarnation"]:
+                assert "missing_canonical_incarnation" in ch["missing_information"]
+            # No "unknown: no demonstrated..." evaluation leaks in facts
+            for fact in ch["available_canonical_research"]:
+                assert "unknown:" not in fact.lower()
+                assert "power rated from" not in fact.lower()
+
+    zip_path = REPO_ROOT / "data" / "authoring" / "kayi_arena_character_description_authoring_kit.zip"
+    assert zip_path.exists()
+    with zipfile.ZipFile(zip_path) as zf:
+        names = set(zf.namelist())
+        assert "CHARACTER_DESCRIPTION_STYLE_GUIDE.md" in names
+        assert "validate_authoring_submissions.py" in names
+        assert "batches/naruto-desc-batch-001.json" in names
+        assert "batches/one_piece-desc-batch-001.json" in names
+
+
+def test_submission_validator_catches_leaks_and_accepts_clean_payload() -> None:
+    manifest = json.loads((REPO_ROOT / "docs" / "CHARACTER_DESCRIPTION_BATCH_MANIFEST.json").read_text(encoding="utf-8"))
+    b1_entry = manifest["batches"][0]
+    b1_data = json.loads((REPO_ROOT / b1_entry["file"]).read_text(encoding="utf-8"))
+    records = {c["character_id"]: c for c in b1_data["characters"]}
+
+    clean_subs = [
+        {
+            "character_id": c["character_id"],
+            "character_name": c["display_name"],
+            "proposed_description": "A disciplined specialist who uses signature techniques, sharp tools and tactical positioning to control close engagements.",
+            "supporting_references": ["https://naruto.fandom.com/wiki/Test"],
+            "verification_notes": "Verified against canonical profile.",
+            "unresolved_claims": [],
+        }
+        for c in b1_data["characters"]
+    ]
+    clean_report = validate_submission_payload(
+        {
+            "batch_id": b1_entry["batch_id"],
+            "universe": "naruto",
+            "style": "style_1_direct_capability",
+            "submissions": clean_subs,
+        },
+        manifest,
+        batch_records=records,
+    )
+    assert clean_report.passed is True
+    assert clean_report.errors == ()
+
+    # Inject a role-tag + hype leak and check rejection
+    bad_subs = list(clean_subs)
+    bad_subs[0] = {
+        **bad_subs[0],
+        "proposed_description": "A legendary Attacker who fights with unstoppable chakra blasts in ch. 500.",
+    }
+    bad_report = validate_submission_payload(
+        {
+            "batch_id": b1_entry["batch_id"],
+            "universe": "naruto",
+            "style": "style_1_direct_capability",
+            "submissions": bad_subs,
+        },
+        manifest,
+        batch_records=records,
+    )
+    assert bad_report.passed is False
+    assert any("rating/role" in e for e in bad_report.errors)
+    assert any("hype" in e for e in bad_report.errors)
+    assert any("era/bio" in e for e in bad_report.errors)
