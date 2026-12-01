@@ -154,3 +154,25 @@ def test_phase_1_verified_batches_and_staging_preserves_approval_gate() -> None:
     )
     assert op_summary == {"staged": 178, "skipped_unresolved": 0}
     assert all(row.get("approved") is False for row in candidates["one_piece_candidates"])
+
+
+def test_review_studio_builder_sanitizes_ratings_and_embeds_414_entries() -> None:
+    from scripts.build_review_studio import OUTPUT_HTML, build_studio_data
+
+    records = build_studio_data()
+    assert len(records) == 414
+    assert sum(1 for r in records if r["universe"] == "naruto") == 236
+    assert sum(1 for r in records if r["universe"] == "one_piece") == 178
+
+    forbidden_keys = {"power", "role_fit", "role_fits", "score", "scores", "rarity", "rating"}
+    for rec in records:
+        assert not (forbidden_keys & set(rec.keys()))
+        assert rec["approved"] is False
+        assert rec["author_verification"]
+        assert rec["independent_verification"]
+
+    assert OUTPUT_HTML.exists()
+    html_text = OUTPUT_HTML.read_text(encoding="utf-8")
+    assert "kayi_arena_desc_review_studio_v1" in html_text
+    assert "auto_publish: false" in html_text
+    assert "Arena Draft Card" in html_text

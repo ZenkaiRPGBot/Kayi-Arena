@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kayi-arena.local/schemas/review-decisions-export-v1.json",
+  "title": "Kayi Arena Character Description Review Decisions Export",
+  "description": "Read-only export of owner review decisions from CHARACTER_DESCRIPTION_REVIEW_STUDIO.html. Never auto-publishes descriptions or modifies production data.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "exported_at",
+    "auto_publish",
+    "catalogue_total",
+    "summary",
+    "decisions"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "exported_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "auto_publish": {
+      "type": "boolean",
+      "const": false
+    },
+    "catalogue_total": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "approved",
+        "revision_requested",
+        "flagged_for_research",
+        "total_exported"
+      ],
+      "properties": {
+        "approved": { "type": "integer", "minimum": 0 },
+        "revision_requested": { "type": "integer", "minimum": 0 },
+        "flagged_for_research": { "type": "integer", "minimum": 0 },
+        "total_exported": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "character_id",
+          "character_name",
+          "universe",
+          "batch_id",
+          "decision"
+        ],
+        "properties": {
+          "character_id": { "type": "string", "minLength": 1 },
+          "character_name": { "type": "string", "minLength": 1 },
+          "universe": { "type": "string", "enum": ["naruto", "one_piece"] },
+          "batch_id": { "type": "string", "minLength": 1 },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "approved",
+              "revision_requested",
+              "flagged_for_research"
+            ]
+          },
+          "owner_note": { "type": "string" },
+          "suggested_description": { "type": "string" },
+          "reviewed_at": { "type": ["string", "null"], "format": "date-time" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
