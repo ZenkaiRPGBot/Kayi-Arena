@@ -1,0 +1,416 @@
+{
+  "batch_id": "naruto-desc-batch-007",
+  "universe": "naruto",
+  "style": "style_1_direct_capability",
+  "submissions": [
+    {
+      "character_id": "dattebayo:100",
+      "character_name": "Atsui",
+      "proposed_description": "A Kumogakure shinobi who fights with a Fire Release-infused sword and swift Cloud-Style Flame Beheading slashes.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Atsui"
+      ],
+      "verification_notes": "Verified Cloud-Style Flame Beheading and Fire Release kenjutsu.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:124",
+      "character_name": "Blue B",
+      "proposed_description": "A former Eight-Tails jinchuriki who manifests Gyuki's Version 2 chakra cloak and extendable chakra arms in combat.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Blue_B"
+      ],
+      "verification_notes": "Verified Version 2 chakra cloak and chakra arms.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Edo Tensei horn restoration and regeneration excluded per selected incarnation."
+      ],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:131",
+      "character_name": "Bunpuku",
+      "proposed_description": "A Sunagakure priest and former One-Tail jinchuriki who contained Shukaku through strong sealing arts and patient chakra control.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Bunpuku",
+        "naruto_batch_005_research.json:dattebayo:131"
+      ],
+      "verification_notes": "Verified Shukaku containment and fuinjutsu background.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Anime-only specific fuinjutsu scenes noted separately."
+      ],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:605",
+      "character_name": "Dan Kato",
+      "proposed_description": "A Konoha jonin who uses the Spirit Transformation Technique to leave his body, possess targets and transfer chakra to allies.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Dan_Kat%C5%8D"
+      ],
+      "verification_notes": "Verified Spirit Transformation Technique.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1289",
+      "character_name": "Fugaku Uchiha",
+      "proposed_description": "The Uchiha clan head who wields the Sharingan, Fire Release: Great Fireball Technique and potent ocular genjutsu.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Fugaku_Uchiha"
+      ],
+      "verification_notes": "Verified manga Sharingan, Great Fireball, and genjutsu.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Anime-only Mangekyo Sharingan excluded per manga-first canon policy."
+      ],
+      "non_blocking_notes": [
+        "Batch incarnation was 'unresolved'; Third War / Konoha Military Police head."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:264",
+      "character_name": "Gamahiro",
+      "proposed_description": "A giant toad summon armed with dual katana who crushes enemies from above with massive physical weight and leaping slams.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Gamahiro"
+      ],
+      "verification_notes": "Verified dual katana and Pain's Assault summoning feats.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:356",
+      "character_name": "Haku",
+      "proposed_description": "A Kirigakure shinobi who uses Ice Release kekkei genkai to form Demonic Mirroring Ice Crystals and strike at blinding speed with senbon.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Haku",
+        "Land of Waves arc"
+      ],
+      "verification_notes": "Verified Crystal Ice Mirrors, silent senbon precision, and one-handed seals.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:439",
+      "character_name": "Hizashi Hyuga",
+      "proposed_description": "A Hyuga Branch House shinobi who possesses the Byakugan and Gentle Fist taijutsu to strike opponents' chakra pathways.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Hizashi_Hy%C5%ABga"
+      ],
+      "verification_notes": "Verified Byakugan and Gentle Fist.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Batch incarnation was 'unresolved'; Part I flashback Branch House shinobi."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:485",
+      "character_name": "Ittan",
+      "proposed_description": "An Iwagakure shinobi who reshapes terrain with Earth Release: Moving Earth Core to raise or sink ground beneath enemies.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Ittan"
+      ],
+      "verification_notes": "Verified Earth Release terrain manipulation in Surprise Attack Division.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:122",
+      "character_name": "Jūzō Biwa",
+      "proposed_description": "A Seven Swordsmen of the Mist shinobi who wields the regenerating blade Kubikiribocho and uses Water Release mist and clones.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/J%C5%ABz%C5%8D_Biwa",
+        "naruto_batch_005_research.json:dattebayo:122"
+      ],
+      "verification_notes": "Verified Kubikiribocho, Hidden Mist, and Water Clones.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Anime expansion Yagura clash details kept conservative."
+      ],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1297",
+      "character_name": "Kagami Uchiha",
+      "proposed_description": "An Uchiha shinobi serving in Tobirama Senju's elite escort unit who possesses the Sharingan and strong chakra reserves.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kagami_Uchiha"
+      ],
+      "verification_notes": "Verified Sharingan and Tobirama escort unit service.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Sparse named combat techniques."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:636",
+      "character_name": "Killer B",
+      "proposed_description": "The Eight-Tails jinchuriki who overwhelms foes with seven-sword acrobatics, Lightning-infused blades, Lariat charges and Gyuki's Tailed Beast Bombs.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Killer_B"
+      ],
+      "verification_notes": "Verified seven-sword kenjutsu, Lariat, Version 2, and Gyuki partnership.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1037",
+      "character_name": "Konohamaru Sarutobi",
+      "proposed_description": "A Konoha genin who uses Shadow Clones, Fire Release and the Rasengan to strike and overwhelm stronger opponents.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Konohamaru_Sarutobi",
+        "Part II Pain's Assault arc"
+      ],
+      "verification_notes": "Verified Shadow Clones, Rasengan, and Ash Pile Burning.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:711",
+      "character_name": "Kurama",
+      "proposed_description": "The Nine-Tails fox who senses negative emotions, regenerates rapidly, shields allies with chakra cloaks and fires massive Tailed Beast Bombs.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kurama",
+        "Fourth Great Ninja War arc"
+      ],
+      "verification_notes": "Verified malice sensing, chakra sharing, regeneration, and Tailed Beast Bombs.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Naruto's personal techniques excluded per selected incarnation."
+      ],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:761",
+      "character_name": "Manda",
+      "proposed_description": "Orochimaru's colossal purple snake summon who sheds his skin to evade attacks and crushes enemies with overwhelming speed and fangs.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Manda"
+      ],
+      "verification_notes": "Verified skin-shedding substitution and physical power.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1343",
+      "character_name": "Mito Uzumaki",
+      "proposed_description": "An Uzumaki kunoichi and first Nine-Tails jinchuriki who possessed extraordinary life force, master sealing arts and negative-emotion sensing.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Mito_Uzumaki"
+      ],
+      "verification_notes": "Verified Uzumaki fuinjutsu, life force, and malice sensing.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Batch incarnation was 'unresolved'; Founding-era Konoha matriarch."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:812",
+      "character_name": "Mitoku",
+      "proposed_description": "A Konoha cryptanalyst who examines encrypted messages and guides investigative teams on decoding ciphered intelligence.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Mitoku",
+        "naruto_batch_005_research.json:dattebayo:812"
+      ],
+      "verification_notes": "Verified honest non-combatant cryptanalyst specialist description.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Non-combatant intelligence specialist."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:925",
+      "character_name": "Onoki",
+      "proposed_description": "The Third Tsuchikage, who flies using Earth Release weight manipulation and disintegrates targets at a molecular level with Dust Release.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/%C5%8Cnoki"
+      ],
+      "verification_notes": "Verified Dust Release: Atomic Dismantling and Added/Lightened-Weight Rock.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:948",
+      "character_name": "Oyone",
+      "proposed_description": "A Konoha medical-nin who assists with forensic autopsies and identifies hidden chakra receivers inside captured enemy bodies.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Oyone",
+        "naruto_batch_005_research.json:dattebayo:948"
+      ],
+      "verification_notes": "Verified honest forensic medical specialist description.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Sparse combat showings; forensic medical specialist."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1370",
+      "character_name": "Santa Yamanaka",
+      "proposed_description": "A Yamanaka sensor who swaps bodies entirely with allies and uses sensory perception to position teammates behind hidden foes.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Santa_Yamanaka",
+        "naruto_batch_005_research.json:dattebayo:1370"
+      ],
+      "verification_notes": "Verified full-body Yamanaka swap and sensory positioning with Kakashi.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1042",
+      "character_name": "Sasori",
+      "proposed_description": "An Akatsuki puppeteer who fights inside Hiruko, commands the Third Kazekage's Iron Sand puppet and unleashes a hundred-puppet army.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Sasori"
+      ],
+      "verification_notes": "Verified Hiruko, Third Kazekage Iron Sand puppet, and Performance of a Hundred Puppets.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:787",
+      "character_name": "Shinobu Mibu",
+      "proposed_description": "A Konoha shinobi who guards village entrances, coordinates gate defense intercepts and conducts underground reconnaissance patrols.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Shinobu_Mibu",
+        "naruto_batch_005_research.json:dattebayo:787"
+      ],
+      "verification_notes": "Verified gate guard and Akatsuki hideout reconnaissance.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:430",
+      "character_name": "Suigetsu Hozuki",
+      "proposed_description": "A Kirigakure swordsman who liquefies his body with Hydrification to evade physical hits and wields the massive Kubikiribocho.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Suigetsu_H%C5%8Dzuki",
+        "Part II"
+      ],
+      "verification_notes": "Verified Hydrification Technique and Kubikiribocho swordsmanship.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1066",
+      "character_name": "Tobirama Senju",
+      "proposed_description": "The Second Hokage, who combines Water Release mastery, Shadow Clones and Flying Thunder God teleportation with swift swordplay.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Tobirama_Senju"
+      ],
+      "verification_notes": "Verified Water Release, Flying Thunder God, and Shadow Clones.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Edo Tensei and Tandem Paper Bombs also canonically developed by Tobirama."
+      ],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1319",
+      "character_name": "Ugatsu",
+      "proposed_description": "An Amegakure shinobi skilled in covert infiltration who snuck past Pain's outer defenses during a desperate ambush attempt.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Ugatsu",
+        "naruto_batch_005_research.json:dattebayo:1319"
+      ],
+      "verification_notes": "Verified covert infiltration without overstating failed ambush.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1376",
+      "character_name": "Yashamaru",
+      "proposed_description": "A Sunagakure jonin skilled in medical ninjutsu, kunai-thread traps and explosive-tag ambushes during covert missions.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Yashamaru"
+      ],
+      "verification_notes": "Verified Sunagakure jonin medical and explosive-tag ambush.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    }
+  ]
+}

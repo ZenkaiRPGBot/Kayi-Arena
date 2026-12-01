@@ -1,0 +1,422 @@
+{
+  "batch_id": "naruto-desc-batch-006",
+  "universe": "naruto",
+  "style": "style_1_direct_capability",
+  "submissions": [
+    {
+      "character_id": "dattebayo:975",
+      "character_name": "Ameyuri Ringo",
+      "proposed_description": "A Seven Swordsmen of the Mist member who wields the lightning-infused twin blades Kiba to slice targets and unleash electrical attacks.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Ameyuri_Ringo"
+      ],
+      "verification_notes": "Verified Kiba twin swords and Lightning Release.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Edo Tensei effects excluded per selected incarnation."
+      ],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1034",
+      "character_name": "Asuma Sarutobi",
+      "proposed_description": "A Konoha jonin who channels sharp Wind Release chakra through trench knives and breathes scorching Ash Pile Burning clouds.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Asuma_Sarutobi",
+        "Hidan and Kakuzu arc"
+      ],
+      "verification_notes": "Verified Chakra Blades, Wind Release, and Fire Release: Ash Pile Burning.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:157",
+      "character_name": "Chukichi",
+      "proposed_description": "A Kirigakure master sensor who uses Water Release and keen sensory perception to track and locate concealed shinobi forces.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Ch%C5%ABkichi"
+      ],
+      "verification_notes": "Verified master sensor and Water Release.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Anime-only Hiding in Frost technique excluded per manga-first policy."
+      ],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1364",
+      "character_name": "Fu Yamanaka",
+      "proposed_description": "A Root operative and sensor who uses Mind Body Switch and Mind Puppet Switch Cursed Seals to trap enemies inside puppets.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/F%C5%AB_Yamanaka"
+      ],
+      "verification_notes": "Verified Mind Puppet Switch Cursed Seal, Mind Body Switch, and sensory tracking.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Batch incarnation was 'unresolved'; Five Kage Summit Root bodyguard."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:464",
+      "character_name": "Gaku Inuzuka",
+      "proposed_description": "An Inuzuka shinobi who fights alongside his ninja hound in short-range platoon engagements using coordinated close-quarters strikes.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Gaku_Inuzuka",
+        "naruto_batch_005_research.json:dattebayo:464"
+      ],
+      "verification_notes": "Verified short-range platoon combat alongside his ninken.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Sparse databook-era details; description stays strictly factual."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:345",
+      "character_name": "Gyuki",
+      "proposed_description": "The Eight-Tails giant ox-octopus beast who sweeps battlefields with ink clouds, massive tentacles, Twister spins and Tailed Beast Bombs.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Gy%C5%ABki"
+      ],
+      "verification_notes": "Verified Eight-Tails ink, tentacles, Eight Twister, and Tailed Beast Bomb.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1036",
+      "character_name": "Hiruzen Sarutobi",
+      "proposed_description": "The Third Hokage, who masters all five elemental nature transformations, summons Monkey King Enma and fights with the Adamantine Staff.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Hiruzen_Sarutobi"
+      ],
+      "verification_notes": "Verified five-element mastery, Enma summon, and Shadow Clones.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Reaper Death Seal (Shinigami seal) excluded per selected incarnation."
+      ],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:473",
+      "character_name": "Isago",
+      "proposed_description": "A Sunagakure shinobi who organizes and leads pursuit teams to track and intercept threats during village emergencies.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Isago",
+        "naruto_batch_005_research.json:dattebayo:473"
+      ],
+      "verification_notes": "Verified Kazekage Rescue pursuit-unit leadership.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Sparse combat showings; description reflects verified pursuit role."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1293",
+      "character_name": "Itachi Uchiha",
+      "proposed_description": "An Uchiha prodigy who wields Mangekyo Sharingan Tsukuyomi illusions, inextinguishable Amaterasu flames and an armored Susanoo with Totsuka Blade.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Itachi_Uchiha"
+      ],
+      "verification_notes": "Verified Tsukuyomi, Amaterasu, Susanoo, and Crow Clones.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Edo Tensei state excluded per selected incarnation."
+      ],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1359",
+      "character_name": "Kabuto Yakushi",
+      "proposed_description": "A medical-nin and Sage Mode user who commands Snake Sage transformations, inorganic terrain manipulation and the Impure World Reincarnation.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kabuto_Yakushi"
+      ],
+      "verification_notes": "Verified Dragon Sage Mode, Inorganic Reanimation, Chakra Scalpel, and Edo Tensei.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:626",
+      "character_name": "Kidomaru",
+      "proposed_description": "A Sound Four archer who spins golden chakra webs, deploys Spider Armor and fires piercing arrows guided by a third eye.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kid%C5%8Dmaru",
+        "Sasuke Retrieval arc"
+      ],
+      "verification_notes": "Verified Spider Webs, Sticky Gold, Cursed Seal Level 2 bow, and third eye.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:684",
+      "character_name": "Konan",
+      "proposed_description": "An Akatsuki kunoichi who transforms her body and weapons into origami paper sheets, concealing explosive tags for wide-area traps.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Konan"
+      ],
+      "verification_notes": "Verified Dance of the Shikigami and Paper Person of God.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:706",
+      "character_name": "Kumadori",
+      "proposed_description": "A Konoha medical-nin who assists with forensic autopsies and identifies hidden chakra receivers during post-battle investigations.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kumadori_(Konoha)",
+        "naruto_batch_005_research.json:dattebayo:706"
+      ],
+      "verification_notes": "Verified forensic medical autopsy assistance alongside Shizune.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Sparse combat showings; description reflects verified medical-forensic specialty."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:754",
+      "character_name": "Maki",
+      "proposed_description": "A Sunagakure jonin who uses Cloth Binding techniques and Protective Cloth Domes to restrain enemies and shield sealing teams.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Maki"
+      ],
+      "verification_notes": "Verified Cloth Binding Technique and Protective Cloth Dome.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1283",
+      "character_name": "Misumi Tsurugi",
+      "proposed_description": "An Otogakure shinobi who uses Soft Physique Modification to dislocate his joints and wrap around opponents like a constrictor.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Misumi_Tsurugi"
+      ],
+      "verification_notes": "Verified Soft Physique Modification.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:810",
+      "character_name": "Mitate",
+      "proposed_description": "A Konoha medical-nin who diagnoses severe shinobi injuries and provides emergency field treatment to wounded allies.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Mitate",
+        "naruto_batch_005_research.json:dattebayo:810"
+      ],
+      "verification_notes": "Verified medical diagnosis and emergency treatment while excluding anime-only Menma genjutsu.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Anime-only memory-restoration genjutsu excluded per manga-first policy."
+      ],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:916",
+      "character_name": "Okisuke",
+      "proposed_description": "A Land of Iron samurai who channels chakra into his katana with swift iaido slashes to cut down targets in close combat.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Okisuke"
+      ],
+      "verification_notes": "Verified samurai iaido and Samurai Sabre Technique.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:920",
+      "character_name": "Omoi",
+      "proposed_description": "A Kumogakure swordsman who uses Cloud-Style kenjutsu and Crescent Moon Beheading slashes to strike multiple targets simultaneously.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Omoi",
+        "Kage Summit and Fourth War arcs"
+      ],
+      "verification_notes": "Verified Cloud-Style kenjutsu and Crescent Moon Beheading.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:374",
+      "character_name": "Sakura Haruno",
+      "proposed_description": "A frontline medical-nin who stores chakra in the Strength of a Hundred Seal to heal mass casualties and shatter terrain with punches.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Sakura_Haruno",
+        "Sasori and Fourth War arcs"
+      ],
+      "verification_notes": "Verified Strength of a Hundred Seal, Katsuyu healing, antidote crafting, and chakra-enhanced strength.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1019",
+      "character_name": "Samui",
+      "proposed_description": "A Kumogakure jonin skilled in calm tactical judgment, swordsmanship and coordinated backup maneuvers during high-stakes clashes.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Samui"
+      ],
+      "verification_notes": "Verified Kumogakure jonin backup and kenjutsu.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Boruto material excluded per selected incarnation."
+      ],
+      "non_blocking_notes": [
+        "Sparse named techniques in manga."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1398",
+      "character_name": "Shinku Yūhi",
+      "proposed_description": "A Konoha jonin who erected protective barriers to shield younger shinobi from the Nine-Tails during its attack on the village.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Shinku_Y%C5%ABhi",
+        "naruto_batch_005_research.json:dattebayo:1398"
+      ],
+      "verification_notes": "Verified barrier protection during Nine-Tails attack.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1134",
+      "character_name": "Son Goku",
+      "proposed_description": "The Four-Tails giant ape who breathes searing green flames, hurls molten rocks and unleashes Lava Release: Scorching Stream Rock.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Son_Gok%C5%AB"
+      ],
+      "verification_notes": "Verified Lava Release, green fire, and Tailed Beast Bomb.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:5",
+      "character_name": "Third Raikage",
+      "proposed_description": "The Third Raikage, whose Lightning Release armor grants extreme durability while his Hell Stab pierces nearly any defense.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/A_(Third_Raikage)"
+      ],
+      "verification_notes": "Verified Lightning Release Chakra Mode, Hell Stab, and Black Lightning.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1280",
+      "character_name": "Tsunade",
+      "proposed_description": "The Fifth Hokage, who combines devastating chakra-enhanced punches with Creation Rebirth regeneration and Katsuyu summons to heal entire battlefields.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Tsunade",
+        "Pain's Assault and Fourth War arcs"
+      ],
+      "verification_notes": "Verified Creation Rebirth, Katsuyu mass healing, and chakra-enhanced strength.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1356",
+      "character_name": "Yahiko",
+      "proposed_description": "A young Amegakure shinobi trained in Water Release: Wild Water Wave and basic swordsmanship who co-founded the original Akatsuki.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Yahiko"
+      ],
+      "verification_notes": "Verified living Yahiko Water Release and swordsmanship without attributing Nagato's Pain Paths.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Six Paths of Pain / Rinnegan techniques belong to Nagato and are excluded."
+      ],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1428",
+      "character_name": "Zōri",
+      "proposed_description": "A hired samurai bodyguard who executes swift single-draw katana slashes to cut down unarmored targets at close range.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Z%C5%8Dri",
+        "naruto_batch_005_research.json:dattebayo:1428"
+      ],
+      "verification_notes": "Verified Iaido single-draw swordsmanship.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Anime-only shadow-clone fight details noted separately."
+      ],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    }
+  ]
+}

@@ -1,0 +1,427 @@
+{
+  "batch_id": "naruto-desc-batch-003",
+  "universe": "naruto",
+  "style": "style_1_direct_capability",
+  "submissions": [
+    {
+      "character_id": "dattebayo:80",
+      "character_name": "Ao",
+      "proposed_description": "A Kirigakure sensor-type shinobi who uses a stolen Byakugan and Water Release techniques to detect hidden chakra and disrupt illusions.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Ao",
+        "Kage Summit arc: Byakugan tracking"
+      ],
+      "verification_notes": "Verified stolen Byakugan tracking and sensor-type Water Release capabilities.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Chapter numbers not opened; confirmed via repo research and Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:152",
+      "character_name": "Chojuro",
+      "proposed_description": "A Seven Swordsmen of the Mist member who wields the twin-handled blade Hiramekarei, shaping stored chakra into massive hammers and swords.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Ch%C5%8Dj%C5%ABr%C5%8D",
+        "Kage Summit and Fourth War arcs: Hiramekarei"
+      ],
+      "verification_notes": "Verified Hiramekarei chakra-shaping swordsmanship.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Chapter numbers not opened; confirmed via repo research and Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:190",
+      "character_name": "Darui",
+      "proposed_description": "A Kumogakure jonin who commands Black Lightning and Storm Release laser beams alongside Water Release and a cleaver-like broadsword.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Darui",
+        "Fourth War arc: fights Edo Kage"
+      ],
+      "verification_notes": "Verified Black Lightning, Storm Release, Water Release, and kenjutsu.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Formal division command role omitted from description."
+      ],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:212",
+      "character_name": "Ebisu",
+      "proposed_description": "A Konoha tokubetsu jonin and elite tutor who specializes in foundational chakra control instruction, genjutsu detection and standard shinobi tactics.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Ebisu",
+        "Chunin Exam arc and Part II appearances"
+      ],
+      "verification_notes": "Verified instructor specialty and foundational shinobi skills.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Limited offensive combat showings; description reflects verified pedagogical specialty."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:282",
+      "character_name": "Gari",
+      "proposed_description": "An Iwagakure shinobi who channels Explosion Release kekkei genkai through his fists, detonating targets on contact with his Landmine Fist.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Gari"
+      ],
+      "verification_notes": "Verified Explosion Release Landmine Fist.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Edo Tensei regeneration excluded per living/prime baseline."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:293",
+      "character_name": "Hayate Gekko",
+      "proposed_description": "A Konoha tokubetsu jonin swordsman who uses Wind Release and shadow clones to launch coordinated strikes with his Dance of the Crescent Moon.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Hayate_Gekk%C5%8D"
+      ],
+      "verification_notes": "Verified Dance of the Crescent Moon swordsmanship and Wind Release.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Batch incarnation was 'unresolved'; Part I Konoha proctor is the only living incarnation."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:437",
+      "character_name": "Hinata Hyuga",
+      "proposed_description": "A Hyuga kunoichi who uses the Byakugan and Gentle Fist to strike chakra points and unleash Twin Lion Fists in close combat.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Hinata_Hy%C5%ABga",
+        "Pain's Assault and Fourth War arcs"
+      ],
+      "verification_notes": "Verified Byakugan, Gentle Fist, and Twin Lion Fists.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1367",
+      "character_name": "Inoichi Yamanaka",
+      "proposed_description": "A Yamanaka clan shinobi who uses Mind Body Switch and telepathic relays to link entire shinobi forces across distant battlefields.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Inoichi_Yamanaka",
+        "Fourth War arc: Alliance headquarters mind network"
+      ],
+      "verification_notes": "Verified telepathic Mind Body Transmission network and Mind Body Switch.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:515",
+      "character_name": "Jiraiya",
+      "proposed_description": "A Konoha Sannin who fights with Toad summons, Fire Release, Rasengan and imperfect Sage Mode, combining hair-based techniques with battlefield reconnaissance.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Jiraiya",
+        "Pain's Assault arc"
+      ],
+      "verification_notes": "Verified Toad summons, Sage Mode, Rasengan, Fire Release, and Needle Jizo.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia for Pain's Assault incarnation."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:577",
+      "character_name": "Kankuro",
+      "proposed_description": "A Sunagakure puppeteer who controls Crow, Black Ant and Salamander through chakra threads to trap, poison and shred opponents.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kankur%C5%8D",
+        "Sasori arc (Part II)"
+      ],
+      "verification_notes": "Verified Part II puppetry, poison weaponry, and chakra-thread trapping.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Sasori puppet upgrade excluded if scoped to Kazekage Rescue baseline."
+      ],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:874",
+      "character_name": "Kasuga Nara",
+      "proposed_description": "A Nara clan shinobi who channels shadow manipulation to bind and restrain massive targets in coordination with allied Nara fighters.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kasuga_Nara",
+        "naruto_batch_005_research.json:dattebayo:874"
+      ],
+      "verification_notes": "Verified coordinated Nara shadow restraint against the Ten-Tails.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Ten-Tails feat was a group effort; phrasing credits allied coordination."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:442",
+      "character_name": "Ko Hyuga",
+      "proposed_description": "A Hyuga clan bodyguard who uses the Byakugan to scout threats and Gentle Fist taijutsu to protect high-priority allies.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/K%C5%8D_Hy%C5%ABga"
+      ],
+      "verification_notes": "Verified Byakugan and Gentle Fist protection duties.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Sparse named techniques beyond Byakugan and Gentle Fist."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1341",
+      "character_name": "Kushina Uzumaki",
+      "proposed_description": "An Uzumaki kunoichi who unleashes Adamantine Sealing Chains and barrier ninjutsu to suppress massive threats and protect allies.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kushina_Uzumaki"
+      ],
+      "verification_notes": "Verified Adamantine Sealing Chains and Uzumaki barrier techniques.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia for flashback incarnation."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:779",
+      "character_name": "Meizu",
+      "proposed_description": "A Kirigakure mercenary who fights beside Gozu using a linked shuriken-chain gauntlet, poisoned claws and Hiding in Water ambushes.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Meizu",
+        "naruto_batch_005_research.json:dattebayo:779"
+      ],
+      "verification_notes": "Verified Demon Brothers shuriken chain, poisoned claws, and Hiding in Water.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Batch incarnation listed 'manga'; Part I Land of Waves Demon Brother."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:344",
+      "character_name": "Might Guy",
+      "proposed_description": "A Konoha taijutsu master who opens up to the Seventh Gate, unleashing Morning Peacock and Daytime Tiger shockwaves at extreme speed.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Might_Guy"
+      ],
+      "verification_notes": "Verified Seventh Gate limit, Morning Peacock, and Daytime Tiger.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Eighth Gate (Night Guy) excluded per selected incarnation."
+      ],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:861",
+      "character_name": "Nagato",
+      "proposed_description": "A Rinnegan wielder who controls the Six Paths of Pain remotely, combining gravity manipulation, animal summons, chakra absorption and soul extraction.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Nagato"
+      ],
+      "verification_notes": "Verified Six Paths of Pain Rinnegan abilities.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Outer Path: Samsara of Heavenly Life (Rinne Tensei) excluded per incarnation."
+      ],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:444",
+      "character_name": "Neji Hyuga",
+      "proposed_description": "A Hyuga prodigy who uses the Byakugan, Gentle Fist, Eight Trigrams Sixty-Four Palms and Heavenly Spin to shut down chakra and deflect attacks.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Neji_Hy%C5%ABga",
+        "Fourth War arc"
+      ],
+      "verification_notes": "Verified Byakugan, Gentle Fist, 64 Palms, and Revolving Heaven.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:983",
+      "character_name": "Roshi",
+      "proposed_description": "A Four-Tails jinchuriki who channels Son Goku's Lava Release chakra to clad himself in molten armor and launch volcanic attacks.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/R%C5%8Dshi",
+        "Part II Akatsuki arc and Fourth War arc"
+      ],
+      "verification_notes": "Verified Lava Release Chakra Mode and Son Goku jinchuriki abilities.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1000",
+      "character_name": "Sabu",
+      "proposed_description": "A Kumogakure woodsman who swings an oversized battle axe with ease alongside his giant raccoon-dog Ponta for heavy physical strikes.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Sabu",
+        "naruto_batch_005_research.json:dattebayo:1000"
+      ],
+      "verification_notes": "Verified oversized axe combat and Ponta partnership.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:877",
+      "character_name": "Shikaku Nara",
+      "proposed_description": "A Nara clan tactician who uses Shadow Possession techniques to restrain enemies while coordinating wide-scale battlefield formations for allied forces.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Shikaku_Nara",
+        "Fourth War arc: headquarters planning"
+      ],
+      "verification_notes": "Verified Shadow Possession and Allied Shinobi Forces headquarters strategy.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1310",
+      "character_name": "Shisui Uchiha",
+      "proposed_description": "An Uchiha prodigy famed for Body Flicker afterimages, Fire Release and the Kotoamatsukami genjutsu that subtly alters a target's will.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Shisui_Uchiha"
+      ],
+      "verification_notes": "Verified Body Flicker, Sharingan, Fire Release, and Kotoamatsukami.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Anime/game-exclusive Susanoo excluded per manga-first canon policy."
+      ],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1208",
+      "character_name": "Temari",
+      "proposed_description": "A Sunagakure kunoichi who swings a giant folding fan to unleash sweeping Wind Release blasts and summon Kamatari to shred wide areas.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Temari",
+        "Chunin Exam arc and Part II/war arcs"
+      ],
+      "verification_notes": "Verified giant fan Wind Release and Kamatari summon.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1232",
+      "character_name": "Tonbo Tobitake",
+      "proposed_description": "A Konoha intelligence specialist with sharp visual observation who assists mind-reading operations and restrains targets with swift close-quarters strikes.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Tonbo_Tobitake",
+        "naruto_batch_005_research.json:dattebayo:1232"
+      ],
+      "verification_notes": "Verified visual observation, quick restraint, and Pain's Assault mind-reading support.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1331",
+      "character_name": "Urakaku",
+      "proposed_description": "A Land of Iron samurai officer who uses iaido, sharp reflexes and chakra-infused sword strikes to guard Mifune in close combat.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Urakaku"
+      ],
+      "verification_notes": "Verified samurai iaido, Samurai Sabre Technique, and bodyguard duties.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1410",
+      "character_name": "Yurika",
+      "proposed_description": "A Konoha cryptanalyst recognized as the village's finest decoder, rapidly deciphering urgent coded messages for leadership during crises.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Yurika",
+        "naruto_batch_005_research.json:dattebayo:1410"
+      ],
+      "verification_notes": "Verified honest non-combatant specialist description (cryptanalyst).",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Non-combatant intelligence specialist."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:831",
+      "character_name": "Zabuza Momochi",
+      "proposed_description": "A Kirigakure rogue swordsman who shrouds battlefields in Hidden Mist, executes Silent Killing ambushes and wields the massive Executioner's Blade.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Zabuza_Momochi",
+        "Land of Waves arc"
+      ],
+      "verification_notes": "Verified Hidden Mist, Silent Killing, Water Dragon, and Executioner's Blade.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    }
+  ]
+}

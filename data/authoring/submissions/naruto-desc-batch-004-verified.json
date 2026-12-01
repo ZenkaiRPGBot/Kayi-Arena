@@ -1,0 +1,424 @@
+{
+  "batch_id": "naruto-desc-batch-004",
+  "universe": "naruto",
+  "style": "style_1_direct_capability",
+  "submissions": [
+    {
+      "character_id": "dattebayo:1372",
+      "character_name": "Aoba Yamashiro",
+      "proposed_description": "A Konoha tokubetsu jonin who extracts secrets via Psycho Mind Transmission, scatters crow flocks and fires paralyzing Stone Needles.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Aoba_Yamashiro"
+      ],
+      "verification_notes": "Verified Psycho Mind Transmission, Stone Needles, and crow tactics.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Batch incarnation was 'unresolved'; Part II Konoha tokubetsu jonin."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:153",
+      "character_name": "Chomei",
+      "proposed_description": "The Seven-Tails giant beetle who flies at high speed, emits blinding scale-powder and fires destructive Tailed Beast Bombs in battle.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Ch%C5%8Dmei"
+      ],
+      "verification_notes": "Verified flight, scale powder, and Tailed Beast Bomb.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:213",
+      "character_name": "Ebizō",
+      "proposed_description": "A Sunagakure council elder whose calm analytical judgment and strategic experience guide village leadership through wartime crises.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Ebiz%C5%8D",
+        "naruto_batch_005_research.json:dattebayo:213"
+      ],
+      "verification_notes": "Verified honest council-elder/strategist specialist description without inventing jutsu.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Non-frontline elder advisor; no personal jutsu demonstrated."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:6",
+      "character_name": "Fourth Raikage",
+      "proposed_description": "The Fourth Raikage, who shrouds himself in Lightning Release Chakra Mode for blinding speed and devastating wrestling-style strikes.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/A_(Fourth_Raikage)"
+      ],
+      "verification_notes": "Verified Lightning Release Chakra Mode, Lariat, and Ligier Bomb.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:428",
+      "character_name": "Gengetsu Hozuki",
+      "proposed_description": "The Second Mizukage, who creates mirage-casting giant clam genjutsu, fires Water Gunshots and unleashes exploding Steam Imp clones.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Gengetsu_H%C5%8Dzuki"
+      ],
+      "verification_notes": "Verified Giant Clam genjutsu, Water Pistol, and Steaming Danger Tyranny.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Edo Tensei regeneration excluded per living prime baseline."
+      ],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:436",
+      "character_name": "Hiashi Hyuga",
+      "proposed_description": "The Hyuga clan head, who combines the Byakugan and Gentle Fist with Revolving Heaven and long-range Vacuum Palm chakra blasts.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Hiashi_Hy%C5%ABga"
+      ],
+      "verification_notes": "Verified Byakugan, Gentle Fist, Kaiten, and Vacuum Palm.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Batch incarnation was 'unresolved'; Part II clan head."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:440",
+      "character_name": "Hoheto Hyuga",
+      "proposed_description": "A Hyuga clan scout who uses the Byakugan to detect concealed traps and explosive threats for Surprise Attack units.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Hoheto_Hy%C5%ABga",
+        "https://naruto.fandom.com/wiki/Kish%C5%AB_Butai"
+      ],
+      "verification_notes": "Verified Byakugan scouting in Surprise Attack Division.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Sparse named techniques beyond Byakugan scouting."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1325",
+      "character_name": "Iruka Umino",
+      "proposed_description": "A Konoha chunin and Academy instructor skilled in foundational ninjutsu, shurikenjutsu and protective barrier sealing formulas.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Iruka_Umino",
+        "Land of Waves to Part II"
+      ],
+      "verification_notes": "Verified Academy instructor skills and barrier sealing formulas.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Game-exclusive Love Roar excluded per manga-first canon policy."
+      ],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:517",
+      "character_name": "Jirobo",
+      "proposed_description": "A Sound Four fighter who drains chakra through Earth Release barriers, reshapes terrain and uses his Cursed Seal for brute-force strikes.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Jir%C5%8Db%C5%8D",
+        "Sasuke Retrieval arc"
+      ],
+      "verification_notes": "Verified Earth Release Prison Dome, chakra absorption, and Cursed Seal.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:596",
+      "character_name": "Karui",
+      "proposed_description": "A Kumogakure kunoichi skilled in swordsmanship and rapid close-quarters taijutsu strikes as part of Team Samui.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Karui",
+        "Kage Summit and Fourth War arcs"
+      ],
+      "verification_notes": "Verified Kumogakure kenjutsu and taijutsu.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Anime-only Cloud-Style techniques excluded unless manga-confirmed."
+      ],
+      "non_blocking_notes": [
+        "Sparse named manga techniques."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:608",
+      "character_name": "Katsuyu",
+      "proposed_description": "A giant slug summon who splits into thousands of smaller bodies to shield allies, heal widespread casualties and relay battlefield communications.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Katsuyu",
+        "Pain's Assault and Fourth War arcs"
+      ],
+      "verification_notes": "Verified division, mass healing, and telepathic relay.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1336",
+      "character_name": "Koharu Utatane",
+      "proposed_description": "A Konoha Council elder and former Team Tobirama kunoichi who advises village leadership and uses Object Extraction sealing techniques.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Koharu_Utatane"
+      ],
+      "verification_notes": "Verified honest council-elder description + Object Extraction Technique.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Batch incarnation was 'unresolved'; limited combat showings."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:749",
+      "character_name": "Mabui",
+      "proposed_description": "A Kumogakure kunoichi who uses the Heavenly Transfer Technique to teleport equipment and durable allies across vast distances at light speed.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Mabui",
+        "Kage Summit and Fourth War arcs"
+      ],
+      "verification_notes": "Verified Heavenly Transfer Technique.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:794",
+      "character_name": "Mifune",
+      "proposed_description": "The Land of Iron samurai general, whose lightning-fast iaido draws prevent opponents from weaving hand seals while cutting through ninjutsu.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Mifune"
+      ],
+      "verification_notes": "Verified master iaido and Samurai Sabre Technique.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1300",
+      "character_name": "Mikoto Uchiha",
+      "proposed_description": "An Uchiha kunoichi and former jonin possessing the Sharingan and standard Uchiha Fire Release and shurikenjutsu training.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Mikoto_Uchiha"
+      ],
+      "verification_notes": "Verified Uchiha kunoichi baseline without inventing unshown techniques.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Batch incarnation was 'unresolved'; minimal combat scenes in manga."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1361",
+      "character_name": "Nono Yakushi",
+      "proposed_description": "A Konoha medical-nin and former Root operative who led the Medic Corps with skilled field treatment and covert intelligence training.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Non%C5%8D_Yakushi"
+      ],
+      "verification_notes": "Verified Konoha Medic Corps captain and Root operative background.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Sparse named combat techniques."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:905",
+      "character_name": "Nonota",
+      "proposed_description": "A Sunagakure shinobi who uses Cloth Binding techniques and sealing tags to restrain and contain weakened enemies alongside allies.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Nonota",
+        "naruto_batch_005_research.json:dattebayo:905"
+      ],
+      "verification_notes": "Verified Cloth Binding Technique and sealing tag containment.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1005",
+      "character_name": "Sagan",
+      "proposed_description": "A perceptive shinobi scout who detects high-level enemy chakra signatures and assesses ally conditions across active battlefields.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Sagan",
+        "naruto_batch_005_research.json:dattebayo:1005"
+      ],
+      "verification_notes": "Verified sensory detection of Madara and Mū.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1008",
+      "character_name": "Sai",
+      "proposed_description": "A former Root operative who brings painted beasts, birds and sealing tigers to life using Super Beast Imitating Drawing ink techniques.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Sai",
+        "Part II Team Kakashi and Fourth War arcs"
+      ],
+      "verification_notes": "Verified Super Beast Scroll ink techniques and sealing tiger.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:878",
+      "character_name": "Shikamaru Nara",
+      "proposed_description": "A sharp tactician who uses Shadow Possession and Shadow Stitching to bind enemies while orchestrating multi-step battle plans.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Shikamaru_Nara",
+        "Hidan and Kakuzu and Fourth War arcs"
+      ],
+      "verification_notes": "Verified Shadow Possession, Shadow Stitching, and battlefield strategy.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1122",
+      "character_name": "Shizune",
+      "proposed_description": "A Konoha medical-nin who fires hidden poison needles, exhales toxic Poison Mist and performs complex field surgeries alongside Tsunade.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Shizune",
+        "Part II Konoha arcs"
+      ],
+      "verification_notes": "Verified medical ninjutsu, Poison Mist, and hidden poison needles.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1216",
+      "character_name": "Tenten",
+      "proposed_description": "A weapon specialist who unseals vast arsenals of blades and projectiles from storage scrolls to unleash wide-area barrages.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Tenten",
+        "Chunin Exam and Fourth War arcs"
+      ],
+      "verification_notes": "Verified storage-scroll weapon summoning and Twin Rising Dragons.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:15",
+      "character_name": "Torune Aburame",
+      "proposed_description": "A Root operative who coats his body in microscopic, venom-carrying Rinkaichu insects that destroy enemy cells on physical contact.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Torune_Aburame"
+      ],
+      "verification_notes": "Verified Rinkaichu nano-sized poison insects.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Batch incarnation was 'unresolved'; Five Kage Summit Root bodyguard."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1335",
+      "character_name": "Utakata",
+      "proposed_description": "A Six-Tails jinchuriki who uses a pipe to blow explosive, acid-laced or trapping soap bubbles and channels Saiken's corrosive alkali.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Utakata",
+        "Part II Akatsuki arc"
+      ],
+      "verification_notes": "Verified bubble ninjutsu and Six-Tails Saiken chakra.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Anime arc expansion details kept conservative to confirmed bubble/alkali kit."
+      ],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1337",
+      "character_name": "Yūgao Uzuki",
+      "proposed_description": "A Konoha ANBU operative skilled in tracking, corpse-sealing scrolls and fluid Konoha-style swordsmanship to intercept and counter targets.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Y%C5%ABgao_Uzuki",
+        "naruto_batch_005_research.json:dattebayo:1337"
+      ],
+      "verification_notes": "Verified ANBU tracking, scroll sealing, and Konoha-ryu kenjutsu.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Anime-only kenjutsu expansions noted separately."
+      ],
+      "non_blocking_notes": [
+        "Batch incarnation listed 'anime'; scoped to confirmed ANBU & kenjutsu kit."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:8",
+      "character_name": "Zaku Abumi",
+      "proposed_description": "A Sound ninja with air-pressure tubes implanted in his arms, firing compressed sonic and wind blasts through his palms.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Zaku_Abumi"
+      ],
+      "verification_notes": "Verified Decapitating Airwaves (Zankuha) and arm-tube modifications.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Batch incarnation was 'unresolved'; Part I Chūnin Exams is his only incarnation."
+      ],
+      "unresolved_claims": []
+    }
+  ]
+}

@@ -1,0 +1,416 @@
+{
+  "batch_id": "naruto-desc-batch-009",
+  "universe": "naruto",
+  "style": "style_1_direct_capability",
+  "submissions": [
+    {
+      "character_id": "dattebayo:1035",
+      "character_name": "Biwako Sarutobi",
+      "proposed_description": "A Konoha jonin and veteran medical-nin who led high-security medical teams during sensitive village deliveries.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Biwako_Sarutobi"
+      ],
+      "verification_notes": "Verified Konoha jonin and medical-nin midwife lead.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Limited combat showings."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:146",
+      "character_name": "Chiriku",
+      "proposed_description": "A Fire Temple monk who erects protective barriers, suppresses demon chakra with fuinjutsu and strikes with multi-armed Welcoming Approach.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Chiriku",
+        "naruto_batch_005_research.json:dattebayo:146"
+      ],
+      "verification_notes": "Verified barrier ninjutsu, fuinjutsu, and Fire Temple ultimate technique.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Anime-only technique expansion details kept concise."
+      ],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:193",
+      "character_name": "Deidara",
+      "proposed_description": "An Akatsuki bomber who molds chakra-infused Explosive Clay into flying birds, microscopic C4 bombs and massive C0 blasts.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Deidara"
+      ],
+      "verification_notes": "Verified Explosive Clay C1-C4 and C0.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:230",
+      "character_name": "Fukasaku",
+      "proposed_description": "An elder toad sage who channels Senjutsu, slices targets with Water Release jets and harmonizes Frog Song genjutsu with Shima.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Fukasaku"
+      ],
+      "verification_notes": "Verified Senjutsu, Water Severing Wave, and Frog Song.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:266",
+      "character_name": "Gamakichi",
+      "proposed_description": "A Mount Myoboku toad summon who fires Water Release: Starch Syrup, spits Toad Flame Bullets and wields a giant blade.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Gamakichi",
+        "https://naruto.fandom.com/wiki/Gamahiro"
+      ],
+      "verification_notes": "Verified adult-stage Water Release: Starch Syrup and Flame Bullet.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:465",
+      "character_name": "Hana Inuzuka",
+      "proposed_description": "An Inuzuka veterinary medical-nin who treats injured ninja hounds and fights alongside her three canine partners using beast-mimicry speed.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Hana_Inuzuka"
+      ],
+      "verification_notes": "Verified veterinary medical-nin specialty and Three-Hao hound partnership.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Batch incarnation was 'unresolved'; Part I-II Konoha medical/Inuzuka."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:835",
+      "character_name": "Ibiki Morino",
+      "proposed_description": "Konoha's head interrogator, who breaks opponents' resolve through psychological pressure, Shrimp Tie restraints and the summoned Execution Chamber.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Ibiki_Morino"
+      ],
+      "verification_notes": "Verified psychological interrogation, Shrimp Tie, and Summoning: Execution Chamber.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Batch incarnation was 'unresolved'; Part I-II Interrogation Force head."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:571",
+      "character_name": "Izumo Kamizuki",
+      "proposed_description": "A Konoha chunin who traps enemies with Water Release: Syrup Capture Field and fights with chained kunai beside Kotetsu.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Izumo_Kamizuki"
+      ],
+      "verification_notes": "Verified Water Release: Syrup Capture Field and duo bukijutsu.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Batch incarnation was 'unresolved'; Part I-II Konoha gate guard."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:545",
+      "character_name": "Kaji",
+      "proposed_description": "A veteran Land of Waves ferryman who reads treacherous currents and pilots boats silently past patrols without motor noise.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kaji",
+        "naruto_batch_005_research.json:dattebayo:545"
+      ],
+      "verification_notes": "Verified honest civilian specialist description (ferryman).",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Civilian non-combatant."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:552",
+      "character_name": "Kakko",
+      "proposed_description": "An Iwagakure jonin skilled in Earth Release tunnel ambushes, taijutsu and Yin Release genjutsu during Third War missions.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kakk%C5%8D"
+      ],
+      "verification_notes": "Verified Earth Release, Yin Release, and Third War ambush.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1265",
+      "character_name": "Kin Tsuchi",
+      "proposed_description": "An Otogakure genin who throws senbon attached to bell-lined chakra threads, trapping targets in disorienting auditory genjutsu.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kin_Tsuchi"
+      ],
+      "verification_notes": "Verified bell-senbon auditory genjutsu.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Batch incarnation was 'unresolved'; Part I Chunin Exams is her only incarnation."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:641",
+      "character_name": "Kinkaku",
+      "proposed_description": "A Kumogakure powerhouse carrying Nine-Tails chakra who manifests a tailed-beast cloak and wields Six Paths Treasured Tools.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kinkaku"
+      ],
+      "verification_notes": "Verified Nine-Tails Version 2 cloak and Six Paths Treasured Tools.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Edo Tensei regeneration excluded per selected incarnation."
+      ],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1397",
+      "character_name": "Kurenai Yuhi",
+      "proposed_description": "A Konoha jonin genjutsu specialist who traps opponents inside Demonic Illusion: Tree Binding Death illusions to immobilize them.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kurenai_Y%C5%ABhi",
+        "Chunin Exam arc and Part I missions"
+      ],
+      "verification_notes": "Verified Demonic Illusion: Tree Binding Death.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1299",
+      "character_name": "Madara Uchiha",
+      "proposed_description": "An Uchiha powerhouse wielding the Rinnegan, Wood Release and Perfect Susanoo, capable of summoning meteors and shattering armies.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Madara_Uchiha",
+        "Fourth Great Ninja War arc"
+      ],
+      "verification_notes": "Verified Rinnegan, Perfect Susanoo, Wood Release, and Tengai Shinsei.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Edo Tensei and Ten-Tails jinchuriki forms excluded per selected incarnation."
+      ],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:771",
+      "character_name": "Matatabi",
+      "proposed_description": "The Two-Tails blue-flame cat beast who breathes explosive Fire Release fireballs and slashes targets with blazing claws.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Matatabi"
+      ],
+      "verification_notes": "Verified blue-flame Fire Release and Tailed Beast Bomb.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "No repo research supplied; verified via Narutopedia."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:840",
+      "character_name": "Motoi",
+      "proposed_description": "A Kumogakure chunin tracker and barrier specialist stationed on Genbu to monitor perimeter security and detect intruders.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Motoi"
+      ],
+      "verification_notes": "Verified tracking and island barrier duties.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:841",
+      "character_name": "Mozuku",
+      "proposed_description": "A Konoha chunin proctor who monitors examinees for cheating and assists intelligence teams during village defense.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Mozuku",
+        "naruto_batch_005_research.json:dattebayo:841"
+      ],
+      "verification_notes": "Verified Chunin Exam proctor and Pain's Assault support.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:950",
+      "character_name": "Pakura",
+      "proposed_description": "A Sunagakure kunoichi who summons Scorch Release heat orbs that evaporate all moisture in opponents on physical contact.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Pakura",
+        "Fourth War arc (Edo)"
+      ],
+      "verification_notes": "Verified Scorch Release: Extremely Steaming Murder.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:724",
+      "character_name": "Raiga Kurosuki",
+      "proposed_description": "A Seven Swordsmen of the Mist member who wields the lightning twin-swords Kiba to call down bolts and cloak himself in mist.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Raiga_Kurosuki",
+        "naruto_batch_005_research.json:dattebayo:724"
+      ],
+      "verification_notes": "Verified Kiba lightning swords and Hidden Mist.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Anime-origin filler feats noted as secondary to manga Kiba ownership."
+      ],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1057",
+      "character_name": "Sekka",
+      "proposed_description": "A Sunagakure medical-nin who provides emergency field treatment and assists senior medics with poison stabilization.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Sekka",
+        "naruto_batch_005_research.json:dattebayo:1057"
+      ],
+      "verification_notes": "Verified Sunagakure medical-nin treatment alongside Ryokan and Sakura.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:11",
+      "character_name": "Shibi Aburame",
+      "proposed_description": "The Aburame clan head, who commands vast swarms of kikaichu insects to shield allies, drain chakra and extract toxins.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Shibi_Aburame"
+      ],
+      "verification_notes": "Verified kikaichu swarms, chakra drain, and toxin extraction.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Batch incarnation was 'unresolved'; Part I-II Aburame clan head."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:879",
+      "character_name": "Suzaku Nara",
+      "proposed_description": "A Nara clan shinobi who uses Shadow Imitation techniques to briefly pin high-speed targets in coordination with allied units.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Suzaku_Nara",
+        "naruto_batch_005_research.json:dattebayo:879"
+      ],
+      "verification_notes": "Verified Shadow Imitation restraint during Confrontation arc.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Uncited Part II war-arc incarnation; description stays strictly factual."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1175",
+      "character_name": "Taji",
+      "proposed_description": "A Konoha ANBU medical-nin skilled in covert security duties and specialized emergency medical support for high-priority allies.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Taji"
+      ],
+      "verification_notes": "Verified ANBU medical-nin role at Kushina's delivery.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [
+        "Limited combat showings."
+      ],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:47",
+      "character_name": "Torifu Akimichi",
+      "proposed_description": "An Akimichi clan elder who channels Akimichi calorie control for high physical strength while fighting with a staff and shield.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Torifu_Akimichi"
+      ],
+      "verification_notes": "Verified Akimichi calorie control, staff, and shield.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1350",
+      "character_name": "Waraji",
+      "proposed_description": "A hired mercenary swordsman who delivers swift, heavy katana slashes capable of cutting cleanly through walls and targets.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Waraji",
+        "naruto_batch_005_research.json:dattebayo:1350"
+      ],
+      "verification_notes": "Verified Land of Waves swordsmanship.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [
+        "Anime-only shadow-clone fight details noted separately."
+      ],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:27",
+      "character_name": "Yoroi Akado",
+      "proposed_description": "A Konoha shinobi who drains an opponent's chakra reserves directly through physical palm contact in close-quarters grappling.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Yoroi_Akad%C5%8D"
+      ],
+      "verification_notes": "Verified Chakra Absorption Technique via physical contact.",
+      "verification_status": "verified",
+      "blocking_issues": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "unresolved_claims": []
+    }
+  ]
+}

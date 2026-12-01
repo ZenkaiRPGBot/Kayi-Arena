@@ -100,7 +100,7 @@ def test_phase_1_verified_batches_and_staging_preserves_approval_gate() -> None:
     from scripts.stage_verified_descriptions import stage_verified_submissions
 
     manifest = json.loads((REPO_ROOT / "docs" / "CHARACTER_DESCRIPTION_BATCH_MANIFEST.json").read_text(encoding="utf-8"))
-    for num in ("001", "002"):
+    for num in tuple(f"{i:03d}" for i in range(1, 10)):
         sub_path = REPO_ROOT / "data" / "authoring" / "submissions" / f"naruto-desc-batch-{num}-verified.json"
         assert sub_path.exists()
         sub = json.loads(sub_path.read_text(encoding="utf-8"))
@@ -112,12 +112,12 @@ def test_phase_1_verified_batches_and_staging_preserves_approval_gate() -> None:
 
     summary = stage_verified_submissions(
         [
-            REPO_ROOT / "data" / "authoring" / "submissions" / "naruto-desc-batch-001-verified.json",
-            REPO_ROOT / "data" / "authoring" / "submissions" / "naruto-desc-batch-002-verified.json",
+            REPO_ROOT / "data" / "authoring" / "submissions" / f"naruto-desc-batch-{i:03d}-verified.json"
+            for i in range(1, 10)
         ],
         dry_run=True,
     )
-    assert summary == {"staged": 54, "skipped_unresolved": 0}
+    assert summary == {"staged": 236, "skipped_unresolved": 0}
 
     # Empty unresolved_claims alone (without verification_status="verified") MUST NOT stage
     b1_unverified = json.loads(
