@@ -13,9 +13,9 @@
       "publication_status": "published",
       "character_count": 27,
       "complexity_breakdown": {
-        "high": 17,
-        "medium": 9,
-        "low": 1
+        "high": 20,
+        "medium": 4,
+        "low": 3
       },
       "file": "data/authoring/batches/naruto-desc-batch-001.json",
       "character_ids": [
@@ -54,9 +54,9 @@
       "publication_status": "published",
       "character_count": 27,
       "complexity_breakdown": {
-        "high": 17,
-        "medium": 9,
-        "low": 1
+        "high": 22,
+        "low": 3,
+        "medium": 2
       },
       "file": "data/authoring/batches/naruto-desc-batch-002.json",
       "character_ids": [
@@ -95,8 +95,9 @@
       "publication_status": "published",
       "character_count": 26,
       "complexity_breakdown": {
-        "high": 17,
-        "medium": 9
+        "high": 20,
+        "medium": 3,
+        "low": 3
       },
       "file": "data/authoring/batches/naruto-desc-batch-003.json",
       "character_ids": [
@@ -135,7 +136,8 @@
       "character_count": 26,
       "complexity_breakdown": {
         "high": 17,
-        "medium": 9
+        "low": 5,
+        "medium": 4
       },
       "file": "data/authoring/batches/naruto-desc-batch-004.json",
       "character_ids": [
@@ -173,8 +175,9 @@
       "publication_status": "published",
       "character_count": 26,
       "complexity_breakdown": {
-        "medium": 10,
-        "high": 16
+        "medium": 5,
+        "high": 18,
+        "low": 3
       },
       "file": "data/authoring/batches/naruto-desc-batch-005.json",
       "character_ids": [
@@ -212,8 +215,9 @@
       "publication_status": "published",
       "character_count": 26,
       "complexity_breakdown": {
-        "medium": 10,
-        "high": 16
+        "medium": 3,
+        "high": 19,
+        "low": 4
       },
       "file": "data/authoring/batches/naruto-desc-batch-006.json",
       "character_ids": [
@@ -251,9 +255,9 @@
       "publication_status": "published",
       "character_count": 26,
       "complexity_breakdown": {
-        "high": 16,
-        "low": 1,
-        "medium": 9
+        "high": 17,
+        "low": 5,
+        "medium": 4
       },
       "file": "data/authoring/batches/naruto-desc-batch-007.json",
       "character_ids": [
@@ -291,9 +295,9 @@
       "publication_status": "published",
       "character_count": 26,
       "complexity_breakdown": {
-        "high": 16,
-        "medium": 9,
-        "low": 1
+        "high": 18,
+        "medium": 5,
+        "low": 3
       },
       "file": "data/authoring/batches/naruto-desc-batch-008.json",
       "character_ids": [
@@ -331,9 +335,9 @@
       "publication_status": "published",
       "character_count": 26,
       "complexity_breakdown": {
-        "high": 16,
-        "medium": 9,
-        "low": 1
+        "high": 18,
+        "low": 6,
+        "medium": 2
       },
       "file": "data/authoring/batches/naruto-desc-batch-009.json",
       "character_ids": [
@@ -371,8 +375,8 @@
       "publication_status": "unpublished_audited",
       "character_count": 26,
       "complexity_breakdown": {
-        "medium": 5,
-        "low": 21
+        "low": 21,
+        "medium": 5
       },
       "file": "data/authoring/batches/one_piece-desc-batch-001.json",
       "character_ids": [
@@ -410,8 +414,8 @@
       "publication_status": "unpublished_audited",
       "character_count": 26,
       "complexity_breakdown": {
-        "medium": 5,
-        "low": 21
+        "low": 20,
+        "medium": 6
       },
       "file": "data/authoring/batches/one_piece-desc-batch-002.json",
       "character_ids": [
@@ -449,8 +453,8 @@
       "publication_status": "unpublished_audited",
       "character_count": 26,
       "complexity_breakdown": {
-        "low": 21,
-        "medium": 5
+        "low": 23,
+        "medium": 3
       },
       "file": "data/authoring/batches/one_piece-desc-batch-003.json",
       "character_ids": [
@@ -488,8 +492,8 @@
       "publication_status": "unpublished_audited",
       "character_count": 25,
       "complexity_breakdown": {
-        "low": 21,
-        "medium": 4
+        "medium": 5,
+        "low": 20
       },
       "file": "data/authoring/batches/one_piece-desc-batch-004.json",
       "character_ids": [
@@ -526,8 +530,8 @@
       "publication_status": "unpublished_audited",
       "character_count": 25,
       "complexity_breakdown": {
-        "low": 21,
-        "medium": 4
+        "low": 17,
+        "medium": 8
       },
       "file": "data/authoring/batches/one_piece-desc-batch-005.json",
       "character_ids": [
@@ -564,8 +568,9 @@
       "publication_status": "unpublished_audited",
       "character_count": 25,
       "complexity_breakdown": {
-        "low": 21,
-        "medium": 4
+        "low": 20,
+        "medium": 4,
+        "high": 1
       },
       "file": "data/authoring/batches/one_piece-desc-batch-006.json",
       "character_ids": [
@@ -602,8 +607,8 @@
       "publication_status": "unpublished_audited",
       "character_count": 25,
       "complexity_breakdown": {
-        "low": 21,
-        "medium": 4
+        "low": 19,
+        "medium": 6
       },
       "file": "data/authoring/batches/one_piece-desc-batch-007.json",
       "character_ids": [

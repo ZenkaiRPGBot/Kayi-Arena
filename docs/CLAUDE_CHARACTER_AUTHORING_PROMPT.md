@@ -27,7 +27,8 @@ Write one concise, accurate, ability-focused description for EVERY character in 
 3. **Tone:** Simple, natural, plain English. Active voice (`"A <archetype> who uses <techniques> to <impact>."`).
 4. **Dual-Surface Fit:** Must read cleanly on both the **Arena Draft Card** and **`/info <name>`**.
 5. **Canonical Incarnation:** Respect `selected_canonical_incarnation` internally (do not credit techniques from excluded forms/eras), and do NOT mention version tags or chapter numbers in `proposed_description`.
-6. **Strictly Forbidden:**
+6. **Civilians & Non-Combatants:** If a character is a civilian or non-combatant with no fighting techniques, write an honest specialist/craft/role-in-world description (e.g., chef, builder, medic, scholar) — NEVER invent combat abilities.
+7. **Strictly Forbidden:**
    - NO biographies, origin stories, family trees, or plot summaries.
    - NO numerical ratings, scores, tiers, or role names (`Captain`, `Strategist`, `Attacker`, `Tank`, `Assassin`, `Support`, `Healer`) as recommendations.
    - NO hype adjectives (`legendary`, `unstoppable`, `godlike`, `terrifying`).
