@@ -1,0 +1,346 @@
+{
+  "batch_id": "one_piece-desc-batch-003",
+  "universe": "one_piece",
+  "style": "style_1_direct_capability",
+  "provenance": "directly_authored_and_verified",
+  "submissions": [
+    {
+      "character_id": "one_piece_bartolomeo",
+      "character_name": "Bartolomeo",
+      "proposed_description": "Crosses his fingers to project seemingly indestructible barriers with the Bari Bari no Mi, shielding allies and trapping attackers.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Bartolomeo",
+        "Ch. 709, 773, 790"
+      ],
+      "verification_notes": "Verified Bari Bari no Mi barriers and durability; excluded anime Luffy-style imitation.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_boa_hancock",
+      "character_name": "Boa Hancock",
+      "proposed_description": "Petrifies enamored foes with Mero Mero no Mi beams and Haki-infused kicks while maneuvering past security with cunning deception.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Boa_Hancock",
+        "Ch. 516, 519, 521, 580"
+      ],
+      "verification_notes": "Verified Mero Mero no Mi, Armament/Observation Haki, and Kuja kicks; excluded game-only Conqueror's display.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_caribou",
+      "character_name": "Caribou",
+      "proposed_description": "Transforms into a bottomless swamp with the Numa Numa no Mi to absorb attacks, store weapons, and ambush opponents.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Caribou",
+        "Inspected research profile (Numa Numa no Mi)"
+      ],
+      "verification_notes": "Verified Numa Numa no Mi swamp Logia storage and concealed weapons.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_carrot",
+      "character_name": "Carrot",
+      "proposed_description": "Leaps through midair with clawed gauntlets and Electro shocks, unlocking amplified speed and power in Sulong form under moonlight.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Carrot",
+        "Ch. 804-805, 809, 831-832, 878, 888-889, 891"
+      ],
+      "verification_notes": "Verified Electro, clawed gauntlets, agility, and Sulong transformation.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_charlotte_daifuku",
+      "character_name": "Charlotte Daifuku",
+      "proposed_description": "Rubs his body to summon a giant halberd-wielding genie with the Hoya Hoya no Mi, projecting wide-range slashing shockwaves.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Charlotte_Daifuku",
+        "Inspected research profile (Hoya Hoya no Mi)"
+      ],
+      "verification_notes": "Verified Hoya Hoya no Mi genie summoning and ranged halberd slashes.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_chinjao",
+      "character_name": "Chinjao",
+      "proposed_description": "Concentrates Hasshoken vibration waves, Armament Haki, and Supreme King Haki into his fists and headbutts to shatter defenses.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Chinjao",
+        "Ch. 716-717"
+      ],
+      "verification_notes": "Verified Hasshoken vibrations, Armament Haki, and Supreme King Haki.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_emporio_ivankov",
+      "character_name": "Emporio Ivankov",
+      "proposed_description": "Injects transformative hormones with the Horu Horu no Mi and fights with Newkama Kenpo kicks and concussive Death Winks.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Emporio_Ivankov",
+        "Ch. 544"
+      ],
+      "verification_notes": "Verified Horu Horu no Mi hormones, Newkama Kenpo, and Death Wink.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_gedatsu",
+      "character_name": "Gedatsu",
+      "proposed_description": "Reads moves with Mantra and deploys dial-powered swamp clouds and Milky Dial flight boots to trap and suffocate foes.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Gedatsu",
+        "Ch. 258, 262"
+      ],
+      "verification_notes": "Verified Mantra, Ordeal of Swamp clouds, and Milky/Jet Dials.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_hannyabal",
+      "character_name": "Hannyabal",
+      "proposed_description": "Spins his double-bladed naginata Kessui to generate flames while enduring extreme temperatures and heavy blows in close combat.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Hannyabal",
+        "Ch. 525, 541"
+      ],
+      "verification_notes": "Verified Kessui flame-spinning naginata and extreme-temperature endurance.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_inuarashi",
+      "character_name": "Inuarashi",
+      "proposed_description": "Channels Electro and Armament Haki through his swords, fighting relentlessly for days and surging in power during Sulong form.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Inuarashi",
+        "Ch. 808-810, 816, 925, 992, 1023"
+      ],
+      "verification_notes": "Verified Electro swordsmanship, Ryuo, Sulong form, and leg-blade adaptation.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_jozu",
+      "character_name": "Jozu",
+      "proposed_description": "Transforms his body into diamond with the Kira Kira no Mi, combining Armament Haki and massive strength to tackle Logia foes.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Jozu",
+        "Ch. 554-555, 560, 567"
+      ],
+      "verification_notes": "Verified Kira Kira no Mi diamond body, Armament Haki, and iceberg-lifting strength.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_king",
+      "character_name": "King",
+      "proposed_description": "Combines Pteranodon Zoan flight, Lunarian fire manipulation, and Armament Haki swordplay, trading flame-backed durability for blistering speed.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/King",
+        "Ch. 1023, 1032, 1035"
+      ],
+      "verification_notes": "Verified Pteranodon Zoan, Lunarian flame/speed toggle, and Armament Haki swordplay.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_kureha",
+      "character_name": "Kureha",
+      "proposed_description": "Applies genius medical expertise to cure severe illnesses while backing up her practice with superhuman strength and cold resistance.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Kureha",
+        "Ch. 139"
+      ],
+      "verification_notes": "Verified medical genius, superhuman strength, and Drum Island cold resistance.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_kurozumi_higurashi",
+      "character_name": "Kurozumi Higurashi",
+      "proposed_description": "Copies anyone's exact appearance with the Mane Mane no Mi to impersonate rulers, manipulate politics, and distract foes mid-battle.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Kurozumi_Higurashi",
+        "Ch. 972"
+      ],
+      "verification_notes": "Verified Mane Mane no Mi shapeshifting deception and battlefield distraction.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_magellan",
+      "character_name": "Magellan",
+      "proposed_description": "Generates corrosive and paralyzing toxins in liquid or gas with the Doku Doku no Mi, backed by fierce close-range strength.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Magellan",
+        "Ch. 525, 541"
+      ],
+      "verification_notes": "Verified Doku Doku no Mi poisons, horned gauntlets, and physical strength.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_neptune",
+      "character_name": "Neptune",
+      "proposed_description": "Wields a massive trident and Merman Combat water manipulation to hurl solid-like water projectiles in defense of his kingdom.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Neptune",
+        "Ch. 612, 619"
+      ],
+      "verification_notes": "Verified Merman Combat water manipulation and giant trident combat.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_pedro",
+      "character_name": "Pedro",
+      "proposed_description": "Pairs stealthy jaguar agility and Electro with pragmatic swordsmanship and explosives to ambush enemies and cut through armor.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Pedro",
+        "Ch. 808, 887"
+      ],
+      "verification_notes": "Verified Electro, pragmatic swordsmanship, stealth, and tactical explosives.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_pell",
+      "character_name": "Pell",
+      "proposed_description": "Transforms into a falcon with the Tori Tori no Mi for high-speed aerial combat, firing twin Gatling guns and slashing mid-flight.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Pell",
+        "Ch. 167"
+      ],
+      "verification_notes": "Verified Tori Tori no Mi Model: Falcon flight, swordsmanship, and twin Gatling guns.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_rebecca",
+      "character_name": "Rebecca",
+      "proposed_description": "Uses Observation Haki, high agility, and a blunt sword's Backwater Sword Dance to evade strikes and redirect enemy momentum.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Rebecca",
+        "Ch. 700"
+      ],
+      "verification_notes": "Verified Observation Haki evasion and defensive Backwater Sword Dance.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_sasaki",
+      "character_name": "Sasaki",
+      "proposed_description": "Charges foes in Triceratops Ancient Zoan form and spins a mechanical drill sword to shred incoming attacks and armor.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Sasaki",
+        "Ch. 1004"
+      ],
+      "verification_notes": "Verified Triceratops Ancient Zoan and Karakuri Rasento spinning sword.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_shiryu",
+      "character_name": "Shiryu",
+      "proposed_description": "Turns invisible with the Suke Suke no Mi and wields the Famous Blade Raiu for silent, lethal surprise slashes.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Shiryu",
+        "Ch. 549, 576, 578"
+      ],
+      "verification_notes": "Verified Suke Suke no Mi invisibility, stealth, and Raiu nodachi swordsmanship.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_tashigi",
+      "character_name": "Tashigi",
+      "proposed_description": "Wields the sword Shigure with Armament Haki and agile Gentle Blade strikes to cut Logia users and deflect cannonballs.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Tashigi",
+        "Ch. 661, 686, 690"
+      ],
+      "verification_notes": "Verified Armament Haki, Gentle Blade swordsmanship, and Shigure.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_usopp",
+      "character_name": "Usopp",
+      "proposed_description": "Snipes distant targets with Dial-powered Kabuto slingshots, Pop Greens, clever traps, and awakened Observation Haki.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Usopp",
+        "Ch. 42, 230, 598, 758, 779"
+      ],
+      "verification_notes": "Verified Kabuto sniping, engineering, traps, and Dressrosa Observation Haki; kept within Ch. 1100.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_vinsmoke_reiju",
+      "character_name": "Vinsmoke Reiju",
+      "proposed_description": "Draws out and consumes lethal toxins while wearing a protective Raid Suit to unleash piercing streams of poisonous smoke.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Vinsmoke_Reiju",
+        "Ch. 852, 898"
+      ],
+      "verification_notes": "Verified Poison Pink toxin immunity/extraction, medical knowledge, exoskeleton, and Raid Suit.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_zala",
+      "character_name": "Zala",
+      "proposed_description": "Sprouts sharp spikes from any part of her body with the Toge Toge no Mi to stab, skate, and amplify strength.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Zala",
+        "Ch. 190"
+      ],
+      "verification_notes": "Verified Toge Toge no Mi spike attacks, doping strength boost, and speed.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_zeo",
+      "character_name": "Zeo",
+      "proposed_description": "Camouflages against his surroundings with wobbegong fish-man traits to ambush targets using heavy weighted chains.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Zeo",
+        "Ch. 640, 643"
+      ],
+      "verification_notes": "Verified camouflage, fish-man strength, and weighted chain bolas; excluded anime spears.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    }
+  ]
+}
