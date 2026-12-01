@@ -279,7 +279,7 @@ async def test_one_piece_staging_idempotency_and_full_multiverse_matches(tmp_pat
         assert recovered[0].dataset_version == "one_piece-test-v1"
 
         # Verify match history persistence for p1
-        hist = reopened_store.list_player_match_history("p1")
+        hist = reopened_store.list_match_history(player_id="p1")
         assert len(hist) == 2
         assert all(h.universe_id == "one_piece" for h in hist)
         reopened_store.close()
