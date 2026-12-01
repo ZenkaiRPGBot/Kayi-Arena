@@ -134,3 +134,23 @@ def test_phase_1_verified_batches_and_staging_preserves_approval_gate() -> None:
 
     candidates = json.loads((REPO_ROOT / "data" / "audit" / "public_character_info_candidates.json").read_text(encoding="utf-8"))
     assert all(row.get("approved") is False for row in candidates["naruto_candidates"])
+
+    for num in tuple(f"{i:03d}" for i in range(1, 8)):
+        sub_path = REPO_ROOT / "data" / "authoring" / "submissions" / f"one_piece-desc-batch-{num}-verified.json"
+        assert sub_path.exists()
+        sub = json.loads(sub_path.read_text(encoding="utf-8"))
+        b_path = REPO_ROOT / "data" / "authoring" / "batches" / f"one_piece-desc-batch-{num}.json"
+        records = {c["character_id"]: c for c in json.loads(b_path.read_text(encoding="utf-8"))["characters"]}
+        report = validate_submission_payload(sub, manifest, batch_records=records)
+        assert report.passed is True
+        assert report.warnings == ()
+
+    op_summary = stage_verified_submissions(
+        [
+            REPO_ROOT / "data" / "authoring" / "submissions" / f"one_piece-desc-batch-{i:03d}-verified.json"
+            for i in range(1, 8)
+        ],
+        dry_run=True,
+    )
+    assert op_summary == {"staged": 178, "skipped_unresolved": 0}
+    assert all(row.get("approved") is False for row in candidates["one_piece_candidates"])

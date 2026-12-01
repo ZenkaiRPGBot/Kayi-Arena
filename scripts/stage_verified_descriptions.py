@@ -32,8 +32,9 @@ def stage_verified_submissions(
     candidates_doc = json.loads(candidates_path.read_text(encoding="utf-8"))
 
     by_id: dict[str, dict[str, Any]] = {}
-    for row in candidates_doc.get("naruto_candidates", []):
-        by_id[row["character_id"]] = row
+    for key in ("naruto_candidates", "one_piece_candidates"):
+        for row in candidates_doc.get(key, []):
+            by_id[row["character_id"]] = row
 
     staged = 0
     skipped_unresolved = 0
