@@ -70,6 +70,16 @@
         "Improved Fandom artwork caching and retry handling",
         "Prepared atomic universe import and owner-approval safety gates"
       ]
+    },
+    {
+      "release_id": "2026.12.01-character-descriptions",
+      "date": "2026-12-01",
+      "build": "",
+      "title": "Naruto Character Descriptions",
+      "notes": [
+        "◆ Added unique ability descriptions for 236 Naruto characters.",
+        "◆ Character profiles and Arena Draft Cards now display character descriptions."
+      ]
     }
   ]
 }

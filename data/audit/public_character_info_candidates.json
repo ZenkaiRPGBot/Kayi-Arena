@@ -24,14 +24,15 @@
       "source_batch": "initial_60",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "Sage Mode and Rasenshuriken vs Pain — supplied canonical research",
         "Kurama chakra modes and Tailed Beast Bombs — supplied canonical research",
         "Shares Kurama chakra with allied shinobi — supplied canonical research",
         "Six Paths Sage Mode in final phase against Kaguya — supplied canonical research"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1307",
@@ -51,12 +52,13 @@
       "source_batch": "initial_60",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Sasuke_Uchiha",
         "Fourth Great Ninja War arc"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1299",
@@ -76,12 +78,13 @@
       "source_batch": "initial_60",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Madara_Uchiha",
         "Fourth Great Ninja War arc"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:878",
@@ -101,12 +104,13 @@
       "source_batch": "initial_60",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Shikamaru_Nara",
         "Hidan and Kakuzu and Fourth War arcs"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1280",
@@ -126,12 +130,13 @@
       "source_batch": "initial_60",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Tsunade",
         "Pain's Assault and Fourth War arcs"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:374",
@@ -151,12 +156,13 @@
       "source_batch": "initial_60",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Sakura_Haruno",
         "Sasori and Fourth War arcs"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:376",
@@ -176,13 +182,14 @@
       "source_batch": "initial_60",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "Sharingan and Kamui use to rescue allies and counter Obito — supplied canonical research",
         "Raikiri (Lightning Cutter) — established manga canon, confirmed in supplied research",
         "ANBU background supporting stealth capability — supplied canonical research"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:711",
@@ -202,12 +209,13 @@
       "source_batch": "initial_60",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kurama",
         "Fourth Great Ninja War arc"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:608",
@@ -227,12 +235,13 @@
       "source_batch": "initial_60",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Katsuyu",
         "Pain's Assault and Fourth War arcs"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1063",
@@ -247,12 +256,13 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Hashirama_Senju",
         "https://naruto.fandom.com/wiki/Wood_Release:_Wood_Dragon_Technique"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:940",
@@ -267,11 +277,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kaguya_%C5%8Ctsutsuki"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1303",
@@ -286,11 +297,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Obito_Uchiha"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:861",
@@ -305,11 +317,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Nagato"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:865",
@@ -324,11 +337,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Minato_Namikaze"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1066",
@@ -343,11 +357,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Tobirama_Senju"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1293",
@@ -362,11 +377,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Itachi_Uchiha"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:345",
@@ -381,11 +397,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Gy%C5%ABki"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1036",
@@ -400,11 +417,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Hiruzen_Sarutobi"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:515",
@@ -419,12 +437,13 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Jiraiya",
         "Pain's Assault arc"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:928",
@@ -439,11 +458,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Orochimaru"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:344",
@@ -458,11 +478,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Might_Guy"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1359",
@@ -477,11 +498,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kabuto_Yakushi"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:259",
@@ -496,12 +518,13 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "War-era Gaara: sand manipulation, Sand Armour, Sand Coffin, Sand Burial, Desert Suspension — established manga canon",
         "Post-Shukaku extraction incarnation — supplied incarnation note; Shukaku-exclusive abilities excluded"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:636",
@@ -516,11 +539,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Killer_B"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:925",
@@ -535,11 +559,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/%C5%8Cnoki"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:844",
@@ -554,12 +579,13 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/M%C5%AB",
         "Dust Release, Fission, and invisibility — established manga canon (Fourth War arc)"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:428",
@@ -574,11 +600,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Gengetsu_H%C5%8Dzuki"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:5",
@@ -593,11 +620,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/A_(Third_Raikage)"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:6",
@@ -612,11 +640,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/A_(Fourth_Raikage)"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:421",
@@ -631,13 +660,14 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "Samehada chakra-absorbing sword and fusion — established manga canon (Akatsuki arc, Five Kage Summit arc)",
         "Water Release: Water Shark Bomb, Water Prison, Giant Water Shark Bomb — established manga canon",
         "Partial and full Samehada fusion — established manga canon"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1042",
@@ -652,11 +682,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Sasori"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:193",
@@ -671,11 +702,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Deidara"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:558",
@@ -690,13 +722,14 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "Earth Grudge Fear (black threads, stolen hearts) — established manga canon (Hidan and Kakuzu arc)",
         "Five elemental masks (Earth, Water, Fire, Wind, Lightning) — established manga canon",
         "Requires all five hearts destroyed to defeat — established manga canon"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:684",
@@ -711,11 +744,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Konan"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1093",
@@ -730,11 +764,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Danz%C5%8D_Shimura"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:148",
@@ -749,14 +784,15 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kazekage_Rescue_Mission",
         "https://naruto.fandom.com/wiki/Puppet_Fight:_10_vs_100!",
         "https://naruto.fandom.com/wiki/Sasori",
         "https://naruto.fandom.com/wiki/Puppet_Technique"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:368",
@@ -771,13 +807,14 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "Ibuse salamander summon — established manga canon (Hanzo flashbacks and Edo Tensei arc)",
         "Poison sac implant enabling lethal poison gas — established manga canon",
         "Scythe and barrier ninjutsu use — established manga canon"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1223",
@@ -792,12 +829,13 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Mei_Terum%C4%AB",
         "https://naruto.fandom.com/wiki/Lava_Release:_Melting_Apparition_Technique"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:621",
@@ -812,11 +850,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Third_Kazekage"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1341",
@@ -831,11 +870,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kushina_Uzumaki"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1310",
@@ -850,11 +890,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Shisui_Uchiha"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1425",
@@ -869,12 +910,13 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "Black Zetsu's merging, chakra absorption and host-possession capabilities — established manga canon (Fourth Great Ninja War arc)",
         "Created by Kaguya Ōtsutsuki; authored the altered Uchiha Stone Tablet — manga canon"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1127",
@@ -889,11 +931,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Shukaku"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:771",
@@ -908,11 +951,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Matatabi"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:480",
@@ -927,11 +971,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Isobu"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1134",
@@ -946,11 +991,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Son_Gok%C5%AB"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:669",
@@ -965,11 +1011,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Koku%C5%8D"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1009",
@@ -984,11 +1031,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Saiken"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:153",
@@ -1003,11 +1051,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Ch%C5%8Dmei"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:261",
@@ -1022,12 +1071,13 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Gamabunta",
         "https://www.narutohq.com/characters/gamabunta"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:761",
@@ -1042,11 +1092,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Manda"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:230",
@@ -1061,11 +1112,12 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Fukasaku"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1091",
@@ -1080,13 +1132,14 @@
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "Elder Toad Sage Shima: Senjutsu use — established manga canon",
         "Toad Oil Bullet — established manga canon",
         "Frog Song genjutsu performed with Fukasaku — established manga canon (Pain arc)"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:444",
@@ -1104,12 +1157,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Neji_Hy%C5%ABga",
         "Fourth War arc"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:437",
@@ -1127,12 +1181,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Hinata_Hy%C5%ABga",
         "Pain's Assault and Fourth War arcs"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1365",
@@ -1149,13 +1204,14 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Ino_Yamanaka",
         "https://naruto.fandom.com/wiki/Mind_Body_Transmission_Technique",
         "https://naruto.fandom.com/wiki/Mind_Body_Disturbance_Technique"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:13",
@@ -1172,13 +1228,14 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Shino_Aburame",
         "https://naruto.fandom.com/wiki/Insect_Clone_Technique",
         "https://naruto.fandom.com/wiki/Parasitic_Destruction_Insect_Technique"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:466",
@@ -1195,12 +1252,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kiba_Inuzuka",
         "Part II"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:40",
@@ -1218,12 +1276,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "Part II and war arcs: Expansion jutsu and Butterfly Mode — supplied canonical research",
         "Butterfly Mode without pills demonstrated, ch. 533 — supplied incarnation note"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1216",
@@ -1240,12 +1299,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Tenten",
         "Chunin Exam and Fourth War arcs"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1034",
@@ -1262,12 +1322,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Asuma_Sarutobi",
         "Hidan and Kakuzu arc"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1397",
@@ -1284,12 +1345,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kurenai_Y%C5%ABhi",
         "Chunin Exam arc and Part I missions"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:877",
@@ -1307,12 +1369,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Shikaku_Nara",
         "Fourth War arc: headquarters planning"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1367",
@@ -1329,12 +1392,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Inoichi_Yamanaka",
         "Fourth War arc: Alliance headquarters mind network"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:42",
@@ -1351,12 +1415,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Ch%C5%8Dza_Akimichi",
         "Fourth War arc"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1122",
@@ -1373,12 +1438,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Shizune",
         "Part II Konoha arcs"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:809",
@@ -1395,12 +1461,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Anko_Mitarashi",
         "https://academickids.com/encyclopedia/index.php/Naruto_characters"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1325",
@@ -1417,12 +1484,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Iruka_Umino",
         "Land of Waves to Part II"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:212",
@@ -1439,12 +1507,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Ebisu",
         "Chunin Exam arc and Part II appearances"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1037",
@@ -1461,12 +1530,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Konohamaru_Sarutobi",
         "Part II Pain's Assault arc"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1373",
@@ -1484,13 +1554,14 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "Wood Release (Hashirama-cell implant) — supplied canonical research",
         "Kurama suppression via Wood Release — supplied canonical research",
         "ANBU background — supplied canonical research"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1008",
@@ -1507,12 +1578,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Sai",
         "Part II Team Kakashi and Fourth War arcs"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:605",
@@ -1529,11 +1601,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Dan_Kat%C5%8D"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1208",
@@ -1550,12 +1623,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Temari",
         "Chunin Exam arc and Part II/war arcs"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:577",
@@ -1572,12 +1646,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kankur%C5%8D",
         "Sasori arc (Part II)"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:107",
@@ -1594,12 +1669,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Baki",
         "Konoha Invasion arc"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:967",
@@ -1616,11 +1692,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Rasa"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:950",
@@ -1637,12 +1714,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Pakura",
         "Fourth War arc (Edo)"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:388",
@@ -1659,12 +1737,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Hidan",
         "Hidan and Kakuzu arc"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:831",
@@ -1681,12 +1760,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Zabuza_Momochi",
         "Land of Waves arc"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:356",
@@ -1703,12 +1783,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Haku",
         "Land of Waves arc"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:593",
@@ -1726,12 +1807,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Karin",
         "https://naruto.fandom.com/wiki/Mind's_Eye_of_the_Kagura"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:430",
@@ -1748,12 +1830,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Suigetsu_H%C5%8Dzuki",
         "Part II"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:521",
@@ -1770,12 +1853,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/J%C5%ABgo",
         "Part II"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:637",
@@ -1792,12 +1876,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kimimaro",
         "Sasuke Retrieval arc"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:517",
@@ -1814,12 +1899,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Jir%C5%8Db%C5%8D",
         "Sasuke Retrieval arc"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:626",
@@ -1836,12 +1922,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kid%C5%8Dmaru",
         "Sasuke Retrieval arc"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1203",
@@ -1858,13 +1945,14 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "Doki (three spectral warriors summoned and controlled by flute) — established manga canon (Sasuke Retrieval arc)",
         "Flute-based genjutsu — established manga canon",
         "Cursed Seal of Heaven (second level transformation with horns and armour) — established manga canon"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:920",
@@ -1881,12 +1969,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Omoi",
         "Kage Summit and Fourth War arcs"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:596",
@@ -1903,12 +1992,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Karui",
         "Kage Summit and Fourth War arcs"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:190",
@@ -1926,12 +2016,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Darui",
         "Fourth War arc: fights Edo Kage"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:135",
@@ -1949,12 +2040,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/C",
         "Kage Summit arc"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:749",
@@ -1971,12 +2063,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Mabui",
         "Kage Summit and Fourth War arcs"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:80",
@@ -1993,12 +2086,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Ao",
         "Kage Summit arc: Byakugan tracking"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:152",
@@ -2015,12 +2109,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Ch%C5%8Dj%C5%ABr%C5%8D",
         "Kage Summit and Fourth War arcs: Hiramekarei"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:898",
@@ -2037,13 +2132,14 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "Two-Tails (Matatabi) jinchūriki — established manga canon",
         "Blue ghost-fire claws and partial/full Tailed Beast transformation — established manga canon",
         "Part II Akatsuki arc: captured by Hidan and Kakuzu — supplied canonical research"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:591",
@@ -2060,11 +2156,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Yagura_Karatachi"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:983",
@@ -2081,12 +2178,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/R%C5%8Dshi",
         "Part II Akatsuki arc and Fourth War arc"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:363",
@@ -2103,12 +2201,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Han",
         "Part II Akatsuki arc"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1335",
@@ -2125,12 +2224,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Utakata",
         "Part II Akatsuki arc"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:221",
@@ -2147,12 +2247,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/F%C5%AB",
         "Part II Akatsuki and War arcs"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:903",
@@ -2170,13 +2271,14 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "Medical ninja on Team Minato — supplied canonical research",
         "Implants Obito's Sharingan into Kakashi — supplied canonical research",
         "Carries a medical kit — supplied canonical research"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:644",
@@ -2193,13 +2295,14 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Dosu_Kinuta",
         "https://naruto.fandom.com/wiki/Resonating_Echo_Speaker",
         "https://naruto.fandom.com/wiki/Resonating_Echo_Drill"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:8",
@@ -2216,11 +2319,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Zaku_Abumi"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1265",
@@ -2237,11 +2341,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kin_Tsuchi"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:27",
@@ -2258,11 +2363,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Yoroi_Akad%C5%8D"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1283",
@@ -2279,11 +2385,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Misumi_Tsurugi"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:293",
@@ -2300,11 +2407,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Hayate_Gekk%C5%8D"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1110",
@@ -2321,11 +2429,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Genma_Shiranui"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:863",
@@ -2342,12 +2451,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Raid%C5%8D_Namiashi",
         "https://naruto.fandom.com/wiki/Flying_Thunder_Formation_Technique"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1372",
@@ -2364,11 +2474,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Aoba_Yamashiro"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:835",
@@ -2385,11 +2496,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Ibiki_Morino"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:571",
@@ -2406,11 +2518,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Izumo_Kamizuki"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:348",
@@ -2427,11 +2540,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kotetsu_Hagane"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:818",
@@ -2448,11 +2562,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Mizuki"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:11",
@@ -2469,11 +2584,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Shibi_Aburame"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:468",
@@ -2490,12 +2606,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Tsume_Inuzuka",
         "https://naruto.fandom.com/wiki/Kuromaru"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:465",
@@ -2512,11 +2629,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Hana_Inuzuka"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:436",
@@ -2533,11 +2651,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Hiashi_Hy%C5%ABga"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:439",
@@ -2554,11 +2673,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Hizashi_Hy%C5%ABga"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:445",
@@ -2575,11 +2695,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Tokuma_Hy%C5%ABga"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:10",
@@ -2596,12 +2717,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Muta_Aburame",
         "https://naruto.fandom.com/wiki/Parasitic_Destruction_Insect_Technique"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:15",
@@ -2619,11 +2741,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Torune_Aburame"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1364",
@@ -2640,11 +2763,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/F%C5%AB_Yamanaka"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:442",
@@ -2661,11 +2785,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/K%C5%8D_Hy%C5%ABga"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1196",
@@ -2682,11 +2807,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Iwashi_Tatami"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1361",
@@ -2703,11 +2829,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Non%C5%8D_Yakushi"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1035",
@@ -2724,11 +2851,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Biwako_Sarutobi"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1175",
@@ -2745,11 +2873,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Taji"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1300",
@@ -2766,11 +2895,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Mikoto_Uchiha"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1289",
@@ -2787,11 +2917,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Fugaku_Uchiha"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1313",
@@ -2808,11 +2939,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Tekka_Uchiha"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1292",
@@ -2829,11 +2961,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "Sharingan; Konoha Military Police — supplied canonical research"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1317",
@@ -2850,11 +2983,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Yashiro_Uchiha"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1343",
@@ -2871,11 +3005,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Mito_Uzumaki"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1297",
@@ -2892,11 +3027,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kagami_Uchiha"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:47",
@@ -2913,11 +3049,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Torifu_Akimichi"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:811",
@@ -2934,11 +3071,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Homura_Mitokado"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1336",
@@ -2955,11 +3093,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Koharu_Utatane"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:29",
@@ -2977,11 +3116,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Akamaru"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:949",
@@ -2999,11 +3139,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Pakkun"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:266",
@@ -3021,12 +3162,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Gamakichi",
         "https://naruto.fandom.com/wiki/Gamahiro"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:264",
@@ -3044,11 +3186,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Gamahiro"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:265",
@@ -3066,12 +3209,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Gamaken",
         "https://naruto.fandom.com/wiki/Ajisai"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1015",
@@ -3091,12 +3235,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Sakon_and_Ukon",
         "https://naruto.fandom.com/wiki/Sound_Four's_Cursed_Seals"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:641",
@@ -3116,11 +3261,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kinkaku"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:326",
@@ -3139,11 +3285,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Ginkaku"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:429",
@@ -3160,11 +3307,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Mangetsu_H%C5%8Dzuki"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1145",
@@ -3181,11 +3329,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Fuguki_Suikazan"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:36",
@@ -3202,12 +3351,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "Kabutowari (Bluntsword) wielder — supplied canonical research",
         "Seven Swordsmen of the Mist membership — supplied canonical research"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:853",
@@ -3224,11 +3374,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Jinpachi_Munashi"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:716",
@@ -3245,11 +3396,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kushimaru_Kuriarare"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:975",
@@ -3267,11 +3419,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Ameyuri_Ringo"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:157",
@@ -3288,11 +3441,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Ch%C5%ABkichi"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:282",
@@ -3309,11 +3463,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Gari"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1255",
@@ -3330,11 +3485,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "Magnet Release; magnetised shuriken; famed Kumo shinobi — supplied canonical research"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:199",
@@ -3351,12 +3507,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "Lava Release rubber; Rubber Wall technique — supplied canonical research",
         "Division commander role, Fourth War — supplied canonical research"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:100",
@@ -3373,11 +3530,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Atsui"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1019",
@@ -3394,11 +3552,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Samui"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:840",
@@ -3415,11 +3574,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Motoi"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:124",
@@ -3438,11 +3598,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Blue_B"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:725",
@@ -3459,12 +3620,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kurotsuchi",
         "Lava Release (quicklime) and Water Release combination — established manga canon"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:35",
@@ -3481,12 +3643,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "Earth Release golem techniques — supplied canonical research",
         "Iwagakure bodyguard role for Tsuchikage Ōnoki — established canon"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:653",
@@ -3503,13 +3666,14 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kitsuchi",
         "https://naruto.fandom.com/wiki/Second_Division",
         "https://naruto.fandom.com/wiki/Fourth_Shinobi_World_War"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:552",
@@ -3526,11 +3690,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kakk%C5%8D"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1173",
@@ -3547,11 +3712,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Taiseki"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:753",
@@ -3568,11 +3734,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Mahiru"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:485",
@@ -3589,11 +3756,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Ittan"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:794",
@@ -3611,11 +3779,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Mifune"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:916",
@@ -3633,11 +3802,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Okisuke"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1331",
@@ -3654,11 +3824,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Urakaku"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1356",
@@ -3675,11 +3846,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Yahiko"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1085",
@@ -3697,11 +3869,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Shigure"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:911",
@@ -3719,11 +3892,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Oboro"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1409",
@@ -3740,11 +3914,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Y%C5%ABra"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1376",
@@ -3761,11 +3936,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Yashamaru"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:774",
@@ -3782,12 +3958,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Matsuri",
         "Above-average strength and Sunagakure genin training — supplied canonical research"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:754",
@@ -3804,11 +3981,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Maki"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1077",
@@ -3825,11 +4003,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Shamon"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1418",
@@ -3847,11 +4026,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Zaji"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:646",
@@ -3870,13 +4050,14 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "Medical-nin from Kirigakure; Allied Shinobi Forces Fifth Division — supplied canonical research",
         "Medical treatment scene — supplied canonical research",
         "Strategy assistance role — supplied canonical research"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:440",
@@ -3894,12 +4075,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Hoheto_Hy%C5%ABga",
         "https://naruto.fandom.com/wiki/Kish%C5%AB_Butai"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:565",
@@ -3916,11 +4098,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kamatari"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:81",
@@ -3937,11 +4120,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Aoda"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:879",
@@ -3958,12 +4142,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Suzaku_Nara",
         "naruto_batch_005_research.json:dattebayo:879"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:441",
@@ -3980,12 +4165,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Iroha_Hy%C5%ABga",
         "naruto_batch_005_research.json:dattebayo:441"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:724",
@@ -4006,12 +4192,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Raiga_Kurosuki",
         "naruto_batch_005_research.json:dattebayo:724"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1370",
@@ -4029,12 +4216,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Santa_Yamanaka",
         "naruto_batch_005_research.json:dattebayo:1370"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:46",
@@ -4053,12 +4241,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Shit%C5%8D_Akimichi",
         "naruto_batch_005_research.json:dattebayo:46"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:841",
@@ -4077,12 +4266,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Mozuku",
         "naruto_batch_005_research.json:dattebayo:841"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:871",
@@ -4099,11 +4289,12 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Daen_Nara"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:874",
@@ -4120,12 +4311,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kasuga_Nara",
         "naruto_batch_005_research.json:dattebayo:874"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:875",
@@ -4142,13 +4334,14 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "Shadow Imitation Technique used to restrain the Ten-Tails alongside other Nara — supplied canonical research",
         "https://naruto.fandom.com/wiki/Maen_Nara",
         "naruto_batch_005_research.json:dattebayo:875"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1094",
@@ -4168,12 +4361,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Shin",
         "naruto_batch_005_research.json:dattebayo:1094"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:464",
@@ -4191,12 +4385,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Gaku_Inuzuka",
         "naruto_batch_005_research.json:dattebayo:464"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1332",
@@ -4214,12 +4409,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Urushi",
         "naruto_batch_005_research.json:dattebayo:1332"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1337",
@@ -4240,12 +4436,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Y%C5%ABgao_Uzuki",
         "naruto_batch_005_research.json:dattebayo:1337"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:122",
@@ -4265,12 +4462,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/J%C5%ABz%C5%8D_Biwa",
         "naruto_batch_005_research.json:dattebayo:122"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:338",
@@ -4290,12 +4488,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/G%C5%8Dzu",
         "https://naruto.fandom.com/wiki/Demon_Brothers"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:779",
@@ -4315,12 +4514,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Meizu",
         "naruto_batch_005_research.json:dattebayo:779"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1374",
@@ -4339,12 +4539,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kokage_Yanagikage",
         "naruto_batch_005_research.json:dattebayo:1374"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:210",
@@ -4363,12 +4564,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Might_Duy",
         "naruto_batch_005_research.json:dattebayo:210"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1232",
@@ -4389,12 +4591,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Tonbo_Tobitake",
         "naruto_batch_005_research.json:dattebayo:1232"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:103",
@@ -4412,13 +4615,14 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "Led Iwagakure battalion against Konoha; nearly broke through defences — supplied canonical research",
         "https://naruto.fandom.com/wiki/Shibito_Azuma",
         "naruto_batch_005_research.json:dattebayo:103"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:213",
@@ -4437,12 +4641,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Ebiz%C5%8D",
         "naruto_batch_005_research.json:dattebayo:213"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:251",
@@ -4460,12 +4665,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Furui",
         "naruto_batch_005_research.json:dattebayo:251"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:473",
@@ -4482,12 +4688,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Isago",
         "naruto_batch_005_research.json:dattebayo:473"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:563",
@@ -4505,12 +4712,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Saisu_Kamano",
         "naruto_batch_005_research.json:dattebayo:563"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:787",
@@ -4529,12 +4737,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Shinobu_Mibu",
         "naruto_batch_005_research.json:dattebayo:787"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:820",
@@ -4551,12 +4760,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Mizunoto",
         "naruto_batch_005_research.json:dattebayo:820"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:905",
@@ -4575,12 +4785,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Nonota",
         "naruto_batch_005_research.json:dattebayo:905"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1428",
@@ -4599,12 +4810,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Z%C5%8Dri",
         "naruto_batch_005_research.json:dattebayo:1428"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:146",
@@ -4624,12 +4836,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Chiriku",
         "naruto_batch_005_research.json:dattebayo:146"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1350",
@@ -4648,12 +4861,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Waraji",
         "naruto_batch_005_research.json:dattebayo:1350"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:131",
@@ -4672,12 +4886,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Bunpuku",
         "naruto_batch_005_research.json:dattebayo:131"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1000",
@@ -4696,12 +4911,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Sabu",
         "naruto_batch_005_research.json:dattebayo:1000"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:810",
@@ -4720,12 +4936,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Mitate",
         "naruto_batch_005_research.json:dattebayo:810"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1005",
@@ -4743,12 +4960,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Sagan",
         "naruto_batch_005_research.json:dattebayo:1005"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1319",
@@ -4766,12 +4984,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Ugatsu",
         "naruto_batch_005_research.json:dattebayo:1319"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:812",
@@ -4789,12 +5008,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Mitoku",
         "naruto_batch_005_research.json:dattebayo:812"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:544",
@@ -4812,12 +5032,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kaiza",
         "naruto_batch_005_research.json:dattebayo:544"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1236",
@@ -4834,11 +5055,12 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Tessen_Togeito"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:545",
@@ -4856,12 +5078,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kaji",
         "naruto_batch_005_research.json:dattebayo:545"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1389",
@@ -4879,11 +5102,12 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Yoshiteru"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:203",
@@ -4901,11 +5125,12 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Mawashi_Dokuraku"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1264",
@@ -4922,12 +5147,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Tsubusa",
         "naruto_batch_005_research.json:dattebayo:1264"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:305",
@@ -4944,13 +5170,14 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "Greatest photographer in Konohagakure — supplied canonical research",
         "Photographed Team Minato's Academy graduation profiles — supplied canonical research",
         "https://naruto.fandom.com/wiki/Genz%C5%8D"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1398",
@@ -4967,12 +5194,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Shinku_Y%C5%ABhi",
         "naruto_batch_005_research.json:dattebayo:1398"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1176",
@@ -4989,13 +5217,14 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "Colossal-fist taijutsu; engaged reincarnated Gari during the Fourth War — supplied canonical research",
         "https://naruto.fandom.com/wiki/Tajiki",
         "naruto_batch_005_research.json:dattebayo:1176"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:729",
@@ -5012,12 +5241,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kussaku",
         "naruto_batch_005_research.json:dattebayo:729"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:882",
@@ -5034,11 +5264,12 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Natori"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:948",
@@ -5055,12 +5286,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Oyone",
         "naruto_batch_005_research.json:dattebayo:948"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:706",
@@ -5077,12 +5309,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Kumadori_(Konoha)",
         "naruto_batch_005_research.json:dattebayo:706"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1410",
@@ -5099,12 +5332,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Yurika",
         "naruto_batch_005_research.json:dattebayo:1410"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:987",
@@ -5121,11 +5355,12 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Ry%C5%8Dkan"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     },
     {
       "character_id": "dattebayo:1057",
@@ -5142,12 +5377,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "verified_pending_approval",
-      "approved": false,
+      "verification_status": "owner_approved",
+      "approved": true,
       "supporting_references": [
         "https://naruto.fandom.com/wiki/Sekka",
         "naruto_batch_005_research.json:dattebayo:1057"
-      ]
+      ],
+      "verification_provenance": "verified_pending_approval"
     }
   ],
   "one_piece_candidates": [

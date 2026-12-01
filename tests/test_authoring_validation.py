@@ -133,7 +133,12 @@ def test_phase_1_verified_batches_and_staging_preserves_approval_gate() -> None:
         tmp_sub.unlink(missing_ok=True)
 
     candidates = json.loads((REPO_ROOT / "data" / "audit" / "public_character_info_candidates.json").read_text(encoding="utf-8"))
-    assert all(row.get("approved") is False for row in candidates["naruto_candidates"])
+    assert all(
+        row.get("approved") is True
+        and row.get("verification_status") == "owner_approved"
+        and row.get("verification_provenance")
+        for row in candidates["naruto_candidates"]
+    )
 
     for num in tuple(f"{i:03d}" for i in range(1, 8)):
         sub_path = REPO_ROOT / "data" / "authoring" / "submissions" / f"one_piece-desc-batch-{num}-verified.json"
@@ -167,7 +172,10 @@ def test_review_studio_builder_sanitizes_ratings_and_embeds_414_entries() -> Non
     forbidden_keys = {"power", "role_fit", "role_fits", "score", "scores", "rarity", "rating"}
     for rec in records:
         assert not (forbidden_keys & set(rec.keys()))
-        assert rec["approved"] is False
+        if rec["universe"] == "naruto":
+            assert rec["approved"] is True
+        else:
+            assert rec["approved"] is False
         assert rec["author_verification"]
         assert rec["independent_verification"]
 

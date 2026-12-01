@@ -109,7 +109,8 @@ async def test_public_character_info_shared_source_and_approval_gate(tmp_path: P
     assert len(info_map) == 414
     assert sum(1 for k in info_map if k.startswith("dattebayo:")) == 236
     assert sum(1 for k in info_map if k.startswith("one_piece_")) == 178
-    assert all(v.approved is False for v in info_map.values())
+    assert all(v.approved is True for k, v in info_map.items() if k.startswith("dattebayo:"))
+    assert all(v.approved is False for k, v in info_map.items() if k.startswith("one_piece_"))
 
     with CharacterDatabase() as db:
         bootstrap_naruto_database(db, dataset_kind=DatasetKind.TEST, include_expansion=False)
