@@ -1,0 +1,1076 @@
+{
+  "universe_id": "one_piece",
+  "total_characters": 178,
+  "artwork_ready": 0,
+  "artwork_blocked": 178,
+  "blockers": [
+    {
+      "character_id": "one_piece_absalom",
+      "name": "Absalom",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_aisa",
+      "name": "Aisa",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_alvida",
+      "name": "Alvida",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_aramaki",
+      "name": "Aramaki",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_arlong",
+      "name": "Arlong",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_ashura_doji",
+      "name": "Ashura Doji",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_avalo_pizarro",
+      "name": "Avalo Pizarro",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_bartholomew_kuma",
+      "name": "Bartholomew Kuma",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_bartolomeo",
+      "name": "Bartolomeo",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_basil_hawkins",
+      "name": "Basil Hawkins",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_bellamy",
+      "name": "Bellamy",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_bentham",
+      "name": "Bentham",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_bepo",
+      "name": "Bepo",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_black_maria",
+      "name": "Black Maria",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_blueno",
+      "name": "Blueno",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_boa_hancock",
+      "name": "Boa Hancock",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_borsalino",
+      "name": "Borsalino",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_brook",
+      "name": "Brook",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_buggy",
+      "name": "Buggy",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_cabaji",
+      "name": "Cabaji",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_caesar_clown",
+      "name": "Caesar Clown",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_capone_bege",
+      "name": "Capone Bege",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_caribou",
+      "name": "Caribou",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_carrot",
+      "name": "Carrot",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_catarina_devon",
+      "name": "Catarina Devon",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_cavendish",
+      "name": "Cavendish",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_chaka",
+      "name": "Chaka",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_charlotte_amande",
+      "name": "Charlotte Amande",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_charlotte_br_l_e",
+      "name": "Charlotte Brûlée",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_charlotte_cadenza",
+      "name": "Charlotte Cadenza",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_charlotte_cracker",
+      "name": "Charlotte Cracker",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_charlotte_daifuku",
+      "name": "Charlotte Daifuku",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_charlotte_galette",
+      "name": "Charlotte Galette",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_charlotte_katakuri",
+      "name": "Charlotte Katakuri",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_charlotte_linlin",
+      "name": "Charlotte Linlin",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_charlotte_oven",
+      "name": "Charlotte Oven",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_charlotte_perospero",
+      "name": "Charlotte Perospero",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_charlotte_pudding",
+      "name": "Charlotte Pudding",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_charlotte_smoothie",
+      "name": "Charlotte Smoothie",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_chew",
+      "name": "Chew",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_chinjao",
+      "name": "Chinjao",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_crocodile",
+      "name": "Crocodile",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_daz_bonez",
+      "name": "Daz Bonez",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_diamante",
+      "name": "Diamante",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_doberman",
+      "name": "Doberman",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_donquixote_doflamingo",
+      "name": "Donquixote Doflamingo",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_dracule_mihawk",
+      "name": "Dracule Mihawk",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_edward_newgate",
+      "name": "Edward Newgate",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_emporio_ivankov",
+      "name": "Emporio Ivankov",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_enel",
+      "name": "Enel",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_eustass_kid",
+      "name": "Eustass Kid",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_foxy",
+      "name": "Foxy",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_franky",
+      "name": "Franky",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_fukaboshi",
+      "name": "Fukaboshi",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_gecko_moria",
+      "name": "Gecko Moria",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_gedatsu",
+      "name": "Gedatsu",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_gin",
+      "name": "Gin",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_gol_d_roger",
+      "name": "Gol D. Roger",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_hack",
+      "name": "Hack",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_hannyabal",
+      "name": "Hannyabal",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_hatchan",
+      "name": "Hatchan",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_helmeppo",
+      "name": "Helmeppo",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_hina",
+      "name": "Hina",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_hiriluk",
+      "name": "Hiriluk",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_hody_jones",
+      "name": "Hody Jones",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_hogback",
+      "name": "Hogback",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_ikaros_much",
+      "name": "Ikaros Much",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_inazuma",
+      "name": "Inazuma",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_inuarashi",
+      "name": "Inuarashi",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_issho",
+      "name": "Issho",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_izou",
+      "name": "Izou",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_jabra",
+      "name": "Jabra",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_jack",
+      "name": "Jack",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_jewelry_bonney",
+      "name": "Jewelry Bonney",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_jinbe",
+      "name": "Jinbe",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_jozu",
+      "name": "Jozu",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_kaidou",
+      "name": "Kaidou",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_kaku",
+      "name": "Kaku",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_kalifa",
+      "name": "Kalifa",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_kawamatsu",
+      "name": "Kawamatsu",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_kikunojo",
+      "name": "Kikunojo",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_killer",
+      "name": "Killer",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_kinemon",
+      "name": "Kin'emon",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_king",
+      "name": "King",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_koala",
+      "name": "Koala",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_koby",
+      "name": "Koby",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_kouzuki_hiyori",
+      "name": "Kouzuki Hiyori",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_kouzuki_momonosuke",
+      "name": "Kouzuki Momonosuke",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_kouzuki_oden",
+      "name": "Kouzuki Oden",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_kouzuki_sukiyaki",
+      "name": "Kouzuki Sukiyaki",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_krieg",
+      "name": "Krieg",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_kureha",
+      "name": "Kureha",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_kuro",
+      "name": "Kuro",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_kuroobi",
+      "name": "Kuroobi",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_kurozumi_higurashi",
+      "name": "Kurozumi Higurashi",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_kurozumi_kanjuro",
+      "name": "Kurozumi Kanjuro",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_kurozumi_orochi",
+      "name": "Kurozumi Orochi",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_kuzan",
+      "name": "Kuzan",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_kyros",
+      "name": "Kyros",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_laffitte",
+      "name": "Laffitte",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_magellan",
+      "name": "Magellan",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_mansherry",
+      "name": "Mansherry",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_marshall_d_teach",
+      "name": "Marshall D. Teach",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_mikita",
+      "name": "Mikita",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_minotaurus",
+      "name": "Minotaurus",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_momonga",
+      "name": "Momonga",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_monet",
+      "name": "Monet",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_monkey_d_garp",
+      "name": "Monkey D. Garp",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_monkey_d_luffy",
+      "name": "Monkey D. Luffy",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_mr_9",
+      "name": "Mr. 9",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_nami",
+      "name": "Nami",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_nefertari_vivi",
+      "name": "Nefertari Vivi",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_nekomamushi",
+      "name": "Nekomamushi",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_neptune",
+      "name": "Neptune",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_nico_robin",
+      "name": "Nico Robin",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_ohm",
+      "name": "Ohm",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_onimaru",
+      "name": "Onimaru",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_orlumbus",
+      "name": "Orlumbus",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_otohime",
+      "name": "Otohime",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_page_one",
+      "name": "Page One",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_pedro",
+      "name": "Pedro",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_pell",
+      "name": "Pell",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_perona",
+      "name": "Perona",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_pica",
+      "name": "Pica",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_polo_marco",
+      "name": "Polo Marco",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_portgas_d_ace",
+      "name": "Portgas D. Ace",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_queen",
+      "name": "Queen",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_raizo",
+      "name": "Raizo",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_rebecca",
+      "name": "Rebecca",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_riku_doldo_iii",
+      "name": "Riku Doldo III",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_rob_lucci",
+      "name": "Rob Lucci",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_roronoa_zoro",
+      "name": "Roronoa Zoro",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_sabo",
+      "name": "Sabo",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_sadi",
+      "name": "Sadi",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_sakazuki",
+      "name": "Sakazuki",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_sanji",
+      "name": "Sanji",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_sanjuan_wolf",
+      "name": "Sanjuan Wolf",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_sasaki",
+      "name": "Sasaki",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_satori",
+      "name": "Satori",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_scratchmen_apoo",
+      "name": "Scratchmen Apoo",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_sengoku",
+      "name": "Sengoku",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_senor_pink",
+      "name": "Senor Pink",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_shanks",
+      "name": "Shanks",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_shiki",
+      "name": "Shiki",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_shirahoshi",
+      "name": "Shirahoshi",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_shiryu",
+      "name": "Shiryu",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_shishilian",
+      "name": "Shishilian",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_shura",
+      "name": "Shura",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_silvers_rayleigh",
+      "name": "Silvers Rayleigh",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_smoker",
+      "name": "Smoker",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_stussy",
+      "name": "Stussy",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_suleiman",
+      "name": "Suleiman",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_t_bone",
+      "name": "T Bone",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_tashigi",
+      "name": "Tashigi",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_tony_tony_chopper",
+      "name": "Tony Tony Chopper",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_trafalgar_d_water_law",
+      "name": "Trafalgar D. Water Law",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_trebol",
+      "name": "Trebol",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_tsuru",
+      "name": "Tsuru",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_ulti",
+      "name": "Ulti",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_urouge",
+      "name": "Urouge",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_usopp",
+      "name": "Usopp",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_vasco_shot",
+      "name": "Vasco Shot",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_vegapunk",
+      "name": "Vegapunk",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_vergo",
+      "name": "Vergo",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_vinsmoke_ichiji",
+      "name": "Vinsmoke Ichiji",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_vinsmoke_judge",
+      "name": "Vinsmoke Judge",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_vinsmoke_niji",
+      "name": "Vinsmoke Niji",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_vinsmoke_reiju",
+      "name": "Vinsmoke Reiju",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_vinsmoke_yonji",
+      "name": "Vinsmoke Yonji",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_viola",
+      "name": "Viola",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_vista",
+      "name": "Vista",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_wanda",
+      "name": "Wanda",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_whos_who",
+      "name": "Who's-Who",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_wyper",
+      "name": "Wyper",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_x_drake",
+      "name": "X Drake",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_yamato",
+      "name": "Yamato",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_zala",
+      "name": "Zala",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    },
+    {
+      "character_id": "one_piece_zeo",
+      "name": "Zeo",
+      "canonical_version": "resolved",
+      "blocker": "missing_artwork_url_and_usage_rights"
+    }
+  ]
+}

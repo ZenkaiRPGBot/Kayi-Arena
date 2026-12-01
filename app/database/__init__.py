@@ -33,6 +33,14 @@ from app.database.naruto_loader import (
     load_naruto_60_into_db,
     load_naruto_expansion_003_004_into_db,
 )
+from app.database.one_piece_loader import (
+    ONE_PIECE_DATASET_PATH,
+    ONE_PIECE_DATASET_SHA256,
+    ONE_PIECE_SNAPSHOT_PATH,
+    OnePieceLoadSummary,
+    bootstrap_one_piece_database,
+    load_one_piece_into_db,
+)
 from pathlib import Path
 from typing import Any
 
@@ -91,11 +99,16 @@ __all__ = [
     "ImageValidationStatus",
     "ImportSummary",
     "NarutoLoadSummary",
+    "ONE_PIECE_DATASET_PATH",
+    "ONE_PIECE_DATASET_SHA256",
+    "ONE_PIECE_SNAPSHOT_PATH",
+    "OnePieceLoadSummary",
     "RARITY_SET",
     "RARITY_TIERS",
     "SpeciesKind",
     "Universe",
     "bootstrap_naruto_database",
+    "bootstrap_one_piece_database",
     "build_dataset_health_report",
     "export_approved_snapshot",
     "export_published_dataset",
@@ -105,6 +118,7 @@ __all__ = [
     "import_evaluation_batch",
     "load_naruto_60_into_db",
     "load_naruto_expansion_003_004_into_db",
+    "load_one_piece_into_db",
     "CataloguePageResult",
     "CharacterBrowserService",
     "CollectionStatistics",

@@ -12,7 +12,11 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from app.database import bootstrap_naruto_database, create_character_database
+from app.database import (
+    bootstrap_naruto_database,
+    bootstrap_one_piece_database,
+    create_character_database,
+)
 from app.matches import MatchManager
 from app.persistence import create_match_store
 from app.telegram.bot import create_bot, create_dispatcher, register_bot_commands
@@ -131,6 +135,17 @@ async def run_bot() -> None:
             boot_summary.held_count,
             boot_summary.published_testing_version,
             boot_summary.published_production_version,
+        )
+
+        op_summary = bootstrap_one_piece_database(db)
+        logger.info(
+            "One Piece bootstrap complete: dataset=%d imported=%d draft=%d approved=%d active=%s prod=%s",
+            op_summary.total_in_dataset,
+            op_summary.newly_imported,
+            op_summary.draft_count,
+            op_summary.approved_count,
+            op_summary.universe_active,
+            op_summary.published_production_version,
         )
 
         bot = create_bot(config)

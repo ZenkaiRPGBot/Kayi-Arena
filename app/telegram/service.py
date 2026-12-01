@@ -42,6 +42,7 @@ from app.persistence.models import (
 from app.telegram.config import BotConfig
 from app.telegram.constants import ROLE_ORDER, UNIVERSES_PER_PAGE
 from app.telegram.gameplay_logs import GameplayLogger
+from app.telegram.disclosure import PublicCharacterInfo, load_public_character_info_map
 from app.telegram.media import CharacterMediaResolver
 from app.telegram.profile_card import (
     PlayerCardCache,
@@ -182,6 +183,7 @@ class ArenaTelegramCoordinator:
         manager: MatchManager,
         stats_provider: ProfileStatsProvider | None = None,
         store: SqliteMatchStore | None = None,
+        public_info_map: Mapping[str, PublicCharacterInfo] | None = None,
     ) -> None:
         self.bot = bot
         self.config = config
@@ -189,6 +191,9 @@ class ArenaTelegramCoordinator:
         self.manager = manager
         self.stats_provider: ProfileStatsProvider = stats_provider or UnavailableStatsProvider()
         self.store = store
+        self.public_info_map: dict[str, PublicCharacterInfo] = (
+            dict(public_info_map) if public_info_map is not None else load_public_character_info_map()
+        )
         self.browser_service = CharacterBrowserService(db, dataset_kind=config.dataset_kind)
         self.media_resolver = CharacterMediaResolver(store)
         self.gameplay_logger = GameplayLogger(bot, channel_id=config.arena_log_channel_id)
@@ -923,6 +928,7 @@ class ArenaTelegramCoordinator:
                         universe_name=u_name,
                         player_names=names,
                         seconds_remaining=remaining,
+                        public_info=self.public_info_map.get(rec.character_id),
                     )
                 else:
                     cid = held.character_id if held else "Unknown"
@@ -1159,6 +1165,7 @@ class ArenaTelegramCoordinator:
                         universe_name=u_name,
                         player_names=names,
                         seconds_remaining=remaining,
+                        public_info=self.public_info_map.get(rec.character_id),
                     )
                     if rec is not None
                     else f"<b>{held.character_id if held else 'Character'}</b>\n\nChoose a role."
@@ -1350,6 +1357,7 @@ class ArenaTelegramCoordinator:
             player_names=names,
             char_lookup=char_lookup,
             universe_name=self.universe_name(match.universe_id),
+            public_info_map=self.public_info_map,
         )
         markup = build_detailed_results_keyboard(match.match_id, role_index)
         await edit_message_text_safe(
@@ -1767,6 +1775,7 @@ class ArenaTelegramCoordinator:
                     char_lookup=chars,
                     page=session.breakdown_page,
                     universe_name=self.universe_name(rec.universe_id),
+                    public_info_map=self.public_info_map,
                 )
                 markup = build_historical_breakdown_keyboard(
                     session_id=session.session_id,
@@ -2111,6 +2120,7 @@ class ArenaTelegramCoordinator:
             text = render_archive_character_profile(
                 character=ch,
                 universe_name=self.universe_name(ch.universe_id),
+                public_info=self.public_info_map.get(ch.character_id),
             )
             markup = build_archive_character_keyboard(session_id=sid, revision=1, index=0, total_count=1, show_back=False)
             sent, is_photo = await self._send_archive_character_message(
@@ -2395,6 +2405,7 @@ class ArenaTelegramCoordinator:
                 text = render_archive_character_profile(
                     character=ch,
                     universe_name=self.universe_name(ch.universe_id),
+                    public_info=self.public_info_map.get(ch.character_id),
                 )
                 markup = build_archive_character_keyboard(
                     session_id=session.session_id,

@@ -60,6 +60,17 @@
         "Protects match state when updates arrive concurrently.",
         "Makes challenge acceptance and catalogue imports atomic on supported MongoDB deployments."
       ]
+    },
+    {
+      "release_id": "2026.12.01-multiverse-foundation",
+      "date": "2026-12-01",
+      "build": "",
+      "title": "Character Description System & One Piece Staging",
+      "notes": [
+        "Wired shared approved character descriptions into Arena Draft Cards and /info profiles",
+        "Staged 236 Naruto and 178 One Piece descriptions pending explicit owner approval",
+        "Integrated atomic, repeatable One Piece 178-character catalogue staging (inactive pending artwork readiness)"
+      ]
     }
   ]
 }

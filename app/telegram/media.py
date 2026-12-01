@@ -530,7 +530,10 @@ class MediaPipeline:
                     retry_headers = dict(_FALLBACK_HEADERS)
                     host = (urlparse(current_url).hostname or "").lower()
                     if "wikia.nocookie.net" in host or "fandom.com" in host:
-                        retry_headers["Referer"] = "https://naruto.fandom.com/"
+                        if "/onepiece/" in current_url.lower() or "onepiece.fandom" in host:
+                            retry_headers["Referer"] = "https://onepiece.fandom.com/"
+                        else:
+                            retry_headers["Referer"] = "https://naruto.fandom.com/"
                     status, content_type, payload, location = await _stream_once(
                         current_url, retry_headers
                     )

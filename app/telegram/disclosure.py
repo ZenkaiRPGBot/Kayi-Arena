@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from enum import Enum
+from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from app.resolution import MatchupWinner, RoleMatchup
@@ -179,3 +181,47 @@ def compute_role_and_margin_stats(
         drawn_roles=drawn,
         has_resolved_roles=any_roles,
     )
+
+
+DEFAULT_PUBLIC_INFO_PATH = Path(__file__).resolve().parents[2] / "data" / "audit" / "public_character_info_candidates.json"
+
+
+def load_public_character_info_map(
+    path: Path | None = None,
+) -> dict[str, PublicCharacterInfo]:
+    """Load staged/approved public character descriptions from disk.
+
+    Entries with ``approved=False`` are still returned as PublicCharacterInfo
+    objects with ``approved=False`` so UI renderers enforce the approval gate
+    and show honest fallbacks until owner approval is granted.
+    """
+    target = path or DEFAULT_PUBLIC_INFO_PATH
+    if not target.exists():
+        return {}
+    try:
+        payload = json.loads(target.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+    result: dict[str, PublicCharacterInfo] = {}
+    for key in ("naruto_candidates", "one_piece_candidates"):
+        rows = payload.get(key)
+        if not isinstance(rows, list):
+            continue
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            cid = str(row.get("character_id") or "").strip()
+            if not cid:
+                continue
+            result[cid] = PublicCharacterInfo(
+                character_id=cid,
+                draft_description=str(row.get("draft_description") or ""),
+                overview=str(row.get("overview") or ""),
+                abilities=tuple(str(a) for a in (row.get("abilities") or []) if str(a).strip()),
+                affiliation=str(row.get("affiliation") or ""),
+                breakdown_context=str(row.get("breakdown_context") or ""),
+                canonical_version_label=str(row.get("canonical_version_label") or ""),
+                approved=bool(row.get("approved", False)),
+            )
+    return result
