@@ -117,7 +117,20 @@ def test_phase_1_verified_batches_and_staging_preserves_approval_gate() -> None:
         ],
         dry_run=True,
     )
-    assert summary == {"staged": 30, "skipped_unresolved": 24}
+    assert summary == {"staged": 54, "skipped_unresolved": 0}
+
+    # Empty unresolved_claims alone (without verification_status="verified") MUST NOT stage
+    b1_unverified = json.loads(
+        (REPO_ROOT / "data" / "authoring" / "submissions" / "naruto-desc-batch-001-verified.json").read_text(encoding="utf-8")
+    )
+    b1_unverified["submissions"][0]["verification_status"] = "blocked"
+    tmp_sub = REPO_ROOT / "data" / "authoring" / "submissions" / "_tmp_test_unverified.json"
+    try:
+        tmp_sub.write_text(json.dumps(b1_unverified), encoding="utf-8")
+        bypass_summary = stage_verified_submissions([tmp_sub], dry_run=True)
+        assert bypass_summary == {"staged": 26, "skipped_unresolved": 1}
+    finally:
+        tmp_sub.unlink(missing_ok=True)
 
     candidates = json.loads((REPO_ROOT / "data" / "audit" / "public_character_info_candidates.json").read_text(encoding="utf-8"))
     assert all(row.get("approved") is False for row in candidates["naruto_candidates"])
