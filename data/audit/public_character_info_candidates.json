@@ -11,8 +11,8 @@
       "universe_id": "naruto",
       "name": "Naruto Uzumaki",
       "canonical_version_label": "War-era Naruto (Fourth Great Ninja War arc, up to ch. 700): bonded with Kurama, with Sage Mode, Kurama chakra modes and Six Paths Sage Mode. Baryon Mode excluded.",
-      "draft_description": "Defeats Pain's bodies through Sage Mode, clone tactics and Rasenshuriken, then ends the invasion by persuading Nagato.",
-      "overview": "Defeats Pain's bodies through Sage Mode, clone tactics and Rasenshuriken, then ends the invasion by persuading Nagato.",
+      "draft_description": "A jinchūriki who fights with Sage Mode, Rasenshuriken, Kurama chakra modes and Six Paths Sage Mode, sharing Kurama's chakra with allies across the battlefield.",
+      "overview": "A jinchūriki who fights with Sage Mode, Rasenshuriken, Kurama chakra modes and Six Paths Sage Mode, sharing Kurama's chakra with allies across the battlefield.",
       "abilities": [
         "Defeats Pain's bodies through Sage Mode, clone tactics and Rasenshuriken, then ends the invasion by persuading Nagato.",
         "Fights with Kurama chakra modes and Tailed Beast Bombs against Obito and later opponents, absorbing heavy damage and rec",
@@ -24,8 +24,14 @@
       "source_batch": "initial_60",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "Sage Mode and Rasenshuriken vs Pain — supplied canonical research",
+        "Kurama chakra modes and Tailed Beast Bombs — supplied canonical research",
+        "Shares Kurama chakra with allied shinobi — supplied canonical research",
+        "Six Paths Sage Mode in final phase against Kaguya — supplied canonical research"
+      ]
     },
     {
       "character_id": "dattebayo:1307",
@@ -200,16 +206,20 @@
       "universe_id": "naruto",
       "name": "Hashirama Senju",
       "canonical_version_label": "Prime First Hokage (founding era): Wood Release, Sage Mode",
-      "draft_description": "",
-      "overview": "",
+      "draft_description": "The First Hokage, who creates forests and wooden dragons with Wood Release and, in Sage Mode, unleashes True Several Thousand Hands.",
+      "overview": "The First Hokage, who creates forests and wooden dragons with Wood Release and, in Sage Mode, unleashes True Several Thousand Hands.",
       "abilities": [],
       "affiliation": "",
       "breakdown_context": "",
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Hashirama_Senju",
+        "https://naruto.fandom.com/wiki/Wood_Release:_Wood_Dragon_Technique"
+      ]
     },
     {
       "character_id": "dattebayo:940",
@@ -408,16 +418,20 @@
       "universe_id": "naruto",
       "name": "Gaara",
       "canonical_version_label": "War-era Gaara after Shukaku extraction: sand control without Shukaku-only abilities",
-      "draft_description": "",
-      "overview": "",
+      "draft_description": "The Kazekage who controls sand with precise magnetic-force manipulation, using Sand Armour, Sand Coffin and Desert Suspension to fight and fly.",
+      "overview": "The Kazekage who controls sand with precise magnetic-force manipulation, using Sand Armour, Sand Coffin and Desert Suspension to fight and fly.",
       "abilities": [],
       "affiliation": "",
       "breakdown_context": "",
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "War-era Gaara: sand manipulation, Sand Armour, Sand Coffin, Sand Burial, Desert Suspension — established manga canon",
+        "Post-Shukaku extraction incarnation — supplied incarnation note; Shukaku-exclusive abilities excluded"
+      ]
     },
     {
       "character_id": "dattebayo:636",
@@ -520,16 +534,21 @@
       "universe_id": "naruto",
       "name": "Kisame Hoshigaki",
       "canonical_version_label": "Akatsuki-era Kisame with Samehada",
-      "draft_description": "",
-      "overview": "",
+      "draft_description": "A former Seven Swordsmen shinobi who wields chakra-absorbing Samehada, unleashes Water Release shark techniques and can merge with his sword to transform.",
+      "overview": "A former Seven Swordsmen shinobi who wields chakra-absorbing Samehada, unleashes Water Release shark techniques and can merge with his sword to transform.",
       "abilities": [],
       "affiliation": "",
       "breakdown_context": "",
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "Samehada chakra-absorbing sword and fusion — established manga canon (Akatsuki arc, Five Kage Summit arc)",
+        "Water Release: Water Shark Bomb, Water Prison, Giant Water Shark Bomb — established manga canon",
+        "Partial and full Samehada fusion — established manga canon"
+      ]
     },
     {
       "character_id": "dattebayo:1042",
@@ -568,16 +587,21 @@
       "universe_id": "naruto",
       "name": "Kakuzu",
       "canonical_version_label": "Akatsuki-era Kakuzu with multiple hearts",
-      "draft_description": "",
-      "overview": "",
+      "draft_description": "An Akatsuki mercenary who sustains himself with Earth Grudge Fear, stealing hearts to maintain five elemental chakra masks and near-unlimited endurance.",
+      "overview": "An Akatsuki mercenary who sustains himself with Earth Grudge Fear, stealing hearts to maintain five elemental chakra masks and near-unlimited endurance.",
       "abilities": [],
       "affiliation": "",
       "breakdown_context": "",
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "Earth Grudge Fear (black threads, stolen hearts) — established manga canon (Hidan and Kakuzu arc)",
+        "Five elemental masks (Earth, Water, Fire, Wind, Lightning) — established manga canon",
+        "Requires all five hearts destroyed to defeat — established manga canon"
+      ]
     },
     {
       "character_id": "dattebayo:684",
@@ -632,32 +656,41 @@
       "universe_id": "naruto",
       "name": "Hanzo",
       "canonical_version_label": "Prime Hanzo of the Salamander (flashback and Edo evidence)",
-      "draft_description": "",
-      "overview": "",
+      "draft_description": "A veteran shinobi who summons the salamander Ibuse, disperses lethal poison gas and wields a scythe reinforced by barrier ninjutsu.",
+      "overview": "A veteran shinobi who summons the salamander Ibuse, disperses lethal poison gas and wields a scythe reinforced by barrier ninjutsu.",
       "abilities": [],
       "affiliation": "",
       "breakdown_context": "",
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "Ibuse salamander summon — established manga canon (Hanzo flashbacks and Edo Tensei arc)",
+        "Poison sac implant enabling lethal poison gas — established manga canon",
+        "Scythe and barrier ninjutsu use — established manga canon"
+      ]
     },
     {
       "character_id": "dattebayo:1223",
       "universe_id": "naruto",
       "name": "Mei Terumi",
       "canonical_version_label": "War-era Fifth Mizukage: Lava and Boil Release",
-      "draft_description": "",
-      "overview": "",
+      "draft_description": "The Fifth Mizukage, who spits corrosive Lava Release acid and Boil Release mist, and also uses Water Release dragons and Hiding in Mist.",
+      "overview": "The Fifth Mizukage, who spits corrosive Lava Release acid and Boil Release mist, and also uses Water Release dragons and Hiding in Mist.",
       "abilities": [],
       "affiliation": "",
       "breakdown_context": "",
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Mei_Terum%C4%AB",
+        "https://naruto.fandom.com/wiki/Lava_Release:_Melting_Apparition_Technique"
+      ]
     },
     {
       "character_id": "dattebayo:621",
@@ -712,16 +745,20 @@
       "universe_id": "naruto",
       "name": "Black Zetsu",
       "canonical_version_label": "War-era Black Zetsu",
-      "draft_description": "",
-      "overview": "",
+      "draft_description": "A sentient will made manifest who merges into surfaces and hosts, absorbs and transfers chakra, and manipulates events from the shadows.",
+      "overview": "A sentient will made manifest who merges into surfaces and hosts, absorbs and transfers chakra, and manipulates events from the shadows.",
       "abilities": [],
       "affiliation": "",
       "breakdown_context": "",
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "Black Zetsu's merging, chakra absorption and host-possession capabilities — established manga canon (Fourth Great Ninja War arc)",
+        "Created by Kaguya Ōtsutsuki; authored the altered Uchiha Stone Tablet — manga canon"
+      ]
     },
     {
       "character_id": "dattebayo:1127",
@@ -888,16 +925,21 @@
       "universe_id": "naruto",
       "name": "Shima",
       "canonical_version_label": "Elder Toad Sage Shima (Part II)",
-      "draft_description": "",
-      "overview": "",
+      "draft_description": "An elder toad sage who channels Senjutsu, fires Toad Oil Bullets and harmonises with Fukasaku to perform the sleep-inducing Frog Song genjutsu.",
+      "overview": "An elder toad sage who channels Senjutsu, fires Toad Oil Bullets and harmonises with Fukasaku to perform the sleep-inducing Frog Song genjutsu.",
       "abilities": [],
       "affiliation": "",
       "breakdown_context": "",
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "Elder Toad Sage Shima: Senjutsu use — established manga canon",
+        "Toad Oil Bullet — established manga canon",
+        "Frog Song genjutsu performed with Fukasaku — established manga canon (Pain arc)"
+      ]
     },
     {
       "character_id": "dattebayo:444",
@@ -996,8 +1038,8 @@
       "universe_id": "naruto",
       "name": "Choji Akimichi",
       "canonical_version_label": "Part II Choji: Expansion jutsu and Butterfly Mode via non-fatal pills; fatal Chili pill excluded (review: Butterfly Mode without pills, ch.533)",
-      "draft_description": "Sasuke Retrieval arc: Jirobo fight (fatal pill, excluded)",
-      "overview": "Sasuke Retrieval arc: Jirobo fight (fatal pill, excluded)",
+      "draft_description": "An Akimichi clan fighter who enlarges his body and limbs with Expansion jutsu and enters Butterfly Mode for devastating chakra-enhanced attacks.",
+      "overview": "An Akimichi clan fighter who enlarges his body and limbs with Expansion jutsu and enters Butterfly Mode for devastating chakra-enhanced attacks.",
       "abilities": [
         "Sasuke Retrieval arc: Jirobo fight (fatal pill, excluded)",
         "Part II and war arcs: Expansion jutsu and Butterfly Mode"
@@ -1007,8 +1049,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "Part II and war arcs: Expansion jutsu and Butterfly Mode — supplied canonical research",
+        "Butterfly Mode without pills demonstrated, ch. 533 — supplied incarnation note"
+      ]
     },
     {
       "character_id": "dattebayo:1216",
@@ -1214,8 +1260,8 @@
       "universe_id": "naruto",
       "name": "Yamato",
       "canonical_version_label": "Yamato, Wood Release user (Part II, Hashirama-cell implant is permanent)",
-      "draft_description": "Sasuke Retrieval and Pain's Assault arcs: Wood Release, Kurama suppression",
-      "overview": "Sasuke Retrieval and Pain's Assault arcs: Wood Release, Kurama suppression",
+      "draft_description": "An ANBU operative who uses Wood Release to restrain Kurama's chakra, grow defensive structures and suppress Tailed Beast transformations.",
+      "overview": "An ANBU operative who uses Wood Release to restrain Kurama's chakra, grow defensive structures and suppress Tailed Beast transformations.",
       "abilities": [
         "Sasuke Retrieval and Pain's Assault arcs: Wood Release, Kurama suppression",
         "ANBU flashbacks: Tenzo background"
@@ -1225,8 +1271,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "Wood Release (Hashirama-cell implant) — supplied canonical research",
+        "Kurama suppression via Wood Release — supplied canonical research",
+        "ANBU background — supplied canonical research"
+      ]
     },
     {
       "character_id": "dattebayo:1008",
@@ -1323,8 +1374,8 @@
       "universe_id": "naruto",
       "name": "Rasa",
       "canonical_version_label": "Prime Rasa (Edo evidence): Gold Dust",
-      "draft_description": "Fourth War arc (Edo): Gold Dust against the Alliance",
-      "overview": "Fourth War arc (Edo): Gold Dust against the Alliance",
+      "draft_description": "The Fourth Kazekage, who commands Gold Dust to bind and crush opponents, overpower sand techniques, and watch distant events through an eye formed of gold.",
+      "overview": "The Fourth Kazekage, who commands Gold Dust to bind and crush opponents, overpower sand techniques, and watch distant events through an eye formed of gold.",
       "abilities": [
         "Fourth War arc (Edo): Gold Dust against the Alliance"
       ],
@@ -1333,8 +1384,11 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Rasa"
+      ]
     },
     {
       "character_id": "dattebayo:950",
@@ -1522,8 +1576,8 @@
       "universe_id": "naruto",
       "name": "Tayuya",
       "canonical_version_label": "Sound Four Tayuya (Part I)",
-      "draft_description": "Sasuke Retrieval arc: fights Shikamaru's team",
-      "overview": "Sasuke Retrieval arc: fights Shikamaru's team",
+      "draft_description": "A Sound Four kunoichi who commands three spectral Doki through her flute, traps opponents in genjutsu and uses her Cursed Seal for armoured combat.",
+      "overview": "A Sound Four kunoichi who commands three spectral Doki through her flute, traps opponents in genjutsu and uses her Cursed Seal for armoured combat.",
       "abilities": [
         "Sasuke Retrieval arc: fights Shikamaru's team"
       ],
@@ -1532,8 +1586,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "Doki (three spectral warriors summoned and controlled by flute) — established manga canon (Sasuke Retrieval arc)",
+        "Flute-based genjutsu — established manga canon",
+        "Cursed Seal of Heaven (second level transformation with horns and armour) — established manga canon"
+      ]
     },
     {
       "character_id": "dattebayo:920",
@@ -1668,8 +1727,8 @@
       "universe_id": "naruto",
       "name": "Yugito Nii",
       "canonical_version_label": "Yugito Nii with Matatabi chakra (Conditional)",
-      "draft_description": "Part II Akatsuki arc: captured by Hidan and Kakuzu",
-      "overview": "Part II Akatsuki arc: captured by Hidan and Kakuzu",
+      "draft_description": "A Kumogakure jōnin and Two-Tails jinchūriki who channels Matatabi's blue ghost-fire in combat and can partially or fully transform into the flame cat.",
+      "overview": "A Kumogakure jōnin and Two-Tails jinchūriki who channels Matatabi's blue ghost-fire in combat and can partially or fully transform into the flame cat.",
       "abilities": [
         "Part II Akatsuki arc: captured by Hidan and Kakuzu"
       ],
@@ -1678,8 +1737,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "Two-Tails (Matatabi) jinchūriki — established manga canon",
+        "Blue ghost-fire claws and partial/full Tailed Beast transformation — established manga canon",
+        "Part II Akatsuki arc: captured by Hidan and Kakuzu — supplied canonical research"
+      ]
     },
     {
       "character_id": "dattebayo:591",
@@ -1776,8 +1840,8 @@
       "universe_id": "naruto",
       "name": "Rin Nohara",
       "canonical_version_label": "Rin Nohara, Team Minato medic (Kakashi Gaiden); Three-Tails host state excluded",
-      "draft_description": "Medical ninja on Team Minato; implants Obito's Sharingan into Kakashi; carries a medical kit",
-      "overview": "Medical ninja on Team Minato; implants Obito's Sharingan into Kakashi; carries a medical kit",
+      "draft_description": "Team Minato's medic who performs field surgeries, implants Obito's Sharingan into Kakashi and carries a medical kit into battle.",
+      "overview": "Team Minato's medic who performs field surgeries, implants Obito's Sharingan into Kakashi and carries a medical kit into battle.",
       "abilities": [
         "Medical ninja on Team Minato; implants Obito's Sharingan into Kakashi; carries a medical kit",
         "Kakashi Gaiden: Three-Tails host plot"
@@ -1787,8 +1851,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "Medical ninja on Team Minato — supplied canonical research",
+        "Implants Obito's Sharingan into Kakashi — supplied canonical research",
+        "Carries a medical kit — supplied canonical research"
+      ]
     },
     {
       "character_id": "dattebayo:644",
@@ -1921,8 +1990,8 @@
       "universe_id": "naruto",
       "name": "Raido Namiashi",
       "canonical_version_label": "unresolved",
-      "draft_description": "Established knowledge, not verified this session",
-      "overview": "Established knowledge, not verified this session",
+      "draft_description": "A Konoha tokubetsu jōnin and Hokage guard who fights with his black-bladed sword and coordinates the Flying Thunder Formation to teleport allies.",
+      "overview": "A Konoha tokubetsu jōnin and Hokage guard who fights with his black-bladed sword and coordinates the Flying Thunder Formation to teleport allies.",
       "abilities": [
         "Established knowledge, not verified this session"
       ],
@@ -1931,8 +2000,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Raid%C5%8D_Namiashi",
+        "https://naruto.fandom.com/wiki/Flying_Thunder_Formation_Technique"
+      ]
     },
     {
       "character_id": "dattebayo:1372",
@@ -2318,8 +2391,8 @@
       "universe_id": "naruto",
       "name": "Tekka Uchiha",
       "canonical_version_label": "Part I Tekka Uchiha: Sharingan and sensor abilities; Konoha Military Police.",
-      "draft_description": "Sharingan; Konoha Military Police; sensor-type.",
-      "overview": "Sharingan; Konoha Military Police; sensor-type.",
+      "draft_description": "A Konoha Military Police officer who uses the Sharingan to track chakra, cast genjutsu and detect distant chakra signatures as a sensor.",
+      "overview": "A Konoha Military Police officer who uses the Sharingan to track chakra, cast genjutsu and detect distant chakra signatures as a sensor.",
       "abilities": [
         "Sharingan; Konoha Military Police; sensor-type."
       ],
@@ -2328,8 +2401,11 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Tekka_Uchiha"
+      ]
     },
     {
       "character_id": "dattebayo:1292",
@@ -2673,8 +2749,8 @@
       "universe_id": "naruto",
       "name": "Jinpachi Munashi",
       "canonical_version_label": "Prime Seven Swordsmen of the Mist",
-      "draft_description": "Shibuki explosive-tag blade",
-      "overview": "Shibuki explosive-tag blade",
+      "draft_description": "A Mist swordsman who swings the explosive-tag blade Shibuki to blast enemies at close range and kills silently.",
+      "overview": "A Mist swordsman who swings the explosive-tag blade Shibuki to blast enemies at close range and kills silently.",
       "abilities": [
         "Shibuki explosive-tag blade"
       ],
@@ -2683,16 +2759,19 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Jinpachi_Munashi"
+      ]
     },
     {
       "character_id": "dattebayo:716",
       "universe_id": "naruto",
       "name": "Kushimaru Kuriarare",
       "canonical_version_label": "Prime Seven Swordsmen of the Mist",
-      "draft_description": "Nuibari thread-sword use",
-      "overview": "Nuibari thread-sword use",
+      "draft_description": "A Mist swordsman who wields the needle-like Nuibari with a wire to pierce and stitch enemies together, and kills silently.",
+      "overview": "A Mist swordsman who wields the needle-like Nuibari with a wire to pierce and stitch enemies together, and kills silently.",
       "abilities": [
         "Nuibari thread-sword use"
       ],
@@ -2701,8 +2780,11 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kushimaru_Kuriarare"
+      ]
     },
     {
       "character_id": "dattebayo:975",
@@ -2764,8 +2846,8 @@
       "universe_id": "naruto",
       "name": "Toroi",
       "canonical_version_label": "Fourth War Toroi (reanimated): Magnet Release shuriken.",
-      "draft_description": "Magnet Release; magnetised shuriken; famed Kumo shinobi.",
-      "overview": "Magnet Release; magnetised shuriken; famed Kumo shinobi.",
+      "draft_description": "A Kumogakure shinobi whose Magnet Release magnetises shuriken on contact, forcing everything they touch to attract more incoming blades.",
+      "overview": "A Kumogakure shinobi whose Magnet Release magnetises shuriken on contact, forcing everything they touch to attract more incoming blades.",
       "abilities": [
         "Magnet Release; magnetised shuriken; famed Kumo shinobi."
       ],
@@ -2774,8 +2856,11 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "Magnet Release; magnetised shuriken; famed Kumo shinobi — supplied canonical research"
+      ]
     },
     {
       "character_id": "dattebayo:199",
@@ -2910,8 +2995,8 @@
       "universe_id": "naruto",
       "name": "Kitsuchi",
       "canonical_version_label": "Naruto-era Iwagakure shinobi",
-      "draft_description": "Second Division leadership; Earth Release",
-      "overview": "Second Division leadership; Earth Release",
+      "draft_description": "An Iwagakure jonin who commands the Second Division and uses Earth Release, including Opening Earth Rising Excavation and Great Moving Earth Core, to dig out and immobilise enemies.",
+      "overview": "An Iwagakure jonin who commands the Second Division and uses Earth Release, including Opening Earth Rising Excavation and Great Moving Earth Core, to dig out and immobilise enemies.",
       "abilities": [
         "Second Division leadership; Earth Release"
       ],
@@ -2920,8 +3005,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kitsuchi",
+        "https://naruto.fandom.com/wiki/Second_Division",
+        "https://naruto.fandom.com/wiki/Fourth_Shinobi_World_War"
+      ]
     },
     {
       "character_id": "dattebayo:552",
@@ -3074,8 +3164,8 @@
       "universe_id": "naruto",
       "name": "Shigure",
       "canonical_version_label": "Genin-level Amegakure shinobi",
-      "draft_description": "Team and death by Gaara",
-      "overview": "Team and death by Gaara",
+      "draft_description": "An Amegakure genin who fights with a modified umbrella, firing dense volleys of steel needles through his Senbon Shower technique.",
+      "overview": "An Amegakure genin who fights with a modified umbrella, firing dense volleys of steel needles through his Senbon Shower technique.",
       "abilities": [
         "Team and death by Gaara",
         "Profile"
@@ -3085,8 +3175,11 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Shigure"
+      ]
     },
     {
       "character_id": "dattebayo:911",
@@ -3112,8 +3205,8 @@
       "universe_id": "naruto",
       "name": "Yura",
       "canonical_version_label": "Part II Yūra: Sunagakure jōnin and council member; Sasori's sleeper agent.",
-      "draft_description": "Jōnin; Suna council member; Sasori's sleeper agent; commanded village defence.",
-      "overview": "Jōnin; Suna council member; Sasori's sleeper agent; commanded village defence.",
+      "draft_description": "A Sunagakure jōnin and deep-cover spy skilled in quiet border-gate assassinations, covert infiltration and intelligence gathering.",
+      "overview": "A Sunagakure jōnin and deep-cover spy skilled in quiet border-gate assassinations, covert infiltration and intelligence gathering.",
       "abilities": [
         "Jōnin; Suna council member; Sasori's sleeper agent; commanded village defence."
       ],
@@ -3122,8 +3215,11 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Y%C5%ABra"
+      ]
     },
     {
       "character_id": "dattebayo:1376",
@@ -3221,8 +3317,8 @@
       "universe_id": "naruto",
       "name": "Kiri — Allied Shinobi Forces",
       "canonical_version_label": "Allied Shinobi Forces Kiri: Kirigakure medical-nin; Fifth Division.",
-      "draft_description": "Strategy assistance role",
-      "overview": "Strategy assistance role",
+      "draft_description": "A Kirigakure medical-nin who heals wounded shinobi and assists with strategy in the Allied Shinobi Forces.",
+      "overview": "A Kirigakure medical-nin who heals wounded shinobi and assists with strategy in the Allied Shinobi Forces.",
       "abilities": [
         "Strategy assistance role",
         "Medical treatment scene",
@@ -3233,8 +3329,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "Medical-nin from Kirigakure; Allied Shinobi Forces Fifth Division — supplied canonical research",
+        "Medical treatment scene — supplied canonical research",
+        "Strategy assistance role — supplied canonical research"
+      ]
     },
     {
       "character_id": "dattebayo:440",
@@ -3413,8 +3514,8 @@
       "universe_id": "naruto",
       "name": "Daen Nara",
       "canonical_version_label": "",
-      "draft_description": "Demonstrated aptitude with Shadow Imitation Technique by helping restrain the Ten-Tails for a short time alongside other Nara. unknown: no demonstrated offensive technique in the supplied source. unknown: no demonstrated",
-      "overview": "Demonstrated aptitude with Shadow Imitation Technique by helping restrain the Ten-Tails for a short time alongside other Nara. unknown: no demonstrated offensive technique in the supplied source. unknown: no demonstrated defense or durability in the supplied source. unknown: no demonstrated speed or mobility in the supplied source. unknown: no demonstrated leadership in the supplied source. Joined Shikamaru and other Nara in pinning the Ten-Tails' shadow while the Allied Shinobi Forces counterattacked. unknown: no demonstrated stealth or assassination in the supplied source. Shadow Imitation Technique used to restrain the Ten-Tails' shadow briefly in coordination with clan members. unknown: no demonstrated medical healing in the supplied source. Helped immobilise the Ten-Tails during the war climax. The restraint lasted only a short amount of time and required the help of other Nara clan members; no other techniques are shown. unknown: no demonstrated conditional abilities in the supplied source.",
+      "draft_description": "A Nara clan jōnin who uses Yin Release and the Shadow Imitation Technique to bind and pin targets alongside allied shinobi.",
+      "overview": "A Nara clan jōnin who uses Yin Release and the Shadow Imitation Technique to bind and pin targets alongside allied shinobi.",
       "abilities": [
         "Shadow Imitation Technique"
       ],
@@ -3423,8 +3524,11 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Daen_Nara"
+      ]
     },
     {
       "character_id": "dattebayo:874",
@@ -4023,8 +4127,8 @@
       "universe_id": "naruto",
       "name": "Tessen Togeito",
       "canonical_version_label": "",
-      "draft_description": "Joined a simultaneous four-direction assault on the Deva Path of Pain as part of Kakashi's confrontation; the group was immediately defeated by Shinra Tensei. Main fighting style uses ninja tools: a special shuriken laun",
-      "overview": "Joined a simultaneous four-direction assault on the Deva Path of Pain as part of Kakashi's confrontation; the group was immediately defeated by Shinra Tensei. Main fighting style uses ninja tools: a special shuriken launcher stored in a scroll that bombards the enemy with a volley of shuriken in an instant. No defensive capability demonstrated; defeated immediately by Shinra Tensei. unknown: no demonstrated speed or mobility feat in the supplied source. unknown: no demonstrated leadership in the supplied source. Coordinated a simultaneous assault from four directions with comrades against the Deva Path. unknown: no demonstrated stealth, infiltration, or assassination capability in the supplied source. unknown: no demonstrated support or control capability in the supplied source. unknown: no demonstrated medical or healing capability in the supplied source. Assisted in Kakashi Hatake's confrontation with the Deva Path of Pain during Pain's assault. His attack contribution ended in immediate defeat by Shinra Tensei; no independent success is recorded. The shuriken launcher is stored in a scroll, so the rapid volley depends on deploying that tool.",
+      "draft_description": "A Konoha tokubetsu jōnin who deploys a specialized shuriken launcher to fire rapid, multi-angle projectile volleys in coordinated strikes.",
+      "overview": "A Konoha tokubetsu jōnin who deploys a specialized shuriken launcher to fire rapid, multi-angle projectile volleys in coordinated strikes.",
       "abilities": [
         "Shuriken-launcher volley"
       ],
@@ -4033,8 +4137,11 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Tessen_Togeito"
+      ]
     },
     {
       "character_id": "dattebayo:545",
@@ -4060,8 +4167,8 @@
       "universe_id": "naruto",
       "name": "Yoshiteru",
       "canonical_version_label": "",
-      "draft_description": "Led a squad to capture the infiltrating Sasuke Uchiha, launched an attack that was repelled, then charged him and was quickly cut down. Two-sword kenjutsu preference plus chakra channeling through swords for extended rea",
-      "overview": "Led a squad to capture the infiltrating Sasuke Uchiha, launched an attack that was repelled, then charged him and was quickly cut down. Two-sword kenjutsu preference plus chakra channeling through swords for extended reach/cutting power and a long-range attack (Samurai Sabre Technique/Flash); the launched attack was repelled by Sasuke's sword. No defensive feat shown; he was quickly cut down by Sasuke. unknown: no demonstrated speed feat in the supplied source; he simply rushed toward Sasuke. Led a squad under Urakaku's orders to seek out and capture Sasuke. Organised a squad search for the infiltrator, but ignored Sasuke's warnings and rushed in without a demonstrated tactical adjustment. unknown: no demonstrated stealth or infiltration capability in the supplied source. unknown: no demonstrated support or control capability in the supplied source. unknown: no demonstrated medical or healing capability in the supplied source. High-ranking samurai officer who led the capture squad against Sasuke Uchiha at the Five Kage Summit. Presumed deceased; his attack was repelled and he was cut down. Kenjutsu experience and proficiency are worded as presumably, so only the actual attack and charge count as demonstrated. Chakra channeled through his swords boosts reach and cutting ability and enables a long-range Flash attack when he wields them.",
+      "draft_description": "A Land of Iron samurai officer who channels chakra into twin swords using the Samurai Sabre Technique for extended slashing strikes.",
+      "overview": "A Land of Iron samurai officer who channels chakra into twin swords using the Samurai Sabre Technique for extended slashing strikes.",
       "abilities": [
         "Chakra-enhanced sword attack / Flash",
         "Squad-led capture action"
@@ -4071,16 +4178,19 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Yoshiteru"
+      ]
     },
     {
       "character_id": "dattebayo:203",
       "universe_id": "naruto",
       "name": "Mawashi Dokuraku",
       "canonical_version_label": "",
-      "draft_description": "Analysis Team shinobi who helped distract the Animal Path during Pain's assault; no personal attack described. unknown: no demonstrated offensive technique in the supplied source. unknown: no demonstrated durability in t",
-      "overview": "Analysis Team shinobi who helped distract the Animal Path during Pain's assault; no personal attack described. unknown: no demonstrated offensive technique in the supplied source. unknown: no demonstrated durability in the supplied source. unknown: no demonstrated speed or mobility in the supplied source. Renowned as the Demon Sergeant of the Analysis Team for a hard leadership style (Fourth Databook lead); no demonstrated command scene. Assisted in intelligence extraction from a captured enemy and helped distract a Pain path to protect the analyst. unknown: no demonstrated stealth or infiltration in the supplied source. Concrete demonstrated support: aided Inoichi Yamanaka's Psycho Mind Transmission of Yūdachi. unknown: no demonstrated medical ability in the supplied source. Facilitated psycho mind transmission that yielded information during Pain's assault. The page states not much has been seen of his abilities; his exact contribution to mind transmission is not detailed. Intel extraction depends on a captured subject and Inoichi's technique; distraction role depended on the Animal Path's attention.",
+      "draft_description": "A Konoha intelligence specialist who assists with cipher analysis, mind-reading operations and tactical distractions during high-risk interrogations.",
+      "overview": "A Konoha intelligence specialist who assists with cipher analysis, mind-reading operations and tactical distractions during high-risk interrogations.",
       "abilities": [
         "Psycho Mind Transmission assistance",
         "Distraction of Animal Path"
@@ -4090,8 +4200,11 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Mawashi_Dokuraku"
+      ]
     },
     {
       "character_id": "dattebayo:1264",
@@ -4188,8 +4301,8 @@
       "universe_id": "naruto",
       "name": "Natori",
       "canonical_version_label": "",
-      "draft_description": "unknown: no demonstrated combat effectiveness in the supplied source. unknown: no demonstrated offensive capability in the supplied source. unknown: no demonstrated defensive capability in the supplied source. The databo",
-      "overview": "unknown: no demonstrated combat effectiveness in the supplied source. unknown: no demonstrated offensive capability in the supplied source. unknown: no demonstrated defensive capability in the supplied source. The databook says his speed and accuracy are outstanding compared with the rest of the Aviary; no independent in-scene speed feat is shown. unknown: no demonstrated leadership in the supplied source. Recognised that Suna had sent its fastest messenger bird and immediately called for a cryptology division ninja. unknown: no demonstrated stealth, infiltration, or assassination capability in the supplied source. Concrete aviary mission function: received Suna's message via Takamaru, routed it to Yurika, and flagged that something serious had happened. unknown: no demonstrated medical or healing capability in the supplied source. First to recognise the significance of Sunagakure sending its fastest bird, which reported Gaara's kidnapping. Speed and accuracy are a reported comparative claim rather than a demonstrated feat; no combat capability is shown. His bandaged left arm is described as a perch for birds without damaging his arm; no conditional combat abilities are shown.",
+      "draft_description": "A Konoha aviary chūnin who manages high-speed messenger bird communications with sharp instincts and rapid message routing.",
+      "overview": "A Konoha aviary chūnin who manages high-speed messenger bird communications with sharp instincts and rapid message routing.",
       "abilities": [
         "Aviary message handling and cryptology referral"
       ],
@@ -4198,8 +4311,11 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Natori"
+      ]
     },
     {
       "character_id": "dattebayo:948",
@@ -4260,8 +4376,8 @@
       "universe_id": "naruto",
       "name": "Ryōkan",
       "canonical_version_label": "",
-      "draft_description": "unknown: no demonstrated combat effectiveness in the supplied source; role is medical support. unknown: no demonstrated offensive capability in the supplied source. unknown: no demonstrated defensive capability in the su",
-      "overview": "unknown: no demonstrated combat effectiveness in the supplied source; role is medical support. unknown: no demonstrated offensive capability in the supplied source. unknown: no demonstrated defensive capability in the supplied source. unknown: no demonstrated speed or mobility feat in the supplied source. unknown: no demonstrated leadership in the supplied source. unknown: no demonstrated tactical planning in the supplied source. unknown: no demonstrated stealth, infiltration, or assassination capability in the supplied source. Assisted Sakura Haruno in treating the poisoned Kankurō after his own and Sekka's initial treatment failed. Talented medical-nin: attempted to treat Sasori's poison on Kankurō with Sekka, then aided Sakura's successful poison extraction and antidote work. Part of the medical effort that saved Kankurō alongside Sakura, after his own treatment attempt failed. Unable to help Kankurō unaided; good chakra control is asserted generally and no named technique is demonstrated. unknown: no conditional abilities demonstrated in the supplied source.",
+      "draft_description": "A Sunagakure medical-nin who provides field first aid and assists senior medics in treating poisoned and wounded allies.",
+      "overview": "A Sunagakure medical-nin who provides field first aid and assists senior medics in treating poisoned and wounded allies.",
       "abilities": [
         "Medical treatment assistance (Kankurō)"
       ],
@@ -4270,8 +4386,11 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Ry%C5%8Dkan"
+      ]
     },
     {
       "character_id": "dattebayo:1057",

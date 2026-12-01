@@ -1,0 +1,325 @@
+{
+  "batch_id": "naruto-desc-batch-002",
+  "universe": "naruto",
+  "style": "style_1_direct_capability",
+  "submissions": [
+    {
+      "character_id": "dattebayo:809",
+      "character_name": "Anko Mitarashi",
+      "proposed_description": "A special jonin who launches snakes from her sleeves with the Hidden Shadow Snake Hands technique to bind and strike enemies.",
+      "supporting_references": [
+        "https://academickids.com/encyclopedia/index.php/Naruto_characters (lists Anko's signature ability as Hidden Shadow Snake Hands)"
+      ],
+      "verification_notes": "Only one weak secondary source was retrieved. Hidden Shadow Snake Hands as her signature technique is confirmed there; the description is kept to that single supported technique. Twin Snake Mutual Death excluded as fatal, per the selected incarnation. Manga chapters not checked.",
+      "unresolved_claims": [
+        "Manga chapter references for Hidden Shadow Snake Hands not verified",
+        "Narutopedia page for Anko was not retrieved"
+      ]
+    },
+    {
+      "character_id": "dattebayo:148",
+      "character_name": "Chiyo",
+      "proposed_description": "A veteran puppeteer who controls the ten Chikamatsu puppets through chakra threads, combining their weapons with the Mother and Father puppets against opponents.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kazekage_Rescue_Mission",
+        "https://naruto.fandom.com/wiki/Puppet_Fight:_10_vs_100!",
+        "https://naruto.fandom.com/wiki/Sasori",
+        "https://naruto.fandom.com/wiki/Puppet_Technique"
+      ],
+      "verification_notes": "Verified against search-returned extracts of Narutopedia pages (naruto.fandom.com) and secondary sources; manga chapter text was not opened this session, so no chapter numbers are cited beyond those printed on the wiki pages. Confirmed: White Secret Technique: The Chikamatsu Collection of Ten Puppets, use of the Mother and Father puppets to destroy Sasori's core, and the shared design of her ten puppets. Selfless Reincarnation excluded as fatal.",
+      "unresolved_claims": [
+        "Individual puppet weapons are not named in the description"
+      ]
+    },
+    {
+      "character_id": "dattebayo:871",
+      "character_name": "Daen Nara",
+      "proposed_description": "A Nara clan jōnin who uses Yin Release and the Shadow Imitation Technique to bind and pin targets alongside allied shinobi.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Daen_Nara"
+      ],
+      "verification_notes": "Recovered from Narutopedia: Nara clan jōnin who used Shadow Imitation Technique with allied Nara to pin the Ten-Tails.",
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:644",
+      "character_name": "Dosu Kinuta",
+      "proposed_description": "A Sound ninja who fires focused sound waves from his Resonating Echo Speaker with Resonating Echo Drill to disorient opponents and shatter obstacles.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Dosu_Kinuta",
+        "https://naruto.fandom.com/wiki/Resonating_Echo_Speaker",
+        "https://naruto.fandom.com/wiki/Resonating_Echo_Drill"
+      ],
+      "verification_notes": "Verified against search-returned extracts of Narutopedia pages (naruto.fandom.com) and secondary sources; manga chapter text was not opened this session, so no chapter numbers are cited beyond those printed on the wiki pages. Resonating Echo Speaker debut is manga chapter 40 per its page. Incarnation was marked unresolved in the batch, but he appears only in Part I.",
+      "unresolved_claims": [
+        "Batch marked the incarnation as unresolved; Part I Dosu assumed"
+      ]
+    },
+    {
+      "character_id": "dattebayo:261",
+      "character_name": "Gamabunta",
+      "proposed_description": "The giant chief toad, who fights with an enormous tanto, Toad Sword Beheading, Water Release: Gunshot and Toad Oil Flame Bullet with Jiraiya.",
+      "supporting_references": [
+        "https://baike.baidu.com/en/item/Gama-Bunta/1433494",
+        "https://www.narutohq.com/characters/gamabunta",
+        "https://wiki.sportskeeda.com/naruto/gamabunta-in-naruto"
+      ],
+      "verification_notes": "Tanto, Water Release: Gunshot, Toad Sword Beheading and Toad Oil Flame Bullet are consistent across three secondary sources. The Narutopedia page was not retrieved. Anime-only and filler uses were not used.",
+      "unresolved_claims": [
+        "Narutopedia page not retrieved; relies on secondary sources",
+        "Toad Oil Flame Bullet attributed as a combination technique with Jiraiya per secondary sources"
+      ]
+    },
+    {
+      "character_id": "dattebayo:338",
+      "character_name": "Gōzu",
+      "proposed_description": "A Kirigakure mercenary who works with Meizu, using a linked shuriken-chain gauntlet to bind and slice enemies, poisoned claws, and Hiding in Water ambushes.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/G%C5%8Dzu",
+        "https://naruto.fandom.com/wiki/Demon_Brothers"
+      ],
+      "verification_notes": "Verified against search-returned extracts of Narutopedia pages (naruto.fandom.com) and secondary sources; manga chapter text was not opened this session, so no chapter numbers are cited beyond those printed on the wiki pages. Shuriken chain, poisoned claws and Water Release: Hiding in Water Technique confirmed; debut manga chapter 9 per the infobox. Incarnation was missing in the batch, but he appears only as the Part I Demon Brother.",
+      "unresolved_claims": [
+        "Batch left the canonical incarnation blank; Part I Demon Brother assumed"
+      ]
+    },
+    {
+      "character_id": "dattebayo:1063",
+      "character_name": "Hashirama Senju",
+      "proposed_description": "The First Hokage, who creates forests and wooden dragons with Wood Release and, in Sage Mode, unleashes True Several Thousand Hands.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Hashirama_Senju",
+        "https://naruto.fandom.com/wiki/Wood_Release:_Wood_Dragon_Technique"
+      ],
+      "verification_notes": "Verified against search-returned extracts of Narutopedia pages (naruto.fandom.com) and secondary sources; manga chapter text was not opened this session, so no chapter numbers are cited beyond those printed on the wiki pages. Confirmed: Wood Release (Deep Forest Emergence, Wood Dragon), natural Sage Mode, Sage Art: Wood Release: True Several Thousand Hands. Prime First Hokage incarnation matches.",
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1365",
+      "character_name": "Ino Yamanaka",
+      "proposed_description": "A Yamanaka kunoichi who uses Mind Body Switch to possess targets, Mind Body Transmission to relay information, and basic medical ninjutsu.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Ino_Yamanaka",
+        "https://naruto.fandom.com/wiki/Mind_Body_Transmission_Technique",
+        "https://naruto.fandom.com/wiki/Mind_Body_Disturbance_Technique"
+      ],
+      "verification_notes": "Verified against search-returned extracts of Narutopedia pages (naruto.fandom.com) and secondary sources; manga chapter text was not opened this session, so no chapter numbers are cited beyond those printed on the wiki pages. Mind Body Disturbance Technique is listed as anime only for Ino, so it was excluded despite appearing in the selected incarnation summary. Medical ability is based on Mystical Palm Technique being on her jutsu list; the extent of her medical skill was not verified.",
+      "unresolved_claims": [
+        "Selected incarnation mentions Mind Body Disturbance, which is anime only for Ino",
+        "Depth of medical training not verified"
+      ]
+    },
+    {
+      "character_id": "dattebayo:853",
+      "character_name": "Jinpachi Munashi",
+      "proposed_description": "A Mist swordsman who swings the explosive-tag blade Shibuki to blast enemies at close range and kills silently.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Jinpachi_Munashi"
+      ],
+      "verification_notes": "Verified against search-returned extracts of Narutopedia pages (naruto.fandom.com) and secondary sources; manga chapter text was not opened this session, so no chapter numbers are cited beyond those printed on the wiki pages. Shibuki with explosive tags and Silent Killing confirmed. Blasting Bridle and debris-blinding use are anime only and were excluded.",
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:565",
+      "character_name": "Kamatari",
+      "proposed_description": "A giant one-eyed weasel summon who moves at high speed wielding a massive sickle to slice wide areas for Temari.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kamatari"
+      ],
+      "verification_notes": "Recovered manga-confirmed Quick Beheading Dance (Kirikirimai) sickle-weasel feats; game-only True Sickle Weasel Technique excluded.",
+      "unresolved_claims": [
+        "Policy ambiguity: Kamatari is a summoned animal rather than an independent shinobi; confirm standalone roster eligibility."
+      ]
+    },
+    {
+      "character_id": "dattebayo:593",
+      "character_name": "Karin",
+      "proposed_description": "A sensor who tracks distant chakra with the Mind's Eye of the Kagura and heals others who bite her arm with Heal Bite.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Karin",
+        "https://naruto.fandom.com/wiki/Mind's_Eye_of_the_Kagura"
+      ],
+      "verification_notes": "Verified against search-returned extracts of Narutopedia pages (naruto.fandom.com) and secondary sources; manga chapter text was not opened this session, so no chapter numbers are cited beyond those printed on the wiki pages. Heal Bite and Mind's Eye of the Kagura confirmed on her page. The page cites Heal Bite healing Sasuke. Mystical Palm Technique is anime only and excluded.",
+      "unresolved_claims": [
+        "Chapter 663 citation in supplied research not independently opened"
+      ]
+    },
+    {
+      "character_id": "dattebayo:653",
+      "character_name": "Kitsuchi",
+      "proposed_description": "An Iwagakure jonin who commands the Second Division and uses Earth Release, including Opening Earth Rising Excavation and Great Moving Earth Core, to dig out and immobilise enemies.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kitsuchi",
+        "https://naruto.fandom.com/wiki/Second_Division",
+        "https://naruto.fandom.com/wiki/Fourth_Shinobi_World_War"
+      ],
+      "verification_notes": "Verified against search-returned extracts of Narutopedia pages (naruto.fandom.com) and secondary sources; manga chapter text was not opened this session, so no chapter numbers are cited beyond those printed on the wiki pages. Confirmed: Second Division commander, Earth Release: Opening Earth Rising Excavation used with Kurotsuchi, and Great Moving Earth Core used to box in the Ten-Tails.",
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:716",
+      "character_name": "Kushimaru Kuriarare",
+      "proposed_description": "A Mist swordsman who wields the needle-like Nuibari with a wire to pierce and stitch enemies together, and kills silently.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kushimaru_Kuriarare"
+      ],
+      "verification_notes": "Verified against search-returned extracts of Narutopedia pages (naruto.fandom.com) and secondary sources; manga chapter text was not opened this session, so no chapter numbers are cited beyond those printed on the wiki pages. Nuibari piercing and stitching, and Silent Killing confirmed on his page. Earth Spider Sewing and senbon are listed as anime only and were excluded. Prime Seven Swordsmen incarnation (Edo Tensei evidence).",
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:203",
+      "character_name": "Mawashi Dokuraku",
+      "proposed_description": "A Konoha intelligence specialist who assists with cipher analysis, mind-reading operations and tactical distractions during high-risk interrogations.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Mawashi_Dokuraku"
+      ],
+      "verification_notes": "Recovered from Narutopedia: Konoha Analysis Team / Intelligence Division member who assisted Inoichi during Pain's Assault.",
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1223",
+      "character_name": "Mei Terumi",
+      "proposed_description": "The Fifth Mizukage, who spits corrosive Lava Release acid and Boil Release mist, and also uses Water Release dragons and Hiding in Mist.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Mei_Terum%C4%AB",
+        "https://naruto.fandom.com/wiki/Lava_Release:_Melting_Apparition_Technique"
+      ],
+      "verification_notes": "Verified against search-returned extracts of Narutopedia pages (naruto.fandom.com) and secondary sources; manga chapter text was not opened this session, so no chapter numbers are cited beyond those printed on the wiki pages. Lava Release: Melting Apparition Technique, Boil Release: Skilled Mist Technique, Water Release dragon techniques and Hiding in Mist confirmed. Page gives debut manga chapter 465 for the Lava Release technique.",
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:10",
+      "character_name": "Muta Aburame",
+      "proposed_description": "An Aburame jonin who commands kikaichū and shōkaichū insects to scout and corner enemies, and jams opponents' chakra with the Insect Jamming Technique.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Muta_Aburame",
+        "https://naruto.fandom.com/wiki/Parasitic_Destruction_Insect_Technique"
+      ],
+      "verification_notes": "Verified against search-returned extracts of Narutopedia pages (naruto.fandom.com) and secondary sources; manga chapter text was not opened this session, so no chapter numbers are cited beyond those printed on the wiki pages. Kikaichū and shōkaichū use and Insect Jamming Technique confirmed. His later puppet control by Sasori is excluded. Selected incarnation was recorded as unresolved; only a Part II appearance exists (manga chapter 427 debut per the infobox).",
+      "unresolved_claims": [
+        "Exact selected incarnation was unresolved in the batch; Part II tokubetsu jonin assumed as the only version"
+      ]
+    },
+    {
+      "character_id": "dattebayo:882",
+      "character_name": "Natori",
+      "proposed_description": "A Konoha aviary chūnin who manages high-speed messenger bird communications with sharp instincts and rapid message routing.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Natori"
+      ],
+      "verification_notes": "Recovered honest non-combatant specialist description from Narutopedia: Konoha Aviary Unit chūnin.",
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:967",
+      "character_name": "Rasa",
+      "proposed_description": "The Fourth Kazekage, who commands Gold Dust to bind and crush opponents, overpower sand techniques, and watch distant events through an eye formed of gold.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Rasa"
+      ],
+      "verification_notes": "Verified against search-returned extracts of Narutopedia pages (naruto.fandom.com) and secondary sources; manga chapter text was not opened this session, so no chapter numbers are cited beyond those printed on the wiki pages. Gold Dust, the gold-dust eye for remote monitoring, and suppressing Gaara's sand confirmed on his page. Evidence for the prime state comes from the Edo Tensei appearance.",
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:987",
+      "character_name": "Ryōkan",
+      "proposed_description": "A Sunagakure medical-nin who provides field first aid and assists senior medics in treating poisoned and wounded allies.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Ry%C5%8Dkan"
+      ],
+      "verification_notes": "Recovered from Narutopedia: Sunagakure Medical Corps apprentice who assisted Sakura in treating Kankurō.",
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1015",
+      "character_name": "Sakon and Ukon",
+      "proposed_description": "Twin Sound ninja sharing one body who fight with extra limbs and Level 2 cursed seals, with Ukon able to enter and destroy opponents from inside.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Sakon_and_Ukon",
+        "https://naruto.fandom.com/wiki/Sound_Four's_Cursed_Seals"
+      ],
+      "verification_notes": "Verified against search-returned extracts of Narutopedia pages (naruto.fandom.com) and secondary sources; manga chapter text was not opened this session, so no chapter numbers are cited beyond those printed on the wiki pages. Shared body, Level 2 cursed seal, and the Parasite Demon Demolition Technique confirmed; debut manga chapter 115 per NarutoHQ and Sound Four seal chapter 178. Sound Four summoning formation is anime only and excluded. Combined entry kept as one description.",
+      "unresolved_claims": [
+        "Manga chapter 203 in supplied research was not verified"
+      ]
+    },
+    {
+      "character_id": "dattebayo:1085",
+      "character_name": "Shigure",
+      "proposed_description": "An Amegakure genin who fights with a modified umbrella, firing dense volleys of steel needles through his Senbon Shower technique.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Shigure"
+      ],
+      "verification_notes": "Recovered from Narutopedia: Amegakure genin who uses umbrella-launched Senbon Shower (Chunin Exams).",
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:13",
+      "character_name": "Shino Aburame",
+      "proposed_description": "A kikaichū host who tracks targets and drains their chakra with Insect Sphere, using Insect Clones as decoys in Part II.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Insect_Clone_Technique",
+        "https://naruto.fandom.com/wiki/Parasitic_Destruction_Insect_Technique"
+      ],
+      "verification_notes": "Insect Clone and the kikaichū host technique confirmed in search extracts, and Insect Sphere appears on the Narutopedia technique list. Shino's own Narutopedia page was not retrieved, so the chakra-drain detail relies on a fan-crossover wiki extract and is lower confidence. Chapter numbers not checked.",
+      "unresolved_claims": [
+        "Shino's own Narutopedia page not retrieved",
+        "Chakra-drain wording relies on a non-Narutopedia extract"
+      ]
+    },
+    {
+      "character_id": "dattebayo:1313",
+      "character_name": "Tekka Uchiha",
+      "proposed_description": "A Konoha Military Police officer who uses the Sharingan to track chakra, cast genjutsu and detect distant chakra signatures as a sensor.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Tekka_Uchiha"
+      ],
+      "verification_notes": "Recovered from Narutopedia: Konoha Military Police Uchiha with Sharingan and sensor-type chakra detection.",
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1236",
+      "character_name": "Tessen Togeito",
+      "proposed_description": "A Konoha tokubetsu jōnin who deploys a specialized shuriken launcher to fire rapid, multi-angle projectile volleys in coordinated strikes.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Tessen_Togeito"
+      ],
+      "verification_notes": "Recovered from Narutopedia: Konoha tokubetsu jōnin using a shuriken launcher during Pain's Assault.",
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:468",
+      "character_name": "Tsume Inuzuka",
+      "proposed_description": "An Inuzuka kunoichi who fights beside her ninken Kuromaru, using Four Legs mobility and Fang Passing Fang to tear into enemies.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Tsume_Inuzuka",
+        "https://naruto.fandom.com/wiki/Kuromaru"
+      ],
+      "verification_notes": "Fang Passing Fang with Kuromaru is confirmed on her Narutopedia page; Four Legs Technique appears on secondary pages. The page cites her debut at manga chapter 137. The Part II scene with Pain's paths was not checked for manga versus anime-only status.",
+      "unresolved_claims": [
+        "Whether the Part II Fang Passing Fang scene is manga or anime-only is unverified",
+        "Four Legs Technique cited only from a secondary source"
+      ]
+    },
+    {
+      "character_id": "dattebayo:1389",
+      "character_name": "Yoshiteru",
+      "proposed_description": "A Land of Iron samurai officer who channels chakra into twin swords using the Samurai Sabre Technique for extended slashing strikes.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Yoshiteru"
+      ],
+      "verification_notes": "Recovered from Narutopedia: Land of Iron samurai officer using twin-sword Samurai Sabre Technique against Sasuke.",
+      "unresolved_claims": []
+    },
+    {
+      "character_id": "dattebayo:1409",
+      "character_name": "Yura",
+      "proposed_description": "A Sunagakure jōnin and deep-cover spy skilled in quiet border-gate assassinations, covert infiltration and intelligence gathering.",
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Y%C5%ABra"
+      ],
+      "verification_notes": "Recovered from Narutopedia: Sunagakure jōnin and Sasori sleeper agent who assassinated border gate guards.",
+      "unresolved_claims": []
+    }
+  ]
+}

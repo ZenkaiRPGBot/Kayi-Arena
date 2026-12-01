@@ -94,3 +94,30 @@ def test_submission_validator_catches_leaks_and_accepts_clean_payload() -> None:
     assert any("rating/role" in e for e in bad_report.errors)
     assert any("hype" in e for e in bad_report.errors)
     assert any("era/bio" in e for e in bad_report.errors)
+
+
+def test_phase_1_verified_batches_and_staging_preserves_approval_gate() -> None:
+    from scripts.stage_verified_descriptions import stage_verified_submissions
+
+    manifest = json.loads((REPO_ROOT / "docs" / "CHARACTER_DESCRIPTION_BATCH_MANIFEST.json").read_text(encoding="utf-8"))
+    for num in ("001", "002"):
+        sub_path = REPO_ROOT / "data" / "authoring" / "submissions" / f"naruto-desc-batch-{num}-verified.json"
+        assert sub_path.exists()
+        sub = json.loads(sub_path.read_text(encoding="utf-8"))
+        b_path = REPO_ROOT / "data" / "authoring" / "batches" / f"naruto-desc-batch-{num}.json"
+        records = {c["character_id"]: c for c in json.loads(b_path.read_text(encoding="utf-8"))["characters"]}
+        report = validate_submission_payload(sub, manifest, batch_records=records)
+        assert report.passed is True
+        assert report.warnings == ()
+
+    summary = stage_verified_submissions(
+        [
+            REPO_ROOT / "data" / "authoring" / "submissions" / "naruto-desc-batch-001-verified.json",
+            REPO_ROOT / "data" / "authoring" / "submissions" / "naruto-desc-batch-002-verified.json",
+        ],
+        dry_run=True,
+    )
+    assert summary == {"staged": 30, "skipped_unresolved": 24}
+
+    candidates = json.loads((REPO_ROOT / "data" / "audit" / "public_character_info_candidates.json").read_text(encoding="utf-8"))
+    assert all(row.get("approved") is False for row in candidates["naruto_candidates"])
