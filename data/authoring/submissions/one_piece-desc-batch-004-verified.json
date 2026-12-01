@@ -1,0 +1,333 @@
+{
+  "batch_id": "one_piece-desc-batch-004",
+  "universe": "one_piece",
+  "style": "style_1_direct_capability",
+  "provenance": "directly_authored_and_verified",
+  "submissions": [
+    {
+      "character_id": "one_piece_absalom",
+      "character_name": "Absalom",
+      "proposed_description": "Turns himself and touched weapons invisible with the Suke Suke no Mi while firing concealed arm-mounted bazookas with modified physical strength.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Absalom",
+        "Ch. 453, 457, 461, 463-464, 700"
+      ],
+      "verification_notes": "Verified Suke Suke no Mi invisibility, Hogback body modifications, and concealed bazookas.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_basil_hawkins",
+      "character_name": "Basil Hawkins",
+      "proposed_description": "Redirects fatal damage onto linked straw dolls with the Wara Wara no Mi while fighting with straw armor, nails, and tarot readings.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Basil_Hawkins",
+        "Ch. 508, 917, 945, 1022"
+      ],
+      "verification_notes": "Verified Wara Wara no Mi straw dolls, Warabide sword, card divination, and Observation Haki.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_borsalino",
+      "character_name": "Borsalino",
+      "proposed_description": "Moves and kicks at light speed with the Pika Pika no Mi, firing explosive lasers and wielding a light sword with Haki.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Borsalino",
+        "Ch. 510-511, 558, 564, 1092-1094"
+      ],
+      "verification_notes": "Verified Pika Pika no Mi, light sword, Armament/Observation Haki within Ch. 1100 cutoff.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_catarina_devon",
+      "character_name": "Catarina Devon",
+      "proposed_description": "Shapeshifts into exact clones including clothing with her Mythical Kyubi Devil Fruit while enduring heavy shockwaves and wielding a polearm.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Catarina_Devon",
+        "Ch. 576, 578"
+      ],
+      "verification_notes": "Verified Kyubi no Kitsune shapeshifting, endurance, and whip/polearm proficiency.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_chaka",
+      "character_name": "Chaka",
+      "proposed_description": "Transforms into a jackal with the Inu Inu no Mi to boost speed and charge enemies with a sword.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Chaka",
+        "Ch. 167"
+      ],
+      "verification_notes": "Verified Inu Inu no Mi Model: Jackal speed and swordsmanship.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_charlotte_katakuri",
+      "character_name": "Charlotte Katakuri",
+      "proposed_description": "Sees seconds into the future with Observation Haki while shaping awakened mochi, Armament Haki, and his trident Mogura in battle.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Charlotte_Katakuri",
+        "Ch. 869, 879, 881, 883, 895"
+      ],
+      "verification_notes": "Verified Future Sight, awakened Mochi Mochi no Mi, all three Haki types, and Mogura.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_crocodile",
+      "character_name": "Crocodile",
+      "proposed_description": "Creates sandstorms and blades with the Suna Suna no Mi, dehydrating targets on contact and striking with a venom-tipped gold hook.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Crocodile",
+        "Ch. 155-217, 560, 566, 570"
+      ],
+      "verification_notes": "Verified Suna Suna no Mi sand Logia, poison gold hook, and cunning planning.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_enel",
+      "character_name": "Enel",
+      "proposed_description": "Channels up to 200 million volts of lightning with the Goro Goro no Mi and pairs island-wide Mantra sensing with a golden staff.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Enel",
+        "Ch. 241, 259, 272, 278-280, 294, 299"
+      ],
+      "verification_notes": "Verified Goro Goro no Mi, Mantra, and golden staff; excluded non-canon crossover.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_gol_d_roger",
+      "character_name": "Gol D. Roger",
+      "proposed_description": "Infuses the Supreme Grade cutlass Ace with all three Haki types, unleashing Divine Departure shockwaves capable of splitting the heavens.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Gol_D._Roger",
+        "Ch. 507, 957, 966, 1010, 1027, 1047"
+      ],
+      "verification_notes": "Verified all three Haki types with infusion, Ace cutlass, and Kamusari.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_hina",
+      "character_name": "Hina",
+      "proposed_description": "Turns any limb she sweeps through opponents into binding iron shackles with the Ori Ori no Mi to restrain targets swiftly.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Hina",
+        "Ch. 217"
+      ],
+      "verification_notes": "Verified Ori Ori no Mi iron cage restraint.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_issho",
+      "character_name": "Issho",
+      "proposed_description": "Manipulates gravity across entire islands through the sword Yakuza Kasen, pulling meteors from space while reading threats via Observation Haki.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Issho",
+        "Ch. 722, 746, 751-752, 788, 798"
+      ],
+      "verification_notes": "Verified Zushi Zushi no Mi gravity, Armament/Observation Haki, and Yakuza Kasen.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_kaidou",
+      "character_name": "Kaidou",
+      "proposed_description": "Transforms into an Azure Dragon with Flame Clouds and infuses his spiked kanabo Hassaikai with advanced forms of all three Haki types.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Kaidou",
+        "Ch. 795, 921, 923-924, 939, 997, 1009, 1037, 1042"
+      ],
+      "verification_notes": "Verified Azure Dragon Mythical Zoan, all three advanced Haki types, and Hassaikai.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_koby",
+      "character_name": "Koby",
+      "proposed_description": "Combines Six Powers Soru speed and keen Observation Haki with advanced Armament Haki emission punches strong enough to shatter mountain-sized stone.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Koby",
+        "Ch. 579, 594, 1088"
+      ],
+      "verification_notes": "Verified advanced Armament Haki emission (Honesty Impact), Observation Haki, and Soru.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_kuro",
+      "character_name": "Kuro",
+      "proposed_description": "Moves at imperceptible Nukiashi speed while slashing with ten-bladed Cat Claws and executing patient, deceptive long-term schemes.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Kuro",
+        "Ch. 38"
+      ],
+      "verification_notes": "Verified Nukiashi stealth speed, Cat Claws, and hundred-plan strategy.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_mansherry",
+      "character_name": "Mansherry",
+      "proposed_description": "Instantly heals living beings' injuries with the Chiyu Chiyu no Mi, restoring wounded allies through her tears and restorative powers.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Mansherry",
+        "Ch. 790"
+      ],
+      "verification_notes": "Verified Chiyu Chiyu no Mi instant healing.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_marshall_d_teach",
+      "character_name": "Marshall D. Teach",
+      "proposed_description": "Wields two Devil Fruits simultaneously, using Yami Yami no Mi darkness and Gura Gura no Mi quakes alongside Haki and patient scheming.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Marshall_D._Teach",
+        "Ch. 223, 544, 577-578, 1059"
+      ],
+      "verification_notes": "Verified dual Devil Fruits (Yami Yami & Gura Gura), Armament/Observation Haki, and scheming.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_nico_robin",
+      "character_name": "Nico Robin",
+      "proposed_description": "Sprouts giant limbs from any surface with the Hana Hana no Mi, blending Fish-Man Karate palm strikes with sharp tactical deception.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Nico_Robin",
+        "Ch. 397, 655, 779, 1021"
+      ],
+      "verification_notes": "Verified Hana Hana no Mi, Fish-Man Karate palm strikes, and tactical deception.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_perona",
+      "character_name": "Perona",
+      "proposed_description": "Projects spirit-draining and explosive ghosts with the Horo Horo no Mi for morale-breaking attacks, surveillance networks, and solo navigation.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Perona",
+        "Ch. 443, 448, 453, 461, 465-466, 597"
+      ],
+      "verification_notes": "Verified Horo Horo no Mi Negative Hollows, Mini Hollows, Ghost Network, and navigation.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_riku_doldo_iii",
+      "character_name": "Riku Doldo III",
+      "proposed_description": "Fights with Kyros-trained two-handed swordsmanship, agile footwork, and stubborn stamina despite carrying a blunted blade without a shield.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Riku_Doldo_III",
+        "Ch. 707, 709, 731"
+      ],
+      "verification_notes": "Verified two-handed blunt-swordsmanship and stamina; excluded anime wooden staffs.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_sadi",
+      "character_name": "Sadi",
+      "proposed_description": "Wields a custom whip concealed inside her pitchfork with enough force to shatter thick stone bridges in close-quarters combat.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Sadi",
+        "Inspected research profile (Akamamuchi)"
+      ],
+      "verification_notes": "Verified pitchfork-concealed whip strength.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_satori",
+      "character_name": "Satori",
+      "proposed_description": "Uses Mantra prediction, ricocheting Surprise Clouds, explosive dragon traps, and glove-mounted Impact Dials to ambush enemies from multiple angles.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Satori",
+        "Ch. 253, 257"
+      ],
+      "verification_notes": "Verified Mantra, Surprise Cloud billiards/dragon, and Impact Dials.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_shishilian",
+      "character_name": "Shishilian",
+      "proposed_description": "Channels Electro through aggressive swordsmanship and awakens Sulong power under the full moon to cut down armored foes.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Shishilian",
+        "Ch. 808, 988"
+      ],
+      "verification_notes": "Verified Electro swordsmanship and Sulong form; excluded anime pineapple building feat.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_tony_tony_chopper",
+      "character_name": "Tony Tony Chopper",
+      "proposed_description": "Shifts through Rumble Ball Zoan forms for combat while applying master medical knowledge to treat severe wounds and counter deadly viruses.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Tony_Tony_Chopper",
+        "Ch. 154, 489-490"
+      ],
+      "verification_notes": "Verified Hito Hito no Mi, Rumble Ball forms, and master medical/virology expertise.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_vasco_shot",
+      "character_name": "Vasco Shot",
+      "proposed_description": "Uses alcohol-based Gabu Gabu no Mi abilities to attack with flammable liquor fire while enduring heavy shockwaves and wielding a pistol.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Vasco_Shot",
+        "Ch. 576, 578, 1087"
+      ],
+      "verification_notes": "Verified Gabu Gabu no Mi fire attacks, endurance, and pistol; excluded anime dual pistols.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_vinsmoke_yonji",
+      "character_name": "Vinsmoke Yonji",
+      "proposed_description": "Combines a Raid Suit and hardened exoskeleton with a winch-mounted forearm that extends to grab and smash targets into buildings.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Vinsmoke_Yonji",
+        "Ch. 826, 840, 869-871"
+      ],
+      "verification_notes": "Verified Winch Green extending arm, exoskeleton durability, and Raid Suit.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    }
+  ]
+}
