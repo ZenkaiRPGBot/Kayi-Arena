@@ -24,6 +24,7 @@ ONE_PIECE_UNIVERSE_ID = "one_piece"
 ONE_PIECE_UNIVERSE_NAME = "One Piece"
 ONE_PIECE_DATASET_PATH = Path("data/audit/one_piece_audited_candidate_dataset.json")
 ONE_PIECE_DATASET_SHA256 = "d5ff3a8846eff6075fb096d7deb4c13f2c0f545e8b7cd60a47eaa2977e71999b"
+ONE_PIECE_ARTWORK_MANIFEST_PATH = Path("docs/ONE_PIECE_ARTWORK_MANIFEST.json")
 ONE_PIECE_SNAPSHOT_PATH = Path("data/approved_one_piece_snapshot.json")
 
 
@@ -78,10 +79,56 @@ def _validate_approved_ids(
     return cleaned
 
 
+def _load_artwork_lookup(artwork_manifest_path: Path | None) -> dict[str, dict[str, Any]]:
+    path = artwork_manifest_path if artwork_manifest_path is not None else ONE_PIECE_ARTWORK_MANIFEST_PATH
+    if not path.exists():
+        return {}
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        return {
+            str(e["character_id"]): e
+            for e in doc.get("entries", [])
+            if isinstance(e, dict) and e.get("character_id")
+        }
+    except Exception:
+        return {}
+
+
+def _attach_artwork_metadata(
+    rows: list[dict[str, Any]],
+    artwork_by_cid: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Attach separate artwork metadata without mutating the audited dataset."""
+    if not artwork_by_cid:
+        return rows
+    enriched: list[dict[str, Any]] = []
+    for row in rows:
+        art = artwork_by_cid.get(row["character_id"])
+        if not art or not art.get("candidate_image_url"):
+            enriched.append(row)
+            continue
+        is_cleared = bool(
+            art.get("publication_cleared")
+            and art.get("technical_validation_status") == "technically_valid_candidate"
+        )
+        copy_row = dict(row)
+        copy_row["image"] = {
+            "url_or_ref": art["candidate_image_url"],
+            "source_ref": art.get("source_attribution", ""),
+            "mime_type": art.get("mime_type", ""),
+            "width": art.get("width"),
+            "height": art.get("height"),
+            "status": "verified" if is_cleared else "pending",
+        }
+        enriched.append(copy_row)
+    return enriched
+
+
 def load_one_piece_into_db(
     db: Any,
     *,
     dataset_path: Path | None = None,
+    artwork_manifest_path: Path | None = None,
     verify_sha256: bool = True,
     activate: bool = False,
     publish: bool = False,
@@ -112,6 +159,7 @@ def load_one_piece_into_db(
 
     payload = json.loads(raw.decode("utf-8"))
     rows: list[dict[str, Any]] = list(payload.get("evaluations") or [])
+    artwork_by_cid = _load_artwork_lookup(artwork_manifest_path)
     valid_ids = {r["character_id"] for r in rows}
     validated_ids = _validate_approved_ids(
         approved_character_ids, valid_ids, require_non_empty=publish
@@ -139,7 +187,7 @@ def load_one_piece_into_db(
                 "format_version": payload["format_version"],
                 "batch_type": "catalogue",
                 "universe_id": ONE_PIECE_UNIVERSE_ID,
-                "characters": missing_cat_rows,
+                "characters": _attach_artwork_metadata(missing_cat_rows, artwork_by_cid),
             }
             cat_res = import_catalogue_batch(view, cat_batch)
             newly_imported = cat_res.imported_count

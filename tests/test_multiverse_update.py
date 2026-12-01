@@ -374,3 +374,66 @@ def test_interrupted_import_recovery_atomic_rollback_and_approval_validation(tmp
     # Universe-level Naruto approval dry-run approves all 236 verified entries
     naruto_dry = approve_universe_verified("naruto", dry_run=True)
     assert naruto_dry == {"approved": 236, "skipped": 0, "total": 236}
+
+
+def test_one_piece_artwork_metadata_import_and_checksum_preservation(tmp_path: Path) -> None:
+    import hashlib
+    from app.database import ImageValidationStatus, ONE_PIECE_DATASET_PATH, ONE_PIECE_DATASET_SHA256
+
+    raw_sha = hashlib.sha256(ONE_PIECE_DATASET_PATH.read_bytes()).hexdigest()
+    assert raw_sha == ONE_PIECE_DATASET_SHA256
+
+    manifest_path = REPO_ROOT / "docs" / "ONE_PIECE_ARTWORK_MANIFEST.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assert manifest["total_characters"] == 178
+    assert manifest["usage_rights_cleared"] == 0
+    assert all(e["canonical_incarnation"] != "resolved" for e in manifest["entries"])
+
+    with CharacterDatabase(tmp_path / "artwork.db") as db:
+        summary = load_one_piece_into_db(db, activate=False, publish=False)
+        assert summary.newly_imported == 178
+        sample = db.get_character_entry("one_piece_monkey_d_luffy")
+        assert sample.image.url_or_ref.startswith("http")
+        assert sample.image.status is ImageValidationStatus.PENDING
+
+
+def test_one_piece_mongo_replica_set_transaction_if_configured() -> None:
+    import os
+    from urllib.parse import urlsplit
+    from uuid import uuid4
+
+    uri = os.environ.get("KAYI_TEST_MONGO_URI")
+    if not uri:
+        pytest.skip("KAYI_TEST_MONGO_URI not set (no local MongoDB replica set in this environment)")
+
+    parsed = urlsplit(uri)
+    assert parsed.scheme == "mongodb" and parsed.hostname in {"localhost", "127.0.0.1", "::1"}
+
+    from pymongo import MongoClient
+    from app.database import MongoCharacterDatabase
+
+    db_name = f"kayi_test_multiverse_{uuid4().hex[:8]}"
+    client = MongoClient(uri, serverSelectionTimeoutMS=5000)
+    try:
+        with MongoCharacterDatabase(uri=uri, database_name=db_name, client=client) as mdb:
+            staged = bootstrap_one_piece_database(mdb, snapshot_path=Path("nonexistent_snap.json"))
+            assert staged.total_in_dataset == 178
+            assert staged.universe_active is False
+
+            with pytest.raises(DatabaseError) as exc_info:
+                load_one_piece_into_db(mdb, activate=True, publish=True, dataset_kind=DatasetKind.PRODUCTION)
+            assert exc_info.value.code is DatabaseErrorCode.PUBLICATION_BLOCKED
+            assert mdb.get_universe("one_piece").active is False
+
+            pub = load_one_piece_into_db(
+                mdb,
+                activate=True,
+                publish=True,
+                dataset_kind=DatasetKind.TEST,
+                dataset_version="one_piece-mongo-test-v1",
+            )
+            assert pub.approved_count == 178
+            assert pub.published_production_version == "one_piece-mongo-test-v1"
+    finally:
+        client.drop_database(db_name)
+        client.close()

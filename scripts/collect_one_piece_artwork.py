@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -36,25 +37,54 @@ def _fetch_json(params: dict[str, str], timeout: float = 15.0) -> dict[str, Any]
         return json.loads(resp.read().decode("utf-8"))
 
 
-def _wiki_title_map() -> dict[str, str]:
-    """Map character_id -> wiki page title from authoring batch source_references."""
+def _batch_metadata_map() -> tuple[dict[str, str], dict[str, str]]:
+    """Map character_id -> (wiki page title, selected_canonical_incarnation) from authoring batches."""
     titles: dict[str, str] = {}
+    incarnations: dict[str, str] = {}
     for p in sorted(BATCHES_DIR.glob("one_piece-desc-batch-*.json")):
         data = json.loads(p.read_text(encoding="utf-8"))
         for c in data.get("characters", []):
             cid = c["character_id"]
+            if c.get("selected_canonical_incarnation"):
+                incarnations[cid] = str(c["selected_canonical_incarnation"])
             for ref in c.get("source_references", []):
                 if isinstance(ref, str) and "onepiece.fandom.com/wiki/" in ref:
                     slug = ref.split("/wiki/", 1)[1].split("#", 1)[0]
                     titles[cid] = urllib.parse.unquote(slug).replace("_", " ")
                     break
-    return titles
+    return titles, incarnations
+
+
+def _verify_image_accessible(url: str, timeout: float = 10.0) -> tuple[bool, int | None, str]:
+    """Verify live HTTP accessibility and MIME type of candidate artwork URL."""
+    if not url:
+        return False, None, ""
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Referer": "https://onepiece.fandom.com/",
+    }
+    for method in ("HEAD", "GET"):
+        req = urllib.request.Request(url, method=method, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                status = getattr(resp, "status", 200)
+                ctype = (resp.headers.get("Content-Type") or "").split(";", 1)[0].strip().lower()
+                return status in (200, 206), status, ctype
+        except urllib.error.HTTPError as exc:
+            if method == "HEAD" and exc.code in (403, 405):
+                continue
+            return False, exc.code, ""
+        except Exception:
+            if method == "HEAD":
+                continue
+            return False, None, ""
+    return False, None, ""
 
 
 def collect_one_piece_artwork(*, offline: bool = False) -> dict[str, Any]:
     dataset = json.loads(DATASET_PATH.read_text(encoding="utf-8"))
     rows = dataset.get("evaluations", [])
-    title_by_cid = _wiki_title_map()
+    title_by_cid, incarnation_by_cid = _batch_metadata_map()
 
     page_results: dict[str, dict[str, Any]] = {}
     if not offline:
@@ -118,6 +148,16 @@ def collect_one_piece_artwork(*, offline: bool = False) -> dict[str, Any]:
     else:
         file_info_map = {}
 
+    url_checks: dict[str, tuple[bool, int | None, str]] = {}
+    if not offline:
+        urls_to_check = [
+            (page_results.get(title_by_cid.get(r["character_id"], r["name"]), {}).get("original") or {}).get("source") or ""
+            for r in rows
+        ]
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            results = list(pool.map(_verify_image_accessible, urls_to_check))
+        url_checks = {u: res for u, res in zip(urls_to_check, results) if u}
+
     entries: list[dict[str, Any]] = []
     tech_valid = 0
     for row in rows:
@@ -142,23 +182,42 @@ def collect_one_piece_artwork(*, offline: bool = False) -> dict[str, Any]:
             elif low.endswith(".webp"):
                 mime = "image/webp"
 
-        is_tech_valid = bool(img_url and width and height and mime in SUPPORTED_MIMES)
+        is_accessible = False
+        http_status: int | None = None
+        live_mime = ""
+        if not offline and img_url:
+            is_accessible, http_status, live_mime = url_checks.get(img_url, (False, None, ""))
+            if live_mime in SUPPORTED_MIMES:
+                mime = live_mime
+
+        is_tech_valid = bool(
+            img_url
+            and width
+            and height
+            and mime in SUPPORTED_MIMES
+            and (offline or is_accessible)
+        )
         if is_tech_valid:
             tech_valid += 1
             tech_status = "technically_valid_candidate"
+        elif img_url and not offline and not is_accessible:
+            tech_status = "inaccessible_url"
         elif img_url:
             tech_status = "incompatible_format_or_dimensions"
         else:
             tech_status = "missing_candidate"
 
+        incarnation = incarnation_by_cid.get(cid) or "Manga canon through Chapter 1100; sustainable demonstrated version documented in the inspected profile."
         entries.append(
             {
                 "character_id": cid,
                 "name": name,
-                "canonical_version": row.get("canonical_version", ""),
+                "canonical_incarnation": incarnation,
                 "wiki_page_title": page.get("title") or wiki_title,
                 "source_attribution": f"https://onepiece.fandom.com/wiki/{urllib.parse.quote(wiki_title.replace(' ', '_'))}",
                 "candidate_image_url": img_url,
+                "http_accessible": is_accessible,
+                "http_status": http_status,
                 "width": width,
                 "height": height,
                 "mime_type": mime,
