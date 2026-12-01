@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kayi Arena — Admin UI 1.0 Audit (Interactive Reference)</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121722;
+      --surface-2: #181f2e;
+      --border: #283247;
+      --text: #e6ecf5;
+      --muted: #93a1b8;
+      --tg-bg: #0e1621;
+      --tg-msg: #182533;
+      --tg-btn-default: #2b3a4a;
+      --tg-btn-primary: #2b5278;
+      --tg-btn-success: #1f5c3a;
+      --tg-btn-danger: #6e2830;
+      --gold: #eab308;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); }
+    header { padding:14px 20px; border-bottom:1px solid var(--border); background:var(--surface); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    header h1 { margin:0; font-size:16px; }
+    header span { font-size:12px; color:var(--muted); }
+    .layout { display:grid; grid-template-columns: 270px 1fr 340px; min-height: calc(100vh - 55px); }
+    @media (max-width: 1050px) { .layout { grid-template-columns: 1fr; } }
+    .sidebar { border-right:1px solid var(--border); background:var(--surface); padding:12px; overflow-y:auto; }
+    .nav-group { font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin:12px 6px 6px; font-weight:700; }
+    .nav-item { display:block; width:100%; text-align:left; background:transparent; border:1px solid transparent; color:var(--text); padding:7px 10px; border-radius:7px; font-size:12.5px; cursor:pointer; margin-bottom:2px; }
+    .nav-item:hover { background:var(--surface-2); }
+    .nav-item.active { background:rgba(234,179,8,0.14); border-color:rgba(234,179,8,0.45); color:#fde047; font-weight:600; }
+    .stage { background:var(--tg-bg); display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:28px 20px; }
+    .tg-phone { width:100%; max-width:440px; }
+    .tg-bubble { background:var(--tg-msg); border-radius:12px; padding:12px 14px; font-size:13.5px; line-height:1.45; white-space:pre-wrap; box-shadow: 0 4px 18px rgba(0,0,0,0.35); }
+    .tg-bubble code { background:rgba(255,255,255,0.08); padding:1px 5px; border-radius:4px; font-family: ui-monospace, monospace; font-size:12px; }
+    .tg-kb { margin-top:6px; display:flex; flex-direction:column; gap:5px; }
+    .tg-row { display:flex; gap:5px; }
+    .tg-btn { flex:1; border:none; border-radius:7px; padding:9px 8px; color:#f1f5f9; font-size:12.5px; font-weight:600; cursor:pointer; background:var(--tg-btn-default); transition:0.12s; }
+    .tg-btn:hover { filter:brightness(1.15); }
+    .tg-btn.primary { background:var(--tg-btn-primary); }
+    .tg-btn.success { background:var(--tg-btn-success); }
+    .tg-btn.danger { background:var(--tg-btn-danger); }
+    .inspector { border-left:1px solid var(--border); background:var(--surface); padding:16px; overflow-y:auto; }
+    .inspector h2 { margin:0 0 8px; font-size:15px; color:var(--gold); }
+    .meta-box { background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:10px; font-size:12.5px; margin-bottom:12px; }
+    .finding { background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.35); color:#fde68a; border-radius:8px; padding:9px 10px; font-size:12px; margin-bottom:8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Kayi Arena — Admin UI 1.0 Interactive Audit</h1>
+      <span>Read-only visual reference of existing /admin screens, button styles, and navigation flows</span>
+    </div>
+    <span id="screenCount"></span>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar"></nav>
+    <main class="stage">
+      <div class="tg-phone">
+        <div class="tg-bubble" id="tgBubble"></div>
+        <div class="tg-kb" id="tgKb"></div>
+      </div>
+    </main>
+    <aside class="inspector" id="inspector"></aside>
+  </div>
+
+  <script>
+    const SCREENS = {
+      "adm:dash": {
+        group: "Core",
+        title: "Main Dashboard",
+        text: `⚙️ <b>KAYI ARENA ADMIN</b>\n\nBot status: <b>Online</b>\nUptime: <code>2h 14m 08s</code>\nDatabase: <b>OK</b> (ok)\nMaintenance mode: <b>OFF</b>\nTotal users: <b>142</b>\nActive matches: <b>3</b>\nPending challenges: <b>1</b>\nAvailable universes: <b>1</b>`,
+        kb: [
+          [{ t: "📊 Bot Statistics", to: "adm:stats" }, { t: "🩺 Diagnostics", to: "adm:diag" }],
+          [{ t: "🌐 Manage Universes", to: "adm:univ" }],
+          [{ t: "📚 Manage Characters", to: "adm:chars:menu" }],
+          [{ t: "🖼️ Media Manager", to: "adm:media" }, { t: "🎬 Welcome Video", to: "adm:wvid" }],
+          [{ t: "📦 Manage Datasets", to: "adm:dsets" }],
+          [{ t: "🎮 Active Matches", to: "adm:matches" }],
+          [{ t: "📢 Broadcast", to: "adm:bcast" }],
+          [{ t: "💾 Database Backup", to: "adm:backup" }],
+          [{ t: "🔧 Maintenance Mode", to: "adm:maint" }],
+          [{ t: "🔄 Refresh", to: "adm:dash", s: "primary" }, { t: "✖ Close", to: "adm:close", s: "danger" }],
+        ],
+        notes: "Entry point for /admin in private chat. Restricted to is_admin() (OWNER_ID + ADMIN_IDS).",
+        findings: ["All submenus use default Back button instead of UI 2.0 blue Back.", "No RBAC split between OWNER_ID and ADMIN_IDS."]
+      },
+      "adm:close": {
+        group: "Core",
+        title: "Panel Closed",
+        text: `⚙️ Admin panel closed.`,
+        kb: [[{ t: "Reopen /admin", to: "adm:dash", s: "primary" }]],
+        notes: "Clears inline keyboard on adm:close.",
+        findings: []
+      },
+      "adm:stats": {
+        group: "Core",
+        title: "Bot Statistics",
+        text: `📊 <b>Bot Statistics</b>\n\nRegistered players: <b>142</b>\nKnown private chats: <b>98</b>\nKnown group chats: <b>19</b>\nActive matches: <b>3</b>\nCompleted matches: <b>418</b>\nTotal historical matches: <b>421</b>\nOpen challenges: <b>1</b>`,
+        kb: [[{ t: "« Back to Admin", to: "adm:dash" }]],
+        notes: "Reads SqliteMatchStore.get_stats_snapshot().",
+        findings: ["No per-universe or Ranked vs Friendly breakdown."]
+      },
+      "adm:diag": {
+        group: "Core",
+        title: "System Diagnostics",
+        text: `🩺 <b>System Diagnostics</b>\n\nUptime: <code>2h 14m 08s</code>\nPython: <code>3.12.5</code> (Linux)\nTransport mode: <code>webhook</code>\nDataset kind: <code>production</code>\nDatabase integrity: <b>OK</b> (ok)\nMaintenance mode: <b>OFF</b>`,
+        kb: [[{ t: "« Back to Admin", to: "adm:dash" }]],
+        notes: "Checks uptime, platform, transport, dataset_kind, and SQLite integrity.",
+        findings: ["Does not report MongoDB/Atlas connection status or cache sizes."]
+      },
+      "adm:univ": {
+        group: "Universes & Datasets",
+        title: "Manage Universes",
+        text: `🌐 <b>Manage Universes</b>\n\n• <b>Naruto</b> (<code>naruto</code>) — ✅ Active\n• <b>One Piece</b> (<code>one_piece</code>) — ⏸ Inactive`,
+        kb: [
+          [{ t: "Deactivate Naruto", to: "adm:utog:naruto" }],
+          [{ t: "Activate One Piece", to: "adm:utog:one_piece" }],
+          [{ t: "« Back to Admin", to: "adm:dash" }],
+        ],
+        notes: "Lists all registered universes and toggles active status.",
+        findings: ["No universe creation or rarity_weights/min_pool_size editor."]
+      },
+      "adm:utog:one_piece": {
+        group: "Universes & Datasets",
+        title: "Confirm Universe Toggle",
+        text: `⚠️ Activate universe <b>One Piece</b>?`,
+        kb: [[{ t: "Confirm Activate", to: "adm:uconf:one_piece", s: "success" }, { t: "Cancel", to: "adm:univ" }]],
+        notes: "Confirmation uses green for Activate, red for Deactivate.",
+        findings: []
+      },
+      "adm:uconf:one_piece": {
+        group: "Universes & Datasets",
+        title: "Universe Updated",
+        text: `✅ Universe <b>One Piece</b> updated (Active).`,
+        kb: [[{ t: "« Manage Universes", to: "adm:univ" }]],
+        notes: "Records toggle_universe_active in admin_actions.",
+        findings: []
+      },
+      "adm:chars:menu": {
+        group: "Characters",
+        title: "Characters Universe Menu",
+        text: `📚 <b>Manage Characters</b>\n\nSelect a universe to browse, search, filter, and review characters.`,
+        kb: [
+          [{ t: "Naruto (236)", to: "adm:chars:naruto" }],
+          [{ t: "One Piece (178)", to: "adm:chars:naruto" }],
+          [{ t: "« Back to Admin", to: "adm:dash" }],
+        ],
+        notes: "Selects universe before opening _render_char_browser.",
+        findings: []
+      },
+      "adm:chars:naruto": {
+        group: "Characters",
+        title: "Character Browser",
+        text: `📚 <b>Manage Characters — naruto</b>\nTotal: <b>236</b> | Draft: <b>0</b> | Review: <b>0</b> | Approved: <b>236</b>\nFilters: Status=<code>all</code> | Rarity=<code>all</code> | Img=<code>all</code> | Batch=<code>all</code>\nMatching: <b>236</b>\n\n✅ <b>Naruto Uzumaki</b> [Legendary] — <code>approved</code>\n✅ <b>Sasuke Uchiha</b> [Legendary] — <code>approved</code>\n✅ <b>Kakashi Hatake</b> [Rare] — <code>approved</code>`,
+        kb: [
+          [{ t: "👤 Naruto Uzumaki (Leg)", to: "adm:chview" }],
+          [{ t: "👤 Sasuke Uchiha (Leg)", to: "adm:chview" }],
+          [{ t: "All", to: "adm:chars:naruto" }, { t: "Draft", to: "adm:chars:naruto" }, { t: "Review", to: "adm:chars:naruto" }, { t: "Approved", to: "adm:chars:naruto" }],
+          [{ t: "🎲 Rarity: All", to: "adm:chars:naruto" }, { t: "🖼️ Img: All", to: "adm:chars:naruto" }],
+          [{ t: "📦 Batch: all", to: "adm:chars:naruto" }],
+          [{ t: "🔍 Search Name", to: "adm:chsearch" }, { t: "♻️ Reset Filters", to: "adm:chars:naruto" }],
+          [{ t: "📤 Submit Non-Held Drafts", to: "adm:chars:naruto" }, { t: "✅ Batch Approve Review", to: "adm:chars:naruto", s: "success" }],
+          [{ t: "‹", to: "adm:chars:naruto" }, { t: "1/40", to: "adm:chars:menu" }, { t: "›", to: "adm:chars:naruto" }],
+          [{ t: "« Back to Admin", to: "adm:dash" }],
+        ],
+        notes: "6 characters per page with status/rarity/image/batch/search filters.",
+        findings: ["Batch filter is hardcoded to Naruto batches (initial_60, 003, 004-A, 004-B).", "No filter or indicator for PublicCharacterInfo descriptions."]
+      },
+      "adm:chsearch": {
+        group: "Characters",
+        title: "Search Character Prompt",
+        text: `🔍 <b>Search Characters in naruto</b>\n\nSend the character name or ID to filter by.`,
+        kb: [[{ t: "✖ Cancel", to: "adm:chars:naruto", s: "danger" }]],
+        notes: "Sets admin_input_state('char_search', uid).",
+        findings: []
+      },
+      "adm:chview": {
+        group: "Characters",
+        title: "Character Detail Card",
+        text: `👤 <b>Kakashi Hatake</b> (<code>dattebayo:1307</code>)\nVersion: <b>resolved</b> | Rarity: <b>Rare</b>\nStatus: <code>approved</code> | Image: <code>verified</code>\nPower: <b>4</b>\nRole Fits:\n  • Captain: <b>4</b>\n  • Strategist: <b>5</b>\n  • Attacker: <b>4</b>\n  • Tank: <b>2</b>\n  • Assassin: <b>4</b>\n  • Support: <b>3</b>\n  • Healer: <b>1</b>`,
+        kb: [
+          [{ t: "🔁 Replace Artwork", to: "adm:mrep" }, { t: "↩️ Reopen", to: "adm:chars:naruto" }],
+          [{ t: "« Back to Characters", to: "adm:chars:naruto" }],
+        ],
+        notes: "Sent as a NEW photo/text message (send_photo_or_text_safe).",
+        findings: ["Sends a new message instead of editing.", "Does not display or manage PublicCharacterInfo descriptions.", "adm:chsub does not refresh the card."]
+      },
+      "adm:dsets": {
+        group: "Universes & Datasets",
+        title: "Manage Datasets",
+        text: `📦 <b>Manage Datasets</b>\nActive bot mode: <code>production</code>\n\n• <b>Naruto</b> — Prod: <code>naruto-prod-v1</code> | Test: <code>naruto-test-v1</code>\n• <b>One Piece</b> — Prod: <code>none</code> | Test: <code>none</code>`,
+        kb: [
+          [{ t: "🚀 Publish Prod (Naruto)", to: "adm:dpub", s: "success" }, { t: "🧪 Publish Test (Naruto)", to: "adm:dsets", s: "primary" }],
+          [{ t: "🚀 Publish Prod (One Piece)", to: "adm:dpub", s: "success" }, { t: "🧪 Publish Test (One Piece)", to: "adm:dsets", s: "primary" }],
+          [{ t: "« Back to Admin", to: "adm:dash" }],
+        ],
+        notes: "Publishes immutable production or test datasets.",
+        findings: ["Publish Test executes immediately without confirmation.", "No dataset version history list."]
+      },
+      "adm:dpub": {
+        group: "Universes & Datasets",
+        title: "Confirm Dataset Publish",
+        text: `⚠️ Validate and publish a new immutable dataset for <code>one_piece</code>?\n\nExisting active and completed matches remain pinned to their original dataset versions.`,
+        kb: [[{ t: "Confirm Publish", to: "adm:dsets", s: "success" }, { t: "Cancel", to: "adm:dsets" }]],
+        notes: "Production publish enforces ImageValidationStatus.VERIFIED and EvaluationStatus.APPROVED.",
+        findings: []
+      },
+      "adm:matches": {
+        group: "Operations",
+        title: "Active Matches",
+        text: `🎮 <b>Active Matches</b> (2)\n\n• <code>#m_91a2b3</code> — naruto (ranked, gen=1)\n• <code>#m_44c5d6</code> — naruto (friendly, gen=2)`,
+        kb: [
+          [{ t: "Terminate #m_91a2b3", to: "adm:mterm", s: "danger" }],
+          [{ t: "Terminate #m_44c5d6", to: "adm:mterm", s: "danger" }],
+          [{ t: "« Back to Admin", to: "adm:dash" }],
+        ],
+        notes: "Lists active matches with administrative termination.",
+        findings: ["Hardcoded active[:10] slice with no pagination."]
+      },
+      "adm:mterm": {
+        group: "Operations",
+        title: "Confirm Match Termination",
+        text: `⚠️ Administratively terminate match <code>#m_91a2b3</code>?\n\nNo victory will be fabricated.`,
+        kb: [[{ t: "Confirm Termination", to: "adm:matches", s: "danger" }, { t: "Cancel", to: "adm:matches" }]],
+        notes: "Calls terminate_match_externally(ADMINISTRATIVE) and syncs match UI.",
+        findings: []
+      },
+      "adm:bcast": {
+        group: "Operations",
+        title: "Broadcast Compose",
+        text: `📢 <b>Broadcast</b>\n\nSend the broadcast message text in this private chat now, or click Cancel.`,
+        kb: [
+          [{ t: "(Simulate Text Input -> Preview)", to: "adm:bprev", s: "primary" }],
+          [{ t: "✖ Cancel", to: "adm:dash", s: "danger" }],
+        ],
+        notes: "Sets awaiting_broadcast state for actor_id.",
+        findings: ["Plain text only; no media or universe/chat-type targeting."]
+      },
+      "adm:bprev": {
+        group: "Operations",
+        title: "Broadcast Preview",
+        text: `📢 <b>Broadcast Preview</b>\n\nNaruto character descriptions are now live in /info and Arena Draft Cards!\n\nTarget chats: <b>117</b>\nConfirm sending this broadcast?`,
+        kb: [[{ t: "✅ Yes, Send Broadcast", to: "adm:dash", s: "success" }, { t: "✖ Cancel", to: "adm:dash", s: "danger" }]],
+        notes: "Delivered sequentially to SqliteMatchStore.list_known_chats().",
+        findings: []
+      },
+      "adm:backup": {
+        group: "Operations",
+        title: "Database Backup",
+        text: `💾 <b>Database Backup Complete</b>\n\nIntegrity check: <b>OK</b> (ok)\nSnapshot: <code>kayi_arena_state_20261201_210000.sqlite3</code>`,
+        kb: [[{ t: "« Back to Admin", to: "adm:dash" }]],
+        notes: "Creates local SQLite snapshot of SqliteMatchStore.",
+        findings: ["Does NOT back up CharacterDatabase or MongoDB.", "Local disk only (ephemeral on Render)."]
+      },
+      "adm:media": {
+        group: "Media & Welcome",
+        title: "Media Manager",
+        text: `🖼️ <b>Media Manager</b>\n\nTotal characters in DB: <b>414</b>\nMedia channel: <code>-1001234567890</code>\nCached / Uploaded: <b>236</b>\nPending: <b>178</b> | Failed: <b>0</b>`,
+        kb: [
+          [{ t: "🔄 Sync Images", to: "adm:media" }, { t: "⬆️ Upload Missing", to: "adm:media" }],
+          [{ t: "👀 Review Images", to: "adm:mrev" }, { t: "📊 Media Status", to: "adm:mstat" }],
+          [{ t: "« Back to Admin", to: "adm:dash" }],
+        ],
+        notes: "Manages MediaPipeline uploads to MEDIA_CHANNEL_ID.",
+        findings: []
+      },
+      "adm:mstat": {
+        group: "Media & Welcome",
+        title: "Media Status Report",
+        text: `📊 <b>Media Status Report</b>\n\n• <b>Naruto</b>: 236 chars | Cached: <b>236</b> | Failed: <b>0</b> | Verified: <b>236</b>\n• <b>One Piece</b>: 178 chars | Cached: <b>0</b> | Failed: <b>0</b> | Verified: <b>0</b>`,
+        kb: [[{ t: "« Back to Media", to: "adm:media" }]],
+        notes: "Per-universe cached/failed/verified summary.",
+        findings: []
+      },
+      "adm:mrev": {
+        group: "Media & Welcome",
+        title: "Review Character Images",
+        text: `👀 <b>Review Character Images</b> (414)\n\n✅ <b>Naruto Uzumaki</b> — verified\n✅ <b>Sasuke Uchiha</b> — verified`,
+        kb: [
+          [{ t: "👁 Preview Naruto", to: "adm:chview" }, { t: "🔁 Replace", to: "adm:mrep" }],
+          [{ t: "‹", to: "adm:mrev" }, { t: "1/69", to: "adm:media" }, { t: "›", to: "adm:mrev" }],
+          [{ t: "« Back to Media", to: "adm:media" }],
+        ],
+        notes: "6 characters per page across all universes.",
+        findings: ["No universe or missing-only filter."]
+      },
+      "adm:mrep": {
+        group: "Media & Welcome",
+        title: "Replace Image Prompt",
+        text: `🔁 <b>Replace Image for Naruto Uzumaki</b>\n\nSend a new Telegram photo or paste a public <code>https://</code> image URL.`,
+        kb: [[{ t: "✖ Cancel", to: "adm:media", s: "danger" }]],
+        notes: "Accepts Telegram photo or SSRF-validated https:// URL.",
+        findings: []
+      },
+      "adm:wvid": {
+        group: "Media & Welcome",
+        title: "Welcome Video Settings",
+        text: `🎬 <b>Welcome Video Settings</b>\n\nCurrent <code>file_id</code>: <code>BAACAgIAAxkBAAI...</code>\n\nSent via <code>send_video</code> (audio preserved).`,
+        kb: [
+          [{ t: "📹 Set / Update Video", to: "adm:wvidset", s: "primary" }],
+          [{ t: "🗑️ Clear Video", to: "adm:wvid", s: "danger" }],
+          [{ t: "« Back to Admin", to: "adm:dash" }],
+        ],
+        notes: "Configures welcome video for /start.",
+        findings: ["Clear Video has no confirmation prompt."]
+      },
+      "adm:wvidset": {
+        group: "Media & Welcome",
+        title: "Set Welcome Video Prompt",
+        text: `🎬 Send the welcome video file now (audio preserved) or paste a Telegram video <code>file_id</code>.`,
+        kb: [[{ t: "✖ Cancel", to: "adm:media", s: "danger" }]],
+        notes: "Sets admin_input_state('welcome_video', '').",
+        findings: ["BUG: Cancel routes to adm:mrepc (Media Manager) instead of Welcome Video."]
+      },
+      "adm:maint": {
+        group: "Operations",
+        title: "Maintenance Mode",
+        text: `🔧 <b>Maintenance Mode</b>\n\nCurrent state: <b>OFF</b>\n\nEnable maintenance mode?`,
+        kb: [[{ t: "Confirm Enable", to: "adm:dash", s: "danger" }, { t: "Cancel", to: "adm:dash" }]],
+        notes: "Toggles persisted maintenance_mode setting.",
+        findings: []
+      },
+    };
+
+    let currentId = "adm:dash";
+
+    function renderSidebar() {
+      const sb = document.getElementById("sidebar");
+      const groups = {};
+      for (const [id, sc] of Object.entries(SCREENS)) {
+        groups[sc.group] = groups[sc.group] || [];
+        groups[sc.group].push([id, sc]);
+      }
+      sb.innerHTML = Object.entries(groups).map(([g, items]) =>
+        `<div class="nav-group">${g}</div>` +
+        items.map(([id, sc]) =>
+          `<button class="nav-item ${id === currentId ? "active" : ""}" onclick="go('${id}')">${sc.title}</button>`
+        ).join("")
+      ).join("");
+      document.getElementById("screenCount").textContent = `${Object.keys(SCREENS).length} Audited Screens`;
+    }
+
+    function renderStage() {
+      const sc = SCREENS[currentId];
+      document.getElementById("tgBubble").innerHTML = sc.text;
+      document.getElementById("tgKb").innerHTML = sc.kb.map(row =>
+        `<div class="tg-row">` +
+        row.map(b => `<button class="tg-btn ${b.s || ""}" onclick="go('${b.to}')">${b.t}</button>`).join("") +
+        `</div>`
+      ).join("");
+
+      const insp = document.getElementById("inspector");
+      insp.innerHTML = `
+        <h2>${sc.title}</h2>
+        <div class="meta-box">
+          <div><strong>Callback:</strong> <code>${currentId}</code></div>
+          <div style="margin-top:6px;">${sc.notes}</div>
+        </div>
+        <div style="font-size:11px; text-transform:uppercase; color:var(--muted); font-weight:700; margin-bottom:6px;">Factual Findings</div>
+        ${sc.findings.length ? sc.findings.map(f => `<div class="finding">${f}</div>`).join("") : `<div class="meta-box" style="color:#86efac;">No issues noted on this screen.</div>`}
+      `;
+    }
+
+    function go(id) {
+      if (SCREENS[id]) currentId = id;
+      renderSidebar();
+      renderStage();
+    }
+
+    go("adm:dash");
+  </script>
+</body>
+</html>
