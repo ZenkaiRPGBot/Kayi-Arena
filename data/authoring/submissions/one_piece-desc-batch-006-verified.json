@@ -1,0 +1,333 @@
+{
+  "batch_id": "one_piece-desc-batch-006",
+  "universe": "one_piece",
+  "style": "style_1_direct_capability",
+  "provenance": "directly_authored_and_verified",
+  "submissions": [
+    {
+      "character_id": "one_piece_arlong",
+      "character_name": "Arlong",
+      "proposed_description": "Fights with tenfold fish-man strength, regrowing shark-tooth traps, a saw-like nose, and the giant serrated Kiribachi blade.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Arlong",
+        "Ch. 73, 89-90"
+      ],
+      "verification_notes": "Verified fish-man strength, Shark Darts, regrowing teeth, and Kiribachi; excluded non-canon crossover.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_bentham",
+      "character_name": "Bentham",
+      "proposed_description": "Duplicates anyone's face and body with the Mane Mane no Mi while striking with acrobatic Okama Kenpo and swan-tipped kicks.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Bentham",
+        "Ch. 209, 548"
+      ],
+      "verification_notes": "Verified Mane Mane no Mi mimicry, Okama Kenpo, and Bombardier Arabesque.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_buggy",
+      "character_name": "Buggy",
+      "proposed_description": "Splits into levitating segments immune to slashes with the Bara Bara no Mi while throwing knives and firing explosive Buggy Balls.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Buggy",
+        "Ch. 10, 15-16, 533, 536, 561, 1056"
+      ],
+      "verification_notes": "Verified Bara Bara no Mi separation, slash immunity, knives, and Buggy/Muggy Balls.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_charlotte_amande",
+      "character_name": "Charlotte Amande",
+      "proposed_description": "Wields the Famous Blade nodachi Shirauo with immense cutting power, cleaving through armored knights and hardened candy walls.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Charlotte_Amande",
+        "Inspected research profile (Shirauo)"
+      ],
+      "verification_notes": "Verified Shirauo nodachi cutting power.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_charlotte_oven",
+      "character_name": "Charlotte Oven",
+      "proposed_description": "Radiates intense heat from his body and naginata with the Netsu Netsu no Mi, scorching melee targets and boiling entire seas.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Charlotte_Oven",
+        "Ch. 886-887, 896"
+      ],
+      "verification_notes": "Verified Netsu Netsu no Mi heat output, durability, and naginata.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_chew",
+      "character_name": "Chew",
+      "proposed_description": "Spits pressurized water droplets like bullets and inhales vast volumes to fire cannonball-force blasts in ranged fish-man combat.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Chew",
+        "Ch. 87"
+      ],
+      "verification_notes": "Verified Mizudeppo, Hyappatsu Mizudeppo, and Mizu Taiho water projectiles.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_diamante",
+      "character_name": "Diamante",
+      "proposed_description": "Turns solid objects and his steel cape into fluttering cloth with the Hira Hira no Mi while launching air slashes.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Diamante",
+        "Ch. 742, 757, 772, 776"
+      ],
+      "verification_notes": "Verified Hira Hira no Mi cloth manipulation, steel cape, and Hangetsu Glaive.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_foxy",
+      "character_name": "Foxy",
+      "proposed_description": "Fires Noro Noro no Mi beams that slow targets for thirty seconds, setting up boxing combinations and mechanical traps.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Foxy",
+        "Ch. 209, 314, 317"
+      ],
+      "verification_notes": "Verified Noro Noro no Mi slow beams, boxing skill, and Gorilla Puncher #13.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_helmeppo",
+      "character_name": "Helmeppo",
+      "proposed_description": "Wields twin kukri blades with Garp-trained physical agility and swordsmanship to intercept enemies in close-quarters Marine engagements.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Helmeppo",
+        "Inspected research profile (twin kukri)"
+      ],
+      "verification_notes": "Verified Garp-trained physical prowess and dual kukri swordsmanship.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_inazuma",
+      "character_name": "Inazuma",
+      "proposed_description": "Transforms hands into giant scissors with the Choki Choki no Mi to slice and reshape stone, metal, and terrain like paper.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Inazuma",
+        "Ch. 540, 572"
+      ],
+      "verification_notes": "Verified Choki Choki no Mi scissor blades and paper-like terrain manipulation.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_jabra",
+      "character_name": "Jabra",
+      "proposed_description": "Transforms into a werewolf with the Wolf Zoan fruit while moving and striking through Tekkai Kenpo and Six Powers.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Jabra",
+        "Ch. 407"
+      ],
+      "verification_notes": "Verified Inu Inu no Mi Model: Wolf and Tekkai Kenpo.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_kalifa",
+      "character_name": "Kalifa",
+      "proposed_description": "Generates strength-draining soap bubbles with the Awa Awa no Mi alongside Six Powers kicks and a spiked whip.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Kalifa",
+        "Ch. 343, 385, 407"
+      ],
+      "verification_notes": "Verified Awa Awa no Mi soap bubbles, Six Powers, and spiked whip.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_kouzuki_momonosuke",
+      "character_name": "Kouzuki Momonosuke",
+      "proposed_description": "Transforms into a giant pink dragon for flight while using Observation Haki and the Voice of All Things to command Zunesha.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Kouzuki_Momonosuke",
+        "Ch. 817, 821, 953, 955, 985, 1007-1008, 1030, 1052"
+      ],
+      "verification_notes": "Verified artificial Seiryu dragon form, Observation Haki, and Voice of All Things; did not claim unshown sword mastery.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_kurozumi_orochi",
+      "character_name": "Kurozumi Orochi",
+      "proposed_description": "Relies on manipulative espionage networks and his eight-headed Yamata no Orochi Mythical Zoan transformation to intimidate rivals and hold power.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Kurozumi_Orochi",
+        "Ch. 932-933, 967, 985"
+      ],
+      "verification_notes": "Verified Yamata no Orochi Zoan and espionage cunning; excluded false swordsmanship propaganda.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_minotaurus",
+      "character_name": "Minotaurus",
+      "proposed_description": "Fights as an awakened Cow Zoan beast with immense brute strength, high resilience, and rapid physical recovery.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Minotaurus",
+        "Ch. 532, 1069"
+      ],
+      "verification_notes": "Verified awakened Cow Zoan strength, resilience, and recovery.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_monkey_d_garp",
+      "character_name": "Monkey D. Garp",
+      "proposed_description": "Unleashes devastating battleship-trained punches infused with all three Haki types, hurling cannonballs faster than artillery.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Monkey_D._Garp",
+        "Ch. 431, 439, 567, 957, 1080"
+      ],
+      "verification_notes": "Verified all three Haki types with infusion, Galaxy Impact, and cannonball throwing within Ch. 1100.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_onimaru",
+      "character_name": "Onimaru",
+      "proposed_description": "Shifts into a humanoid monk yokai with his Onyudo Mythical Zoan to duel skilled swordsmen using a long naginata.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Onimaru",
+        "Inspected research profile (Onyudo Zoan, naginata)"
+      ],
+      "verification_notes": "Verified Hito Hito no Mi Model: Onyudo and naginata combat.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_polo_marco",
+      "character_name": "Polo Marco",
+      "proposed_description": "Transforms into a phoenix with the Tori Tori no Mi, healing allies with blue flames while fighting with Haki-infused kicks.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Polo_Marco",
+        "Ch. 564, 574, 981, 995, 1001, 1044"
+      ],
+      "verification_notes": "Verified Phoenix Mythical Zoan regeneration, blue flames, and Armament/Observation Haki kicks.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_roronoa_zoro",
+      "character_name": "Roronoa Zoro",
+      "proposed_description": "Masters Three Sword Style with Wado Ichimonji, Sandai Kitetsu, and Enma, channeling Armament, Observation, and Supreme King Haki infusion.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Roronoa_Zoro",
+        "Ch. 5, 107-108, 194-195, 485, 668, 779, 1003, 1010, 1033"
+      ],
+      "verification_notes": "Verified Three Sword Style and all three Haki types within Ch. 1100 cutoff.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_sengoku",
+      "character_name": "Sengoku",
+      "proposed_description": "Transforms into a giant golden Buddha with the Daibutsu Mythical Zoan to unleash massive shockwaves alongside all three Haki types.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Sengoku",
+        "Ch. 552, 577"
+      ],
+      "verification_notes": "Verified Hito Hito no Mi Model: Daibutsu shockwaves, strength, and Haki.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_shirahoshi",
+      "character_name": "Shirahoshi",
+      "proposed_description": "Calls upon and communicates with Sea Kings as the Ancient Weapon Poseidon, capable of redirecting massive ocean-scale threats.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Shirahoshi",
+        "Ch. 645"
+      ],
+      "verification_notes": "Verified Poseidon Sea King command (Ch. 645); excluded unmanifested Observation Haki.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_silvers_rayleigh",
+      "character_name": "Silvers Rayleigh",
+      "proposed_description": "Wields a sword with mastery of all three Haki types, including internal-destruction Armament and Supreme King infusion, to halt admirals.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Silvers_Rayleigh",
+        "Ch. 503, 509-512, 591, 602, 894"
+      ],
+      "verification_notes": "Verified all three Haki types, internal destruction, and swordsmanship; excluded anime bullet throw.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_trebol",
+      "character_name": "Trebol",
+      "proposed_description": "Fires high-velocity mucus bullets and ignites flammable adhesives with the Beta Beta no Mi using his lighter-topped staff.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Trebol",
+        "Ch. 726, 738-739, 781, 783"
+      ],
+      "verification_notes": "Verified Beta Beta no Mi adhesive/flammable mucus, sniper precision, and staff.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_vergo",
+      "character_name": "Vergo",
+      "proposed_description": "Coats his entire body and bamboo stick in dense Armament Haki while combining Six Powers techniques with bone-crushing kicks.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Vergo",
+        "Ch. 594, 672, 681, 683-685, 690"
+      ],
+      "verification_notes": "Verified full-body Armament Haki, Oni Take bamboo, and Six Powers; excluded anime bullets/sound.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_wanda",
+      "character_name": "Wanda",
+      "proposed_description": "Channels Electro through a cutlass alongside dynamite sticks, fighting through poison and fatigue with high mink stamina.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Wanda",
+        "Ch. 808-809, 811"
+      ],
+      "verification_notes": "Verified Electro cutlass, dynamite, and toxin endurance; excluded anime Gifter disarm.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    }
+  ]
+}

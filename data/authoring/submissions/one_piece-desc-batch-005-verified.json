@@ -1,0 +1,333 @@
+{
+  "batch_id": "one_piece-desc-batch-005",
+  "universe": "one_piece",
+  "style": "style_1_direct_capability",
+  "provenance": "directly_authored_and_verified",
+  "submissions": [
+    {
+      "character_id": "one_piece_aramaki",
+      "character_name": "Aramaki",
+      "proposed_description": "Generates and regenerates rapidly growing forests with the Mori Mori no Mi, draining nutrients from foes with Armament-hardened branches.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Aramaki",
+        "Ch. 1054-1055"
+      ],
+      "verification_notes": "Verified Mori Mori no Mi plant Logia, Armament/Observation Haki, and katana.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_bellamy",
+      "character_name": "Bellamy",
+      "proposed_description": "Turns his limbs into springs with the Bane Bane no Mi, pairing high-speed rebounds with Armament and Observation Haki punches.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Bellamy",
+        "Ch. 222, 708, 710, 770"
+      ],
+      "verification_notes": "Verified Bane Bane no Mi Spring Hopper and Armament/Observation Haki.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_brook",
+      "character_name": "Brook",
+      "proposed_description": "Combines classical fencing and iaido through his cane sword with Yomi Yomi no Mi soul projection and skeletal resilience.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Brook",
+        "Ch. 442-443, 475, 487, 643, 890"
+      ],
+      "verification_notes": "Verified Yomi Yomi no Mi soul abilities, shikomizue fencing/iaido, and skeletal immunities.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_cavendish",
+      "character_name": "Cavendish",
+      "proposed_description": "Launches Strong Blade air slashes and deflects projectiles with his sword, surging to imperceptible speed whenever his Hakuba persona awakens.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Cavendish",
+        "Ch. 779"
+      ],
+      "verification_notes": "Verified Strong Blade swordsmanship and Hakuba speed; excluded anime gladiator feat.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_charlotte_galette",
+      "character_name": "Charlotte Galette",
+      "proposed_description": "Creates and manipulates sticky butter with the Bata Bata no Mi to bind and immobilize opponents on the battlefield.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Charlotte_Galette",
+        "Inspected research profile (Bata Bata no Mi)"
+      ],
+      "verification_notes": "Verified Bata Bata no Mi butter immobilization; excluded anime Gatling gun.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_charlotte_linlin",
+      "character_name": "Charlotte Linlin",
+      "proposed_description": "Steals lifespans and animates homies with the Soru Soru no Mi while fighting with superhuman durability and all three Haki types.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Charlotte_Linlin",
+        "Ch. 829, 835, 861, 865, 871, 951, 1002, 1009"
+      ],
+      "verification_notes": "Verified Soru Soru no Mi, Zeus/Prometheus/Napoleon, and all three advanced Haki types.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_daz_bonez",
+      "character_name": "Daz Bonez",
+      "proposed_description": "Transforms any part of his steel-hard body into razor-sharp blades with the Supa Supa no Mi for relentless martial slashing.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Daz_Bonez",
+        "Ch. 190, 199"
+      ],
+      "verification_notes": "Verified Supa Supa no Mi steel blade body and unarmed martial skill.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_eustass_kid",
+      "character_name": "Eustass Kid",
+      "proposed_description": "Controls magnetic fields with the awakened Jiki Jiki no Mi to assemble scrap-metal arms, golems, and railguns alongside Observation Haki.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Eustass_Kid",
+        "Ch. 924, 1030, 1038-1040, 1043-1044"
+      ],
+      "verification_notes": "Verified Jiki Jiki no Mi Awakening, engineering, and Observation Haki; excluded non-canon Armament/Conqueror's displays.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_hatchan",
+      "character_name": "Hatchan",
+      "proposed_description": "Wields six heavy cutlasses simultaneously as an octopus fish-man while blinding foes with ink blasts and smashing them with boulders.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Hatchan",
+        "Ch. 83"
+      ],
+      "verification_notes": "Verified Six Sword Style, Takohachi Black ink, and octopus fish-man strength.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_hogback",
+      "character_name": "Hogback",
+      "proposed_description": "Performs miraculous surgical operations as a master doctor, constructing modified zombie soldiers and reinforced bodies with anatomical precision.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Hogback",
+        "Ch. 445, 468"
+      ],
+      "verification_notes": "Verified genius surgical skill and Thriller Bark zombie/body modification expertise.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_izou",
+      "character_name": "Izou",
+      "proposed_description": "Imbues dual pistols with advanced Armament Haki to fire slicing rounds that disarm opponents and pierce tough hides from afar.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Izou",
+        "Ch. 567, 986, 992"
+      ],
+      "verification_notes": "Verified advanced Armament Haki bullets (Dangirigan) and sharpshooting.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_kaku",
+      "character_name": "Kaku",
+      "proposed_description": "Fights with Four Sword Style, Six Powers Rankyaku slashes, and an awakened Giraffe Zoan form backed by Armament Haki.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Kaku",
+        "Ch. 345, 348, 385, 401-402, 407, 417, 1072"
+      ],
+      "verification_notes": "Verified Awakened Ushi Ushi no Mi Model: Giraffe, Six Powers, Four Sword Style, and Armament Haki.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_kouzuki_hiyori",
+      "character_name": "Kouzuki Hiyori",
+      "proposed_description": "Provides steady field first aid to wounded allies while maintaining poise, balance on tall geta sandals, and sharp close-range slaps.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Kouzuki_Hiyori",
+        "Inspected research profile (field first aid)"
+      ],
+      "verification_notes": "Verified basic medical aid and physical poise.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_kurozumi_kanjuro",
+      "character_name": "Kurozumi Kanjuro",
+      "proposed_description": "Brings three-dimensional ink drawings to life with the Fude Fude no Mi while wielding an Armament-hardened brush and acting convincingly.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Kurozumi_Kanjuro",
+        "Ch. 788, 974"
+      ],
+      "verification_notes": "Verified Fude Fude no Mi animated drawings, Ryuo, and 21-year undercover acting.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_mikita",
+      "character_name": "Mikita",
+      "proposed_description": "Adjusts her body weight between one and ten thousand kilograms with the Kiro Kiro no Mi to glide or crush targets.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Mikita",
+        "Inspected research profile (Kiro Kiro no Mi)"
+      ],
+      "verification_notes": "Verified Kiro Kiro no Mi weight manipulation.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_momonga",
+      "character_name": "Momonga",
+      "proposed_description": "Pairs Six Powers techniques and Armament and Observation Haki with katana swordsmanship and self-inflicted pain resistance against Devil Fruits.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Momonga",
+        "Inspected research profile (Vice Admiral Haki/Six Powers)"
+      ],
+      "verification_notes": "Verified Armament/Observation Haki, Six Powers, katana/tanto; excluded anime giant feat.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_ohm",
+      "character_name": "Ohm",
+      "proposed_description": "Combines wide-area Mantra prediction with an extendable Iron Cloud blade and barbed-wire traps to strike enemies from afar.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Ohm",
+        "Ch. 251, 263"
+      ],
+      "verification_notes": "Verified Mantra, Ordeal of Iron traps, and Eisen Whip.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_pica",
+      "character_name": "Pica",
+      "proposed_description": "Assimilates into stone with the Ishi Ishi no Mi to reshape terrain into giant golems while wielding full-body Armament Haki.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Pica",
+        "Ch. 737, 747, 749-750, 754, 778"
+      ],
+      "verification_notes": "Verified Ishi Ishi no Mi stone assimilation, full-body Armament Haki, and giant katana.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_rob_lucci",
+      "character_name": "Rob Lucci",
+      "proposed_description": "Combines an awakened Leopard Zoan form with complete Six Powers mastery, Armament and Observation Haki, and covert infiltration skills.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Rob_Lucci",
+        "Ch. 349, 398-422, 1069-1070, 1094"
+      ],
+      "verification_notes": "Verified Awakened Neko Neko no Mi Model: Leopard, Six Powers, and Haki within Ch. 1100 cutoff.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_sanjuan_wolf",
+      "character_name": "Sanjuan Wolf",
+      "proposed_description": "Expands far beyond normal giant size with the Deka Deka no Mi, allowing him to wade through oceans despite Devil Fruit weakness.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Sanjuan_Wolf",
+        "Ch. 595"
+      ],
+      "verification_notes": "Verified Deka Deka no Mi colossal size expansion.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_scratchmen_apoo",
+      "character_name": "Scratchmen Apoo",
+      "proposed_description": "Transforms his body into instruments with the Oto Oto no Mi to deliver unavoidable sound-based slashes, impacts, and explosions.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Scratchmen_Apoo",
+        "Ch. 978, 1031-1032"
+      ],
+      "verification_notes": "Verified Oto Oto no Mi sound attacks, Armament Haki defense, and dual tonfas.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_shura",
+      "character_name": "Shura",
+      "proposed_description": "Uses Mantra foresight, hidden String Cloud traps, and a Heat Dial-powered spear to immobilize and burn intruders in aerial combat.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Shura",
+        "Ch. 247-248, 256-257"
+      ],
+      "verification_notes": "Verified Mantra, Ordeal of String traps, and Heat Javelin.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_trafalgar_d_water_law",
+      "character_name": "Trafalgar D. Water Law",
+      "proposed_description": "Controls space inside ROOMs with the awakened Ope Ope no Mi, pairing surgical precision and Kikoku swordplay with Haki.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Trafalgar_D._Water_Law",
+        "Ch. 504, 668, 710, 768, 1043-1044, 1068"
+      ],
+      "verification_notes": "Verified Ope Ope no Mi Awakening (K-ROOM/R-ROOM), medical expertise, Kikoku, and Haki.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_vegapunk",
+      "character_name": "Vegapunk",
+      "proposed_description": "Stores limitless scientific knowledge with the Nomi Nomi no Mi to engineer Pacifista, Seraphim, climate systems, and satellite bodies.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Vegapunk",
+        "Ch. 1064, 1067"
+      ],
+      "verification_notes": "Verified Nomi Nomi no Mi, Punk Records, Lineage Factor, and Egghead engineering within Ch. 1100.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_vista",
+      "character_name": "Vista",
+      "proposed_description": "Dual-wields durable purple-hilted sabers with enough speed and physical power to deflect cannonballs and clash evenly with top swordsmen.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Vista",
+        "Ch. 552"
+      ],
+      "verification_notes": "Verified dual-saber swordsmanship and strength; excluded anime rose-petal bullet block.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    }
+  ]
+}

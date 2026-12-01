@@ -1,0 +1,88 @@
+{
+  "universe": "one_piece",
+  "total_characters": 178,
+  "total_batches": 7,
+  "style": "style_1_direct_capability",
+  "canon_cutoff": "Manga canon through Chapter 1100; sustainable demonstrated version documented in the inspected profile.",
+  "publication_status": "unpublished_audited",
+  "publication_approved": false,
+  "batches": [
+    {
+      "batch_id": "one_piece-desc-batch-001",
+      "file": "data/authoring/submissions/one_piece-desc-batch-001-verified.json",
+      "count": 26,
+      "min_words": 17,
+      "max_words": 21,
+      "author_verification": "directly_authored_and_verified",
+      "independent_verification": "pending_owner_or_external_audit",
+      "verification_status": "verified_pending_approval",
+      "approved": false
+    },
+    {
+      "batch_id": "one_piece-desc-batch-002",
+      "file": "data/authoring/submissions/one_piece-desc-batch-002-verified.json",
+      "count": 26,
+      "min_words": 15,
+      "max_words": 22,
+      "author_verification": "directly_authored_and_verified",
+      "independent_verification": "pending_owner_or_external_audit",
+      "verification_status": "verified_pending_approval",
+      "approved": false
+    },
+    {
+      "batch_id": "one_piece-desc-batch-003",
+      "file": "data/authoring/submissions/one_piece-desc-batch-003-verified.json",
+      "count": 26,
+      "min_words": 15,
+      "max_words": 21,
+      "author_verification": "directly_authored_and_verified",
+      "independent_verification": "pending_owner_or_external_audit",
+      "verification_status": "verified_pending_approval",
+      "approved": false
+    },
+    {
+      "batch_id": "one_piece-desc-batch-004",
+      "file": "data/authoring/submissions/one_piece-desc-batch-004-verified.json",
+      "count": 25,
+      "min_words": 17,
+      "max_words": 23,
+      "author_verification": "directly_authored_and_verified",
+      "independent_verification": "pending_owner_or_external_audit",
+      "verification_status": "verified_pending_approval",
+      "approved": false
+    },
+    {
+      "batch_id": "one_piece-desc-batch-005",
+      "file": "data/authoring/submissions/one_piece-desc-batch-005-verified.json",
+      "count": 25,
+      "min_words": 18,
+      "max_words": 22,
+      "author_verification": "directly_authored_and_verified",
+      "independent_verification": "pending_owner_or_external_audit",
+      "verification_status": "verified_pending_approval",
+      "approved": false
+    },
+    {
+      "batch_id": "one_piece-desc-batch-006",
+      "file": "data/authoring/submissions/one_piece-desc-batch-006-verified.json",
+      "count": 25,
+      "min_words": 15,
+      "max_words": 21,
+      "author_verification": "directly_authored_and_verified",
+      "independent_verification": "pending_owner_or_external_audit",
+      "verification_status": "verified_pending_approval",
+      "approved": false
+    },
+    {
+      "batch_id": "one_piece-desc-batch-007",
+      "file": "data/authoring/submissions/one_piece-desc-batch-007-verified.json",
+      "count": 25,
+      "min_words": 16,
+      "max_words": 21,
+      "author_verification": "directly_authored_and_verified",
+      "independent_verification": "pending_owner_or_external_audit",
+      "verification_status": "verified_pending_approval",
+      "approved": false
+    }
+  ]
+}

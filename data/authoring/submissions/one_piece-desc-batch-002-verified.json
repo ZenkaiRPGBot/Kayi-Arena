@@ -1,0 +1,346 @@
+{
+  "batch_id": "one_piece-desc-batch-002",
+  "universe": "one_piece",
+  "style": "style_1_direct_capability",
+  "provenance": "directly_authored_and_verified",
+  "submissions": [
+    {
+      "character_id": "one_piece_alvida",
+      "character_name": "Alvida",
+      "proposed_description": "Deflects physical attacks off her frictionless body with the Sube Sube no Mi while swinging a heavy spiked iron mace.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Alvida",
+        "Ch. 2, 98, 100"
+      ],
+      "verification_notes": "Verified Sube Sube no Mi frictionless defense/skating and spiked iron mace.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_bartholomew_kuma",
+      "character_name": "Bartholomew Kuma",
+      "proposed_description": "Repels attacks and launches shockwave blasts using Nikyu Nikyu no Mi paw pads alongside Buccaneer strength and Armament Haki.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Bartholomew_Kuma",
+        "Ch. 602, 1103-1104"
+      ],
+      "verification_notes": "Verified Nikyu Nikyu no Mi repulsion, Buccaneer strength, and Armament Haki.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_blueno",
+      "character_name": "Blueno",
+      "proposed_description": "Opens portals through solid surfaces and the air with the Doa Doa no Mi to flank foes using Six Powers martial arts.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Blueno",
+        "Ch. 350, 385, 387"
+      ],
+      "verification_notes": "Verified Doa Doa no Mi Air Door portals and Six Powers martial arts.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_capone_bege",
+      "character_name": "Capone Bege",
+      "proposed_description": "Turns into a mobile fortress with the Shiro Shiro no Mi, firing internal cannons and executing precise ambushes and marksmanship.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Capone_Bege",
+        "Ch. 812, 858-862, 872, 886"
+      ],
+      "verification_notes": "Verified Shiro Shiro no Mi castle body, marksmanship, and tactical ambushes.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_charlotte_cracker",
+      "character_name": "Charlotte Cracker",
+      "proposed_description": "Generates armies of durable biscuit soldiers with the Bisu Bisu no Mi and imbues his greatsword Pretzel with Armament Haki.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Charlotte_Cracker",
+        "Ch. 784, 836-838, 841-842"
+      ],
+      "verification_notes": "Verified Bisu Bisu no Mi biscuit soldiers, Armament Haki, and Pretzel; excluded anime clash.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_charlotte_smoothie",
+      "character_name": "Charlotte Smoothie",
+      "proposed_description": "Drains liquid from targets using the Shibo Shibo no Mi and channels absorbed fluid into her greatsword for massive slashes.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Charlotte_Smoothie",
+        "Ch. 865, 868, 871-872, 930"
+      ],
+      "verification_notes": "Verified Shibo Shibo no Mi fluid-wringing and sword blasts; excluded anime scenes.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_edward_newgate",
+      "character_name": "Edward Newgate",
+      "proposed_description": "Generates world-shaking quakes with the Gura Gura no Mi, advanced Supreme King Haki, and Murakumogiri strikes while commanding fleets.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Edward_Newgate",
+        "Ch. 552, 554, 558, 562, 564, 566-567, 576-577, 963, 966"
+      ],
+      "verification_notes": "Verified Gura Gura no Mi, all three Haki types with infusion, Murakumogiri, and Marineford strategy.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_gecko_moria",
+      "character_name": "Gecko Moria",
+      "proposed_description": "Controls physical shadows with the Kage Kage no Mi, swapping places with his doppelganger and severing shadows with giant scissors.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Gecko_Moria",
+        "Ch. 442, 455, 457, 469, 474-478, 481, 559"
+      ],
+      "verification_notes": "Verified Kage Kage no Mi shadow control, zombie tactics, and giant scissors.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_hack",
+      "character_name": "Hack",
+      "proposed_description": "Uses high-level Fish-Man Karate martial arts to knock out larger opponents with disciplined, single-strike blows.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Hack",
+        "Inspected research profile (Level 100 Fish-Man Karate)"
+      ],
+      "verification_notes": "Verified Level 100 Fish-Man Karate practitioner and instructor.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_ikaros_much",
+      "character_name": "Ikaros Much",
+      "proposed_description": "Wields eight dried-squid spears that drain moisture on impact while fighting with fish-man strength and rapid spitting projectiles.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Ikaros_Much",
+        "Inspected research profile (Surume Ika no Yari)"
+      ],
+      "verification_notes": "Verified Surume Ika no Yari spears, fish-man strength, and Ikaros no Tsubasa.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_jinbe",
+      "character_name": "Jinbe",
+      "proposed_description": "Masters Fish-Man Karate, Fish-Man Jujutsu, and Armament Haki to project water shockwaves, block heavy blows, and steer ships expertly.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Jinbe",
+        "Ch. 541, 544, 546, 574, 578, 864, 881, 890, 1018, 1055, 1094"
+      ],
+      "verification_notes": "Verified Fish-Man Karate/Jujutsu, Armament & Observation Haki, and helmsman mastery within Ch. 1100.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_kinemon",
+      "character_name": "Kin'emon",
+      "proposed_description": "Cuts flames with Foxfire Style, dual-wields Haki-infused katanas, and disguises entire forces with the Fuku Fuku no Mi.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Kin'emon",
+        "Ch. 663, 699, 740, 788, 919, 987, 1015"
+      ],
+      "verification_notes": "Verified Fuku Fuku no Mi disguises, Foxfire Style, Haki, and tactical planning.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_krieg",
+      "character_name": "Krieg",
+      "proposed_description": "Deploys hidden golden armor, an exploding battle spear, poison gas shells, and rapid-fire guns to ambush and overwhelm enemies.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Krieg",
+        "Ch. 47, 54, 62-65"
+      ],
+      "verification_notes": "Verified Wootz Steel armor, Daisenso, MH5 poison gas, diamond fists, and gun array.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_kuroobi",
+      "character_name": "Kuroobi",
+      "proposed_description": "Fights with level-40 Fish-Man Karate strikes and underwater agility to inflict heavy close-range trauma on opponents.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Kuroobi",
+        "Ch. 77, 79, 84"
+      ],
+      "verification_notes": "Verified level-40 Fish-Man Karate and underwater combat advantage.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_laffitte",
+      "character_name": "Laffitte",
+      "proposed_description": "Infiltrates heavily guarded strongholds undetected, hypnotizes targets, moves at Soru-like speed, and carries a pistol for sudden attacks.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Laffitte",
+        "Ch. 234, 440, 576-578"
+      ],
+      "verification_notes": "Verified stealth infiltration, hypnosis, Soru-like speed, and pistol; excluded anime tap-shoe detail.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_nefertari_vivi",
+      "character_name": "Nefertari Vivi",
+      "proposed_description": "Swings wire-mounted Peacock Slashers with dexterous agility to slice targets from mid-range while rallying allies under pressure.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Nefertari_Vivi",
+        "Ch. 167, 200"
+      ],
+      "verification_notes": "Verified Peacock Slashers and infiltration/leadership poise.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_nekomamushi",
+      "character_name": "Nekomamushi",
+      "proposed_description": "Channels Electro through a double-bladed staff and sharp claws, unlocking ferocious Sulong speed and strength under the full moon.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Nekomamushi",
+        "Ch. 809, 963, 984, 1009, 1016, 1022"
+      ],
+      "verification_notes": "Verified Electro, claws, Sulong form, jumonji yari, and double-barreled gun prosthesis.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_page_one",
+      "character_name": "Page One",
+      "proposed_description": "Transforms into a Spinosaurus with an Ancient Zoan Devil Fruit, smashing structures with powerful jaws, tail sweeps, and Observation Haki.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Page_One",
+        "Ch. 933, 983"
+      ],
+      "verification_notes": "Verified Spinosaurus Ancient Zoan physical power and Observation Haki.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_raizo",
+      "character_name": "Raizo",
+      "proposed_description": "Seals and releases massive objects using Maki Maki no Mi scrolls while throwing shuriken precisely and slicing with Haki-hardened blades.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Raizo",
+        "Ch. 817-818, 949, 986-987, 1051"
+      ],
+      "verification_notes": "Verified Maki Maki no Mi scroll storage, Ryuo, and shuriken; excluded anime electrocution.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_sanji",
+      "character_name": "Sanji",
+      "proposed_description": "Delivers superheated Black Leg Style kicks with Ifrit Jambe, Armament and Observation Haki, and enhanced exoskeleton speed.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Sanji",
+        "Ch. 668, 833, 1034, 1094"
+      ],
+      "verification_notes": "Verified Black Leg Style, Diable/Ifrit Jambe, exoskeleton, and Haki.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_shiki",
+      "character_name": "Shiki",
+      "proposed_description": "Levitates ships and islands with the Fuwa Fuwa no Mi while launching flying slashes from his prosthetic sword legs.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Shiki",
+        "Inspected research profile (Fuwa Fuwa no Mi, Oto & Kogarashi)"
+      ],
+      "verification_notes": "Verified Fuwa Fuwa no Mi levitation and Oto/Kogarashi sword-leg air blades.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_t_bone",
+      "character_name": "T Bone",
+      "proposed_description": "Uses Right Angle Fencing to launch flying angular sword slashes capable of cleaving ships, trains, and Sea Kings in half.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/T_Bone",
+        "Inspected research profile (Right Angle Fencing)"
+      ],
+      "verification_notes": "Verified Right Angle Fencing and ship-cutting swordsmanship.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_urouge",
+      "character_name": "Urouge",
+      "proposed_description": "Converts incoming damage into expanded muscle mass and strength to pummel targets with massive punches and a stone pillar.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Urouge",
+        "Ch. 508-509, 837"
+      ],
+      "verification_notes": "Verified damage-to-strength Devil Fruit (Inga Zarashi) and pillar mace.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_vinsmoke_niji",
+      "character_name": "Vinsmoke Niji",
+      "proposed_description": "Channels Dengeki Blue electricity through a Raid Suit and sword to strike enemies at blinding speed.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Vinsmoke_Niji",
+        "Ch. 839, 869-870, 898"
+      ],
+      "verification_notes": "Verified Dengeki Blue, Henry Blazer swordsmanship, stealth speed, and Raid Suit.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_wyper",
+      "character_name": "Wyper",
+      "proposed_description": "Fires blue-flame Dial blasts from a Burn Bazooka and endures self-damaging Reject Dial shockwaves to bring down tough foes.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Wyper",
+        "Ch. 260, 278"
+      ],
+      "verification_notes": "Verified Burn Bazooka, Breath/Reject Dials, and extreme endurance.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_yamato",
+      "character_name": "Yamato",
+      "proposed_description": "Transforms into a mythical wolf and infuses the heavy kanabo Takeru with all three Haki types for thunderous melee strikes.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Yamato",
+        "Ch. 996, 1001, 1016, 1024-1025, 1054, 1059"
+      ],
+      "verification_notes": "Verified Okuchi no Makami Zoan, all three Haki types with infusion, and Takeru kanabo.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    }
+  ]
+}

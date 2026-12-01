@@ -1,0 +1,346 @@
+{
+  "batch_id": "one_piece-desc-batch-001",
+  "universe": "one_piece",
+  "style": "style_1_direct_capability",
+  "provenance": "directly_authored_and_verified",
+  "submissions": [
+    {
+      "character_id": "one_piece_aisa",
+      "character_name": "Aisa",
+      "proposed_description": "Uses innate Observation Haki known as Mantra to sense people's feelings, fainting, and distant fast-moving targets across wide areas.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Aisa",
+        "Ch. 253, 264-265"
+      ],
+      "verification_notes": "Verified innate Mantra sensing; excluded Burn Blade as actual combat use.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_avalo_pizarro",
+      "character_name": "Avalo Pizarro",
+      "proposed_description": "Assimilates his body into an island with the Shima Shima no Mi to control terrain, sense movement, and endure heavy blows.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Avalo_Pizarro",
+        "Ch. 576, 578"
+      ],
+      "verification_notes": "Verified manga Shima Shima no Mi and durability; excluded anime flintlocks.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_black_maria",
+      "character_name": "Black Maria",
+      "proposed_description": "Sets spider-web traps, deploys illusion mist, and fights with knuckledusters and a flaming Wanyudo polearm to ensnare and overwhelm opponents.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Black_Maria",
+        "Ch. 997, 1006"
+      ],
+      "verification_notes": "Verified spider-web traps, illusion mist, Oiran Knuckle, and Wanyudo polearm.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_caesar_clown",
+      "character_name": "Caesar Clown",
+      "proposed_description": "Transforms into gas with the Gasu Gasu no Mi to release toxic clouds, remove oxygen, and ignite explosive weapons.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Caesar_Clown",
+        "Ch. 669, 674, 681"
+      ],
+      "verification_notes": "Verified Logia gas control, oxygen removal, Gastanets, and Blue Sword.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_charlotte_cadenza",
+      "character_name": "Charlotte Cadenza",
+      "proposed_description": "Delivers Armament Haki-imbued punches and coordinated twin strikes to batter and knock down worn opponents in close combat.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Charlotte_Cadenza",
+        "Inspected research profile (Cream Punch)"
+      ],
+      "verification_notes": "Verified Armament Haki and Cream Punch; excluded anime Hawk Gatling resistance.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_charlotte_pudding",
+      "character_name": "Charlotte Pudding",
+      "proposed_description": "Edits memories like film strips with the Memo Memo no Mi while combining deceptive acting with armor-piercing revolver fire.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Charlotte_Pudding",
+        "Ch. 834, 858"
+      ],
+      "verification_notes": "Verified Memo Memo no Mi memory editing, acting deception, and Candy Jacket revolver.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_dracule_mihawk",
+      "character_name": "Dracule Mihawk",
+      "proposed_description": "Wields the Black Blade Yoru with Armament and Observation Haki to launch ocean-splitting air slashes and deflect bullets precisely.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Dracule_Mihawk",
+        "Ch. 50, 52, 550, 561, 1058"
+      ],
+      "verification_notes": "Verified Yoru, Strong/Gentle Blade slashes, and Haki; stayed within Ch. 1100 cutoff.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_fukaboshi",
+      "character_name": "Fukaboshi",
+      "proposed_description": "Fights with a trident and Merman Combat water manipulation, launching high-pressure Ultramarine blasts to strike and subdue large sea beasts.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Fukaboshi",
+        "Inspected research profile (Merman Combat)"
+      ],
+      "verification_notes": "Verified Merman Combat and trident combat; excluded anime Dosun feat.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_gin",
+      "character_name": "Gin",
+      "proposed_description": "Spins metal-weighted tonfa like flails using Man-Demon Tactics to shatter heavy iron shields and overwhelm foes in close quarters.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Gin",
+        "Ch. 44, 59"
+      ],
+      "verification_notes": "Verified Man-Demon Tactics weighted tonfa and firearms.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_hody_jones",
+      "character_name": "Hody Jones",
+      "proposed_description": "Uses Fish-Man Karate water bullets and shockwaves alongside a dorsal-fin blade and trident for brutal underwater and close-range assaults.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Hody_Jones",
+        "Ch. 616, 638, 641-642"
+      ],
+      "verification_notes": "Verified Fish-Man Karate, Kirisame fin blade, and trident; excluded anime sword/trident throw.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_jewelry_bonney",
+      "character_name": "Jewelry Bonney",
+      "proposed_description": "Alters the age of herself and others with the Toshi Toshi no Mi for disguise, infiltration, and sudden close-range strikes.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Jewelry_Bonney",
+        "Ch. 595"
+      ],
+      "verification_notes": "Verified Toshi Toshi no Mi age manipulation and infiltration; kept within Ch. 1100 cutoff.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_kikunojo",
+      "character_name": "Kikunojo",
+      "proposed_description": "Channels Armament Haki through a katana with Gentle Blade precision, unleashing circular flying slashes despite severe battlefield injuries.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Kikunojo",
+        "Ch. 914, 985, 987, 992, 1015"
+      ],
+      "verification_notes": "Verified Ryuo, Gentle Blade, and Zansetsugama; excluded Pirate Warriors 4 freezing effect.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_koala",
+      "character_name": "Koala",
+      "proposed_description": "Uses Fish-Man Karate martial arts and Revolutionary Army training to strike down larger opponents with disciplined, close-range blows.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Koala",
+        "Inspected research profile (Fish-Man Karate)"
+      ],
+      "verification_notes": "Verified Fish-Man Karate instruction and combat; excluded anime five-man feat.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_kouzuki_sukiyaki",
+      "character_name": "Kouzuki Sukiyaki",
+      "proposed_description": "Crafts world-renowned swords as a master smith while retaining enough samurai strength and endurance to wield a katana effectively.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Kouzuki_Sukiyaki",
+        "Ch. 912"
+      ],
+      "verification_notes": "Verified master swordsmithing and samurai strength/endurance.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_kyros",
+      "character_name": "Kyros",
+      "proposed_description": "Fights with a bastard sword, one-legged agility, and sharp tactical planning to cleave enemies and deflect incoming projectiles.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Kyros",
+        "Ch. 733, 776"
+      ],
+      "verification_notes": "Verified bastard swordsmanship, Trueno Bastardo, and Operation SOP tactics.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_mr_9",
+      "character_name": "Mr. 9",
+      "proposed_description": "Combines acrobatics with twin steel baseball bats and hidden wire ropes to strike and bind opponents in close quarters.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Mr._9",
+        "Ch. 109"
+      ],
+      "verification_notes": "Verified acrobatics, steel bats, and wire rope binding.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_nami",
+      "character_name": "Nami",
+      "proposed_description": "Controls battlefield weather with the Sorcery Clima-Tact and Zeus, generating mirages, wind gusts, and devastating lightning strikes.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Nami",
+        "Ch. 92, 191-192, 822, 886, 903, 1014, 1016, 1077"
+      ],
+      "verification_notes": "Verified Sorcery Clima-Tact, Zeus, meteorology, and navigation skills.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_otohime",
+      "character_name": "Otohime",
+      "proposed_description": "Uses innate Observation Haki and swift reflexes to sense others' emotions, dodge incoming gunfire, and mediate tense conflicts.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Otohime",
+        "Ch. 621, 626"
+      ],
+      "verification_notes": "Verified innate Observation Haki, speed, and non-combatant diplomatic/empathetic capability.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_queen",
+      "character_name": "Queen",
+      "proposed_description": "Fights as a cybernetic Brachiosaurus Zoan equipped with lasers, dual blades, and manufactured viruses that overwhelm crowds.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Queen",
+        "Ch. 990-991, 1006-1007, 1014, 1023, 1028-1029, 1034"
+      ],
+      "verification_notes": "Verified Brachiosaurus Zoan, cybernetics, lasers, and Excite Bullet viruses.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_sakazuki",
+      "character_name": "Sakazuki",
+      "proposed_description": "Creates and becomes magma with the Magu Magu no Mi, unleashing molten punches, meteor barrages, and Haki-backed durability.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Sakazuki",
+        "Ch. 554, 564-565, 567-568, 573"
+      ],
+      "verification_notes": "Verified Magu Magu no Mi, Armament Haki emission shield, and Marineford durability.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_shanks",
+      "character_name": "Shanks",
+      "proposed_description": "Combines all three Haki types, future sight, and Observation Killing with Gryphon swordsmanship to clash evenly with top fighters.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Shanks",
+        "Ch. 1, 434, 519, 570, 580, 1054-1055, 1079"
+      ],
+      "verification_notes": "Verified all three Haki types, Observation Killing, and Gryphon swordsmanship.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_stussy",
+      "character_name": "Stussy",
+      "proposed_description": "Combines Six Powers assassination techniques, bat Zoan vampire bites, Observation Haki, and covert espionage to neutralize targets silently.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Stussy",
+        "Ch. 872, 1073"
+      ],
+      "verification_notes": "Verified Batto Batto no Mi, Six Powers (Tobu Shigan, Geppo, Kami-e), Observation Haki, and espionage.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_ulti",
+      "character_name": "Ulti",
+      "proposed_description": "Transforms into a Pachycephalosaurus and hardens her forehead with Armament Haki to deliver cannon-force headbutts and spiked-club blows.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Ulti",
+        "Ch. 983, 1013"
+      ],
+      "verification_notes": "Verified Pachycephalosaurus Ancient Zoan, Armament Haki headbutts, and spiked club.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_vinsmoke_judge",
+      "character_name": "Vinsmoke Judge",
+      "proposed_description": "Wears a jet-propelled Raid Suit and wields an electrified spear to execute high-speed aerial kicks and electromagnetic blasts.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Vinsmoke_Judge",
+        "Ch. 832, 869-870"
+      ],
+      "verification_notes": "Verified Raid Suit, jet boots, and Denji Shaft electrified spear.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_viola",
+      "character_name": "Viola",
+      "proposed_description": "Uses the Giro Giro no Mi for long-range X-ray vision and mind reading, backed by concealed knife and pistol skills.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Viola",
+        "Ch. 725, 731"
+      ],
+      "verification_notes": "Verified Giro Giro no Mi 4000km vision/mind reading, pistol, and concealed knife.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_x_drake",
+      "character_name": "X Drake",
+      "proposed_description": "Transforms into an Allosaurus and pairs Armament Haki with a sword and axe for ferocious close-range slashes and bites.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/X_Drake",
+        "Ch. 508-510, 990-991, 1042"
+      ],
+      "verification_notes": "Verified Allosaurus Ancient Zoan, Armament Haki, and dual sword/axe combat.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    }
+  ]
+}

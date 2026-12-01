@@ -1,0 +1,333 @@
+{
+  "batch_id": "one_piece-desc-batch-007",
+  "universe": "one_piece",
+  "style": "style_1_direct_capability",
+  "provenance": "directly_authored_and_verified",
+  "submissions": [
+    {
+      "character_id": "one_piece_ashura_doji",
+      "character_name": "Ashura Doji",
+      "proposed_description": "Combines advanced Armament Haki with fierce speed and samurai swordplay strong enough to wound All-Stars and clash evenly in duels.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Ashura_Doji",
+        "Ch. 987, 1016"
+      ],
+      "verification_notes": "Verified Ryuo and high-level samurai swordsmanship.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_bepo",
+      "character_name": "Bepo",
+      "proposed_description": "Fights with agile mink martial arts and uses a special drug to trigger Sulong form without needing a full moon.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Bepo",
+        "Ch. 995, 1081"
+      ],
+      "verification_notes": "Verified mink martial arts and drug-assisted Sulong form; did not claim unshown Electro.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_cabaji",
+      "character_name": "Cabaji",
+      "proposed_description": "Blends unicycle acrobatics and Carnival Tricks like fire breathing and spinning tops with sword and dagger attacks.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Cabaji",
+        "Ch. 16"
+      ],
+      "verification_notes": "Verified Carnival Tricks, unicycle acrobatics, fire breath, tops, and swordplay.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_charlotte_br_l_e",
+      "character_name": "Charlotte Brûlée",
+      "proposed_description": "Creates reflective barriers, disguises, and Mirro-World portals with the Mira Mira no Mi to ambush and trap unsuspecting targets.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Charlotte_Brûlée",
+        "Ch. 835, 842, 902"
+      ],
+      "verification_notes": "Verified Mira Mira no Mi mirror reflection, Mirro-World portals, and ambush tactics.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_charlotte_perospero",
+      "character_name": "Charlotte Perospero",
+      "proposed_description": "Molds versatile candy constructs, armor, bows, and axes with the Pero Pero no Mi while improvising cunning battlefield traps.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Charlotte_Perospero",
+        "Ch. 865, 869, 995, 1014-1015, 1026"
+      ],
+      "verification_notes": "Verified Pero Pero no Mi candy weapons, armor, endurance, and improvisation.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_doberman",
+      "character_name": "Doberman",
+      "proposed_description": "Carries a katana in his left hand as a Marine Vice Admiral, relying on veteran military readiness in fleet engagements.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Doberman",
+        "Inspected research profile (left-handed katana)"
+      ],
+      "verification_notes": "Verified manga katana; excluded anime-only Geppo. Sparse direct manga combat feats noted.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_donquixote_doflamingo",
+      "character_name": "Donquixote Doflamingo",
+      "proposed_description": "Controls awakened razor-sharp strings with the Ito Ito no Mi alongside Armament and Supreme King Haki, agility, and psychological warfare.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Donquixote_Doflamingo",
+        "Ch. 555, 561, 566, 689, 698, 724, 729-730, 782, 785"
+      ],
+      "verification_notes": "Verified Ito Ito no Mi Awakening, Armament & Supreme King Haki, and psychological tactics.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_franky",
+      "character_name": "Franky",
+      "proposed_description": "Fights as a heavily armored cyborg armed with built-in artillery, air blasts, and the General Franky mecha while engineering ships.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Franky",
+        "Ch. 339, 352, 454, 596"
+      ],
+      "verification_notes": "Verified BF-37 cyborg arsenal, General Franky, marksmanship, and shipwright mastery.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_hiriluk",
+      "character_name": "Hiriluk",
+      "proposed_description": "Provides basic first aid while relying on a tranquilizer gun and rifle with steady marksmanship to evade pursuit.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Hiriluk",
+        "Ch. 141-144"
+      ],
+      "verification_notes": "Verified basic first aid and tranquilizer/rifle marksmanship.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_jack",
+      "character_name": "Jack",
+      "proposed_description": "Fights relentlessly for days in Mammoth Ancient Zoan form with twin Shotel blades, immense durability, and poison gas weapons.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Jack",
+        "Ch. 808, 810, 824, 1005"
+      ],
+      "verification_notes": "Verified Mammoth Ancient Zoan, Shotel blades, multi-day stamina, and Koro gas.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_kawamatsu",
+      "character_name": "Kawamatsu",
+      "proposed_description": "Combines fish-man strength and reverse-grip Soto Muso swordsmanship with advanced Armament Haki blasts that repel foes without contact.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Kawamatsu",
+        "Ch. 924, 948"
+      ],
+      "verification_notes": "Verified Yagura Ryuo, Soto Muso swordsmanship, fish-man strength, and poison endurance.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_killer",
+      "character_name": "Killer",
+      "proposed_description": "Uses high-speed acrobatics and spinning gauntlet scythes called Punishers to slice opponents before they can react.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Killer",
+        "Ch. 505, 1028"
+      ],
+      "verification_notes": "Verified Punisher spinning scythes and acrobatic speed.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_kouzuki_oden",
+      "character_name": "Kouzuki Oden",
+      "proposed_description": "Dual-wields Enma and Ame no Habakiri with all three Haki types and monstrous strength to cleave giant foes in one strike.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Kouzuki_Oden",
+        "Ch. 954-955, 961, 966, 970, 972, 1033"
+      ],
+      "verification_notes": "Verified Oden Two Sword Style, Enma/Ame no Habakiri, and all three Haki types.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_kuzan",
+      "character_name": "Kuzan",
+      "proposed_description": "Freezes oceans and forms ice weapons with the Hie Hie no Mi while matching top fighters through Haki and battleship-trained punches.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Kuzan",
+        "Ch. 319-320, 550, 553, 564, 658"
+      ],
+      "verification_notes": "Verified Hie Hie no Mi ice Logia, advanced Armament Haki, and Garp-trained punching power.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_monet",
+      "character_name": "Monet",
+      "proposed_description": "Creates solid snow barriers, domes, and blades with the Yuki Yuki no Mi while wielding giant ice picks with clawed feet.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Monet",
+        "Ch. 666, 685-686"
+      ],
+      "verification_notes": "Verified Yuki Yuki no Mi snow Logia and clawed ice picks; excluded anime snow-pick detail.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_monkey_d_luffy",
+      "character_name": "Monkey D. Luffy",
+      "proposed_description": "Stretches and transforms with Gear 5 rubber awakening while combining advanced forms of all three Haki types in close combat.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Monkey_D._Luffy",
+        "Ch. 1, 421, 670, 884, 894, 1044-1045"
+      ],
+      "verification_notes": "Verified Gomu Gomu / Nika Gear 5 Awakening and advanced forms of all three Haki types.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_orlumbus",
+      "character_name": "Orlumbus",
+      "proposed_description": "Commands disciplined formations and uses immense physical strength, crushing bear hugs, and a whip to subdue battlefield crowds.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Orlumbus",
+        "Ch. 749, 770, 800"
+      ],
+      "verification_notes": "Verified whip, Teitoku Hug, and command discipline; excluded non-canon Halt extension.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_portgas_d_ace",
+      "character_name": "Portgas D. Ace",
+      "proposed_description": "Creates and becomes roaring fire with the Mera Mera no Mi, unleashing city-level flames backed by rugged strength and endurance.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Portgas_D._Ace",
+        "Ch. 228, 441, 562, 587, 702"
+      ],
+      "verification_notes": "Verified Mera Mera no Mi fire Logia, physical strength/endurance, and childhood Conqueror's Haki; excluded game/novel-only Haki.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_sabo",
+      "character_name": "Sabo",
+      "proposed_description": "Combines Ryusoken dragon-claw grips and Armament Haki with a metal pipe ignited by Mera Mera no Mi flames.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Sabo",
+        "Ch. 737, 743, 790, 1060"
+      ],
+      "verification_notes": "Verified Mera Mera no Mi, Armament Haki, Ryusoken, and metal pipe; excluded anime Observation feat.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_senor_pink",
+      "character_name": "Senor Pink",
+      "proposed_description": "Swims through solid ground and walls with the Sui Sui no Mi to ambush foes with grappling throws and diaper bombs.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Senor_Pink",
+        "Ch. 734, 751, 775"
+      ],
+      "verification_notes": "Verified Sui Sui no Mi swimming, wrestling strength, durability, and Omutsu Bakudan.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_smoker",
+      "character_name": "Smoker",
+      "proposed_description": "Transforms into controllable smoke with the Moku Moku no Mi while subduing Devil Fruit users using Haki and a Seastone-tipped jitte.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Smoker",
+        "Ch. 511, 559, 658, 661, 684-685, 690"
+      ],
+      "verification_notes": "Verified Moku Moku no Mi, Armament/Observation Haki, and Seastone Nanashaku Jitte.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_suleiman",
+      "character_name": "Suleiman",
+      "proposed_description": "Fights as a seasoned military swordsman whose precise blade work can pressure skilled gladiators in one-on-one duels.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Suleiman",
+        "Ch. 734, 753"
+      ],
+      "verification_notes": "Verified military swordsmanship.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_tsuru",
+      "character_name": "Tsuru",
+      "proposed_description": "Renders pirates flat and immobile like laundry with the Woshu Woshu no Mi while advising fleets with encyclopedic tactical knowledge.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Tsuru",
+        "Ch. 556"
+      ],
+      "verification_notes": "Verified Woshu Woshu no Mi and veteran staff-officer tactical acumen.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_vinsmoke_ichiji",
+      "character_name": "Vinsmoke Ichiji",
+      "proposed_description": "Wears a Raid Suit over an enhanced exoskeleton to fire piercing Sparking Red light blasts and explosive punches.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Vinsmoke_Ichiji",
+        "Ch. 833, 840, 870-871"
+      ],
+      "verification_notes": "Verified Sparking Red light blasts, exoskeleton, and Raid Suit.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    },
+    {
+      "character_id": "one_piece_whos_who",
+      "character_name": "Who's-Who",
+      "proposed_description": "Transforms into a Saber-toothed Tiger and pairs Six Powers martial arts with Armament Haki and a concealed dagger.",
+      "supporting_references": [
+        "https://onepiece.fandom.com/wiki/Who's-Who",
+        "Ch. 1017-1018"
+      ],
+      "verification_notes": "Verified Saber Tiger Ancient Zoan, Six Powers, Armament Haki, and Fang Pistol dagger.",
+      "verification_status": "verified",
+      "unresolved_claims": [],
+      "blocking_issues": []
+    }
+  ]
+}
