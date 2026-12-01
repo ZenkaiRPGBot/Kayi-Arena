@@ -10,7 +10,7 @@ services:
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
-        value: "3.12"
+        value: "3.12.16"
       - key: PYTHONUNBUFFERED
         value: "1"
       - key: PYTHONPATH
