@@ -27,81 +27,7 @@ from app.scoring import DatasetKind, SCORING_ROLES
 from app.telegram.config import BotConfig
 
 
-class _FakeCollection:
-    def __init__(self) -> None:
-        self.docs: dict[Any, dict[str, Any]] = {}
-        self.auto_seq = 0
-
-    def create_index(self, *args: Any, **kwargs: Any) -> None:
-        return None
-
-    def _matches(self, doc: dict[str, Any], query: dict[str, Any]) -> bool:
-        if not query:
-            return True
-        if "$or" in query:
-            return any(self._matches(doc, sub) for sub in query["$or"])
-        for k, v in query.items():
-            val = doc.get(k)
-            if isinstance(v, dict):
-                if "$in" in v and val not in v["$in"]:
-                    return False
-                if "$nin" in v and val in v["$nin"]:
-                    return False
-                if "$ne" in v and val == v["$ne"]:
-                    return False
-            elif val != v:
-                return False
-        return True
-
-    def find_one(self, query: dict[str, Any]) -> dict[str, Any] | None:
-        for doc in self.docs.values():
-            if self._matches(doc, query):
-                return dict(doc)
-        return None
-
-    def find(self, query: dict[str, Any], projection: dict[str, Any] | None = None) -> list[dict[str, Any]]:
-        return [dict(doc) for doc in self.docs.values() if self._matches(doc, query)]
-
-    def replace_one(self, query: dict[str, Any], doc: dict[str, Any], upsert: bool = False) -> None:
-        key = query.get("_id")
-        if key in self.docs or upsert:
-            self.docs[key] = dict(doc)
-
-    def update_one(self, query: dict[str, Any], update: dict[str, Any]) -> None:
-        doc = self.find_one(query)
-        if doc is not None and "$set" in update:
-            doc.update(update["$set"])
-            self.docs[doc["_id"]] = doc
-
-    def insert_one(self, doc: dict[str, Any]) -> None:
-        self.auto_seq += 1
-        key = doc.get("_id", f"auto_{self.auto_seq}")
-        stored = dict(doc)
-        stored["_id"] = key
-        self.docs[key] = stored
-
-    def delete_many(self, query: dict[str, Any]) -> None:
-        to_del = [k for k, d in self.docs.items() if self._matches(d, query)]
-        for k in to_del:
-            del self.docs[k]
-
-    def count_documents(self, query: dict[str, Any]) -> int:
-        return len(self.find(query))
-
-
-class _FakeMongoDatabase:
-    def __init__(self) -> None:
-        self._cols: dict[str, _FakeCollection] = {}
-
-    def __getitem__(self, name: str) -> _FakeCollection:
-        if name not in self._cols:
-            self._cols[name] = _FakeCollection()
-        return self._cols[name]
-
-    def command(self, cmd: str) -> dict[str, Any]:
-        if cmd == "ping":
-            return {"ok": 1}
-        return {}
+from tests.mongo_fake import FakeCollection as _FakeCollection, FakeMongoDatabase as _FakeMongoDatabase
 
 
 def test_create_match_store_defaults_to_sqlite(tmp_path: Path) -> None:
@@ -347,14 +273,14 @@ async def test_mongo_shared_client_without_uri_and_orphan_lock_recovery(tmp_path
     )
     # Incomplete match must never be loaded as active
     assert [m.match_id for m in mstore.load_active_matches()] == [valid_mid]
-    # Reconciliation removes pending_commit match + its partial lock, restores challenge to open, preserves valid lock 900
-    assert mstore.reconcile_orphan_locks() >= 1
-    assert "801" not in mstore.load_active_player_locks()
+    # Legacy pending state is quarantined: no lease can prove its owner is dead.
+    assert mstore.reconcile_orphan_locks() == 0
+    assert "801" in mstore.load_active_player_locks()
     assert mstore.load_active_player_locks().get("900") == valid_mid
     assert mstore.load_active_player_locks().get("901") == valid_mid
     restored_chl, _ = mstore.load_challenge("chl-crashed")
-    assert restored_chl.status.value == "open"
-    assert restored_chl.match_id is None
+    assert restored_chl.status.value == "accepted"
+    assert restored_chl.match_id == "match-crashed-pending"
 
 
 @pytest.mark.asyncio
@@ -426,25 +352,21 @@ async def test_pending_commit_live_conflict_uncertain_writes_and_same_second_pub
     assert fake_db["matches"].find_one({"_id": "match-other-proc-live"}) is not None
     assert "1001" in mstore.load_active_player_locks()
 
-    # 3. Uncertain final update (pending_commit=False persisted before exception): match, locks, and challenge stay intact
+    # 3. Same committed attempt is idempotent; commit-ack failure is tested against
+    # the real replica set rather than simulated by a pending-flag update.
+    from dataclasses import replace
+    from app.matches.models import ChallengeStatus
     fake_db["active_player_locks"].delete_many({})
     fake_db["matches"].delete_many({})
     _, chl_unc = await mgr.handle_draft_command(
-        player_id="2001", chat_id="-200", universe_arg="naruto", reply_to_user_id="2002"
-    )
+        player_id="2001", chat_id="-200", universe_arg="naruto", reply_to_user_id="2002")
     dummy_match = _make_dummy_match("match-uncertain", chl_unc.challenge.challenge_id, ("2001", "2002"), v2, mdb)
-    orig_update = fake_db["matches"].update_one
-
-    def _timeout_after_commit(flt, upd, *args, **kwargs):
-        orig_update(flt, upd, *args, **kwargs)
-        raise TimeoutError("Simulated PyMongo ack timeout after pending_commit=False")
-
-    fake_db["matches"].update_one = _timeout_after_commit  # type: ignore[method-assign]
-    mstore.accept_challenge_and_create_match(chl_unc.challenge, dummy_match)
-    fake_db["matches"].update_one = orig_update  # type: ignore[method-assign]
+    accepted = replace(chl_unc.challenge, status=ChallengeStatus.ACCEPTED,
+                       generation=chl_unc.challenge.generation + 1, accepted_by="2002", match_id=dummy_match.match_id)
+    mstore.accept_challenge_and_create_match(accepted, dummy_match)
+    mstore.accept_challenge_and_create_match(accepted, dummy_match)
     assert [m.match_id for m in mstore.load_active_matches()] == ["match-uncertain"]
-    assert mstore.load_active_player_locks().get("2001") == "match-uncertain"
-    assert mstore.load_active_player_locks().get("2002") == "match-uncertain"
+    assert mstore.load_active_player_locks() == {"2001": "match-uncertain", "2002": "match-uncertain"}
 
 
 def _make_dummy_match(match_id: str, challenge_id: str, players: tuple[str, str], dver: str, db: MongoCharacterDatabase):

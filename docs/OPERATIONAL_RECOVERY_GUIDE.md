@@ -2,6 +2,37 @@
 
 This guide covers safe, documented recovery actions. It never authorizes destructive automatic recovery.
 
+## Legacy Mongo pending acceptance maintenance
+
+New acceptance operations use transactions. Startup deliberately quarantines old
+`pending_commit: true` matches instead of guessing ownership from their age.
+
+For an interrupted legacy acceptance, an authorized operator must:
+
+1. Stop every bot worker, webhook consumer, job and old deployment that can write
+   this database. Disable automatic restarts and verify the deployment control plane
+   shows no old writers. The database flag or elapsed time alone proves nothing.
+2. Inspect the pending match's challenge and lock ownership in the private database.
+   Take the established protected backup; do not export private records to logs or Git.
+3. In that maintenance window, call
+   `MongoMatchStore.recover_legacy_pending_acceptance(match_id, writers_stopped=True)`
+   using the configured maintenance connection. The explicit flag records an operator
+   precondition; it does not detect or stop processes. Rehearse against a disposable
+   replica set first. Do not call this from normal startup or a Telegram callback.
+4. The method requires a pending drafting match, no historical result, and an open or
+   matching accepted challenge. In one transaction it archives the match, challenge
+   and owned locks in `acceptance_recovery_archive`, reopens/increments the challenge,
+   removes only this acceptance's locks, and removes its pending match. Archive data
+   stays private in MongoDB. Repeating after success returns false without changes.
+   A committed match, historical result or conflicting challenge ownership is refused
+   and requires investigation; do not weaken these checks to force recovery.
+5. Verify the archive exists and the affected locks/pending match are absent. Deploy
+   only the fenced transactional writer version, then restart normal recovery. An
+   already-expired reopened challenge will be expired by normal startup handling.
+
+This operation does not alter completed-match history, ratings, evaluations or
+published datasets. Do not run it while any legacy writer can still resume.
+
 ## 1. Principles
 
 - Published datasets are immutable; active and completed matches remain pinned to their original versions.

@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import asyncio
+from dataclasses import replace
 import random
 import secrets
 import time
 import uuid
 from typing import TYPE_CHECKING, Callable
 
-from app.database import CharacterDatabase
+from app.database import CharacterDatabase, MongoCharacterDatabase
 from app.engine import (
     DrawSource,
     MatchStatus,
@@ -40,6 +41,7 @@ from app.persistence.models import (
     TERMINAL_MATCH_STATUSES,
     HistoricalMatchRecord,
     PersistenceConflictError,
+    PersistenceError,
     StartupRecoveryReport,
 )
 from app.resolution import DecidedBy, MatchOutcome, resolve_completed_draft
@@ -163,6 +165,7 @@ class MatchManager:
         *,
         release_players: bool = False,
         expected_generation: int | None = None,
+        expected_match: ManagedMatch | None = None,
     ) -> None:
         if self._store is not None:
             history = (
@@ -175,7 +178,9 @@ class MatchManager:
                     match,
                     release_players=release_players,
                     history_record=history,
-                    expected_generation=expected_generation,
+                    expected_generation=(expected_generation if expected_generation is not None else
+                                         self._matches[match.match_id].generation if match.match_id in self._matches else None),
+                    expected_match=expected_match if expected_match is not None else self._matches.get(match.match_id),
                 )
             except PersistenceConflictError:
                 self._refresh_after_persistence_conflict(match.match_id)
@@ -222,6 +227,7 @@ class MatchManager:
         *,
         release_players: bool = False,
         expected_generation: int,
+        expected_match: ManagedMatch | None = None,
     ) -> None:
         """Persist a terminal transition and refresh the cache on conflict."""
         try:
@@ -229,6 +235,7 @@ class MatchManager:
                 match,
                 release_players=release_players,
                 expected_generation=expected_generation,
+                expected_match=expected_match,
             )
             self._matches[match.match_id] = match
             self.prune_runtime_state()
@@ -414,6 +421,32 @@ class MatchManager:
             self._challenges[cid] = record
             return ChallengeOperationResult(accepted=True, challenge=record)
 
+    async def _acceptance_io(self, operation, *args):
+        from app.persistence.mongo_store import MongoMatchStore
+
+        if isinstance(self._store, MongoMatchStore):
+            return await asyncio.to_thread(operation, *args)
+        return operation(*args)
+
+    async def _restore_committed_acceptance(self, challenge: ChallengeRecord) -> ManagedMatch | None:
+        if (self._store is None or challenge.status is not ChallengeStatus.ACCEPTED
+                or challenge.match_id is None or challenge.accepted_by is None):
+            return None
+        match = await self._acceptance_io(self._store.load_match, challenge.match_id)
+        if (match is None or match.status is not MatchLifecycleStatus.DRAFTING
+                or match.challenge_id != challenge.challenge_id
+                or match.players != (challenge.challenger_id, challenge.accepted_by)):
+            return None
+        if isinstance(self.db, MongoCharacterDatabase):
+            await asyncio.to_thread(self.db.load_manifest, match.dataset_version)
+        else:
+            self.db.load_manifest(match.dataset_version)
+        self._challenges[challenge.challenge_id] = challenge
+        self._matches[match.match_id] = match
+        for player in match.players:
+            self._active_match_by_player[player] = match.match_id
+        return match
+
     async def accept_challenge(
         self,
         *,
@@ -429,6 +462,17 @@ class MatchManager:
                     error_code=MatchManagementErrorCode.CHALLENGE_NOT_FOUND,
                     message="Challenge not found",
                 )
+
+            if self._store is not None and chl.status is ChallengeStatus.OPEN:
+                persisted = await self._acceptance_io(self._store.load_challenge, challenge_id)
+                if persisted is not None:
+                    chl = persisted[0]
+                    if (chl.status is ChallengeStatus.ACCEPTED and chl.accepted_by == player_id
+                            and (expected_generation is None or expected_generation == chl.generation - 1)):
+                        restored = await self._restore_committed_acceptance(chl)
+                        if restored is not None:
+                            return ChallengeOperationResult(accepted=True, challenge=chl, match=restored)
+                    self._challenges[challenge_id] = chl
 
             now = self.clock()
             if chl.status is ChallengeStatus.OPEN and now >= chl.expires_at:
@@ -564,7 +608,31 @@ class MatchManager:
                 }
             )
             if self._store is not None:
-                self._store.accept_challenge_and_create_match(accepted_chl, match)
+                try:
+                    await self._acceptance_io(self._store.accept_challenge_and_create_match, accepted_chl, match)
+                except PersistenceError as exc:
+                    # The server may have committed even if the caller lost its result.
+                    # Only restore this attempt, never claim a different writer's match.
+                    try:
+                        persisted = await self._acceptance_io(self._store.load_challenge, challenge_id)
+                        restored = (
+                            await self._restore_committed_acceptance(persisted[0])
+                            if persisted is not None and persisted[0].match_id == match_id
+                            else None
+                        )
+                    except Exception:
+                        persisted, restored = None, None
+                    if restored is None:
+                        if (isinstance(exc, PersistenceConflictError) and persisted is not None
+                                and persisted[0] != chl):
+                            current = persisted[0]
+                            self._challenges[challenge_id] = current
+                            return ChallengeOperationResult(
+                                accepted=False, error_code=MatchManagementErrorCode.STALE_CONTROL_GENERATION,
+                                message="Challenge control is outdated", challenge=current,
+                            )
+                        raise
+                    return ChallengeOperationResult(accepted=True, challenge=persisted[0], match=restored)
             self._challenges[challenge_id] = accepted_chl
             self._matches[match_id] = match
             self._active_match_by_player[chl.challenger_id] = match_id
@@ -1068,6 +1136,7 @@ class MatchManager:
                     completed_match,
                     release_players=True,
                     expected_generation=match.generation,
+                    expected_match=match,
                 )
                 self._matches[match_id] = completed_match
                 async with self._global_lock:
@@ -1178,7 +1247,8 @@ class MatchManager:
                 }
             )
             self._persist_terminal_match(
-                updated, release_players=True, expected_generation=match.generation
+                updated, release_players=True, expected_generation=match.generation,
+                expected_match=match,
             )
             self._matches[match_id] = updated
             async with self._global_lock:
@@ -1389,7 +1459,8 @@ class MatchManager:
                 }
             )
             self._persist_terminal_match(
-                updated, release_players=True, expected_generation=match.generation
+                updated, release_players=True, expected_generation=match.generation,
+                expected_match=match,
             )
             self._matches[match_id] = updated
             async with self._global_lock:
@@ -1466,7 +1537,8 @@ class MatchManager:
                 }
             )
             self._persist_terminal_match(
-                updated, release_players=True, expected_generation=match.generation
+                updated, release_players=True, expected_generation=match.generation,
+                expected_match=match,
             )
             self._matches[match_id] = updated
             async with self._global_lock:
@@ -1543,7 +1615,8 @@ class MatchManager:
                 }
             )
             self._persist_terminal_match(
-                updated, release_players=True, expected_generation=match.generation
+                updated, release_players=True, expected_generation=match.generation,
+                expected_match=match,
             )
             self._matches[match_id] = updated
             async with self._global_lock:
@@ -1652,7 +1725,7 @@ class MatchManager:
                         and match.status not in TERMINAL_MATCH_STATUSES
                         else 0
                     ),
-                    "updated_at": self.clock(),
+                    "updated_at": (match.updated_at if match.status in TERMINAL_MATCH_STATUSES else self.clock()),
                 }
             )
             self._persist_match(updated)
@@ -1786,6 +1859,7 @@ class MatchManager:
                 # deadline checks or new claim windows are derived.
                 now = self.clock()
 
+                self._matches[match.match_id] = match
                 if match.inactivity_claim_offered_to is not None:
                     if (
                         match.inactivity_claim_expires_at is not None
@@ -1825,6 +1899,7 @@ class MatchManager:
                                 abandoned,
                                 release_players=True,
                                 expected_generation=match.generation,
+                                expected_match=match,
                             )
                         except PersistenceConflictError:
                             stored = self._store.load_match(match.match_id)
@@ -1842,23 +1917,34 @@ class MatchManager:
                             self._active_match_by_player[pid] = match.match_id
                         restored_matches.append(match)
                 elif now >= match.turn_deadline_at:
-                    active = match.draft_snapshot.active_player_id
-                    opponent = match.players[1] if match.players[0] == active else match.players[0]
-                    prompted = ManagedMatch(
-                        **{
-                            **{f: getattr(match, f) for f in match.__slots__},
-                            "generation": match.generation + 1,
-                            "inactivity_claim_offered_to": opponent,
-                            "inactivity_claim_expires_at": now + match.timeout_policy.claim_window_seconds,
-                            "updated_at": now,
-                        }
-                    )
-                    self._persist_match(prompted)
-                    self._matches[prompted.match_id] = prompted
-                    for pid in prompted.players:
-                        self._active_match_by_player[pid] = prompted.match_id
-                    restored_matches.append(prompted)
-                    inactivity_prompted.append(prompted)
+                    # A concurrent UI/gameplay write may invalidate the loaded snapshot.
+                    # Re-evaluate once from the refreshed state, then leave any further
+                    # contention to the normal scheduler without aborting startup.
+                    for _ in range(2):
+                        now = self.clock()
+                        current = self._matches.get(match.match_id)
+                        if (current is None or current.status is not MatchLifecycleStatus.DRAFTING
+                                or current.inactivity_claim_offered_to is not None
+                                or now < current.turn_deadline_at):
+                            break
+                        active = current.draft_snapshot.active_player_id
+                        opponent = current.players[1] if current.players[0] == active else current.players[0]
+                        prompted = replace(current, generation=current.generation + 1,
+                            inactivity_claim_offered_to=opponent,
+                            inactivity_claim_expires_at=now + current.timeout_policy.claim_window_seconds,
+                            updated_at=now)
+                        try:
+                            self._persist_match(prompted)
+                        except PersistenceConflictError:
+                            continue
+                        self._matches[prompted.match_id] = prompted
+                        inactivity_prompted.append(prompted)
+                        break
+                    current = self._matches.get(match.match_id)
+                    if current is not None and current.status is MatchLifecycleStatus.DRAFTING:
+                        for pid in current.players:
+                            self._active_match_by_player[pid] = current.match_id
+                        restored_matches.append(current)
                 else:
                     self._matches[match.match_id] = match
                     for pid in match.players:

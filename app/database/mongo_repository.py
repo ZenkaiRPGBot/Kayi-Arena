@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import json
+from copy import copy
 import logging
 import time
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence, TypeVar
 
 from app.database.errors import DatabaseError, DatabaseErrorCode
+from app.database.transactions import transactional_method
 from app.database.health import DatasetHealthReport, build_dataset_health_report
 from app.database.models import (
     CharacterEntry,
@@ -45,6 +47,9 @@ from app.scoring import (
     validate_manifest_for_publication,
 )
 
+from app.database.transactions import SessionDatabase, mongo_transaction
+
+T = TypeVar("T")
 logger = logging.getLogger(__name__)
 
 
@@ -83,6 +88,28 @@ class MongoCharacterDatabase:
             self._owns_client = client is None
             self._db = self._client[database_name]
         self._ensure_indexes()
+
+    def atomic_operation(self, operation: Callable[[MongoCharacterDatabase], T]) -> T:
+        if isinstance(self._db, SessionDatabase):
+            return mongo_transaction(self._db, lambda _: operation(self))
+        # Create the shared fence outside transactions: first-use upsert contention
+        # must not depend on transaction duplicate-key retry behavior (Mongo 8.1+).
+        from pymongo.errors import DuplicateKeyError
+        try:
+            self._db["transaction_fences"].update_one(
+                {"_id": "catalogue"}, {"$setOnInsert": {"revision": 0}}, upsert=True)
+        except DuplicateKeyError:
+            if self._db["transaction_fences"].find_one({"_id": "catalogue"}) is None:
+                raise
+        def run(database: SessionDatabase) -> T:
+            database["transaction_fences"].update_one(
+                {"_id": "catalogue"}, {"$inc": {"revision": 1}})
+            view = copy(self)
+            view._db = database
+            view._manifest_cache = {}
+            view._dataset_record_cache = {}
+            return operation(view)
+        return mongo_transaction(self._db, run)
 
     def _ensure_indexes(self) -> None:
         try:
@@ -266,6 +293,7 @@ class MongoCharacterDatabase:
             updated_at=str(doc["updated_at"]),
         )
 
+    @transactional_method
     def add_character(
         self,
         *,
@@ -312,21 +340,20 @@ class MongoCharacterDatabase:
 
         if self._db["characters"].find_one({"_id": cid}) is not None:
             raise DatabaseError(
-                DatabaseErrorCode.DUPLICATE_CHARACTER,
+                DatabaseErrorCode.CHARACTER_EXISTS,
                 f"Character {cid!r} already exists",
             )
         existing_names = self._db["characters"].find({"universe_id": universe_id})
         for d in existing_names:
             if str(d.get("name", "")).lower() == cname.lower():
                 raise DatabaseError(
-                    DatabaseErrorCode.DUPLICATE_CHARACTER,
+                    DatabaseErrorCode.CHARACTER_EXISTS,
                     f"Character name {cname!r} already exists in universe {universe_id!r}",
                 )
 
         ts = now or _utc_now()
         img = image or ImageMetadata()
-        self._db["characters"].replace_one(
-            {"_id": cid},
+        self._db["characters"].insert_one(
             {
                 "_id": cid,
                 "character_id": cid,
@@ -348,7 +375,6 @@ class MongoCharacterDatabase:
                 "created_at": ts,
                 "updated_at": ts,
             },
-            upsert=True,
         )
         return self.get_character_entry(cid)
 
@@ -390,6 +416,7 @@ class MongoCharacterDatabase:
         docs.sort(key=lambda d: str(d.get("character_id", "")))
         return tuple(self._doc_to_character(d) for d in docs)
 
+    @transactional_method
     def update_character_evaluation(
         self,
         character_id: str,
@@ -403,8 +430,10 @@ class MongoCharacterDatabase:
         config: ScoringConfig = SCORE_1_0_CONFIG,
         now: str | None = None,
     ) -> CharacterEntry:
+        if (power is None) != (fit is None):
+            raise DatabaseError(DatabaseErrorCode.INVALID_CHARACTER, "power and fit must be supplied together")
         entry = self.get_character_entry(character_id)
-        if entry.status is not EvaluationStatus.DRAFT:
+        if entry.status is EvaluationStatus.APPROVED:
             raise DatabaseError(
                 DatabaseErrorCode.INVALID_TRANSITION,
                 f"Character {character_id!r} must be reopened to 'draft' before editing (currently {entry.status.value})",
@@ -457,6 +486,7 @@ class MongoCharacterDatabase:
         )
         return self.get_character_entry(character_id)
 
+    @transactional_method
     def submit_for_review(
         self,
         character_id: str,
@@ -492,6 +522,7 @@ class MongoCharacterDatabase:
         )
         return self.get_character_entry(character_id)
 
+    @transactional_method
     def approve_character(
         self, character_id: str, *, now: str | None = None
     ) -> CharacterEntry:
@@ -513,6 +544,7 @@ class MongoCharacterDatabase:
         )
         return self.get_character_entry(character_id)
 
+    @transactional_method
     def reopen_to_draft(
         self, character_id: str, *, now: str | None = None
     ) -> CharacterEntry:
@@ -531,6 +563,24 @@ class MongoCharacterDatabase:
     # ------------------------------------------------------------------
 
     def publish_dataset(
+        self,
+        universe_id: str,
+        dataset_version: str,
+        *,
+        kind: DatasetKind = DatasetKind.PRODUCTION,
+        character_ids: Sequence[str] | None = None,
+        anchor_set_version: str = "ANCHOR-1.0",
+        calibration_set_version: str = "CAL-1.0",
+        predecessor_version: str | None = None,
+        config: ScoringConfig = SCORE_1_0_CONFIG,
+        now: str | None = None,
+    ) -> tuple[DatasetManifest, DatasetHealthReport]:
+        return self.atomic_operation(lambda db: db._publish_dataset(
+            universe_id, dataset_version, kind=kind, character_ids=character_ids,
+            anchor_set_version=anchor_set_version, calibration_set_version=calibration_set_version,
+            predecessor_version=predecessor_version, config=config, now=now))
+
+    def _publish_dataset(
         self,
         universe_id: str,
         dataset_version: str,
@@ -661,6 +711,8 @@ class MongoCharacterDatabase:
             scored_outputs=scored_outputs,
         )
 
+        # The enclosing catalogue transaction fence serializes publication ordering.
+        # Unique dataset IDs prevent overwriting immutable versions.
         existing_docs = list(
             self._db["published_datasets"].find(
                 {"universe_id": universe_id, "kind": kind.value},
@@ -669,8 +721,7 @@ class MongoCharacterDatabase:
         )
         max_seq = max((float(d.get("seq", 0.0)) for d in existing_docs), default=0.0)
         seq = max(time.time(), max_seq + 1e-6)
-        self._db["published_datasets"].replace_one(
-            {"_id": dver},
+        self._db["published_datasets"].insert_one(
             {
                 "_id": dver,
                 "dataset_version": dver,
@@ -685,7 +736,6 @@ class MongoCharacterDatabase:
                 "predecessor_version": predecessor_version,
                 "seq": seq,
             },
-            upsert=True,
         )
         self._manifest_cache[dver] = manifest
         self._dataset_record_cache[dver] = {rec.character_id: rec for rec in manifest.records}

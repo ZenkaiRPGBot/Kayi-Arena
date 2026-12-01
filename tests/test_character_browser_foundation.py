@@ -385,63 +385,9 @@ def test_synthetic_large_catalogues_and_concurrent_queries_performance() -> None
 def test_mongo_repository_browser_compatibility() -> None:
     """Verify MongoCharacterDatabase batch & published dataset queries via an in-memory collection mock."""
 
-    class _MemCursor:
-        def __init__(self, docs: list[dict[str, Any]]) -> None:
-            self._docs = docs
+    from tests.mongo_fake import FakeMongoDatabase
 
-        def __iter__(self):
-            return iter(self._docs)
-
-    class _MemCollection:
-        def __init__(self) -> None:
-            self._docs: dict[Any, dict[str, Any]] = {}
-
-        def create_index(self, *args: Any, **kwargs: Any) -> None:
-            return None
-
-        def find_one(self, query: dict[str, Any], projection: dict[str, int] | None = None) -> dict[str, Any] | None:
-            for d in self._docs.values():
-                if all(d.get(k) == v for k, v in query.items()):
-                    return dict(d)
-            return None
-
-        def find(self, query: dict[str, Any], projection: dict[str, int] | None = None) -> _MemCursor:
-            matched: list[dict[str, Any]] = []
-            for d in self._docs.values():
-                ok = True
-                for k, v in query.items():
-                    if isinstance(v, dict) and "$in" in v:
-                        if d.get(k) not in v["$in"]:
-                            ok = False
-                            break
-                    elif d.get(k) != v:
-                        ok = False
-                        break
-                if ok:
-                    matched.append(dict(d))
-            return _MemCursor(matched)
-
-        def replace_one(self, filt: dict[str, Any], doc: dict[str, Any], upsert: bool = False) -> None:
-            self._docs[doc["_id"]] = dict(doc)
-
-        def update_one(self, filt: dict[str, Any], update: dict[str, Any], upsert: bool = False) -> None:
-            key = filt.get("_id")
-            cur = self._docs.get(key, {"_id": key})
-            if "$set" in update:
-                cur.update(update["$set"])
-            self._docs[key] = cur
-
-    class _MemDB:
-        def __init__(self) -> None:
-            self._cols: dict[str, _MemCollection] = {}
-
-        def command(self, name: str) -> dict[str, int]:
-            return {"ok": 1}
-
-        def __getitem__(self, name: str) -> _MemCollection:
-            return self._cols.setdefault(name, _MemCollection())
-
-    mdb = MongoCharacterDatabase(database=_MemDB())
+    mdb = MongoCharacterDatabase(database=FakeMongoDatabase())
     _seed_multi_universe_db(mdb)
     svc = CharacterBrowserService(mdb, dataset_kind=DatasetKind.PRODUCTION)
 

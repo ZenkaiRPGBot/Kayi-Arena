@@ -465,6 +465,14 @@ async def test_crash_after_persistence_and_missing_dataset_fails_safely(tmp_path
     report, _, _, restored, _, _ = await mgr2.recover_from_store()
     assert report.restored_matches == 0
     assert len(report.recovery_errors) == 1
+    assert match.match_id not in mgr2._matches
+    rejected = await mgr2.shuffle_match(
+        match_id=match.match_id, player_id=active,
+        expected_revision=sh.match.draft_snapshot.revision,
+        expected_generation=sh.match.generation,
+    )
+    assert not rejected.accepted and rejected.error_code is MatchManagementErrorCode.MATCH_NOT_FOUND
+    assert store2.load_match(match.match_id) == sh.match
 
     # RestartNotifier includes accurate counts without leaking player IDs
     bot = MockBot()

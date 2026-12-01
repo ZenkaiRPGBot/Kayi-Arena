@@ -5,11 +5,14 @@ from __future__ import annotations
 import json
 import math
 import sqlite3
+from contextlib import contextmanager
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Iterator, Mapping, Sequence, TypeVar
 
 from app.database.errors import DatabaseError, DatabaseErrorCode
+from app.database.transactions import transactional_method
 from app.database.health import DatasetHealthReport, build_dataset_health_report
 from app.database.models import (
     CharacterEntry,
@@ -112,6 +115,9 @@ def _manifest_from_json(raw: str) -> DatasetManifest:
     )
 
 
+T = TypeVar("T")
+
+
 class CharacterDatabase:
     """Persistent SQLite character database & dataset publisher (Modules 1-3 compatible)."""
 
@@ -134,6 +140,37 @@ class CharacterDatabase:
 
     def close(self) -> None:
         self._conn.close()
+
+    @contextmanager
+    def transaction(self) -> Iterator[None]:
+        outer = not self._conn.in_transaction
+        savepoint = "batch_" + uuid.uuid4().hex
+        self._conn.execute("BEGIN IMMEDIATE" if outer else "SAVEPOINT " + savepoint)
+        try:
+            yield
+            if outer:
+                self._conn.commit()
+            else:
+                self._conn.execute("RELEASE SAVEPOINT " + savepoint)
+        except BaseException:
+            try:
+                if self._conn.in_transaction:
+                    if outer:
+                        self._conn.rollback()
+                    else:
+                        self._conn.execute("ROLLBACK TO SAVEPOINT " + savepoint)
+                        self._conn.execute("RELEASE SAVEPOINT " + savepoint)
+            except sqlite3.Error:
+                # Preserve the triggering error, including SQLite auto-rollback.
+                pass
+            finally:
+                self._manifest_cache.clear()
+                self._dataset_record_cache.clear()
+            raise
+
+    def atomic_operation(self, operation: Callable[[CharacterDatabase], T]) -> T:
+        with self.transaction():
+            return operation(self)
 
     def _init_schema(self) -> None:
         with self._conn:
@@ -238,7 +275,7 @@ class CharacterDatabase:
         weights = _validate_rarity_weights(rarity_weights or DEFAULT_RARITY_WEIGHTS)
         ts = now or _utc_now()
         try:
-            with self._conn:
+            with self.transaction():
                 self._conn.execute(
                     """
                     INSERT INTO universes (
@@ -297,7 +334,7 @@ class CharacterDatabase:
     ) -> Universe:
         self.get_universe(universe_id)
         ts = now or _utc_now()
-        with self._conn:
+        with self.transaction():
             self._conn.execute(
                 "UPDATE universes SET active = ?, updated_at = ? WHERE universe_id = ?",
                 (1 if active else 0, ts, universe_id),
@@ -314,7 +351,7 @@ class CharacterDatabase:
         self.get_universe(universe_id)
         weights = _validate_rarity_weights(rarity_weights)
         ts = now or _utc_now()
-        with self._conn:
+        with self.transaction():
             self._conn.execute(
                 "UPDATE universes SET rarity_weights_json = ?, updated_at = ? WHERE universe_id = ?",
                 (json.dumps(weights, sort_keys=True), ts, universe_id),
@@ -382,6 +419,7 @@ class CharacterDatabase:
             updated_at=row["updated_at"],
         )
 
+    @transactional_method
     def add_character(
         self,
         *,
@@ -429,7 +467,7 @@ class CharacterDatabase:
         img = image or ImageMetadata()
         ts = now or _utc_now()
         try:
-            with self._conn:
+            with self.transaction():
                 self._conn.execute(
                     """
                     INSERT INTO characters (
@@ -518,6 +556,7 @@ class CharacterDatabase:
             ).fetchall()
         return tuple(self._row_to_character(r) for r in rows)
 
+    @transactional_method
     def update_character_evaluation(
         self,
         character_id: str,
@@ -543,7 +582,7 @@ class CharacterDatabase:
         refs = existing.source_references if source_references is None else tuple(source_references)
         rev = revision_ref or existing.revision_ref
         ts = now or _utc_now()
-        with self._conn:
+        with self.transaction():
             self._conn.execute(
                 """
                 UPDATE characters
@@ -575,13 +614,14 @@ class CharacterDatabase:
     ) -> CharacterEntry:
         self.get_character_entry(character_id)
         ts = now or _utc_now()
-        with self._conn:
+        with self.transaction():
             self._conn.execute(
                 "UPDATE characters SET image_json = ?, updated_at = ? WHERE character_id = ?",
                 (json.dumps(image.to_dict(), sort_keys=True), ts, character_id),
             )
         return self.get_character_entry(character_id)
 
+    @transactional_method
     def submit_for_review(
         self,
         character_id: str,
@@ -604,7 +644,7 @@ class CharacterDatabase:
                 "Incomplete candidate record cannot move to review",
             )
         ts = now or _utc_now()
-        with self._conn:
+        with self.transaction():
             self._conn.execute(
                 "UPDATE characters SET status = ?, scores_json = ?, scoring_version = ?, updated_at = ? WHERE character_id = ?",
                 (
@@ -617,6 +657,7 @@ class CharacterDatabase:
             )
         return self.get_character_entry(character_id)
 
+    @transactional_method
     def approve_character(
         self,
         character_id: str,
@@ -639,7 +680,7 @@ class CharacterDatabase:
                 "Cannot approve character without valid ratings",
             )
         ts = now or _utc_now()
-        with self._conn:
+        with self.transaction():
             self._conn.execute(
                 "UPDATE characters SET status = ?, scores_json = ?, scoring_version = ?, updated_at = ? WHERE character_id = ?",
                 (
@@ -652,6 +693,7 @@ class CharacterDatabase:
             )
         return self.get_character_entry(character_id)
 
+    @transactional_method
     def reopen_to_draft(
         self, character_id: str, *, now: str | None = None
     ) -> CharacterEntry:
@@ -659,7 +701,7 @@ class CharacterDatabase:
         if entry.status is EvaluationStatus.DRAFT:
             return entry
         ts = now or _utc_now()
-        with self._conn:
+        with self.transaction():
             self._conn.execute(
                 "UPDATE characters SET status = ?, updated_at = ? WHERE character_id = ?",
                 (EvaluationStatus.DRAFT.value, ts, character_id),
@@ -670,6 +712,7 @@ class CharacterDatabase:
     # Dataset publication, integrity verification & M1-M3 integration
     # ------------------------------------------------------------------
 
+    @transactional_method
     def publish_dataset(
         self,
         universe_id: str,
@@ -803,7 +846,7 @@ class CharacterDatabase:
             scored_outputs=scored_outputs,
         )
 
-        with self._conn:
+        with self.transaction():
             self._conn.execute(
                 """
                 INSERT INTO published_datasets (

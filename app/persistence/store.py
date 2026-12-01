@@ -274,8 +274,17 @@ class SqliteMatchStore:
     def save_challenge(self, challenge: ChallengeRecord, *, message_id: str | None = None) -> None:
         self._conn.execute("BEGIN IMMEDIATE")
         try:
+            existing = self.load_challenge(challenge.challenge_id)
+            if existing is not None and (existing[0].status is not ChallengeStatus.OPEN or
+                                         existing[0].generation != challenge.generation - 1):
+                raise PersistenceConflictError("Challenge changed since it was read")
+            if existing is None and challenge.generation != 0:
+                raise PersistenceConflictError("Expected challenge no longer exists")
             self._upsert_challenge_in_tx(challenge, message_id=message_id)
             self._conn.execute("COMMIT")
+        except PersistenceConflictError:
+            self._conn.execute("ROLLBACK")
+            raise
         except Exception as exc:
             self._conn.execute("ROLLBACK")
             raise PersistenceError(f"Failed saving challenge {challenge.challenge_id}: {exc}") from exc
@@ -386,6 +395,9 @@ class SqliteMatchStore:
     ) -> None:
         self._conn.execute("BEGIN IMMEDIATE")
         try:
+            existing = self.load_challenge(challenge.challenge_id)
+            if existing is None or existing[0].status is not ChallengeStatus.OPEN or existing[0].generation != challenge.generation - 1:
+                raise PersistenceConflictError("Challenge acceptance lost its generation fence")
             self._upsert_challenge_in_tx(challenge)
             for pid in match.players:
                 self._conn.execute(
@@ -394,6 +406,9 @@ class SqliteMatchStore:
                 )
             self._upsert_match_in_tx(match)
             self._conn.execute("COMMIT")
+        except PersistenceConflictError:
+            self._conn.execute("ROLLBACK")
+            raise
         except sqlite3.IntegrityError as exc:
             self._conn.execute("ROLLBACK")
             raise PersistenceError(f"Active match lock conflict: {exc}") from exc
@@ -408,7 +423,13 @@ class SqliteMatchStore:
         release_players: bool = False,
         history_record: HistoricalMatchRecord | None = None,
         expected_generation: int | None = None,
+        expected_match: ManagedMatch | None = None,
     ) -> None:
+        if expected_match is not None and (
+            match.generation < expected_match.generation
+            or (expected_generation is not None and expected_generation != expected_match.generation)
+        ):
+            raise PersistenceConflictError("Inconsistent match generation fence")
         refs_json = json.dumps(
             [{"chat_id": r.chat_id, "message_id": r.message_id, "kind": r.kind} for r in match.message_refs],
             separators=(",", ":"),
@@ -417,9 +438,13 @@ class SqliteMatchStore:
         self._conn.execute("BEGIN IMMEDIATE")
         try:
             existing = self._conn.execute(
-                "SELECT status, generation, outcome_json, updated_at FROM matches WHERE match_id = ?",
+                "SELECT * FROM matches WHERE match_id = ?",
                 (match.match_id,),
             ).fetchone()
+            if existing is None and expected_generation is not None:
+                raise PersistenceConflictError("Expected match no longer exists")
+            if expected_match is not None and (existing is None or self._row_to_match(existing) != expected_match):
+                raise PersistenceConflictError("Match changed since it was read")
             if existing is not None:
                 existing_status = MatchLifecycleStatus(str(existing["status"]))
                 if existing_status in TERMINAL_MATCH_STATUSES:
@@ -437,11 +462,12 @@ class SqliteMatchStore:
                     )
                     if terminal_same:
                         # Preserve terminal gameplay data, but keep UI metadata current.
-                        self._conn.execute(
-                            "UPDATE matches SET message_refs_json = ?, display_state_json = ? "
-                            "WHERE match_id = ?",
-                            (refs_json, display_json, match.match_id),
-                        )
+                        if expected_match is not None:
+                            self._conn.execute(
+                                "UPDATE matches SET message_refs_json = ?, display_state_json = ? "
+                                "WHERE match_id = ?",
+                                (refs_json, display_json, match.match_id),
+                            )
                         if release_players:
                             self._conn.execute(
                                 "DELETE FROM active_player_locks WHERE match_id = ?",
@@ -463,6 +489,8 @@ class SqliteMatchStore:
                     raise PersistenceConflictError(
                         f"Terminal match {match.match_id} cannot be overwritten"
                     )
+            if existing is not None and expected_match is None and (expected_generation is None or match.generation != expected_generation + 1):
+                raise PersistenceConflictError("Active replacement requires an advancing CAS or exact prior state")
             if expected_generation is not None and existing is not None:
                 if int(existing["generation"]) != int(expected_generation):
                     raise PersistenceConflictError(

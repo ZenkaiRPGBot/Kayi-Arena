@@ -50,6 +50,16 @@
         "Official /info character lookup with ability-focused profiles",
         "Retired public /history command and Battle Breakdown UI"
       ]
+    },
+    {
+      "release_id": "2026.12.01-audit-remediation",
+      "date": "2026-12-01",
+      "build": "",
+      "title": "Match and catalogue reliability",
+      "notes": [
+        "Protects match state when updates arrive concurrently.",
+        "Makes challenge acceptance and catalogue imports atomic on supported MongoDB deployments."
+      ]
     }
   ]
 }

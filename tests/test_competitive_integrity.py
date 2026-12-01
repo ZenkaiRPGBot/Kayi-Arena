@@ -226,7 +226,7 @@ def test_sqlite_terminal_writes_are_exactly_once(tmp_path: Path) -> None:
 
         history = HistoricalMatchRecord.from_managed_match(terminal)
         store.save_match_transition(
-            terminal, release_players=True, history_record=history, expected_generation=1
+            terminal, release_players=True, history_record=history
         )
         # Replayed identical terminal callback is a no-op, not a second accounting.
         store.save_match_transition(
@@ -251,7 +251,7 @@ def test_terminal_replay_inserts_missing_history(tmp_path: Path) -> None:
         terminal = _terminal_match(
             "m-replay", MatchLifecycleStatus.COMPLETED, MatchOutcomeReason.NORMAL_MATCHUP_COUNT
         )
-        store.save_match_transition(terminal, release_players=True, expected_generation=1)
+        store.save_match_transition(terminal, release_players=True)
         assert store.get_historical_match("m-replay") is None
         from app.persistence.models import HistoricalMatchRecord
 
@@ -272,7 +272,7 @@ def test_terminal_metadata_updates_are_persisted(tmp_path: Path) -> None:
         terminal = _terminal_match(
             "m-meta", MatchLifecycleStatus.COMPLETED, MatchOutcomeReason.NORMAL_MATCHUP_COUNT
         )
-        store.save_match_transition(terminal, expected_generation=1)
+        store.save_match_transition(terminal)
         from app.matches.models import MatchDisplayState
 
         updated = ManagedMatch(
@@ -281,7 +281,7 @@ def test_terminal_metadata_updates_are_persisted(tmp_path: Path) -> None:
                 "display_state": MatchDisplayState(media_ref="tg-file-1"),
             }
         )
-        store.save_match_transition(updated)
+        store.save_match_transition(updated, expected_match=terminal)
         reloaded = store.load_match("m-meta")
         assert reloaded is not None
         assert reloaded.display_state.media_ref == "tg-file-1"
@@ -299,7 +299,7 @@ def test_terminal_conflict_refreshes_cached_match(tmp_path: Path) -> None:
     stored = _terminal_match(
         "m-conflict", MatchLifecycleStatus.COMPLETED, MatchOutcomeReason.NORMAL_MATCHUP_COUNT
     )
-    store.save_match_transition(stored, expected_generation=1)
+    store.save_match_transition(stored)
     stale = _terminal_match(
         "m-conflict",
         MatchLifecycleStatus.COMPLETED,
@@ -325,7 +325,7 @@ async def test_startup_repairs_missing_terminal_history(tmp_path: Path) -> None:
     terminal = _terminal_match(
         "m-startup", MatchLifecycleStatus.COMPLETED, MatchOutcomeReason.NORMAL_MATCHUP_COUNT
     )
-    store.save_match_transition(terminal, expected_generation=1)
+    store.save_match_transition(terminal)
     assert store.get_historical_match("m-startup") is None
     mgr = MatchManager(db, store=store)
     report, _, _, _, _, _ = await mgr.recover_from_store()
@@ -341,7 +341,7 @@ def test_stale_generation_is_rejected(tmp_path: Path) -> None:
         match = _terminal_match(
             "m2", MatchLifecycleStatus.COMPLETED, MatchOutcomeReason.NORMAL_MATCHUP_COUNT, generation=2
         )
-        store.save_match_transition(match, expected_generation=1)
+        store.save_match_transition(match)
         stale = _terminal_match(
             "m2", MatchLifecycleStatus.COMPLETED, MatchOutcomeReason.NORMAL_MATCHUP_COUNT, generation=1
         )

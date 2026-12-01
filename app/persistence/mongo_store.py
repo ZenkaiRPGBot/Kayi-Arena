@@ -15,6 +15,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from app.database.transactions import mongo_transaction
+
 from app.engine import DraftSnapshot, project_public_view
 from app.matches.models import (
     ChallengeRecord,
@@ -66,6 +68,13 @@ def _serialize_challenge(c: ChallengeRecord, *, message_id: str | None = None) -
         "message_id": message_id,
         "updated_at": _utc_now(),
     }
+
+
+def _challenge_generation_filter(generation: int) -> dict[str, Any]:
+    # Readers interpret pre-generation documents as generation 1.
+    if generation == 1:
+        return {"$or": [{"generation": 1}, {"generation": {"$exists": False}}]}
+    return {"generation": generation}
 
 
 def _doc_to_challenge(doc: dict[str, Any]) -> tuple[ChallengeRecord, str | None]:
@@ -291,12 +300,22 @@ class MongoMatchStore:
     # ------------------------------------------------------------------
 
     def save_challenge(self, challenge: ChallengeRecord, *, message_id: str | None = None) -> None:
-        if message_id is None:
-            existing = self._db["challenges"].find_one({"_id": challenge.challenge_id})
-            if existing is not None:
-                message_id = existing.get("message_id")
+        existing = self._db["challenges"].find_one({"_id": challenge.challenge_id})
         doc = _serialize_challenge(challenge, message_id=message_id)
-        self._db["challenges"].replace_one({"_id": challenge.challenge_id}, doc, upsert=True)
+        if existing is None:
+            if challenge.generation != 0:
+                raise PersistenceConflictError("Expected challenge no longer exists")
+            self._db["challenges"].insert_one(doc)
+        else:
+            doc.pop("_id")
+            if message_id is None:
+                doc.pop("message_id", None)
+                doc.pop("chat_id", None)
+            result = self._db["challenges"].update_one(
+                {"_id": challenge.challenge_id, **_challenge_generation_filter(challenge.generation - 1),
+                 "status": ChallengeStatus.OPEN.value}, {"$set": doc})
+            if result.matched_count != 1:
+                raise PersistenceConflictError("Challenge changed since it was read")
 
     def set_challenge_message(self, challenge_id: str, chat_id: str, message_id: str) -> None:
         self._db["challenges"].update_one(
@@ -321,92 +340,44 @@ class MongoMatchStore:
     def accept_challenge_and_create_match(
         self, challenge: ChallengeRecord, match: ManagedMatch
     ) -> None:
-        existing_locks = list(
-            self._db["active_player_locks"].find({"_id": {"$in": list(match.players)}})
-        )
-        if existing_locks:
-            lock_mids = list({str(l.get("match_id", "")) for l in existing_locks if l.get("match_id")})
-            if lock_mids and self._db["matches"].find_one({"_id": {"$in": lock_mids}, "pending_commit": True}) is not None:
-                self.reconcile_orphan_locks(min_age_seconds=30.0)
-                existing_locks = list(
-                    self._db["active_player_locks"].find({"_id": {"$in": list(match.players)}})
-                )
-        if existing_locks:
-            raise PersistenceConflictError(
-                f"Active match lock conflict: player {existing_locks[0]['_id']} already locked."
-            )
-        now = _utc_now()
-        now_epoch = time.time()
-        acquired: list[str] = []
-        match_written = False
-        challenge_attempted = False
-        try:
-            doc = _serialize_match(match)
-            doc["pending_commit"] = True
-            doc["pending_since"] = now_epoch
-            self._db["matches"].replace_one({"_id": match.match_id}, doc, upsert=True)
-            match_written = True
+        def accept(db: Any) -> None:
+            current = db["challenges"].find_one({"_id": challenge.challenge_id})
+            # Replaying the SAME acceptance attempt never rewrites an advanced match.
+            if (current is not None and current.get("status") == ChallengeStatus.ACCEPTED.value
+                    and current.get("match_id") == match.match_id):
+                saved = db["matches"].find_one({"_id": match.match_id})
+                if saved is not None and saved.get("acceptance_owner") == match.match_id:
+                    return
+                raise PersistenceConflictError("Accepted challenge requires explicit legacy recovery")
+            predicate = {"_id": challenge.challenge_id, "status": ChallengeStatus.OPEN.value,
+                         **_challenge_generation_filter(challenge.generation - 1)}
+            doc = _serialize_challenge(challenge, message_id=current.get("message_id") if current else None)
+            doc.pop("_id")
+            doc.pop("chat_id", None)
+            doc.pop("message_id", None)
+            result = db["challenges"].update_one(predicate, {"$set": doc})
+            if result.matched_count != 1:
+                raise PersistenceConflictError("Challenge acceptance lost its generation fence")
+            from pymongo.errors import DuplicateKeyError
             for pid in match.players:
-                self._db["active_player_locks"].insert_one(
-                    {"_id": pid, "player_id": pid, "match_id": match.match_id, "updated_at": now}
-                )
-                acquired.append(pid)
-            challenge_attempted = True
-            self.save_challenge(challenge)
-            self._db["matches"].update_one(
-                {"_id": match.match_id}, {"$set": {"pending_commit": False}}
-            )
+                try:
+                    db["active_player_locks"].insert_one(
+                        {"_id": pid, "player_id": pid, "match_id": match.match_id, "updated_at": _utc_now()})
+                except DuplicateKeyError as exc:
+                    raise PersistenceConflictError("Player already has an active match") from exc
+            doc = _serialize_match(match)
+            doc["acceptance_owner"] = match.match_id
+            db["matches"].insert_one(doc)
+        try:
+            from pymongo import timeout
+            with timeout(15):
+                mongo_transaction(self._db, accept)
+        except PersistenceConflictError:
+            raise
         except Exception as exc:
-            if match_written:
-                try:
-                    current_match = self._db["matches"].find_one({"_id": match.match_id})
-                    if current_match is not None and current_match.get("pending_commit") is False:
-                        return
-                except Exception:
-                    pass
-
-            challenge_rolled_back = not challenge_attempted
-            if challenge_attempted:
-                try:
-                    self._db["challenges"].update_one(
-                        {
-                            "_id": challenge.challenge_id,
-                            "status": ChallengeStatus.ACCEPTED.value,
-                            "match_id": match.match_id,
-                        },
-                        {
-                            "$set": {
-                                "status": ChallengeStatus.OPEN.value,
-                                "accepted_by": None,
-                                "match_id": None,
-                                "updated_at": _utc_now(),
-                            }
-                        },
-                    )
-                    challenge_rolled_back = True
-                except Exception:
-                    challenge_rolled_back = False
-
-            if challenge_rolled_back:
-                if acquired:
-                    self._db["active_player_locks"].delete_many(
-                        {"_id": {"$in": acquired}, "match_id": match.match_id}
-                    )
-                if match_written:
-                    self._db["matches"].delete_many(
-                        {"_id": match.match_id, "pending_commit": True}
-                    )
-            elif match_written:
-                try:
-                    self._db["matches"].update_one(
-                        {"_id": match.match_id, "pending_commit": True},
-                        {"$set": {"pending_since": 0.0}},
-                    )
-                except Exception:
-                    pass
-            raise PersistenceConflictError(
-                f"Active match lock conflict for match {match.match_id}: {exc}"
-            ) from exc
+            # with_transaction handles transient/unknown-commit retries. Never compensate
+            # an ambiguous commit by deleting another writer's durable records.
+            raise PersistenceError("Atomic acceptance failed: " + type(exc).__name__) from exc
 
     def save_match_transition(
         self,
@@ -415,10 +386,25 @@ class MongoMatchStore:
         release_players: bool = False,
         history_record: HistoricalMatchRecord | None = None,
         expected_generation: int | None = None,
+        expected_match: ManagedMatch | None = None,
     ) -> None:
         doc = _serialize_match(match)
         existing = self._db["matches"].find_one({"_id": match.match_id})
+        prior = _serialize_match(expected_match) if expected_match is not None else None
+        if expected_match is not None and (
+            match.generation < expected_match.generation
+            or (expected_generation is not None and expected_generation != expected_match.generation)
+        ):
+            raise PersistenceConflictError("Inconsistent match generation fence")
+        if expected_match is not None:
+            if existing is None or _doc_to_match(existing) != expected_match:
+                raise PersistenceConflictError("Match changed since it was read")
+            # Legacy optional fields may be absent. Compare their read-time absence,
+            # not their deserialized default, in the actual atomic predicate.
+            prior = {k: existing[k] if k in existing else {"$exists": False} for k in prior}
         if existing is not None:
+            if "acceptance_owner" in existing:
+                doc["acceptance_owner"] = existing["acceptance_owner"]
             existing_status = MatchLifecycleStatus(str(existing.get("status")))
             if existing_status in TERMINAL_MATCH_STATUSES:
                 terminal_same = (
@@ -429,15 +415,16 @@ class MongoMatchStore:
                 if terminal_same:
                     # Idempotent replay: preserve terminal gameplay data, but keep
                     # UI metadata current and complete any missed side effects.
-                    self._db["matches"].update_one(
-                        {"_id": match.match_id},
-                        {
-                            "$set": {
+                    if prior is not None:
+                        result = self._db["matches"].update_one(
+                            prior,
+                            {"$set": {
                                 "message_refs": doc.get("message_refs", []),
                                 "display_state": doc.get("display_state", {}),
-                            }
-                        },
-                    )
+                            }},
+                        )
+                    if prior is not None and result.matched_count != 1:
+                        raise PersistenceConflictError("Terminal metadata changed since it was read")
                     if release_players:
                         self._db["active_player_locks"].delete_many(
                             {"match_id": match.match_id}
@@ -458,44 +445,19 @@ class MongoMatchStore:
                 raise PersistenceConflictError(
                     f"Terminal match {match.match_id} cannot be overwritten"
                 )
-        if expected_generation is not None and existing is not None:
-            if int(existing.get("generation", 1)) != expected_generation:
-                raise PersistenceConflictError(
-                    f"Concurrent modification on match {match.match_id}: expected gen {expected_generation}"
-                )
-        if expected_generation is not None:
-            replaced = self._db["matches"].replace_one(
-                {
-                    "_id": match.match_id,
-                    "generation": int(expected_generation),
-                    "status": {
-                        "$nin": [status.value for status in TERMINAL_MATCH_STATUSES]
-                    },
-                },
-                doc,
-                upsert=False,
-            )
-            if replaced.matched_count == 0:
-                raise PersistenceConflictError(
-                    f"Concurrent modification on match {match.match_id}: expected gen {expected_generation}"
-                )
-        elif existing is None:
-            self._db["matches"].replace_one({"_id": match.match_id}, doc, upsert=True)
+        if existing is not None:
+            if prior is None and (expected_generation is None or match.generation != expected_generation + 1):
+                raise PersistenceConflictError("Active replacement requires an advancing CAS or exact prior state")
+            predicate = prior or {"_id": match.match_id, "generation": expected_generation}
+            predicate = {**predicate, "status": {"$nin": [s.value for s in TERMINAL_MATCH_STATUSES]},
+                         "pending_commit": {"$ne": True}}
+            result = self._db["matches"].replace_one(predicate, doc)
+            if result.matched_count != 1:
+                raise PersistenceConflictError("Concurrent match modification")
+        elif expected_match is not None or expected_generation is not None:
+            raise PersistenceConflictError("Expected match no longer exists")
         else:
-            replaced = self._db["matches"].replace_one(
-                {
-                    "_id": match.match_id,
-                    "status": {
-                        "$nin": [status.value for status in TERMINAL_MATCH_STATUSES]
-                    },
-                },
-                doc,
-                upsert=False,
-            )
-            if replaced.matched_count == 0:
-                raise PersistenceConflictError(
-                    f"Terminal match {match.match_id} cannot be overwritten"
-                )
+            self._db["matches"].insert_one(doc)
         if release_players:
             self._db["active_player_locks"].delete_many({"match_id": match.match_id})
         if history_record is not None:
@@ -506,7 +468,7 @@ class MongoMatchStore:
             )
 
     def load_match(self, match_id: str) -> ManagedMatch | None:
-        doc = self._db["matches"].find_one({"_id": match_id})
+        doc = self._db["matches"].find_one({"_id": match_id, "pending_commit": {"$ne": True}})
         return _doc_to_match(doc) if doc is not None else None
 
     def load_active_matches(self) -> list[ManagedMatch]:
@@ -563,76 +525,74 @@ class MongoMatchStore:
         self._db["active_player_locks"].delete_many({"match_id": match_id})
 
     def reconcile_orphan_locks(self, *, min_age_seconds: float = 0.0) -> int:
-        """Clean up incomplete (pending_commit) matches and orphan active_player_locks."""
-        removed = 0
-        now_iso = _utc_now()
-        now_epoch = time.time()
-        in_progress_mids: set[str] = set()
-        for inc_doc in list(self._db["matches"].find({"pending_commit": True})):
-            inc_mid = str(inc_doc.get("match_id", inc_doc.get("_id", "")))
-            pending_since = inc_doc.get("pending_since")
-            if min_age_seconds > 0.0 and pending_since is not None:
-                pending_epoch: float | None = None
-                if isinstance(pending_since, (int, float)):
-                    pending_epoch = float(pending_since)
-                elif isinstance(pending_since, str) and pending_since:
-                    try:
-                        pending_epoch = datetime.fromisoformat(pending_since).timestamp()
-                    except ValueError:
-                        pending_epoch = None
-                if pending_epoch is not None and (now_epoch - pending_epoch) < min_age_seconds:
-                    in_progress_mids.add(inc_mid)
+        """Repair orphan locks transactionally; quarantine legacy pending accepts."""
+        def reconcile(db: Any) -> int:
+            removed = 0
+            for lock in list(db["active_player_locks"].find({})):
+                match = db["matches"].find_one({"_id": lock.get("match_id")})
+                # Legacy pending accepts have no reliable owner lease. Quarantine them;
+                # age alone cannot establish that an old process has stopped writing.
+                if match is not None and match.get("pending_commit") is True:
                     continue
-            inc_cid = inc_doc.get("challenge_id")
-            if inc_cid and self._db["matches"].find_one({"_id": inc_mid, "pending_commit": True}) is not None:
-                self._db["challenges"].update_one(
-                    {
-                        "_id": inc_cid,
-                        "status": ChallengeStatus.ACCEPTED.value,
-                        "match_id": inc_mid,
-                    },
-                    {
-                        "$set": {
-                            "status": ChallengeStatus.OPEN.value,
-                            "accepted_by": None,
-                            "match_id": None,
-                            "updated_at": now_iso,
-                        }
-                    },
-                )
-            if self._db["matches"].find_one({"_id": inc_mid, "pending_commit": True}) is not None:
-                self._db["active_player_locks"].delete_many({"match_id": inc_mid})
-            res = self._db["matches"].delete_many({"_id": inc_mid, "pending_commit": True})
-            if res is None or getattr(res, "deleted_count", 0):
-                removed += 1
+                if match is None or match.get("status") in {s.value for s in TERMINAL_MATCH_STATUSES}:
+                    result = db["active_player_locks"].delete_many(
+                        {"_id": lock["_id"], "match_id": lock.get("match_id")})
+                    removed += result.deleted_count
+            for match in db["matches"].find({"status": MatchLifecycleStatus.DRAFTING.value,
+                                             "pending_commit": {"$ne": True}}):
+                # A real write creates a conflict with concurrent terminal transitions;
+                # snapshot reads alone cannot fence recreation of missing locks.
+                db["matches"].update_one(
+                    {"_id": match["_id"], "status": MatchLifecycleStatus.DRAFTING.value},
+                    {"$inc": {"recovery_revision": 1}})
+                for pid in (match["player_1_id"], match["player_2_id"]):
+                    db["active_player_locks"].update_one(
+                        {"_id": pid}, {"$setOnInsert": {"_id": pid, "player_id": pid,
+                        "match_id": match["match_id"], "updated_at": _utc_now()}}, upsert=True)
+            return removed
+        return mongo_transaction(self._db, reconcile)
 
-        active_matches = self.load_active_matches()
-        active_by_id = {m.match_id: m for m in active_matches}
-        for lock_doc in list(self._db["active_player_locks"].find({})):
-            mid = str(lock_doc.get("match_id", ""))
-            if mid not in active_by_id and mid not in in_progress_mids:
-                live_doc = self._db["matches"].find_one(
-                    {
-                        "_id": mid,
-                        "status": MatchLifecycleStatus.DRAFTING.value,
-                        "pending_commit": {"$ne": True},
-                    }
-                )
-                if live_doc is None:
-                    self._db["active_player_locks"].delete_many(
-                        {"_id": lock_doc["_id"], "match_id": mid}
-                    )
-                    removed += 1
-        now = _utc_now()
-        for match in active_matches:
-            for pid in match.players:
-                if self._db["active_player_locks"].find_one({"_id": pid}) is None:
-                    self._db["active_player_locks"].replace_one(
-                        {"_id": pid},
-                        {"_id": pid, "player_id": pid, "match_id": match.match_id, "updated_at": now},
-                        upsert=True,
-                    )
-        return removed
+    def recover_legacy_pending_acceptance(self, match_id: str, *, writers_stopped: bool = False) -> bool:
+        """Abort and archive one incomplete legacy acceptance during maintenance only.
+
+        The operator must stop every old writer externally. A timestamp cannot prove
+        quiescence. This method never operates on terminal or committed matches.
+        """
+        if writers_stopped is not True:
+            raise PersistenceConflictError("Recovery requires all legacy writers to be stopped")
+
+        def recover(db: Any) -> bool:
+            match = db["matches"].find_one({"_id": match_id})
+            if match is None:
+                return False
+            if (match.get("pending_commit") is not True
+                    or match.get("status") != MatchLifecycleStatus.DRAFTING.value
+                    or db["match_history"].find_one({"_id": match_id}) is not None):
+                raise PersistenceConflictError("Only an uncommitted legacy acceptance can be recovered")
+            challenge = db["challenges"].find_one({"_id": match.get("challenge_id")})
+            if challenge is None or challenge.get("status") not in {
+                ChallengeStatus.OPEN.value, ChallengeStatus.ACCEPTED.value
+            } or challenge.get("match_id") not in {None, match_id}:
+                raise PersistenceConflictError("Legacy challenge ownership requires manual investigation")
+            locks = list(db["active_player_locks"].find({"match_id": match_id}))
+            # Preserve every removed record in the private database, never in logs/Git.
+            db["acceptance_recovery_archive"].insert_one({
+                "_id": match_id, "match": match, "challenge": challenge,
+                "locks": locks, "action": "abort_legacy_pending", "recovered_at": _utc_now(),
+            })
+            generation = int(challenge.get("generation", 1))
+            result = db["challenges"].update_one(
+                {"_id": challenge["_id"], **_challenge_generation_filter(generation)},
+                {"$set": {"status": ChallengeStatus.OPEN.value, "accepted_by": None,
+                          "match_id": None, "generation": generation + 1}},
+            )
+            if result.matched_count != 1:
+                raise PersistenceConflictError("Legacy challenge changed during recovery")
+            db["active_player_locks"].delete_many({"match_id": match_id})
+            db["matches"].delete_many({"_id": match_id, "pending_commit": True})
+            return True
+
+        return mongo_transaction(self._db, recover)
 
     # ------------------------------------------------------------------
     # History & Profiles

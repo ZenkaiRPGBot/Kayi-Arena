@@ -16,6 +16,7 @@ from app.database.models import (
     SpeciesKind,
 )
 from app.database.repository import CharacterDatabase
+from app.database.mongo_repository import MongoCharacterDatabase
 from app.scoring import SCORE_1_0_CONFIG, ScoringConfig
 
 IMPORT_FORMAT_VERSION = "KA-IMPORT-1.0"
@@ -46,6 +47,8 @@ def _parse_json_payload(payload: Mapping[str, Any] | str) -> Mapping[str, Any]:
             DatabaseErrorCode.INVALID_IMPORT_FORMAT,
             "Import payload must be a JSON string or mapping",
         )
+    if not isinstance(data, Mapping):
+        raise DatabaseError(DatabaseErrorCode.INVALID_IMPORT_FORMAT, "Import must be an object")
     if data.get("format_version") != IMPORT_FORMAT_VERSION:
         raise DatabaseError(
             DatabaseErrorCode.INVALID_IMPORT_FORMAT,
@@ -55,7 +58,7 @@ def _parse_json_payload(payload: Mapping[str, Any] | str) -> Mapping[str, Any]:
 
 
 def import_catalogue_batch(
-    db: CharacterDatabase,
+    db: CharacterDatabase | MongoCharacterDatabase,
     payload: Mapping[str, Any] | str,
     *,
     config: ScoringConfig = SCORE_1_0_CONFIG,
@@ -113,12 +116,8 @@ def import_catalogue_batch(
                 f"Invalid rarity {rarity!r} for {cid!r}",
             )
 
-    imported: list[str] = []
-    with db._conn:  # atomic transaction across entire batch
-        pass
-    # Execute inside a single rollback-safe SQLite transaction
-    try:
-        db._conn.execute("BEGIN")
+    def apply(db: CharacterDatabase | MongoCharacterDatabase) -> list[str]:
+        imported: list[str] = []
         for item in records:
             img_raw = item.get("image") or {}
             img = ImageMetadata(
@@ -153,10 +152,8 @@ def import_catalogue_batch(
                 config=config,
             )
             imported.append(entry.character_id)
-        db._conn.commit()
-    except Exception:
-        db._conn.rollback()
-        raise
+        return imported
+    imported = db.atomic_operation(apply)
 
     return ImportSummary(
         format_version=IMPORT_FORMAT_VERSION,
@@ -168,7 +165,7 @@ def import_catalogue_batch(
 
 
 def import_evaluation_batch(
-    db: CharacterDatabase,
+    db: CharacterDatabase | MongoCharacterDatabase,
     payload: Mapping[str, Any] | str,
     *,
     config: ScoringConfig = SCORE_1_0_CONFIG,
@@ -195,39 +192,48 @@ def import_evaluation_batch(
             "evaluations must be a non-empty list",
         )
 
-    updated: list[str] = []
-    for item in evaluations:
-        if not isinstance(item, Mapping):
-            raise DatabaseError(
-                DatabaseErrorCode.INVALID_IMPORT_FORMAT,
-                "Each evaluation item must be an object",
+    def apply(db: CharacterDatabase | MongoCharacterDatabase) -> list[str]:
+        updated: list[str] = []
+        seen: set[str] = set()
+        for item in evaluations:
+            if not isinstance(item, Mapping):
+                raise DatabaseError(
+                    DatabaseErrorCode.INVALID_IMPORT_FORMAT,
+                    "Each evaluation item must be an object",
+                )
+            cid = item.get("character_id")
+            if not isinstance(cid, str) or not cid.strip():
+                raise DatabaseError(
+                    DatabaseErrorCode.INVALID_IMPORT_FORMAT,
+                    "Evaluation requires character_id",
+                )
+            if cid in seen:
+                raise DatabaseError(DatabaseErrorCode.INVALID_IMPORT_FORMAT, "Duplicate evaluation ID")
+            seen.add(cid)
+            if item.get("power") is None or item.get("fit") is None:
+                raise DatabaseError(DatabaseErrorCode.INVALID_IMPORT_FORMAT, "Evaluation imports require both power and fit")
+            existing = db.get_character_entry(cid)
+            if existing.universe_id != universe_id:
+                raise DatabaseError(
+                    DatabaseErrorCode.INVALID_IMPORT_FORMAT,
+                    f"Character {cid!r} does not belong to universe {universe_id!r}",
+                )
+            ev = tuple(EvidenceItem.from_dict(e) for e in (item.get("evidence") or ()))
+            refs = tuple(str(r) for r in (item.get("source_references") or ()))
+            db.update_character_evaluation(
+                cid,
+                power=item.get("power"),  # type: ignore[arg-type]
+                fit=item.get("fit"),  # type: ignore[arg-type]
+                evidence=ev,
+                source_references=refs,
+                revision_ref=str(item.get("revision_ref", existing.revision_ref)),
+                config=config,
             )
-        cid = item.get("character_id")
-        if not isinstance(cid, str) or not cid.strip():
-            raise DatabaseError(
-                DatabaseErrorCode.INVALID_IMPORT_FORMAT,
-                "Evaluation requires character_id",
-            )
-        existing = db.get_character_entry(cid)
-        if existing.universe_id != universe_id:
-            raise DatabaseError(
-                DatabaseErrorCode.INVALID_IMPORT_FORMAT,
-                f"Character {cid!r} does not belong to universe {universe_id!r}",
-            )
-        ev = tuple(EvidenceItem.from_dict(e) for e in (item.get("evidence") or ()))
-        refs = tuple(str(r) for r in (item.get("source_references") or ()))
-        db.update_character_evaluation(
-            cid,
-            power=item.get("power"),  # type: ignore[arg-type]
-            fit=item.get("fit"),  # type: ignore[arg-type]
-            evidence=ev,
-            source_references=refs,
-            revision_ref=str(item.get("revision_ref", existing.revision_ref)),
-            config=config,
-        )
-        if item.get("submit_for_review"):
-            db.submit_for_review(cid, config=config)
-        updated.append(cid)
+            if item.get("submit_for_review"):
+                db.submit_for_review(cid, config=config)
+            updated.append(cid)
+        return updated
+    updated = db.atomic_operation(apply)
 
     return ImportSummary(
         format_version=IMPORT_FORMAT_VERSION,
@@ -238,7 +244,7 @@ def import_evaluation_batch(
     )
 
 
-def export_universe_bundle(db: CharacterDatabase, universe_id: str) -> str:
+def export_universe_bundle(db: CharacterDatabase | MongoCharacterDatabase, universe_id: str) -> str:
     """Export universe metadata and all character records as deterministic JSON."""
     universe = db.get_universe(universe_id)
     characters = db.list_characters(universe_id)
@@ -250,7 +256,7 @@ def export_universe_bundle(db: CharacterDatabase, universe_id: str) -> str:
     return json.dumps(payload, sort_keys=True, indent=2, ensure_ascii=False)
 
 
-def export_published_dataset(db: CharacterDatabase, dataset_version: str) -> str:
+def export_published_dataset(db: CharacterDatabase | MongoCharacterDatabase, dataset_version: str) -> str:
     """Export a verified published dataset manifest + health report as JSON."""
     manifest = db.load_manifest(dataset_version)
     health = db.get_health_report(dataset_version)
