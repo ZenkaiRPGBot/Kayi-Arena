@@ -1,8 +1,8 @@
 """Owner activation script for One Piece production gameplay.
 
 Requires explicit --confirm-artwork-ready flag so unresolved artwork blockers
-are never bypassed silently. Writes data/approved_one_piece_snapshot.json and
-executes atomic bootstrap + publication on SQLite or MongoDB.
+are never bypassed silently. Publishes FIRST inside an atomic transaction and
+writes data/approved_one_piece_snapshot.json ONLY AFTER publication succeeds.
 """
 
 from __future__ import annotations
@@ -18,10 +18,53 @@ sys.path.insert(0, str(REPO_ROOT))
 from app.database import (
     ONE_PIECE_DATASET_PATH,
     ONE_PIECE_SNAPSHOT_PATH,
-    bootstrap_one_piece_database,
     create_character_database,
+    load_one_piece_into_db,
 )
+from app.scoring import DatasetKind
 from app.telegram.config import BotConfig
+
+
+def activate_one_piece(
+    db: object,
+    *,
+    dataset_version: str = "one_piece-v1.0.0",
+    snapshot_path: Path = ONE_PIECE_SNAPSHOT_PATH,
+    dataset_path: Path = ONE_PIECE_DATASET_PATH,
+) -> dict[str, object]:
+    """Publish One Piece atomically and write snapshot ONLY after success."""
+    payload = json.loads(dataset_path.read_text(encoding="utf-8"))
+    ids = [row["character_id"] for row in payload.get("evaluations", [])]
+
+    summary = load_one_piece_into_db(
+        db,
+        dataset_path=dataset_path,
+        activate=True,
+        publish=True,
+        approved_character_ids=ids,
+        dataset_kind=DatasetKind.PRODUCTION,
+        dataset_version=dataset_version,
+    )
+    if not summary.published_production_version or not summary.universe_active:
+        raise RuntimeError("One Piece publication did not complete; snapshot not written.")
+
+    snapshot_path.write_text(
+        json.dumps(
+            {
+                "universe_id": "one_piece",
+                "dataset_version": summary.published_production_version,
+                "approved_character_ids": ids,
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    return {
+        "universe_id": "one_piece",
+        "published_production_version": summary.published_production_version,
+        "approved_count": summary.approved_count,
+        "snapshot_path": str(snapshot_path),
+    }
 
 
 def main() -> int:
@@ -42,24 +85,10 @@ def main() -> int:
         )
         return 2
 
-    payload = json.loads(ONE_PIECE_DATASET_PATH.read_text(encoding="utf-8"))
-    ids = [row["character_id"] for row in payload.get("evaluations", [])]
-    ONE_PIECE_SNAPSHOT_PATH.write_text(
-        json.dumps(
-            {
-                "universe_id": "one_piece",
-                "dataset_version": args.dataset_version,
-                "approved_character_ids": ids,
-            },
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
-
     config = BotConfig.from_env()
     with create_character_database(config) as db:
-        summary = bootstrap_one_piece_database(db, snapshot_path=ONE_PIECE_SNAPSHOT_PATH)
-        print(summary)
+        result = activate_one_piece(db, dataset_version=args.dataset_version)
+        print(json.dumps(result, indent=2))
     return 0
 
 

@@ -283,3 +283,94 @@ async def test_one_piece_staging_idempotency_and_full_multiverse_matches(tmp_pat
         assert len(hist) == 2
         assert all(h.universe_id == "one_piece" for h in hist)
         reopened_store.close()
+
+
+def test_interrupted_import_recovery_atomic_rollback_and_approval_validation(tmp_path: Path) -> None:
+    from app.database.io import import_catalogue_batch
+    from scripts.activate_one_piece import activate_one_piece
+    from scripts.approve_character_descriptions import (
+        apply_review_export,
+        approve_universe_verified,
+        validate_replacement_description,
+    )
+
+    with CharacterDatabase(tmp_path / "recovery.db") as db:
+        db.create_universe("one_piece", "One Piece", active=False)
+        audited = json.loads((REPO_ROOT / "data" / "audit" / "one_piece_audited_candidate_dataset.json").read_text(encoding="utf-8"))
+        # Simulate interrupted import: first 5 catalogue entries exist WITHOUT evaluations
+        cat_only = [
+            {k: v for k, v in row.items() if k not in ("power", "fit", "evidence")}
+            for row in audited["evaluations"][:5]
+        ]
+        import_catalogue_batch(
+            db,
+            {
+                "format_version": audited["format_version"],
+                "batch_type": "catalogue",
+                "universe_id": "one_piece",
+                "characters": cat_only,
+            },
+        )
+        assert db.get_character_entry(audited["evaluations"][0]["character_id"]).power is None
+
+        summary = load_one_piece_into_db(db, activate=False, publish=False)
+        assert summary.newly_imported == 173
+        assert summary.recovered_evaluations == 5
+        assert db.get_character_entry(audited["evaluations"][0]["character_id"]).power is not None
+
+        # Failed publication MUST NOT write snapshot or leave universe active
+        snap_path = tmp_path / "approved_one_piece_snapshot.json"
+        with pytest.raises(DatabaseError) as exc_info:
+            activate_one_piece(db, snapshot_path=snap_path)
+        assert exc_info.value.code is DatabaseErrorCode.PUBLICATION_BLOCKED
+        assert not snap_path.exists()
+        assert db.get_universe("one_piece").active is False
+
+        # Unknown approved_character_ids must be rejected
+        with pytest.raises(ValueError, match="Unknown character_id"):
+            load_one_piece_into_db(
+                db,
+                activate=True,
+                publish=True,
+                approved_character_ids=["one_piece_does_not_exist"],
+                dataset_kind=DatasetKind.TEST,
+            )
+
+        # Exact subset of approved_character_ids is respected
+        subset_ids = [r["character_id"] for r in audited["evaluations"][:55]]
+        sub_summary = load_one_piece_into_db(
+            db,
+            activate=True,
+            publish=True,
+            approved_character_ids=subset_ids,
+            dataset_kind=DatasetKind.TEST,
+            dataset_version="one_piece-subset-v1",
+        )
+        assert sub_summary.approved_count == 55
+        assert sub_summary.draft_count == 123
+
+    # Owner replacement validation rejects leaks & bad word counts
+    assert validate_replacement_description("A legendary Attacker in ch. 500.")
+    cand_doc = json.loads((REPO_ROOT / "data" / "audit" / "public_character_info_candidates.json").read_text(encoding="utf-8"))
+    sample_cid = cand_doc["naruto_candidates"][0]["character_id"]
+    bad_export = tmp_path / "bad_decisions.json"
+    bad_export.write_text(
+        json.dumps(
+            {
+                "decisions": [
+                    {
+                        "character_id": sample_cid,
+                        "decision": "approved",
+                        "suggested_description": "An unstoppable Attacker.",
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="Invalid replacement description"):
+        apply_review_export(bad_export, dry_run=True)
+
+    # Universe-level Naruto approval dry-run approves all 236 verified entries
+    naruto_dry = approve_universe_verified("naruto", dry_run=True)
+    assert naruto_dry == {"approved": 236, "skipped": 0, "total": 236}
