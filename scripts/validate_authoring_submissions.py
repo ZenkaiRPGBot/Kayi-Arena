@@ -99,6 +99,8 @@ def validate_submission_payload(
         refs = item.get("supporting_references")
         notes = str(item.get("verification_notes") or "").strip()
         unresolved = item.get("unresolved_claims")
+        v_status = str(item.get("verification_status") or "").strip().lower()
+        blocking = item.get("blocking_issues")
 
         if not cid:
             errors.append(f"submissions[{idx}] missing character_id")
@@ -122,8 +124,14 @@ def validate_submission_payload(
         if not isinstance(unresolved, list):
             errors.append(f"{cid}: unresolved_claims must be a list")
             unresolved = []
+        if blocking is not None and not isinstance(blocking, list):
+            errors.append(f"{cid}: blocking_issues must be a list")
+            blocking = []
 
-        if unresolved:
+        if v_status == "verified" and (blocking or unresolved):
+            errors.append(f"{cid}: verification_status='verified' cannot have blocking_issues or unresolved_claims")
+
+        if unresolved or blocking:
             unresolved_count += 1
         if not notes:
             warnings.append(f"{cid}: empty verification_notes")

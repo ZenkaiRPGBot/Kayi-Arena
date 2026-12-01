@@ -57,13 +57,24 @@ def stage_verified_submissions(
             cid = item["character_id"]
             desc = (item.get("proposed_description") or "").strip()
             unresolved = item.get("unresolved_claims") or []
-            if cid not in by_id or not desc or unresolved:
+            blocking = item.get("blocking_issues") or []
+            v_status = str(item.get("verification_status") or "").strip().lower()
+            refs = [str(r).strip() for r in (item.get("supporting_references") or []) if str(r).strip()]
+            # Empty unresolved_claims alone NEVER establishes verification; require explicit verified status + refs.
+            is_verified = (
+                v_status == "verified"
+                and not blocking
+                and not unresolved
+                and bool(desc)
+                and bool(refs)
+            )
+            if cid not in by_id or not is_verified:
                 skipped_unresolved += 1
                 continue
             target = by_id[cid]
             target["draft_description"] = desc
             target["overview"] = desc
-            target["supporting_references"] = list(item.get("supporting_references") or [])
+            target["supporting_references"] = refs
             target["verification_status"] = "verified_pending_approval"
             # Never auto-approve or alter ratings/rarity/scoring
             target["approved"] = False

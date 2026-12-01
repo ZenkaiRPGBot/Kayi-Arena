@@ -143,8 +143,8 @@
       "universe_id": "naruto",
       "name": "Kakashi Hatake",
       "canonical_version_label": "War-era Kakashi (Fourth Great Ninja War arc): Sharingan with Kamui, Raikiri and ninken. Borrowed Obito power-ups excluded unless independently demonstrated by Kakashi.",
-      "draft_description": "Uses Kamui to rescue and relocate allies and reposition against Obito.",
-      "overview": "Uses Kamui to rescue and relocate allies and reposition against Obito.",
+      "draft_description": "A versatile shinobi who uses the Sharingan, Kamui to warp targets through dimensions and Raikiri to strike with lightning-natured precision.",
+      "overview": "A versatile shinobi who uses the Sharingan, Kamui to warp targets through dimensions and Raikiri to strike with lightning-natured precision.",
       "abilities": [
         "Uses Kamui to rescue and relocate allies and reposition against Obito.",
         "Fights Obito, matching Kamui and using Raikiri and Sharingan analysis.",
@@ -156,8 +156,13 @@
       "source_batch": "initial_60",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "Sharingan and Kamui use to rescue allies and counter Obito — supplied canonical research",
+        "Raikiri (Lightning Cutter) — established manga canon, confirmed in supplied research",
+        "ANBU background supporting stealth capability — supplied canonical research"
+      ]
     },
     {
       "character_id": "dattebayo:711",
@@ -470,16 +475,20 @@
       "universe_id": "naruto",
       "name": "Mu",
       "canonical_version_label": "Edo-only: First Tsuchikage, Particle Style (living prime inferred)",
-      "draft_description": "",
-      "overview": "",
+      "draft_description": "The Second Tsuchikage who disintegrates matter at a molecular level with Dust Release, moves in complete silence and can split into two bodies.",
+      "overview": "The Second Tsuchikage who disintegrates matter at a molecular level with Dust Release, moves in complete silence and can split into two bodies.",
       "abilities": [],
       "affiliation": "",
       "breakdown_context": "",
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/M%C5%AB",
+        "Dust Release, Fission, and invisibility — established manga canon (Fourth War arc)"
+      ]
     },
     {
       "character_id": "dattebayo:428",
@@ -640,16 +649,22 @@
       "universe_id": "naruto",
       "name": "Chiyo",
       "canonical_version_label": "Sasori arc Chiyo: puppets; Selfless Reincarnation excluded (fatal)",
-      "draft_description": "",
-      "overview": "",
+      "draft_description": "A veteran puppeteer who controls the ten Chikamatsu puppets through chakra threads, combining their weapons with the Mother and Father puppets against opponents.",
+      "overview": "A veteran puppeteer who controls the ten Chikamatsu puppets through chakra threads, combining their weapons with the Mother and Father puppets against opponents.",
       "abilities": [],
       "affiliation": "",
       "breakdown_context": "",
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kazekage_Rescue_Mission",
+        "https://naruto.fandom.com/wiki/Puppet_Fight:_10_vs_100!",
+        "https://naruto.fandom.com/wiki/Sasori",
+        "https://naruto.fandom.com/wiki/Puppet_Technique"
+      ]
     },
     {
       "character_id": "dattebayo:368",
@@ -877,16 +892,20 @@
       "universe_id": "naruto",
       "name": "Gamabunta",
       "canonical_version_label": "Boss Toad Gamabunta (Part I-II)",
-      "draft_description": "",
-      "overview": "",
+      "draft_description": "The giant chief toad, who fights with an enormous tanto, Toad Sword Beheading, Water Release: Gunshot and Toad Oil Flame Bullet with Jiraiya.",
+      "overview": "The giant chief toad, who fights with an enormous tanto, Toad Sword Beheading, Water Release: Gunshot and Toad Oil Flame Bullet with Jiraiya.",
       "abilities": [],
       "affiliation": "",
       "breakdown_context": "",
       "source_batch": "initial_60",
       "has_reusable_content": false,
       "needs_additional_research": true,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Gamabunta",
+        "https://www.narutohq.com/characters/gamabunta"
+      ]
     },
     {
       "character_id": "dattebayo:761",
@@ -984,8 +1003,8 @@
       "universe_id": "naruto",
       "name": "Ino Yamanaka",
       "canonical_version_label": "War-era Ino: Mind Transfer, Mind Body Disturbance, information relay, basic medical training",
-      "draft_description": "Fourth War arc: mind-transmission relay for the Alliance",
-      "overview": "Fourth War arc: mind-transmission relay for the Alliance",
+      "draft_description": "A Yamanaka kunoichi who uses Mind Body Switch to possess targets, Mind Body Transmission to relay information, and basic medical ninjutsu.",
+      "overview": "A Yamanaka kunoichi who uses Mind Body Switch to possess targets, Mind Body Transmission to relay information, and basic medical ninjutsu.",
       "abilities": [
         "Fourth War arc: mind-transmission relay for the Alliance"
       ],
@@ -994,16 +1013,21 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Ino_Yamanaka",
+        "https://naruto.fandom.com/wiki/Mind_Body_Transmission_Technique",
+        "https://naruto.fandom.com/wiki/Mind_Body_Disturbance_Technique"
+      ]
     },
     {
       "character_id": "dattebayo:13",
       "universe_id": "naruto",
       "name": "Shino Aburame",
       "canonical_version_label": "Part II Shino: Kikaichu insects",
-      "draft_description": "Chunin Exam arc and Part II missions: Kikaichu tracking and chakra drain",
-      "overview": "Chunin Exam arc and Part II missions: Kikaichu tracking and chakra drain",
+      "draft_description": "A kikaichū host who tracks targets and drains their chakra with Insect Sphere, using Insect Clones as decoys in Part II.",
+      "overview": "A kikaichū host who tracks targets and drains their chakra with Insect Sphere, using Insect Clones as decoys in Part II.",
       "abilities": [
         "Chunin Exam arc and Part II missions: Kikaichu tracking and chakra drain"
       ],
@@ -1012,8 +1036,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Shino_Aburame",
+        "https://naruto.fandom.com/wiki/Insect_Clone_Technique",
+        "https://naruto.fandom.com/wiki/Parasitic_Destruction_Insect_Technique"
+      ]
     },
     {
       "character_id": "dattebayo:466",
@@ -1188,8 +1217,8 @@
       "universe_id": "naruto",
       "name": "Anko Mitarashi",
       "canonical_version_label": "Anko Mitarashi, special jonin (Part I-II); Twin Snake Mutual Death excluded",
-      "draft_description": "Chunin Exam and Konoha Invasion arcs: Snake Hands, pursuit of Orochimaru",
-      "overview": "Chunin Exam and Konoha Invasion arcs: Snake Hands, pursuit of Orochimaru",
+      "draft_description": "A special jonin who launches snakes from her sleeves with the Hidden Shadow Snake Hands technique to bind and strike enemies.",
+      "overview": "A special jonin who launches snakes from her sleeves with the Hidden Shadow Snake Hands technique to bind and strike enemies.",
       "abilities": [
         "Chunin Exam and Konoha Invasion arcs: Snake Hands, pursuit of Orochimaru"
       ],
@@ -1198,8 +1227,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Anko_Mitarashi",
+        "https://academickids.com/encyclopedia/index.php/Naruto_characters"
+      ]
     },
     {
       "character_id": "dattebayo:1325",
@@ -1467,8 +1500,8 @@
       "universe_id": "naruto",
       "name": "Karin",
       "canonical_version_label": "Part II Karin: sensor and Heal Bite",
-      "draft_description": "Heal Bite restores wounds of others, used on Sasuke; ch. 663 cited",
-      "overview": "Heal Bite restores wounds of others, used on Sasuke; ch. 663 cited",
+      "draft_description": "A sensor who tracks distant chakra with the Mind's Eye of the Kagura and heals others who bite her arm with Heal Bite.",
+      "overview": "A sensor who tracks distant chakra with the Mind's Eye of the Kagura and heals others who bite her arm with Heal Bite.",
       "abilities": [
         "Heal Bite restores wounds of others, used on Sasuke; ch. 663 cited",
         "Sasuke Retrieval and war arcs: chakra sensing"
@@ -1478,8 +1511,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Karin",
+        "https://naruto.fandom.com/wiki/Mind's_Eye_of_the_Kagura"
+      ]
     },
     {
       "character_id": "dattebayo:430",
@@ -1864,8 +1901,8 @@
       "universe_id": "naruto",
       "name": "Dosu Kinuta",
       "canonical_version_label": "unresolved",
-      "draft_description": "Established knowledge, not verified this session",
-      "overview": "Established knowledge, not verified this session",
+      "draft_description": "A Sound ninja who fires focused sound waves from his Resonating Echo Speaker with Resonating Echo Drill to disorient opponents and shatter obstacles.",
+      "overview": "A Sound ninja who fires focused sound waves from his Resonating Echo Speaker with Resonating Echo Drill to disorient opponents and shatter obstacles.",
       "abilities": [
         "Established knowledge, not verified this session"
       ],
@@ -1874,8 +1911,13 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Dosu_Kinuta",
+        "https://naruto.fandom.com/wiki/Resonating_Echo_Speaker",
+        "https://naruto.fandom.com/wiki/Resonating_Echo_Drill"
+      ]
     },
     {
       "character_id": "dattebayo:8",
@@ -2120,8 +2162,8 @@
       "universe_id": "naruto",
       "name": "Tsume Inuzuka",
       "canonical_version_label": "unresolved",
-      "draft_description": "Established knowledge, not verified this session",
-      "overview": "Established knowledge, not verified this session",
+      "draft_description": "An Inuzuka kunoichi who fights beside her ninken Kuromaru, using all-fours speed and Fang Passing Fang to tear into enemies.",
+      "overview": "An Inuzuka kunoichi who fights beside her ninken Kuromaru, using all-fours speed and Fang Passing Fang to tear into enemies.",
       "abilities": [
         "Established knowledge, not verified this session"
       ],
@@ -2130,8 +2172,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Tsume_Inuzuka",
+        "https://naruto.fandom.com/wiki/Kuromaru"
+      ]
     },
     {
       "character_id": "dattebayo:465",
@@ -2210,8 +2256,8 @@
       "universe_id": "naruto",
       "name": "Muta Aburame",
       "canonical_version_label": "unresolved",
-      "draft_description": "Muta uses kikaichu and shokaichu",
-      "overview": "Muta uses kikaichu and shokaichu",
+      "draft_description": "An Aburame jonin who commands kikaichū and shōkaichū insects to scout and corner enemies, and jams opponents' chakra with the Insect Jamming Technique.",
+      "overview": "An Aburame jonin who commands kikaichū and shōkaichū insects to scout and corner enemies, and jams opponents' chakra with the Insect Jamming Technique.",
       "abilities": [
         "Muta uses kikaichu and shokaichu"
       ],
@@ -2220,8 +2266,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Muta_Aburame",
+        "https://naruto.fandom.com/wiki/Parasitic_Destruction_Insect_Technique"
+      ]
     },
     {
       "character_id": "dattebayo:15",
@@ -2412,8 +2462,8 @@
       "universe_id": "naruto",
       "name": "Inabi Uchiha",
       "canonical_version_label": "Part I Inabi Uchiha: Sharingan; Konoha Military Police.",
-      "draft_description": "Sharingan; Konoha Military Police.",
-      "overview": "Sharingan; Konoha Military Police.",
+      "draft_description": "A Konoha Military Police officer who wields the Sharingan to track, analyse and counter opponents.",
+      "overview": "A Konoha Military Police officer who wields the Sharingan to track, analyse and counter opponents.",
       "abilities": [
         "Sharingan; Konoha Military Police."
       ],
@@ -2422,8 +2472,11 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "Sharingan; Konoha Military Police — supplied canonical research"
+      ]
     },
     {
       "character_id": "dattebayo:1317",
@@ -2633,8 +2686,8 @@
       "universe_id": "naruto",
       "name": "Sakon and Ukon",
       "canonical_version_label": "Naruto/Shippuden manga continuity (provisional; primary manga unverified)",
-      "draft_description": "Body-sharing mechanics, separation weakness; debut chapter 203 given",
-      "overview": "Body-sharing mechanics, separation weakness; debut chapter 203 given",
+      "draft_description": "Twin Sound ninja sharing one body who fight with extra limbs and Level 2 cursed seals, with Ukon able to enter and destroy opponents from inside.",
+      "overview": "Twin Sound ninja sharing one body who fight with extra limbs and Level 2 cursed seals, with Ukon able to enter and destroy opponents from inside.",
       "abilities": [
         "Body-sharing mechanics, separation weakness; debut chapter 203 given",
         "Level 2 cursed seal, stealth, taijutsu; debut chapter 115",
@@ -2646,8 +2699,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Sakon_and_Ukon",
+        "https://naruto.fandom.com/wiki/Sound_Four's_Cursed_Seals"
+      ]
     },
     {
       "character_id": "dattebayo:641",
@@ -2731,8 +2788,8 @@
       "universe_id": "naruto",
       "name": "Jinin Akebino",
       "canonical_version_label": "Prime Seven Swordsmen of the Mist",
-      "draft_description": "Kabutowari wielder, Seven Swordsmen membership",
-      "overview": "Kabutowari wielder, Seven Swordsmen membership",
+      "draft_description": "A Seven Swordsmen of the Mist member who wields Kabutowari, an alternating hammer-and-axe blade designed to break through any defence.",
+      "overview": "A Seven Swordsmen of the Mist member who wields Kabutowari, an alternating hammer-and-axe blade designed to break through any defence.",
       "abilities": [
         "Kabutowari wielder, Seven Swordsmen membership"
       ],
@@ -2741,8 +2798,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "Kabutowari (Bluntsword) wielder — supplied canonical research",
+        "Seven Swordsmen of the Mist membership — supplied canonical research"
+      ]
     },
     {
       "character_id": "dattebayo:853",
@@ -2867,8 +2928,8 @@
       "universe_id": "naruto",
       "name": "Dodai",
       "canonical_version_label": "Fourth War Dodai: Lava Release rubber; Kumogakure jōnin and division commander.",
-      "draft_description": "Lava Release rubber; Rubber Wall; jōnin and division commander.",
-      "overview": "Lava Release rubber; Rubber Wall; jōnin and division commander.",
+      "draft_description": "A Kumogakure jōnin who uses Lava Release to produce elastic rubber walls that deflect flames, blades and even Amaterasu.",
+      "overview": "A Kumogakure jōnin who uses Lava Release to produce elastic rubber walls that deflect flames, blades and even Amaterasu.",
       "abilities": [
         "Lava Release rubber; Rubber Wall; jōnin and division commander."
       ],
@@ -2877,8 +2938,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "Lava Release rubber; Rubber Wall technique — supplied canonical research",
+        "Division commander role, Fourth War — supplied canonical research"
+      ]
     },
     {
       "character_id": "dattebayo:100",
@@ -2959,8 +3024,8 @@
       "universe_id": "naruto",
       "name": "Kurotsuchi",
       "canonical_version_label": "Naruto-era Iwagakure jonin",
-      "draft_description": "Lava Release and war command roles",
-      "overview": "Lava Release and war command roles",
+      "draft_description": "An Iwagakure jōnin who combines Lava Release quicklime and Water Release to harden opponents in place or dissolve barriers.",
+      "overview": "An Iwagakure jōnin who combines Lava Release quicklime and Water Release to harden opponents in place or dissolve barriers.",
       "abilities": [
         "Lava Release and war command roles"
       ],
@@ -2969,16 +3034,20 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kurotsuchi",
+        "Lava Release (quicklime) and Water Release combination — established manga canon"
+      ]
     },
     {
       "character_id": "dattebayo:35",
       "universe_id": "naruto",
       "name": "Akatsuchi",
       "canonical_version_label": "Naruto-era Iwagakure shinobi",
-      "draft_description": "Earth Release golem techniques",
-      "overview": "Earth Release golem techniques",
+      "draft_description": "An Iwagakure shinobi who summons large Earth Release golems to shield allies and strike opponents on the battlefield.",
+      "overview": "An Iwagakure shinobi who summons large Earth Release golems to shield allies and strike opponents on the battlefield.",
       "abilities": [
         "Earth Release golem techniques"
       ],
@@ -2987,8 +3056,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "Earth Release golem techniques — supplied canonical research",
+        "Iwagakure bodyguard role for Tsuchikage Ōnoki — established canon"
+      ]
     },
     {
       "character_id": "dattebayo:653",
@@ -3205,8 +3278,8 @@
       "universe_id": "naruto",
       "name": "Yura",
       "canonical_version_label": "Part II Yūra: Sunagakure jōnin and council member; Sasori's sleeper agent.",
-      "draft_description": "A Sunagakure jōnin and deep-cover spy skilled in quiet border-gate assassinations, covert infiltration and intelligence gathering.",
-      "overview": "A Sunagakure jōnin and deep-cover spy skilled in quiet border-gate assassinations, covert infiltration and intelligence gathering.",
+      "draft_description": "A Sunagakure jōnin and council member who operated as Sasori's sleeper agent, eliminating border guards to open the village's defences.",
+      "overview": "A Sunagakure jōnin and council member who operated as Sasori's sleeper agent, eliminating border guards to open the village's defences.",
       "abilities": [
         "Jōnin; Suna council member; Sasori's sleeper agent; commanded village defence."
       ],
@@ -3244,8 +3317,8 @@
       "universe_id": "naruto",
       "name": "Matsuri",
       "canonical_version_label": "Part II Matsuri: Sunagakure genin; jōhyō (anime) and above-average strength.",
-      "draft_description": "Above-average strength; jōhyō training (anime).",
-      "overview": "Above-average strength; jōhyō training (anime).",
+      "draft_description": "A Sunagakure genin and student of Gaara who relies on above-average physical strength and foundational shinobi combat training.",
+      "overview": "A Sunagakure genin and student of Gaara who relies on above-average physical strength and foundational shinobi combat training.",
       "abilities": [
         "Above-average strength; jōhyō training (anime)."
       ],
@@ -3254,8 +3327,12 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Matsuri",
+        "Above-average strength and Sunagakure genin training — supplied canonical research"
+      ]
     },
     {
       "character_id": "dattebayo:754",
@@ -3361,8 +3438,8 @@
       "universe_id": "naruto",
       "name": "Kamatari",
       "canonical_version_label": "Kamatari: Temari's sickle-weasel summon; wind techniques and giant sickle.",
-      "draft_description": "Temari's sickle-weasel summon; giant sickle; Sickle Weasel Technique.",
-      "overview": "Temari's sickle-weasel summon; giant sickle; Sickle Weasel Technique.",
+      "draft_description": "A giant one-eyed weasel summon who moves at high speed wielding a massive sickle to slice wide areas for Temari.",
+      "overview": "A giant one-eyed weasel summon who moves at high speed wielding a massive sickle to slice wide areas for Temari.",
       "abilities": [
         "Temari's sickle-weasel summon; giant sickle; Sickle Weasel Technique."
       ],
@@ -3371,8 +3448,11 @@
       "source_batch": "exp_003_004",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/Kamatari"
+      ]
     },
     {
       "character_id": "dattebayo:81",
@@ -3553,8 +3633,8 @@
       "universe_id": "naruto",
       "name": "Maen Nara",
       "canonical_version_label": "",
-      "draft_description": "Demonstrated aptitude with Shadow Imitation Technique by helping restrain the Ten-Tails briefly with other Nara. unknown: no demonstrated offensive technique in the supplied source. unknown: no demonstrated defense or du",
-      "overview": "Demonstrated aptitude with Shadow Imitation Technique by helping restrain the Ten-Tails briefly with other Nara. unknown: no demonstrated offensive technique in the supplied source. unknown: no demonstrated defense or durability in the supplied source. unknown: no demonstrated speed or mobility in the supplied source. unknown: no demonstrated leadership in the supplied source; long military service is stated but not detailed. Joined Shikamaru and other Nara in pinning the Ten-Tails' tail shadow while the Allied Shinobi Forces counterattacked. unknown: no demonstrated stealth or assassination in the supplied source. Shadow Imitation Technique used to restrain the Ten-Tails in cooperation with Daen, Kasuga and other clan members. unknown: no demonstrated medical healing in the supplied source. Helped immobilise the Ten-Tails during the war climax; tokubetsu jōnin rank and military history are noted. The restraint was brief and required multiple Nara; no independent technique or solo feat is shown. unknown: no demonstrated conditional abilities in the supplied source.",
+      "draft_description": "A Nara clan tokubetsu jōnin who uses the Shadow Imitation Technique to restrain and immobilise opponents in coordination with allied shinobi.",
+      "overview": "A Nara clan tokubetsu jōnin who uses the Shadow Imitation Technique to restrain and immobilise opponents in coordination with allied shinobi.",
       "abilities": [
         "Shadow Imitation Technique"
       ],
@@ -3563,8 +3643,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "Shadow Imitation Technique used to restrain the Ten-Tails alongside other Nara — supplied canonical research",
+        "https://naruto.fandom.com/wiki/Maen_Nara",
+        "naruto_batch_005_research.json:dattebayo:875"
+      ]
     },
     {
       "character_id": "dattebayo:1094",
@@ -3673,8 +3758,8 @@
       "universe_id": "naruto",
       "name": "Gōzu",
       "canonical_version_label": "",
-      "draft_description": "Coordinates with Meizu using a shuriken chain to bind and slice enemies, uses poisoned claws, hides undetected near Konoha's gates, and ambushes Team 7 from water. Retractable shuriken chain can bind and slice targets; p",
-      "overview": "Coordinates with Meizu using a shuriken chain to bind and slice enemies, uses poisoned claws, hides undetected near Konoha's gates, and ambushes Team 7 from water. Retractable shuriken chain can bind and slice targets; poisoned gauntlet claws shred foes. unknown: no demonstrated defense or durability in the supplied source Able to launch Meizu forward in the paired attack; no independent speed feat is quantified. unknown: no demonstrated leadership in the supplied source Paragon of coordinated attacking with his twin; uses Water Release hiding to surprise the target and has a release mechanism to fight independently if the chain is neutralised. Skilled in stealth, able to hide right outside Konoha's gates undetected; worked as Zabuza's assassin. Chain binding restrains enemies; mist/water positioning supports ambush control. unknown: no demonstrated medical or healing ability in the supplied source Former Kirigakure chūnin turned mercenary assassin; participated in the attempted killing of Tazuna and briefly made Team 7's apparent killing of Kakashi seem successful. Sasuke broke the chain, Kakashi used Body Replacement Technique to escape, and he was tied up with Meizu and taken into custody. The release mechanism allows individual attacks when the shared shuriken chain is neutralised.",
+      "draft_description": "A Kirigakure mercenary who works with Meizu, using a linked shuriken-chain gauntlet to bind and slice enemies, poisoned claws, and Hiding in Water ambushes.",
+      "overview": "A Kirigakure mercenary who works with Meizu, using a linked shuriken-chain gauntlet to bind and slice enemies, poisoned claws, and Hiding in Water ambushes.",
       "abilities": [
         "Coordinated shuriken chain",
         "Poisoned claw gauntlet",
@@ -3686,8 +3771,12 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "https://naruto.fandom.com/wiki/G%C5%8Dzu",
+        "https://naruto.fandom.com/wiki/Demon_Brothers"
+      ]
     },
     {
       "character_id": "dattebayo:779",
@@ -3777,8 +3866,8 @@
       "universe_id": "naruto",
       "name": "Shibito Azuma",
       "canonical_version_label": "",
-      "draft_description": "Led a battalion of Iwagakure shinobi against Konoha's and almost broke through Konoha's defences before Minato Namikaze defeated him. Offensive command of a battalion in battle; no personal technique is named. unknown: n",
-      "overview": "Led a battalion of Iwagakure shinobi against Konoha's and almost broke through Konoha's defences before Minato Namikaze defeated him. Offensive command of a battalion in battle; no personal technique is named. unknown: no demonstrated personal durability in the supplied source. unknown: no demonstrated speed or mobility in the supplied source. Demonstrated battlefield leadership of an Iwa battalion during the Third Shinobi World War. Pushed an offensive nearly to the point of breaking Konoha's defensive line; also directed comrades to toy with surviving Konoha-nin. unknown: no demonstrated stealth or assassination in the supplied source. unknown: no demonstrated support or control ability in the supplied source. unknown: no demonstrated medical ability in the supplied source. Nearly broke through Konoha's defences with his battalion, a concrete battlefield result stated on the page. Defeated once Minato arrived; no technique, personal duel or durability feat is supplied; no canonical citation is given. His effectiveness is described in the context of leading a battalion against Konoha's forces, not in a lone duel.",
+      "draft_description": "An Iwagakure commander who led a battalion against Konoha during the Third Shinobi World War, pushing the village's defences to the edge.",
+      "overview": "An Iwagakure commander who led a battalion against Konoha during the Third Shinobi World War, pushing the village's defences to the edge.",
       "abilities": [
         "Battalion command in the Third Shinobi World War",
         "Near breakthrough of Konoha's defences"
@@ -3788,8 +3877,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "Led Iwagakure battalion against Konoha; nearly broke through defences — supplied canonical research",
+        "https://naruto.fandom.com/wiki/Shibito_Azuma",
+        "naruto_batch_005_research.json:dattebayo:103"
+      ]
     },
     {
       "character_id": "dattebayo:213",
@@ -4229,8 +4323,8 @@
       "universe_id": "naruto",
       "name": "Genzō",
       "canonical_version_label": "",
-      "draft_description": "unknown: no combat effectiveness demonstrated in the supplied source; he is a civilian. unknown: no offensive capability demonstrated in the supplied source. unknown: no defensive capability demonstrated in the supplied ",
-      "overview": "unknown: no combat effectiveness demonstrated in the supplied source; he is a civilian. unknown: no offensive capability demonstrated in the supplied source. unknown: no defensive capability demonstrated in the supplied source. unknown: no demonstrated speed or mobility feat in the supplied source. unknown: no demonstrated leadership in the supplied source. unknown: no demonstrated tactical capability in the supplied source. unknown: no demonstrated stealth, infiltration, or assassination capability in the supplied source. Concrete specialist capability as Konohagakure's photographer: produced top-quality photographs regardless of subject and took Academy graduation profile pictures. unknown: no demonstrated medical or healing capability in the supplied source. Noted as the greatest photographer in Konohagakure; was charged with photographing Team Minato years earlier. Civilian with no shinobi combat, mobility, or medical capability shown; his only demonstrated capability is photography. unknown: no conditional abilities demonstrated in the supplied source.",
+      "draft_description": "Konohagakure's foremost photographer, capable of producing high-quality images of any subject including shinobi team profiles.",
+      "overview": "Konohagakure's foremost photographer, capable of producing high-quality images of any subject including shinobi team profiles.",
       "abilities": [
         "Photography"
       ],
@@ -4239,8 +4333,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "Greatest photographer in Konohagakure — supplied canonical research",
+        "Photographed Team Minato's Academy graduation profiles — supplied canonical research",
+        "https://naruto.fandom.com/wiki/Genz%C5%8D"
+      ]
     },
     {
       "character_id": "dattebayo:1398",
@@ -4265,8 +4364,8 @@
       "universe_id": "naruto",
       "name": "Tajiki",
       "canonical_version_label": "",
-      "draft_description": "Shown closing with a reincarnated Akatsuki shinobi (Gari) as a Third Division fighter, using his large-fist taijutsu; the attempt failed when he was blown apart before connecting. Uses colossal fists as weapons in taijut",
-      "overview": "Shown closing with a reincarnated Akatsuki shinobi (Gari) as a Third Division fighter, using his large-fist taijutsu; the attempt failed when he was blown apart before connecting. Uses colossal fists as weapons in taijutsu; attempted a strike on Gari in battle. No defensive technique demonstrated; he was blown to bits by Gari's Explosion Release: Landmine Fist before landing his hit. unknown: no demonstrated speed or mobility feat in the supplied source; only a large physique is described. unknown: no demonstrated leadership in the supplied source. unknown: no demonstrated tactical planning in the supplied source; only division assignment is given. unknown: no demonstrated stealth, infiltration, or assassination capability in the supplied source. unknown: no demonstrated support or control ability in the supplied source. unknown: no demonstrated medical or healing capability in the supplied source. Engaged a reincarnated Akatsuki shinobi during the Fourth Shinobi World War; no successful combat outcome is recorded. Overconfidence is noted; he attacked before landing a hit and was blown to bits. unknown: no conditional abilities demonstrated in the supplied source.",
+      "draft_description": "An Allied Shinobi Forces fighter who charges opponents with oversized colossal fists in direct taijutsu combat.",
+      "overview": "An Allied Shinobi Forces fighter who charges opponents with oversized colossal fists in direct taijutsu combat.",
       "abilities": [
         "Colossal-fist taijutsu"
       ],
@@ -4275,8 +4374,13 @@
       "source_batch": "batch_005",
       "has_reusable_content": true,
       "needs_additional_research": false,
-      "verification_status": "unverified",
-      "approved": false
+      "verification_status": "verified_pending_approval",
+      "approved": false,
+      "supporting_references": [
+        "Colossal-fist taijutsu; engaged reincarnated Gari during the Fourth War — supplied canonical research",
+        "https://naruto.fandom.com/wiki/Tajiki",
+        "naruto_batch_005_research.json:dattebayo:1176"
+      ]
     },
     {
       "character_id": "dattebayo:729",

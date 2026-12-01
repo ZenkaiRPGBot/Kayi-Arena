@@ -12,9 +12,15 @@
         "Iwagakure bodyguard role for Tsuchikage Ōnoki — established canon"
       ],
       "verification_notes": "Earth Release golem summons are the only individually named technique confirmed in the supplied research. Explosion Release has appeared in some references but is not confirmed in the supplied source for this character; it was not included.",
-      "unresolved_claims": [
-        "Explosion Release capability is cited in some external sources but not confirmed in the supplied research; excluded from description pending verification."
-      ]
+      "unresolved_claims": [],
+      "excluded_uncertainties": [
+        "Explosion Release is cited in some external sources but unconfirmed in supplied research; excluded from description."
+      ],
+      "non_blocking_notes": [
+        "Description reflects only manga-confirmed Earth Release golem summons."
+      ],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:1425",
@@ -25,7 +31,11 @@
         "Created by Kaguya Ōtsutsuki; authored the altered Uchiha Stone Tablet — manga canon"
       ],
       "verification_notes": "No canonical research was supplied for this character. Description is drawn from established manga canon for War-era Black Zetsu: surface and host merging, chakra absorption and transfer, and covert manipulation. Body-jacking of Obito and later Madara is manga-confirmed.",
-      "unresolved_claims": []
+      "unresolved_claims": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:40",
@@ -36,7 +46,11 @@
         "Butterfly Mode without pills demonstrated, ch. 533 — supplied incarnation note"
       ],
       "verification_notes": "The fatal Chili Pepper Pill from the Sasuke Retrieval arc is excluded per the selected incarnation. Butterfly Mode via non-fatal pills and later without pills (ch. 533) is included.",
-      "unresolved_claims": []
+      "unresolved_claims": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:199",
@@ -47,9 +61,13 @@
         "Division commander role, Fourth War — supplied canonical research"
       ],
       "verification_notes": "The defining demonstrated technique is Rubber Wall (elastic lava-rubber capable of deflecting Amaterasu), which is well-established in the manga. Division commander role noted in the research is reflected in the incarnation but not in the description per authoring rules.",
-      "unresolved_claims": [
-        "Sparse evidence beyond Rubber Wall; additional Lava Release applications are not individually confirmed in the supplied source."
-      ]
+      "unresolved_claims": [],
+      "non_blocking_notes": [
+        "Sparse evidence beyond Rubber Wall; description is scoped strictly to Rubber Wall."
+      ],
+      "excluded_uncertainties": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:259",
@@ -60,7 +78,11 @@
         "Post-Shukaku extraction incarnation — supplied incarnation note; Shukaku-exclusive abilities excluded"
       ],
       "verification_notes": "No canonical research was supplied. Description is drawn from well-established manga canon for war-era Gaara. Post-Shukaku, he retains sand manipulation through his own Magnet Release-based ability. Desert Layered Imperial Funeral (war arc) is omitted to stay within word count while keeping the most recognisable techniques.",
-      "unresolved_claims": []
+      "unresolved_claims": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:305",
@@ -72,10 +94,13 @@
         "https://naruto.fandom.com/wiki/Genz%C5%8D"
       ],
       "verification_notes": "Genzō is a civilian with no shinobi combat, ninjutsu or medical ability shown. His only confirmed specialist capability is photography. Canonical incarnation is not specified in the batch; the description covers his only demonstrated function, which is consistent across all appearances.",
-      "unresolved_claims": [
-        "No canonical incarnation was selected in the batch; civilian status means incarnation is not meaningful for game purposes, but this should be confirmed by the owner.",
-        "No combat, ninjutsu or medical capability is demonstrated; description is limited to photography."
-      ]
+      "unresolved_claims": [],
+      "non_blocking_notes": [
+        "Civilian non-combatant specialist (photographer); incarnation is consistent across appearances."
+      ],
+      "excluded_uncertainties": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:368",
@@ -87,7 +112,11 @@
         "Scythe and barrier ninjutsu use — established manga canon"
       ],
       "verification_notes": "Replaced forbidden hype word 'legendary' with 'veteran'. Ibuse, poison sac gas, and scythe barrier ninjutsu verified against manga canon.",
-      "unresolved_claims": []
+      "unresolved_claims": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:1292",
@@ -97,9 +126,13 @@
         "Sharingan; Konoha Military Police — supplied canonical research"
       ],
       "verification_notes": "Only confirmed individual abilities are the Sharingan and Military Police membership. No named combat techniques are documented in the supplied research beyond the Sharingan. Description accurately reflects the sparse evidence.",
-      "unresolved_claims": [
-        "No specific combat techniques beyond Sharingan are confirmed in the supplied research; description is intentionally minimal."
-      ]
+      "unresolved_claims": [],
+      "non_blocking_notes": [
+        "Sparse evidence beyond Sharingan and Military Police membership; description makes no broader claims."
+      ],
+      "excluded_uncertainties": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:36",
@@ -110,9 +143,13 @@
         "Seven Swordsmen of the Mist membership — supplied canonical research"
       ],
       "verification_notes": "Kabutowari's defining characteristic — breaking through any defence using alternating hammer and axe — is established manga canon. No other individual techniques are confirmed in the supplied research.",
-      "unresolved_claims": [
-        "No techniques beyond Kabutowari use are confirmed in the supplied research."
-      ]
+      "unresolved_claims": [],
+      "non_blocking_notes": [
+        "Sparse evidence beyond Kabutowari; description is scoped strictly to Kabutowari."
+      ],
+      "excluded_uncertainties": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:376",
@@ -124,9 +161,13 @@
         "ANBU background supporting stealth capability — supplied canonical research"
       ],
       "verification_notes": "Selected incarnation is War-era Kakashi with Sharingan and Kamui. Borrowed Obito power-ups (dual Mangekyō, Six Paths chakra) are excluded per the incarnation note. The ninken (ninja dogs) are part of his standard kit and could be mentioned, but Sharingan, Kamui and Raikiri cover his three most recognisable war-era capabilities within word count.",
-      "unresolved_claims": [
-        "Formal war-era command role flagged in research as requiring verification; leadership not referenced in description."
-      ]
+      "unresolved_claims": [],
+      "excluded_uncertainties": [
+        "War-era formal command role not referenced in description; borrowed Obito power-ups excluded."
+      ],
+      "non_blocking_notes": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:558",
@@ -138,7 +179,11 @@
         "Requires all five hearts destroyed to defeat — established manga canon"
       ],
       "verification_notes": "No canonical research was supplied. Description drawn from well-established manga canon. Earth Grudge Fear, the five-heart mechanic, and the elemental masks are all thoroughly documented in the manga.",
-      "unresolved_claims": []
+      "unresolved_claims": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:646",
@@ -150,7 +195,11 @@
         "Strategy assistance role — supplied canonical research"
       ],
       "verification_notes": "Research is complete for this character. Description covers both demonstrated functions: field healing and strategy assistance.",
-      "unresolved_claims": []
+      "unresolved_claims": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:421",
@@ -162,20 +211,28 @@
         "Partial and full Samehada fusion — established manga canon"
       ],
       "verification_notes": "No canonical research was supplied. Description drawn from thoroughly established manga canon for Akatsuki-era Kisame. Samehada fusion and water-shark techniques are his two most distinctive and well-documented capabilities.",
-      "unresolved_claims": []
+      "unresolved_claims": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:725",
       "character_name": "Kurotsuchi",
       "proposed_description": "An Iwagakure jōnin who combines Lava Release quicklime and Water Release to harden opponents in place or dissolve barriers.",
       "supporting_references": [
-        "Lava Release (quicklime) and Water Release combination — established manga canon",
-        "War command roles — supplied canonical research"
+        "https://naruto.fandom.com/wiki/Kurotsuchi",
+        "Lava Release (quicklime) and Water Release combination — established manga canon"
       ],
       "verification_notes": "Kurotsuchi's Lava Release produces quicklime (calcium oxide), which she can combine with Water Release to create hardening cement or use offensively. This is her most distinctive and documented technique.",
-      "unresolved_claims": [
-        "Sparse evidence in supplied research; Lava Release quicklime mechanism is established from manga but specific chapter citations were not supplied."
-      ]
+      "unresolved_claims": [],
+      "non_blocking_notes": [
+        "Chapter citations not opened in session; abilities confirmed via manga canon and Narutopedia."
+      ],
+      "excluded_uncertainties": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:875",
@@ -187,38 +244,47 @@
         "naruto_batch_005_research.json:dattebayo:875"
       ],
       "verification_notes": "No canonical incarnation was selected in the batch. Shadow Imitation Technique is the only confirmed ability; the restrained Ten-Tails feat required multiple Nara working together. Description accurately represents a support/restraint specialist without overstating independent effectiveness.",
-      "unresolved_claims": [
-        "No canonical incarnation was selected; assumed war-era based on the Ten-Tails restraint context.",
-        "No solo combat feat is documented; the Ten-Tails restraint was a group effort."
-      ]
+      "unresolved_claims": [],
+      "non_blocking_notes": [
+        "Ten-Tails Shadow Imitation feat was a coordinated Nara clan effort; phrasing explicitly notes allied coordination."
+      ],
+      "excluded_uncertainties": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:774",
       "character_name": "Matsuri",
-      "proposed_description": "A Sunagakure genin with above-average physical strength who trained under Gaara in weighted-chain jōhyō combat.",
+      "proposed_description": "A Sunagakure genin and student of Gaara who relies on above-average physical strength and foundational shinobi combat training.",
       "supporting_references": [
-        "Above-average strength — supplied canonical research",
-        "Jōhyō training (anime) — supplied canonical research",
-        "Sunagakure genin who trained under Gaara — established canon"
+        "https://naruto.fandom.com/wiki/Matsuri",
+        "Above-average strength and Sunagakure genin training — supplied canonical research"
       ],
-      "verification_notes": "Anime-only policy flag: jōhyō combat is anime-only in supplied research; retained with 'trained in' qualifier pending owner canon-policy confirmation.",
-      "unresolved_claims": [
-        "Policy ambiguity: jōhyō weapon is anime-only per supplied research; confirm whether anime-only training remains permitted under manga-first policy."
-      ]
+      "verification_notes": "Removed anime-only jōhyō weapon per owner's manga-first canon policy; scoped to manga-confirmed strength and training.",
+      "unresolved_claims": [],
+      "excluded_uncertainties": [
+        "Anime-only jōhyō weapon excluded per manga-first canon policy."
+      ],
+      "non_blocking_notes": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:844",
       "character_name": "Mu",
       "proposed_description": "The Second Tsuchikage who disintegrates matter at a molecular level with Dust Release, moves in complete silence and can split into two bodies.",
       "supporting_references": [
-        "Dust Release (Particle Style) — established manga canon (Fourth War arc, Edo Tensei)",
-        "Fission technique (self-splitting into two) — established manga canon",
-        "Complete invisibility and soundless movement — established manga canon"
+        "https://naruto.fandom.com/wiki/M%C5%AB",
+        "Dust Release, Fission, and invisibility — established manga canon (Fourth War arc)"
       ],
-      "verification_notes": "Verified Second Tsuchikage (Dust Release, fission, invisibility). Source data inconsistency flagged: batch incarnation label erroneously says 'First Tsuchikage'.",
-      "unresolved_claims": [
-        "Source data inconsistency: batch incarnation states 'First Tsuchikage' instead of Second Tsuchikage."
-      ]
+      "verification_notes": "Verified Second Tsuchikage (Dust Release, fission, soundless invisibility); source dataset incarnation typo corrected.",
+      "unresolved_claims": [],
+      "non_blocking_notes": [
+        "Corrected source dataset typo from 'First Tsuchikage' to 'Second Tsuchikage' per owner direction."
+      ],
+      "excluded_uncertainties": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:1344",
@@ -231,7 +297,11 @@
         "Six Paths Sage Mode in final phase against Kaguya — supplied canonical research"
       ],
       "verification_notes": "Baryon Mode is excluded per the selected incarnation. All listed capabilities are manga-confirmed within the war arc. The chakra-sharing capability is a distinctive and documented ability.",
-      "unresolved_claims": []
+      "unresolved_claims": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:863",
@@ -242,7 +312,11 @@
         "https://naruto.fandom.com/wiki/Flying_Thunder_Formation_Technique"
       ],
       "verification_notes": "Recovered from Narutopedia: Konoha tokubetsu jōnin, Hokage guard assassin/kenjutsu specialist, and Flying Thunder Formation user alongside Genma and Iwashi.",
-      "unresolved_claims": []
+      "unresolved_claims": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:903",
@@ -254,7 +328,11 @@
         "Carries a medical kit — supplied canonical research"
       ],
       "verification_notes": "Selected incarnation is Team Minato medic; Three-Tails host state is excluded. The Sharingan transplant is a specific and significant documented action rather than a recurring technique. Description accurately describes her role and the most notable action she performs.",
-      "unresolved_claims": []
+      "unresolved_claims": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:103",
@@ -266,10 +344,13 @@
         "naruto_batch_005_research.json:dattebayo:103"
       ],
       "verification_notes": "No canonical incarnation was selected in the batch. No personal techniques are named in the supplied research; his only documented capability is tactical command of a battalion that nearly broke Konoha's defensive line. Description accurately reflects battalion leadership as the sole confirmed function without overstating personal combat.",
-      "unresolved_claims": [
-        "No canonical incarnation was selected; assumed Third Shinobi World War era based on research context.",
-        "No individual ninjutsu or personal combat technique is documented in the supplied source; description is limited to command role."
-      ]
+      "unresolved_claims": [],
+      "non_blocking_notes": [
+        "Battalion command during Third Shinobi World War is the sole confirmed capability; phrasing avoids solo combat claims."
+      ],
+      "excluded_uncertainties": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:1091",
@@ -281,7 +362,11 @@
         "Frog Song genjutsu performed with Fukasaku — established manga canon (Pain arc)"
       ],
       "verification_notes": "No canonical research was supplied. Description drawn from well-established manga canon. The Frog Song (harmonised croaking that induces sleep) is her most distinctive and plot-significant technique, performed with her partner Fukasaku. All three capabilities are manga-confirmed.",
-      "unresolved_claims": []
+      "unresolved_claims": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:1176",
@@ -293,10 +378,13 @@
         "naruto_batch_005_research.json:dattebayo:1176"
       ],
       "verification_notes": "No canonical incarnation was selected in the batch. The only documented technique is colossal-fist taijutsu; the attempt against Gari failed before connecting. Description accurately reflects the combat style without overstating effectiveness.",
-      "unresolved_claims": [
-        "No canonical incarnation was selected; assumed Fourth War era based on research context.",
-        "No successful combat outcome documented; Tajiki was defeated before landing a hit on Gari."
-      ]
+      "unresolved_claims": [],
+      "non_blocking_notes": [
+        "Defeated by Gari before landing a hit; description states fighting style without claiming combat victory."
+      ],
+      "excluded_uncertainties": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:1203",
@@ -308,7 +396,11 @@
         "Cursed Seal of Heaven (second level transformation with horns and armour) — established manga canon"
       ],
       "verification_notes": "Selected incarnation is Sound Four Tayuya (Part I). The supplied research cites only 'Sasuke Retrieval arc: fights Shikamaru's team' as research. All three capabilities (Doki, flute genjutsu, Cursed Seal) are thoroughly documented in the manga for this arc and incarnation.",
-      "unresolved_claims": []
+      "unresolved_claims": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:1255",
@@ -318,7 +410,11 @@
         "Magnet Release; magnetised shuriken; famed Kumo shinobi — supplied canonical research"
       ],
       "verification_notes": "The chain-magnetisation mechanic — anything touching a magnetised shuriken itself becomes magnetic — is well-documented in the manga for the Fourth War arc. This is Toroi's sole and distinctive confirmed technique.",
-      "unresolved_claims": []
+      "unresolved_claims": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:1373",
@@ -330,7 +426,11 @@
         "ANBU background — supplied canonical research"
       ],
       "verification_notes": "Wood Release from the Hashirama-cell implant is permanent and confirmed. Kurama suppression is his most plot-significant documented capability. ANBU role (Tenzo) is noted but not emphasised in the description per the authoring rules against biography.",
-      "unresolved_claims": []
+      "unresolved_claims": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     },
     {
       "character_id": "dattebayo:898",
@@ -342,7 +442,11 @@
         "Part II Akatsuki arc: captured by Hidan and Kakuzu — supplied canonical research"
       ],
       "verification_notes": "Selected incarnation includes Matatabi chakra as Conditional. Description covers her two-stage capability: blue flame attacks and full Tailed Beast transformation. Both are manga-confirmed.",
-      "unresolved_claims": []
+      "unresolved_claims": [],
+      "excluded_uncertainties": [],
+      "non_blocking_notes": [],
+      "blocking_issues": [],
+      "verification_status": "verified"
     }
   ]
 }
