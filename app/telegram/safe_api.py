@@ -332,3 +332,93 @@ async def edit_card_message_safe(
         reply_markup=reply_markup,
     )
     return ok, False
+
+
+async def send_rich_message_safe(
+    bot: Bot,
+    *,
+    chat_id: int | str,
+    document: Any,
+    prefer_native: bool = False,
+    reply_to_message_id: int | None = None,
+    disable_web_page_preview: bool = True,
+) -> Message | None:
+    """Send a RichDocument using native Rich Messages when supported, else fallback."""
+    from app.telegram.rich_messages import supports_native_rich_messages
+
+    if prefer_native and (supports_native_rich_messages() or hasattr(bot, "send_rich_message")):
+        try:
+            payload = document.to_native_rich_payload()
+            send_fn = getattr(bot, "send_rich_message", None)
+            if callable(send_fn):
+                return await _call_with_retry(
+                    lambda: send_fn(
+                        chat_id=chat_id,
+                        rich_message=payload,
+                        reply_to_message_id=reply_to_message_id,
+                    )
+                )
+        except TelegramBadRequest as exc:
+            logger.info("Native sendRichMessage failed (%s); falling back to HTML", exc)
+        except Exception as exc:
+            logger.info("Native sendRichMessage unavailable (%s); falling back", type(exc).__name__)
+
+    text, markup, _media = document.render_conventional()
+    return await send_message_safe(
+        bot,
+        chat_id=chat_id,
+        text=text,
+        reply_markup=markup,
+        reply_to_message_id=reply_to_message_id,
+        disable_web_page_preview=disable_web_page_preview,
+    )
+
+
+async def edit_rich_message_safe(
+    bot: Bot,
+    *,
+    chat_id: int | str,
+    message_id: int,
+    document: Any,
+    prefer_native: bool = False,
+    disable_web_page_preview: bool = True,
+) -> bool:
+    """Edit a message with a RichDocument using native Rich Messages or HTML fallback."""
+    from app.telegram.rich_messages import supports_native_rich_messages
+
+    if prefer_native and (
+        supports_native_rich_messages() or hasattr(bot, "edit_message_rich_message")
+    ):
+        try:
+            payload = document.to_native_rich_payload()
+            edit_fn = getattr(bot, "edit_message_rich_message", None)
+            if callable(edit_fn):
+                await _call_with_retry(
+                    lambda: edit_fn(
+                        chat_id=chat_id,
+                        message_id=message_id,
+                        rich_message=payload,
+                    )
+                )
+                return True
+        except TelegramBadRequest as exc:
+            if _is_not_modified_error(exc):
+                return True
+            if _is_missing_message_error(exc):
+                return False
+            logger.info("Native editMessageRichMessage failed (%s); falling back to HTML", exc)
+        except Exception as exc:
+            logger.info(
+                "Native editMessageRichMessage unavailable (%s); falling back",
+                type(exc).__name__,
+            )
+
+    text, markup, _media = document.render_conventional()
+    return await edit_message_text_safe(
+        bot,
+        chat_id=chat_id,
+        message_id=message_id,
+        text=text,
+        reply_markup=markup,
+        disable_web_page_preview=disable_web_page_preview,
+    )

@@ -223,6 +223,8 @@ class ArenaTelegramCoordinator:
         self._broadcast_drafts: dict[str, str] = {}
         self._admin_input_state: dict[str, tuple[str, str]] = {}
         self._admin_active_tab: dict[str, str] = {}
+        self._admin_preview_role: dict[str, str] = {}
+        self._admin_role_expanded_cats: dict[str, set[str]] = {}
         self._welcome_video_override: str | None = None
         self._handbook_illustrations: dict[str, str] = {}
         self._handbook_owners: dict[tuple[str, int], str] = {}
@@ -297,6 +299,56 @@ class ArenaTelegramCoordinator:
         valid = tab if tab in {"overview", "game", "community", "system"} else "overview"
         self._admin_active_tab[admin_id] = valid
         return valid
+
+    def get_effective_access(self, user_id: int | None) -> Any:
+        from app.telegram.permissions import resolve_effective_access
+
+        return resolve_effective_access(self.store, self.config, user_id)
+
+    def is_admin_or_staff(self, user_id: int | None) -> bool:
+        return bool(self.get_effective_access(user_id).is_active)
+
+    def record_admin_audit(
+        self,
+        actor_id: int | str,
+        action: str,
+        *,
+        target_type: str = "",
+        target_id: str = "",
+        details: dict[str, Any] | None = None,
+    ) -> None:
+        if self.store is None:
+            return
+        try:
+            self.store.record_admin_action(
+                actor_id=str(actor_id),
+                action=action,
+                target_type=target_type,
+                target_id=target_id,
+                details=details or {},
+            )
+        except Exception as exc:
+            logger.warning("Failed recording admin audit action %s: %s", action, exc)
+
+    def get_admin_preview_role(self, admin_id: str) -> str | None:
+        return self._admin_preview_role.get(admin_id)
+
+    def set_admin_preview_role(self, admin_id: str, role_id: str | None) -> None:
+        if role_id:
+            self._admin_preview_role[admin_id] = role_id
+        else:
+            self._admin_preview_role.pop(admin_id, None)
+
+    def get_expanded_role_categories(self, admin_id: str) -> set[str]:
+        return self._admin_role_expanded_cats.setdefault(admin_id, set())
+
+    def toggle_expanded_role_category(self, admin_id: str, category_id: str) -> bool:
+        cats = self._admin_role_expanded_cats.setdefault(admin_id, set())
+        if category_id in cats:
+            cats.discard(category_id)
+            return False
+        cats.add(category_id)
+        return True
 
     def get_char_browser_filter(self, admin_id: str, universe_id: str) -> dict[str, str]:
         flt = self._char_browser_filters.get(admin_id)

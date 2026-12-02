@@ -43,6 +43,7 @@ from app.telegram.constants import (
     to_small_caps_digits,
 )
 from app.telegram.media import MediaPipeline, UnsafeMediaURLError, validate_media_url
+from app.telegram.permissions import EffectiveAccess, build_role_preview_access
 from app.telegram.safe_api import (
     answer_callback_safe,
     edit_message_text_safe,
@@ -51,6 +52,7 @@ from app.telegram.safe_api import (
 )
 from app.telegram.service import ArenaTelegramCoordinator
 from app.telegram.texts import clamp_text, esc
+from app.telegram.handlers.admin_access import handle_access_callback, handle_access_input
 
 logger = logging.getLogger(__name__)
 
@@ -76,12 +78,13 @@ def _btn(
 
 def _is_authorized_private(
     user: User | None, chat: Chat | None, coordinator: ArenaTelegramCoordinator
-) -> tuple[bool, str]:
-    if user is None or not coordinator.config.is_admin(user.id):
-        return False, "⛔ Unauthorized. This action is restricted to bot administrators."
+) -> tuple[bool, str, EffectiveAccess]:
+    access = coordinator.get_effective_access(user.id if user is not None else None)
+    if not access.is_active:
+        return False, access.denial_reason or "⛔ Unauthorized. This action is restricted to bot staff.", access
     if chat is None or chat.type != "private":
-        return False, "🔒 Admin operations are restricted to private chats."
-    return True, ""
+        return False, "🔒 Admin operations are restricted to private chats.", access
+    return True, "", access
 
 
 def _format_uptime(seconds: float) -> str:
@@ -100,9 +103,22 @@ def _render_dashboard(
     coordinator: ArenaTelegramCoordinator,
     *,
     tab: str = "overview",
+    user_id: int | None = None,
 ) -> tuple[str, InlineKeyboardMarkup]:
     active_tab = tab if tab in {"overview", "game", "community", "system"} else "overview"
     tab_label = dict(ADMIN_TABS)[active_tab]
+
+    access = coordinator.get_effective_access(user_id) if user_id is not None else None
+    preview_role = None
+    if access is not None and access.is_owner and user_id is not None and coordinator.store is not None:
+        prev_id = coordinator.get_admin_preview_role(str(user_id))
+        if prev_id:
+            preview_role = coordinator.store.get_admin_role(prev_id)
+            if preview_role is not None:
+                access = build_role_preview_access(user_id, preview_role)
+
+    def _can(perm: str) -> bool:
+        return True if access is None else access.has(perm)
 
     uptime = _format_uptime(coordinator.uptime_seconds())
     db_ok, db_msg = coordinator.store.integrity_check() if coordinator.store else (True, "in-memory")
@@ -117,17 +133,16 @@ def _render_dashboard(
 
     all_universes = coordinator.db.list_universes(active_only=False)
     eligible_universes = coordinator.eligible_universes()
-    eligible_ids = {u.universe_id for u in eligible_universes}
     maint_on = coordinator.is_maintenance_mode()
     maint = "ON 🔧" if maint_on else "OFF"
 
     lines: list[str] = [
         f"⚙️ <b>{to_bold_serif('Kayi Arena Admin')}</b>",
         esc(to_small_caps_digits(f"{tab_label} · Admin Control")),
-        "",
-        SECTION_SEPARATOR,
-        "",
     ]
+    if preview_role is not None:
+        lines.append(f"👁️ <b>Previewing Role:</b> {esc(preview_role.emoji)} {esc(preview_role.name)}")
+    lines.extend(["", SECTION_SEPARATOR, ""])
     action_rows: list[list[InlineKeyboardButton]] = []
 
     if active_tab == "overview":
@@ -161,12 +176,13 @@ def _render_dashboard(
                 *attention,
             ]
         )
-        action_rows.append(
-            [
-                _btn("📊 Statistics", "adm:stats"),
-                _btn("🎮 Active Matches", "adm:matches"),
-            ]
-        )
+        ov_row: list[InlineKeyboardButton] = []
+        if _can("overview.stats.view"):
+            ov_row.append(_btn("📊 Statistics", "adm:stats"))
+        if _can("matches.view"):
+            ov_row.append(_btn("🎮 Active Matches", "adm:matches"))
+        if ov_row:
+            action_rows.append(ov_row)
     elif active_tab == "game":
         public_universes = coordinator.browser_service.list_public_universes()
         playable_chars = sum(u.draft_eligible_characters for u in public_universes)
@@ -182,13 +198,22 @@ def _render_dashboard(
                 f"◆ <b>Published Descriptions:</b> <b>{published_descs}</b>",
             ]
         )
-        action_rows.extend(
-            [
-                [_btn("🌐 Universes", "adm:univ"), _btn("📚 Characters", "adm:chars:menu")],
-                [_btn("🖼️ Artwork", "adm:media"), _btn("📦 Datasets", "adm:dsets")],
-                [_btn("🎮 Matches", "adm:matches")],
-            ]
-        )
+        row1: list[InlineKeyboardButton] = []
+        if _can("universes.view"):
+            row1.append(_btn("🌐 Universes", "adm:univ"))
+        if _can("characters.view"):
+            row1.append(_btn("📚 Characters", "adm:chars:menu"))
+        if row1:
+            action_rows.append(row1)
+        row2: list[InlineKeyboardButton] = []
+        if _can("media.view"):
+            row2.append(_btn("🖼️ Artwork", "adm:media"))
+        if _can("datasets.view"):
+            row2.append(_btn("📦 Datasets", "adm:dsets"))
+        if row2:
+            action_rows.append(row2)
+        if _can("matches.view"):
+            action_rows.append([_btn("🎮 Matches", "adm:matches")])
     elif active_tab == "community":
         lines.extend(
             [
@@ -197,7 +222,8 @@ def _render_dashboard(
                 f"◆ <b>Private Chats:</b> <b>{private_chats}</b>",
             ]
         )
-        action_rows.append([_btn("📢 Broadcast", "adm:bcast")])
+        if _can("community.broadcast"):
+            action_rows.append([_btn("📢 Broadcast", "adm:bcast")])
     else:  # system
         lines.extend(
             [
@@ -207,12 +233,30 @@ def _render_dashboard(
                 f"◆ <b>Uptime:</b> <code>{uptime}</code>",
             ]
         )
-        action_rows.extend(
-            [
-                [_btn("🩺 Diagnostics", "adm:diag"), _btn("💾 Backups", "adm:backup")],
-                [_btn("🔧 Maintenance", "adm:maint"), _btn("🎬 Welcome Video", "adm:wvid")],
-            ]
-        )
+        srow1: list[InlineKeyboardButton] = []
+        if _can("overview.diagnostics.view"):
+            srow1.append(_btn("🩺 Diagnostics", "adm:diag"))
+        if _can("system.backup.export"):
+            srow1.append(_btn("💾 Backups", "adm:backup"))
+        if srow1:
+            action_rows.append(srow1)
+        srow2: list[InlineKeyboardButton] = []
+        if _can("system.maintenance"):
+            srow2.append(_btn("🔧 Maintenance", "adm:maint"))
+        if _can("media.welcome_video"):
+            srow2.append(_btn("🎬 Welcome Video", "adm:wvid"))
+        if srow2:
+            action_rows.append(srow2)
+        if access is None or access.is_owner:
+            action_rows.append(
+                [
+                    _btn("🛡️ Roles & Permissions", "adm:roles"),
+                    _btn("👥 Staff", "adm:staff"),
+                ]
+            )
+
+    if preview_role is not None:
+        action_rows.append([_btn("✖ Exit Role Preview", "adm:rprev:exit", style=STYLE_DANGER)])
 
     tab_row = [
         _btn(
@@ -336,14 +380,90 @@ def _render_char_browser(
     return clamp_text("\n".join(lines)), InlineKeyboardMarkup(inline_keyboard=rows)
 
 
+_ACTION_PERMISSION_MAP: dict[str, str] = {
+    "stats": "overview.stats.view",
+    "diag": "overview.diagnostics.view",
+    "univ": "universes.view",
+    "uconf": "universes.edit",
+    "utog": "universes.edit",
+    "chars": "characters.view",
+    "chflt": "characters.view",
+    "chreset": "characters.view",
+    "chsearch": "characters.view",
+    "chview": "characters.view",
+    "chconf": "characters.approve",
+    "chsub": "characters.approve",
+    "chappr": "characters.approve",
+    "chsuball": "characters.approve",
+    "chappall": "characters.approve",
+    "chappallc": "characters.approve",
+    "chreopen": "characters.edit",
+    "dsets": "datasets.view",
+    "dpub": "datasets.publish",
+    "dpubt": "datasets.publish",
+    "dpubc": "datasets.publish",
+    "matches": "matches.view",
+    "mterm": "matches.terminate",
+    "mtermc": "matches.terminate",
+    "bcast": "community.broadcast",
+    "bsend": "community.broadcast",
+    "bcanc": "community.broadcast",
+    "backup": "system.backup.export",
+    "media": "media.view",
+    "mstat": "media.view",
+    "mrev": "media.view",
+    "mprev": "media.view",
+    "msync": "media.sync",
+    "mup": "media.edit",
+    "mupc": "media.edit",
+    "mretry": "media.edit",
+    "mrep": "media.edit",
+    "mrepc": "media.edit",
+    "wvid": "media.welcome_video",
+    "wvidset": "media.welcome_video",
+    "wvidc": "media.welcome_video",
+    "wvidclr": "media.welcome_video",
+    "maint": "system.maintenance",
+    "mconf": "system.maintenance",
+}
+
+
+def _resolve_action_universe(
+    coordinator: ArenaTelegramCoordinator, action: str, args: list[str]
+) -> str | None:
+    if not args:
+        return None
+    if action in {"uconf", "utog", "chflt", "chreset", "chsearch", "chsuball", "chappall", "chappallc", "dpub", "dpubt", "dpubc"}:
+        return args[0]
+    if action == "chars" and args[0] != "menu":
+        return args[0]
+    if action in {"chview", "chconf", "chsub", "chappr", "chreopen", "mprev", "mrep"}:
+        try:
+            return coordinator.db.get_character_entry(args[0]).universe_id
+        except Exception:
+            return None
+    if action in {"mterm", "mtermc"}:
+        match = coordinator.manager.get_match(args[0])
+        return match.universe_id if match is not None else None
+    return None
+
+
 async def cmd_admin(message: Message, coordinator: ArenaTelegramCoordinator) -> None:
-    ok, err = _is_authorized_private(message.from_user, message.chat, coordinator)
+    ok, err, access = _is_authorized_private(message.from_user, message.chat, coordinator)
     if not ok:
+        if message.from_user is not None and not access.is_active:
+            coordinator.record_admin_audit(
+                message.from_user.id,
+                "permission_denied",
+                target_type="command",
+                target_id="admin",
+                details={"reason": err},
+            )
         await send_message_safe(coordinator.bot, chat_id=message.chat.id, text=err)
         return
     assert message.from_user is not None
     tab = coordinator.get_admin_tab(str(message.from_user.id))
-    text, kb = _render_dashboard(coordinator, tab=tab)
+    text, kb = _render_dashboard(coordinator, tab=tab, user_id=message.from_user.id)
     await send_message_safe(
         coordinator.bot, chat_id=message.chat.id, text=text, reply_markup=kb
     )
@@ -352,11 +472,16 @@ async def cmd_admin(message: Message, coordinator: ArenaTelegramCoordinator) -> 
 async def handle_admin_input(
     message: Message, coordinator: ArenaTelegramCoordinator
 ) -> None:
-    if message.from_user is None or not coordinator.config.is_admin(message.from_user.id):
+    if message.from_user is None:
+        return
+    uid = str(message.from_user.id)
+    access = coordinator.get_effective_access(message.from_user.id)
+    if not access.is_active:
+        coordinator.clear_admin_input_state(uid)
+        coordinator.clear_broadcast_state(uid)
         return
     if message.chat.type != "private":
         return
-    uid = str(message.from_user.id)
 
     pending = coordinator.get_admin_input_state(uid)
     if pending is not None:
@@ -364,7 +489,17 @@ async def handle_admin_input(
         if message.text and message.text.strip().startswith("/"):
             return
 
+        if mode in {"role_name", "role_emoji", "role_desc", "staff_add_id"}:
+            handled = await handle_access_input(message, coordinator, mode, target_id)
+            if handled:
+                return
+
         if mode == "char_search" and target_id:
+            if not access.has("characters.view", universe_id=target_id):
+                coordinator.clear_admin_input_state(uid)
+                coordinator.record_admin_audit(uid, "permission_denied", target_type="input", target_id=mode)
+                await send_message_safe(coordinator.bot, chat_id=message.chat.id, text="⛔ Permission denied.")
+                return
             q = (message.text or "").strip()
             coordinator.set_char_browser_filter(uid, target_id, query=q)
             coordinator.clear_admin_input_state(uid)
@@ -375,6 +510,11 @@ async def handle_admin_input(
             return
 
         if mode == "welcome_video":
+            if not access.has("media.welcome_video"):
+                coordinator.clear_admin_input_state(uid)
+                coordinator.record_admin_audit(uid, "permission_denied", target_type="input", target_id=mode)
+                await send_message_safe(coordinator.bot, chat_id=message.chat.id, text="⛔ Permission denied.")
+                return
             file_id = ""
             if message.video is not None:
                 file_id = str(message.video.file_id)
@@ -409,6 +549,11 @@ async def handle_admin_input(
 
         if mode == "replace_image" and target_id:
             entry = coordinator.db.get_character_entry(target_id)
+            if not access.has("media.edit", universe_id=entry.universe_id):
+                coordinator.clear_admin_input_state(uid)
+                coordinator.record_admin_audit(uid, "permission_denied", target_type="input", target_id=mode)
+                await send_message_safe(coordinator.bot, chat_id=message.chat.id, text="⛔ Permission denied.")
+                return
             if message.photo:
                 new_file_id = str(message.photo[-1].file_id)
                 new_unique_id = str(getattr(message.photo[-1], "file_unique_id", "") or "")
@@ -498,6 +643,11 @@ async def handle_admin_input(
 
     if not coordinator.is_awaiting_broadcast(uid):
         return
+    if not access.has("community.broadcast"):
+        coordinator.clear_broadcast_state(uid)
+        coordinator.record_admin_audit(uid, "permission_denied", target_type="input", target_id="broadcast")
+        await send_message_safe(coordinator.bot, chat_id=message.chat.id, text="⛔ Permission denied.")
+        return
     raw_text = (message.text or "").strip()
     if not raw_text or raw_text.startswith("/"):
         return
@@ -532,10 +682,21 @@ async def handle_admin_callback(
     query: CallbackQuery, coordinator: ArenaTelegramCoordinator
 ) -> None:
     msg = query.message
-    ok, err = _is_authorized_private(
+    ok, err, access = _is_authorized_private(
         query.from_user, msg.chat if msg else None, coordinator
     )
     if not ok:
+        if query.from_user is not None:
+            uid_s = str(query.from_user.id)
+            coordinator.clear_admin_input_state(uid_s)
+            coordinator.clear_broadcast_state(uid_s)
+            coordinator.record_admin_audit(
+                uid_s,
+                "permission_denied",
+                target_type="callback",
+                target_id=str(query.data or ""),
+                details={"reason": err},
+            )
         await answer_callback_safe(query, err, show_alert=True)
         return
     assert msg is not None and query.from_user is not None
@@ -546,6 +707,9 @@ async def handle_admin_callback(
     parts = (query.data or "").split(":")
     action = parts[1] if len(parts) > 1 else "dash"
     args = parts[2:]
+
+    if await handle_access_callback(query, coordinator, action, args):
+        return
 
     if action == "close":
         await edit_message_text_safe(
@@ -560,7 +724,7 @@ async def handle_admin_callback(
 
     if action == "tab" and args:
         selected = coordinator.set_admin_tab(actor_id, args[0])
-        text, kb = _render_dashboard(coordinator, tab=selected)
+        text, kb = _render_dashboard(coordinator, tab=selected, user_id=query.from_user.id)
         await edit_message_text_safe(
             coordinator.bot, chat_id=chat_id, message_id=msg_id, text=text, reply_markup=kb
         )
@@ -569,12 +733,36 @@ async def handle_admin_callback(
 
     if action == "dash":
         selected = coordinator.get_admin_tab(actor_id)
-        text, kb = _render_dashboard(coordinator, tab=selected)
+        text, kb = _render_dashboard(coordinator, tab=selected, user_id=query.from_user.id)
         await edit_message_text_safe(
             coordinator.bot, chat_id=chat_id, message_id=msg_id, text=text, reply_markup=kb
         )
         await answer_callback_safe(query)
         return
+
+    req_perm = (
+        ("media.sync" if (args and args[0] == "1") else "media.edit")
+        if action == "mupc"
+        else _ACTION_PERMISSION_MAP.get(action)
+    )
+    if req_perm is not None:
+        target_univ = _resolve_action_universe(coordinator, action, args)
+        if not access.has(req_perm, universe_id=target_univ):
+            coordinator.clear_admin_input_state(actor_id)
+            coordinator.clear_broadcast_state(actor_id)
+            coordinator.record_admin_audit(
+                actor_id,
+                "permission_denied",
+                target_type="callback",
+                target_id=action,
+                details={"required": req_perm, "universe_id": target_univ},
+            )
+            await answer_callback_safe(
+                query,
+                f"⛔ Permission denied ({req_perm}).",
+                show_alert=True,
+            )
+            return
 
     if action == "stats":
         stats = coordinator.store.get_stats_snapshot() if coordinator.store else {}
@@ -625,7 +813,10 @@ async def handle_admin_callback(
     # Universe Management
     # ------------------------------------------------------------------
     if action == "univ":
-        universes = coordinator.db.list_universes(active_only=False)
+        universes = [
+            u for u in coordinator.db.list_universes(active_only=False)
+            if access.can_access_universe(u.universe_id)
+        ]
         lines = ["🌐 <b>Manage Universes</b>", ""]
         rows: list[list[InlineKeyboardButton]] = []
         for u in universes:
@@ -702,7 +893,10 @@ async def handle_admin_callback(
     # ------------------------------------------------------------------
     if action == "chars":
         sub = args[0] if args else "menu"
-        universes = coordinator.db.list_universes(active_only=False)
+        universes = [
+            u for u in coordinator.db.list_universes(active_only=False)
+            if access.can_access_universe(u.universe_id)
+        ]
         if sub == "menu":
             rows = []
             for u in universes:
@@ -1022,7 +1216,10 @@ async def handle_admin_callback(
     # Dataset Management & Publication
     # ------------------------------------------------------------------
     if action == "dsets":
-        universes = coordinator.db.list_universes(active_only=False)
+        universes = [
+            u for u in coordinator.db.list_universes(active_only=False)
+            if access.can_access_universe(u.universe_id)
+        ]
         lines = [
             "📦 <b>Manage Datasets</b>",
             f"Active bot mode: <code>{esc(coordinator.config.dataset_kind.value)}</code>",

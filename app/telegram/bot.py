@@ -111,7 +111,7 @@ class MaintenanceMiddleware(BaseMiddleware):
                 if event.message
                 else (event.callback_query.from_user if event.callback_query else None)
             )
-            if user is not None and self._coordinator.config.is_admin(user.id):
+            if user is not None and self._coordinator.is_admin_or_staff(user.id):
                 return await handler(event, data)
             if event.callback_query is not None:
                 await answer_callback_safe(

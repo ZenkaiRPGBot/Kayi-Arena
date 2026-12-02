@@ -292,6 +292,8 @@ class MongoMatchStore:
             "media_assets": list(self._db["media_assets"].find({})),
             "bot_settings": list(self._db["bot_settings"].find({})),
             "known_chats": list(self._db["known_chats"].find({})),
+            "admin_roles": list(self._db["admin_roles"].find({})),
+            "admin_staff": list(self._db["admin_staff"].find({})),
         }
         dest.write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
 
@@ -875,3 +877,159 @@ class MongoMatchStore:
                 {"status": ChallengeStatus.OPEN.value}
             ),
         }
+
+    # ------------------------------------------------------------------
+    # Roles & Staff Persistence
+    # ------------------------------------------------------------------
+
+    def list_admin_roles(self, *, include_archived: bool = False) -> list[Any]:
+        from app.telegram.permissions import RoleRecord
+
+        query = {} if include_archived else {"is_archived": {"$ne": True}}
+        docs = list(self._db["admin_roles"].find(query))
+        docs.sort(key=lambda d: (bool(d.get("is_archived", False)), str(d.get("name", "")).lower()))
+        return [
+            RoleRecord(
+                role_id=str(d["role_id"]),
+                name=str(d["name"]),
+                emoji=str(d.get("emoji", "🛡️")),
+                description=str(d.get("description", "")),
+                permissions=tuple(d.get("permissions", ())),
+                universe_scope=str(d.get("universe_scope", "all")),
+                allowed_universes=tuple(d.get("allowed_universes", ())),
+                is_archived=bool(d.get("is_archived", False)),
+                is_system=bool(d.get("is_system", False)),
+                created_at=str(d.get("created_at", "")),
+                updated_at=str(d.get("updated_at", "")),
+            )
+            for d in docs
+        ]
+
+    def get_admin_role(self, role_id: str) -> Any | None:
+        from app.telegram.permissions import RoleRecord
+
+        d = self._db["admin_roles"].find_one({"_id": role_id})
+        if d is None:
+            return None
+        return RoleRecord(
+            role_id=str(d["role_id"]),
+            name=str(d["name"]),
+            emoji=str(d.get("emoji", "🛡️")),
+            description=str(d.get("description", "")),
+            permissions=tuple(d.get("permissions", ())),
+            universe_scope=str(d.get("universe_scope", "all")),
+            allowed_universes=tuple(d.get("allowed_universes", ())),
+            is_archived=bool(d.get("is_archived", False)),
+            is_system=bool(d.get("is_system", False)),
+            created_at=str(d.get("created_at", "")),
+            updated_at=str(d.get("updated_at", "")),
+        )
+
+    def save_admin_role(self, role: Any) -> None:
+        now = _utc_now()
+        self._db["admin_roles"].replace_one(
+            {"_id": role.role_id},
+            {
+                "_id": role.role_id,
+                "role_id": role.role_id,
+                "name": role.name,
+                "emoji": role.emoji,
+                "description": role.description,
+                "permissions": list(role.permissions),
+                "universe_scope": role.universe_scope,
+                "allowed_universes": list(role.allowed_universes),
+                "is_archived": bool(role.is_archived),
+                "is_system": bool(role.is_system),
+                "created_at": role.created_at or now,
+                "updated_at": role.updated_at or now,
+            },
+            upsert=True,
+        )
+
+    def list_admin_staff(self, *, include_removed: bool = False) -> list[Any]:
+        from app.telegram.permissions import StaffRecord
+
+        query = {} if include_removed else {"status": {"$ne": "removed"}}
+        docs = list(self._db["admin_staff"].find(query))
+        docs.sort(key=lambda d: str(d.get("display_name", "")).lower())
+        return [
+            StaffRecord(
+                user_id=int(d["user_id"]),
+                display_name=str(d.get("display_name", "")),
+                username=d.get("username"),
+                role_id=str(d["role_id"]),
+                status=str(d.get("status", "active")),
+                expires_at=d.get("expires_at"),
+                added_by=int(d.get("added_by", 0) or 0),
+                created_at=str(d.get("created_at", "")),
+                updated_at=str(d.get("updated_at", "")),
+            )
+            for d in docs
+        ]
+
+    def get_admin_staff(self, user_id: int | str) -> Any | None:
+        from app.telegram.permissions import StaffRecord
+
+        d = self._db["admin_staff"].find_one({"_id": str(user_id)})
+        if d is None:
+            return None
+        return StaffRecord(
+            user_id=int(d["user_id"]),
+            display_name=str(d.get("display_name", "")),
+            username=d.get("username"),
+            role_id=str(d["role_id"]),
+            status=str(d.get("status", "active")),
+            expires_at=d.get("expires_at"),
+            added_by=int(d.get("added_by", 0) or 0),
+            created_at=str(d.get("created_at", "")),
+            updated_at=str(d.get("updated_at", "")),
+        )
+
+    def save_admin_staff(self, staff: Any) -> None:
+        now = _utc_now()
+        uid = str(staff.user_id)
+        self._db["admin_staff"].replace_one(
+            {"_id": uid},
+            {
+                "_id": uid,
+                "user_id": uid,
+                "display_name": staff.display_name,
+                "username": staff.username,
+                "role_id": staff.role_id,
+                "status": staff.status,
+                "expires_at": staff.expires_at,
+                "added_by": str(staff.added_by),
+                "created_at": staff.created_at or now,
+                "updated_at": staff.updated_at or now,
+            },
+            upsert=True,
+        )
+
+    def list_known_users(self, *, limit: int = 30, search: str = "") -> list[dict[str, Any]]:
+        import re
+
+        q = search.strip()
+        query: dict[str, Any] = {}
+        if q:
+            pattern = re.escape(q)
+            query = {
+                "$or": [
+                    {"display_name": {"$regex": pattern, "$options": "i"}},
+                    {"username": {"$regex": pattern, "$options": "i"}},
+                    {"player_id": {"$regex": pattern, "$options": "i"}},
+                ]
+            }
+        cursor = (
+            self._db["player_profiles"]
+            .find(query, {"player_id": 1, "display_name": 1, "username": 1})
+            .sort("updated_at", -1)
+            .limit(max(1, int(limit)))
+        )
+        return [
+            {
+                "user_id": str(d.get("player_id") or d.get("_id") or ""),
+                "display_name": str(d.get("display_name") or ""),
+                "username": d.get("username"),
+            }
+            for d in cursor
+        ]

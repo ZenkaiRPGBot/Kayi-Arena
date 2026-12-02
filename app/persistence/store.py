@@ -40,7 +40,7 @@ from app.persistence.models import (
     timeout_policy_to_dict,
 )
 
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 
 _MIGRATIONS: dict[int, tuple[str, ...]] = {
     1: (
@@ -195,6 +195,37 @@ _MIGRATIONS: dict[int, tuple[str, ...]] = {
     ),
     4: (
         "ALTER TABLE matches ADD COLUMN display_state_json TEXT NOT NULL DEFAULT '{}'",
+    ),
+    5: (
+        """
+        CREATE TABLE IF NOT EXISTS admin_roles (
+            role_id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            emoji TEXT NOT NULL,
+            description TEXT NOT NULL,
+            permissions_json TEXT NOT NULL,
+            universe_scope TEXT NOT NULL,
+            allowed_universes_json TEXT NOT NULL,
+            is_archived INTEGER NOT NULL DEFAULT 0,
+            is_system INTEGER NOT NULL DEFAULT 0,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        )
+        """,
+        """
+        CREATE TABLE IF NOT EXISTS admin_staff (
+            user_id TEXT PRIMARY KEY,
+            display_name TEXT NOT NULL,
+            username TEXT,
+            role_id TEXT NOT NULL,
+            status TEXT NOT NULL,
+            expires_at TEXT,
+            added_by TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        )
+        """,
+        "CREATE INDEX IF NOT EXISTS idx_admin_staff_role ON admin_staff(role_id)",
     ),
 }
 
@@ -1158,3 +1189,218 @@ class SqliteMatchStore:
                 (ChallengeStatus.OPEN.value,),
             ),
         }
+
+    # ------------------------------------------------------------------
+    # Roles & Staff Persistence
+    # ------------------------------------------------------------------
+
+    def list_admin_roles(self, *, include_archived: bool = False) -> list[Any]:
+        from app.telegram.permissions import RoleRecord
+
+        if include_archived:
+            rows = self._conn.execute(
+                "SELECT * FROM admin_roles ORDER BY is_archived ASC, name COLLATE NOCASE ASC"
+            ).fetchall()
+        else:
+            rows = self._conn.execute(
+                "SELECT * FROM admin_roles WHERE is_archived = 0 ORDER BY name COLLATE NOCASE ASC"
+            ).fetchall()
+        return [
+            RoleRecord(
+                role_id=str(r["role_id"]),
+                name=str(r["name"]),
+                emoji=str(r["emoji"]),
+                description=str(r["description"]),
+                permissions=tuple(json.loads(r["permissions_json"])),
+                universe_scope=str(r["universe_scope"]),
+                allowed_universes=tuple(json.loads(r["allowed_universes_json"])),
+                is_archived=bool(r["is_archived"]),
+                is_system=bool(r["is_system"]),
+                created_at=str(r["created_at"]),
+                updated_at=str(r["updated_at"]),
+            )
+            for r in rows
+        ]
+
+    def get_admin_role(self, role_id: str) -> Any | None:
+        from app.telegram.permissions import RoleRecord
+
+        row = self._conn.execute(
+            "SELECT * FROM admin_roles WHERE role_id = ?", (role_id,)
+        ).fetchone()
+        if row is None:
+            return None
+        return RoleRecord(
+            role_id=str(row["role_id"]),
+            name=str(row["name"]),
+            emoji=str(row["emoji"]),
+            description=str(row["description"]),
+            permissions=tuple(json.loads(row["permissions_json"])),
+            universe_scope=str(row["universe_scope"]),
+            allowed_universes=tuple(json.loads(row["allowed_universes_json"])),
+            is_archived=bool(row["is_archived"]),
+            is_system=bool(row["is_system"]),
+            created_at=str(row["created_at"]),
+            updated_at=str(row["updated_at"]),
+        )
+
+    def save_admin_role(self, role: Any) -> None:
+        now = _utc_iso()
+        created = role.created_at or now
+        updated = role.updated_at or now
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            self._conn.execute(
+                """
+                INSERT INTO admin_roles (
+                    role_id, name, emoji, description, permissions_json,
+                    universe_scope, allowed_universes_json, is_archived,
+                    is_system, created_at, updated_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(role_id) DO UPDATE SET
+                    name = excluded.name,
+                    emoji = excluded.emoji,
+                    description = excluded.description,
+                    permissions_json = excluded.permissions_json,
+                    universe_scope = excluded.universe_scope,
+                    allowed_universes_json = excluded.allowed_universes_json,
+                    is_archived = excluded.is_archived,
+                    is_system = excluded.is_system,
+                    updated_at = excluded.updated_at
+                """,
+                (
+                    role.role_id,
+                    role.name,
+                    role.emoji,
+                    role.description,
+                    json.dumps(list(role.permissions), separators=(",", ":")),
+                    role.universe_scope,
+                    json.dumps(list(role.allowed_universes), separators=(",", ":")),
+                    1 if role.is_archived else 0,
+                    1 if role.is_system else 0,
+                    created,
+                    updated,
+                ),
+            )
+            self._conn.execute("COMMIT")
+        except Exception as exc:
+            self._conn.execute("ROLLBACK")
+            raise PersistenceError(f"Failed saving admin role {role.role_id}: {exc}") from exc
+
+    def list_admin_staff(self, *, include_removed: bool = False) -> list[Any]:
+        from app.telegram.permissions import StaffRecord
+
+        if include_removed:
+            rows = self._conn.execute(
+                "SELECT * FROM admin_staff ORDER BY display_name COLLATE NOCASE ASC"
+            ).fetchall()
+        else:
+            rows = self._conn.execute(
+                "SELECT * FROM admin_staff WHERE status != 'removed' ORDER BY display_name COLLATE NOCASE ASC"
+            ).fetchall()
+        return [
+            StaffRecord(
+                user_id=int(r["user_id"]),
+                display_name=str(r["display_name"]),
+                username=str(r["username"]) if r["username"] is not None else None,
+                role_id=str(r["role_id"]),
+                status=str(r["status"]),
+                expires_at=str(r["expires_at"]) if r["expires_at"] is not None else None,
+                added_by=int(r["added_by"]) if str(r["added_by"]).isdigit() else 0,
+                created_at=str(r["created_at"]),
+                updated_at=str(r["updated_at"]),
+            )
+            for r in rows
+        ]
+
+    def get_admin_staff(self, user_id: int | str) -> Any | None:
+        from app.telegram.permissions import StaffRecord
+
+        row = self._conn.execute(
+            "SELECT * FROM admin_staff WHERE user_id = ?", (str(user_id),)
+        ).fetchone()
+        if row is None:
+            return None
+        return StaffRecord(
+            user_id=int(row["user_id"]),
+            display_name=str(row["display_name"]),
+            username=str(row["username"]) if row["username"] is not None else None,
+            role_id=str(row["role_id"]),
+            status=str(row["status"]),
+            expires_at=str(row["expires_at"]) if row["expires_at"] is not None else None,
+            added_by=int(row["added_by"]) if str(row["added_by"]).isdigit() else 0,
+            created_at=str(row["created_at"]),
+            updated_at=str(row["updated_at"]),
+        )
+
+    def save_admin_staff(self, staff: Any) -> None:
+        now = _utc_iso()
+        created = staff.created_at or now
+        updated = staff.updated_at or now
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            self._conn.execute(
+                """
+                INSERT INTO admin_staff (
+                    user_id, display_name, username, role_id, status,
+                    expires_at, added_by, created_at, updated_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(user_id) DO UPDATE SET
+                    display_name = excluded.display_name,
+                    username = excluded.username,
+                    role_id = excluded.role_id,
+                    status = excluded.status,
+                    expires_at = excluded.expires_at,
+                    updated_at = excluded.updated_at
+                """,
+                (
+                    str(staff.user_id),
+                    staff.display_name,
+                    staff.username,
+                    staff.role_id,
+                    staff.status,
+                    staff.expires_at,
+                    str(staff.added_by),
+                    created,
+                    updated,
+                ),
+            )
+            self._conn.execute("COMMIT")
+        except Exception as exc:
+            self._conn.execute("ROLLBACK")
+            raise PersistenceError(f"Failed saving admin staff {staff.user_id}: {exc}") from exc
+
+    def list_known_users(self, *, limit: int = 30, search: str = "") -> list[dict[str, Any]]:
+        q = search.strip().lower()
+        if q:
+            like = f"%{q}%"
+            rows = self._conn.execute(
+                """
+                SELECT player_id, display_name, username
+                FROM player_profiles
+                WHERE LOWER(display_name) LIKE ? OR LOWER(COALESCE(username, '')) LIKE ? OR player_id LIKE ?
+                ORDER BY updated_at DESC
+                LIMIT ?
+                """,
+                (like, like, like, limit),
+            ).fetchall()
+        else:
+            rows = self._conn.execute(
+                """
+                SELECT player_id, display_name, username
+                FROM player_profiles
+                ORDER BY updated_at DESC
+                LIMIT ?
+                """,
+                (limit,),
+            ).fetchall()
+        return [
+            {
+                "user_id": str(r["player_id"]),
+                "display_name": str(r["display_name"]),
+                "username": str(r["username"]) if r["username"] is not None else None,
+            }
+            for r in rows
+        ]
