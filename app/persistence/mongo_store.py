@@ -1033,3 +1033,204 @@ class MongoMatchStore:
             }
             for d in cursor
         ]
+
+    # ------------------------------------------------------------------
+    # Character Management 2.0 Persistence
+    # ------------------------------------------------------------------
+
+    def get_character_description_state(self, character_id: str) -> dict[str, Any] | None:
+        d = self._db["character_descriptions"].find_one({"_id": character_id})
+        if d is None:
+            return None
+        return {
+            "character_id": str(d["character_id"]),
+            "draft_text": str(d.get("draft_text", "")),
+            "published_text": str(d.get("published_text", "")),
+            "approved": bool(d.get("approved", False)),
+            "updated_by": str(d.get("updated_by", "")),
+            "updated_at": str(d.get("updated_at", "")),
+            "published_at": d.get("published_at"),
+        }
+
+    def list_character_description_states(self) -> list[dict[str, Any]]:
+        return [
+            {
+                "character_id": str(d["character_id"]),
+                "draft_text": str(d.get("draft_text", "")),
+                "published_text": str(d.get("published_text", "")),
+                "approved": bool(d.get("approved", False)),
+                "updated_by": str(d.get("updated_by", "")),
+                "updated_at": str(d.get("updated_at", "")),
+                "published_at": d.get("published_at"),
+            }
+            for d in self._db["character_descriptions"].find({})
+        ]
+
+    def save_character_description_state(
+        self,
+        character_id: str,
+        *,
+        draft_text: str,
+        published_text: str,
+        approved: bool,
+        updated_by: str,
+        published_at: str | None = None,
+    ) -> None:
+        existing = self.get_character_description_state(character_id)
+        pub_at = published_at or (existing.get("published_at") if existing else None)
+        self._db["character_descriptions"].replace_one(
+            {"_id": character_id},
+            {
+                "_id": character_id,
+                "character_id": character_id,
+                "draft_text": draft_text,
+                "published_text": published_text,
+                "approved": bool(approved),
+                "updated_by": str(updated_by),
+                "updated_at": _utc_now(),
+                "published_at": pub_at,
+            },
+            upsert=True,
+        )
+
+    def record_character_revision(
+        self,
+        character_id: str,
+        *,
+        revision_kind: str,
+        payload: dict[str, Any],
+        actor_id: str,
+    ) -> str:
+        import uuid as _uuid
+
+        rid = f"rev_{_uuid.uuid4().hex[:12]}"
+        self._db["character_revisions"].insert_one(
+            {
+                "_id": rid,
+                "revision_id": rid,
+                "character_id": character_id,
+                "revision_kind": revision_kind,
+                "payload": payload,
+                "actor_id": str(actor_id),
+                "created_at": _utc_now(),
+            }
+        )
+        return rid
+
+    def list_character_revisions(
+        self,
+        character_id: str,
+        *,
+        revision_kind: str | None = None,
+        limit: int = 10,
+    ) -> list[dict[str, Any]]:
+        query: dict[str, Any] = {"character_id": character_id}
+        if revision_kind is not None:
+            query["revision_kind"] = revision_kind
+        cursor = (
+            self._db["character_revisions"]
+            .find(query)
+            .sort("created_at", -1)
+            .limit(max(1, int(limit)))
+        )
+        return [
+            {
+                "revision_id": str(d.get("revision_id") or d["_id"]),
+                "character_id": str(d["character_id"]),
+                "revision_kind": str(d["revision_kind"]),
+                "payload": dict(d.get("payload", {})),
+                "actor_id": str(d.get("actor_id", "")),
+                "created_at": str(d.get("created_at", "")),
+            }
+            for d in cursor
+        ]
+
+    def get_character_revision(self, revision_id: str | int) -> dict[str, Any] | None:
+        d = self._db["character_revisions"].find_one({"_id": str(revision_id)})
+        if d is None:
+            return None
+        return {
+            "revision_id": str(d.get("revision_id") or d["_id"]),
+            "character_id": str(d["character_id"]),
+            "revision_kind": str(d["revision_kind"]),
+            "payload": dict(d.get("payload", {})),
+            "actor_id": str(d.get("actor_id", "")),
+            "created_at": str(d.get("created_at", "")),
+        }
+
+    def get_character_wizard_draft(self, admin_id: str) -> dict[str, Any] | None:
+        d = self._db["character_wizard_drafts"].find_one({"_id": str(admin_id)})
+        if d is None:
+            return None
+        return {
+            "admin_id": str(d["admin_id"]),
+            "universe_id": str(d["universe_id"]),
+            "payload": dict(d.get("payload", {})),
+            "updated_at": str(d.get("updated_at", "")),
+        }
+
+    def save_character_wizard_draft(
+        self, admin_id: str, universe_id: str, payload: dict[str, Any]
+    ) -> None:
+        self._db["character_wizard_drafts"].replace_one(
+            {"_id": str(admin_id)},
+            {
+                "_id": str(admin_id),
+                "admin_id": str(admin_id),
+                "universe_id": universe_id,
+                "payload": payload,
+                "updated_at": _utc_now(),
+            },
+            upsert=True,
+        )
+
+    def clear_character_wizard_draft(self, admin_id: str) -> None:
+        self._db["character_wizard_drafts"].delete_one({"_id": str(admin_id)})
+
+    def get_character_archive_state(self, character_id: str) -> dict[str, Any] | None:
+        d = self._db["character_archive_state"].find_one({"_id": character_id})
+        if d is None:
+            return None
+        return {
+            "character_id": str(d["character_id"]),
+            "is_archived": bool(d.get("is_archived", False)),
+            "gameplay_enabled": bool(d.get("gameplay_enabled", True)),
+            "updated_by": str(d.get("updated_by", "")),
+            "updated_at": str(d.get("updated_at", "")),
+        }
+
+    def set_character_archive_state(
+        self,
+        character_id: str,
+        *,
+        is_archived: bool,
+        gameplay_enabled: bool = True,
+        updated_by: str,
+    ) -> None:
+        self._db["character_archive_state"].replace_one(
+            {"_id": character_id},
+            {
+                "_id": character_id,
+                "character_id": character_id,
+                "is_archived": bool(is_archived),
+                "gameplay_enabled": bool(gameplay_enabled),
+                "updated_by": str(updated_by),
+                "updated_at": _utc_now(),
+            },
+            upsert=True,
+        )
+
+    def list_archived_character_ids(self) -> set[str]:
+        return {
+            str(d["character_id"])
+            for d in self._db["character_archive_state"].find({"is_archived": True}, {"character_id": 1})
+        }
+
+    def list_disabled_gameplay_character_ids(self) -> set[str]:
+        return {
+            str(d["character_id"])
+            for d in self._db["character_archive_state"].find(
+                {"$or": [{"is_archived": True}, {"gameplay_enabled": False}]},
+                {"character_id": 1},
+            )
+        }

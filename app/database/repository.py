@@ -576,6 +576,7 @@ class CharacterDatabase:
         *,
         power: int,
         fit: Mapping[str, int],
+        rarity: str | None = None,
         evidence: Sequence[EvidenceItem] | None = None,
         source_references: Sequence[str] | None = None,
         revision_ref: str | None = None,
@@ -588,6 +589,12 @@ class CharacterDatabase:
                 DatabaseErrorCode.INVALID_TRANSITION,
                 "Approved character must be reopened to draft before editing evaluation",
             )
+        new_rarity = rarity if rarity is not None else existing.rarity
+        if new_rarity not in RARITY_SET:
+            raise DatabaseError(
+                DatabaseErrorCode.INVALID_RARITY,
+                f"Invalid rarity {new_rarity!r}; must be one of {RARITY_TIERS}",
+            )
         p_val, f_val, s_val, s_ver = self._validate_and_score_ratings(
             character_id, power, fit, config
         )
@@ -599,12 +606,13 @@ class CharacterDatabase:
             self._conn.execute(
                 """
                 UPDATE characters
-                SET power = ?, fit_json = ?, scores_json = ?, scoring_version = ?,
+                SET rarity = ?, power = ?, fit_json = ?, scores_json = ?, scoring_version = ?,
                     evidence_json = ?, source_references_json = ?, revision_ref = ?,
                     updated_at = ?
                 WHERE character_id = ?
                 """,
                 (
+                    new_rarity,
                     p_val,
                     json.dumps(f_val, sort_keys=True),
                     json.dumps(s_val, sort_keys=True),
@@ -615,6 +623,55 @@ class CharacterDatabase:
                     ts,
                     character_id,
                 ),
+            )
+        return self.get_character_entry(character_id)
+
+    @transactional_method
+    def update_character_identity(
+        self,
+        character_id: str,
+        *,
+        name: str | None = None,
+        aliases: Sequence[str] | None = None,
+        canonical_version: str | None = None,
+        species: SpeciesKind | str | None = None,
+        now: str | None = None,
+    ) -> CharacterEntry:
+        self.get_character_entry(character_id)
+        sets: list[str] = []
+        params: list[Any] = []
+        if name is not None:
+            new_name = name.strip()
+            if not new_name:
+                raise DatabaseError(DatabaseErrorCode.INVALID_CHARACTER, "name must be non-empty")
+            sets.append("name = ?")
+            params.append(new_name)
+        if aliases is not None:
+            new_aliases = [str(a).strip() for a in aliases if str(a).strip()]
+            sets.append("aliases_json = ?")
+            params.append(json.dumps(new_aliases))
+        if canonical_version is not None:
+            new_ver = canonical_version.strip()
+            if not new_ver:
+                raise DatabaseError(
+                    DatabaseErrorCode.INVALID_CHARACTER, "canonical_version must be non-empty"
+                )
+            sets.append("canonical_version = ?")
+            params.append(new_ver)
+        if species is not None:
+            new_sp = species if isinstance(species, SpeciesKind) else SpeciesKind(str(species))
+            sets.append("species = ?")
+            params.append(new_sp.value)
+        if not sets:
+            return self.get_character_entry(character_id)
+        ts = now or _utc_now()
+        sets.append("updated_at = ?")
+        params.append(ts)
+        params.append(character_id)
+        with self.transaction():
+            self._conn.execute(
+                f"UPDATE characters SET {', '.join(sets)} WHERE character_id = ?",
+                tuple(params),
             )
         return self.get_character_entry(character_id)
 

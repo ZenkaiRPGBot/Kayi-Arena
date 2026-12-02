@@ -562,6 +562,10 @@ class MatchManager:
                 )
 
             catalog, rarity_weights, pinned_version = self.db.export_draft_catalog(dver)
+            if self._store is not None and hasattr(self._store, "list_disabled_gameplay_character_ids"):
+                disabled_ids = self._store.list_disabled_gameplay_character_ids()
+                if disabled_ids:
+                    catalog = [c for c in catalog if c.character_id not in disabled_ids]
             match_id = f"match-{uuid.uuid4().hex[:12]}"
             players = (chl.challenger_id, player_id)
             draft_res = start_draft(

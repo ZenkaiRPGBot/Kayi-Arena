@@ -47,12 +47,21 @@ from app.telegram.permissions import EffectiveAccess, build_role_preview_access
 from app.telegram.safe_api import (
     answer_callback_safe,
     edit_message_text_safe,
+    edit_rich_message_safe,
     send_message_safe,
     send_photo_or_text_safe,
+    send_rich_message_safe,
 )
 from app.telegram.service import ArenaTelegramCoordinator
 from app.telegram.texts import clamp_text, esc
 from app.telegram.handlers.admin_access import handle_access_callback, handle_access_input
+from app.telegram.handlers.admin_chars import (
+    handle_chars_callback,
+    handle_chars_input,
+    render_char_browser_v2,
+    render_char_profile_v2,
+    render_chars_home,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -494,6 +503,11 @@ async def handle_admin_input(
             if handled:
                 return
 
+        if mode.startswith("ch2_") or mode.startswith("chwiz_"):
+            handled = await handle_chars_input(message, coordinator, access, mode, target_id)
+            if handled:
+                return
+
         if mode == "char_search" and target_id:
             if not access.has("characters.view", universe_id=target_id):
                 coordinator.clear_admin_input_state(uid)
@@ -503,10 +517,8 @@ async def handle_admin_input(
             q = (message.text or "").strip()
             coordinator.set_char_browser_filter(uid, target_id, query=q)
             coordinator.clear_admin_input_state(uid)
-            text, kb = _render_char_browser(coordinator, uid, target_id, page=0)
-            await send_message_safe(
-                coordinator.bot, chat_id=message.chat.id, text=text, reply_markup=kb
-            )
+            doc = render_char_browser_v2(coordinator, uid, target_id, page=0, access=access)
+            await send_rich_message_safe(coordinator.bot, chat_id=message.chat.id, document=doc)
             return
 
         if mode == "welcome_video":
@@ -554,9 +566,24 @@ async def handle_admin_input(
                 coordinator.record_admin_audit(uid, "permission_denied", target_type="input", target_id=mode)
                 await send_message_safe(coordinator.bot, chat_id=message.chat.id, text="⛔ Permission denied.")
                 return
-            if message.photo:
-                new_file_id = str(message.photo[-1].file_id)
-                new_unique_id = str(getattr(message.photo[-1], "file_unique_id", "") or "")
+            if message.photo or (
+                message.document is not None
+                and str(getattr(message.document, "mime_type", "") or "").startswith("image/")
+            ):
+                if message.photo:
+                    new_file_id = str(message.photo[-1].file_id)
+                    new_unique_id = str(getattr(message.photo[-1], "file_unique_id", "") or "")
+                else:
+                    assert message.document is not None
+                    new_file_id = str(message.document.file_id)
+                    new_unique_id = str(getattr(message.document, "file_unique_id", "") or "")
+                if coordinator.store:
+                    coordinator.store.record_character_revision(
+                        entry.character_id,
+                        revision_kind="artwork",
+                        payload=entry.image.to_dict(),
+                        actor_id=uid,
+                    )
                 coordinator.media_resolver.record_telegram_file_id(entry, new_file_id)
                 if coordinator.store:
                     cache_key = coordinator.media_resolver._cache_key(
@@ -602,6 +629,13 @@ async def handle_admin_input(
                         text=f"⚠️ Rejected unsafe URL: {esc(str(exc))}",
                     )
                     return
+                if coordinator.store:
+                    coordinator.store.record_character_revision(
+                        entry.character_id,
+                        revision_kind="artwork",
+                        payload=entry.image.to_dict(),
+                        actor_id=uid,
+                    )
                 new_img = ImageMetadata(
                     url_or_ref=safe_url,
                     source_ref=entry.image.source_ref,
@@ -709,6 +743,9 @@ async def handle_admin_callback(
     args = parts[2:]
 
     if await handle_access_callback(query, coordinator, action, args):
+        return
+
+    if await handle_chars_callback(query, coordinator, access, action, args):
         return
 
     if action == "close":
@@ -893,23 +930,9 @@ async def handle_admin_callback(
     # ------------------------------------------------------------------
     if action == "chars":
         sub = args[0] if args else "menu"
-        universes = [
-            u for u in coordinator.db.list_universes(active_only=False)
-            if access.can_access_universe(u.universe_id)
-        ]
         if sub == "menu":
-            rows = []
-            for u in universes:
-                cnt = len(coordinator.db.list_characters(u.universe_id))
-                rows.append([_btn(f"{u.name} ({cnt})", f"adm:chars:{u.universe_id}:all:0")])
-            rows.append([_btn("« Back to Admin", "adm:dash", style=STYLE_PRIMARY)])
-            await edit_message_text_safe(
-                coordinator.bot,
-                chat_id=chat_id,
-                message_id=msg_id,
-                text="📚 <b>Manage Characters</b>\n\nSelect a universe to browse, search, filter, and review characters.",
-                reply_markup=InlineKeyboardMarkup(inline_keyboard=rows),
-            )
+            doc = render_chars_home(coordinator, access)
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
             await answer_callback_safe(query)
             return
 
@@ -917,53 +940,63 @@ async def handle_admin_callback(
         if len(args) > 1 and args[1] in {"all", "draft", "review", "approved"}:
             coordinator.set_char_browser_filter(actor_id, uid, status=args[1])
         page = int(args[2]) if len(args) > 2 and args[2].isdigit() else 0
-        text, kb = _render_char_browser(coordinator, actor_id, uid, page=page)
-        await edit_message_text_safe(
-            coordinator.bot,
-            chat_id=chat_id,
-            message_id=msg_id,
-            text=text,
-            reply_markup=kb,
-        )
+        doc = render_char_browser_v2(coordinator, actor_id, uid, page=page, access=access)
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
         await answer_callback_safe(query)
         return
 
     if action == "chflt" and len(args) >= 3:
         uid, key, val = args[0], args[1], args[2]
         flt = coordinator.get_char_browser_filter(actor_id, uid)
+        page_num = 0
         if key == "status":
-            coordinator.set_char_browser_filter(actor_id, uid, status=val)
+            order_st = ("all", "draft", "review", "approved")
+            if val == "cycle":
+                cur = flt.get("status", "all")
+                nxt = order_st[(order_st.index(cur) + 1) % len(order_st)] if cur in order_st else "all"
+                coordinator.set_char_browser_filter(actor_id, uid, status=nxt)
+            else:
+                coordinator.set_char_browser_filter(actor_id, uid, status=val)
         elif key == "rarity":
             order = ("all",) + tuple(RARITY_TIERS)
             cur = flt.get("rarity", "all")
             nxt = order[(order.index(cur) + 1) % len(order)] if cur in order else "all"
             coordinator.set_char_browser_filter(actor_id, uid, rarity=nxt)
         elif key == "image":
-            order_img = ("all", "cached", "missing")
+            order_img = ("all", "verified", "pending", "missing")
             cur = flt.get("image", "all")
             nxt = order_img[(order_img.index(cur) + 1) % len(order_img)] if cur in order_img else "all"
             coordinator.set_char_browser_filter(actor_id, uid, image=nxt)
+        elif key == "desc":
+            order_d = ("all", "published", "missing")
+            cur = flt.get("desc", "all")
+            nxt = order_d[(order_d.index(cur) + 1) % len(order_d)] if cur in order_d else "all"
+            coordinator.set_char_browser_filter(actor_id, uid, desc=nxt)
+        elif key == "avail":
+            order_a = ("active", "archived", "all")
+            cur = flt.get("avail", "active")
+            nxt = order_a[(order_a.index(cur) + 1) % len(order_a)] if cur in order_a else "active"
+            coordinator.set_char_browser_filter(actor_id, uid, avail=nxt)
+        elif key == "range":
+            coordinator.set_char_browser_filter(actor_id, uid, range=val)
+            page_num = int(args[3]) if len(args) > 3 and args[3].isdigit() else 0
         elif key == "batch":
             order_b = ("all", "initial_60", "003", "004-A", "004-B")
             cur = flt.get("batch", "all")
             nxt = order_b[(order_b.index(cur) + 1) % len(order_b)] if cur in order_b else "all"
             coordinator.set_char_browser_filter(actor_id, uid, batch=nxt)
-        text, kb = _render_char_browser(coordinator, actor_id, uid, page=0)
-        await edit_message_text_safe(
-            coordinator.bot, chat_id=chat_id, message_id=msg_id, text=text, reply_markup=kb
-        )
+        doc = render_char_browser_v2(coordinator, actor_id, uid, page=page_num, access=access)
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
         await answer_callback_safe(query)
         return
 
     if action == "chreset" and args:
         uid = args[0]
         coordinator.set_char_browser_filter(
-            actor_id, uid, status="all", rarity="all", image="all", batch="all", query=""
+            actor_id, uid, status="all", rarity="all", image="all", desc="all", avail="active", batch="all", range="0", query=""
         )
-        text, kb = _render_char_browser(coordinator, actor_id, uid, page=0)
-        await edit_message_text_safe(
-            coordinator.bot, chat_id=chat_id, message_id=msg_id, text=text, reply_markup=kb
-        )
+        doc = render_char_browser_v2(coordinator, actor_id, uid, page=0, access=access)
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
         await answer_callback_safe(query, "Filters reset.")
         return
 
@@ -974,7 +1007,7 @@ async def handle_admin_callback(
             coordinator.bot,
             chat_id=chat_id,
             message_id=msg_id,
-            text=f"🔍 <b>Search Characters in {esc(uid)}</b>\n\nSend the character name or ID to filter by.",
+            text=f"🔍 <b>Search Characters in {esc(uid)}</b>\n\nSend the character name, alias, or ID to filter by.",
             reply_markup=InlineKeyboardMarkup(
                 inline_keyboard=[[_btn("✖ Cancel", f"adm:chars:{uid}:all:0", style=STYLE_DANGER)]]
             ),
@@ -984,45 +1017,8 @@ async def handle_admin_callback(
 
     if action == "chview" and args:
         cid = args[0]
-        entry = coordinator.db.get_character_entry(cid)
-        photo = await coordinator.media_resolver.resolve_card_photo_async(
-            coordinator.bot,
-            entry,
-            channel_id=coordinator.config.media_channel_id,
-            bot_username=coordinator.config.bot_username,
-        )
-        fit_lines = [
-            f"  • {role.title()}: <b>{entry.fit.get(role, '-')}</b>"
-            for role in SCORING_ROLES
-        ] if entry.fit else ["  • <i>Unrated</i>"]
-        caption = clamp_text(
-            "\n".join(
-                [
-                    f"👤 <b>{esc(entry.name)}</b> (<code>{esc(entry.character_id)}</code>)",
-                    f"Version: <b>{esc(entry.canonical_version)}</b> | Rarity: <b>{esc(entry.rarity)}</b>",
-                    f"Status: <code>{esc(entry.status.value)}</code> | Image: <code>{esc(entry.image.status.value)}</code>",
-                    f"Power: <b>{entry.power if entry.power is not None else '-'}</b>",
-                    "Role Fits:",
-                    *fit_lines,
-                ]
-            )
-        )
-        action_row: list[InlineKeyboardButton] = [_btn("🔁 Replace Artwork", f"adm:mrep:{cid}")]
-        if entry.status is EvaluationStatus.DRAFT and entry.power is not None and entry.fit is not None:
-            action_row.append(_btn("📤 Submit Review", f"adm:chsub:{cid}", style=STYLE_PRIMARY))
-        elif entry.status is EvaluationStatus.REVIEW:
-            action_row.append(_btn("✅ Approve", f"adm:chappr:{cid}", style=STYLE_SUCCESS))
-        elif entry.status is EvaluationStatus.APPROVED:
-            action_row.append(_btn("↩️ Reopen", f"adm:chreopen:{cid}"))
-        kb = InlineKeyboardMarkup(
-            inline_keyboard=[
-                action_row,
-                [_btn("« Back to Characters", f"adm:chars:{entry.universe_id}:all:0")],
-            ]
-        )
-        await send_photo_or_text_safe(
-            coordinator.bot, chat_id=chat_id, photo=photo, caption=caption, reply_markup=kb
-        )
+        doc = render_char_profile_v2(coordinator, actor_id, cid, access)
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
         await answer_callback_safe(query)
         return
 

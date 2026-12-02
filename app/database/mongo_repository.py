@@ -474,6 +474,45 @@ class MongoCharacterDatabase:
         )
         return self.get_character_entry(character_id)
 
+    @transactional_method
+    def update_character_identity(
+        self,
+        character_id: str,
+        *,
+        name: str | None = None,
+        aliases: Sequence[str] | None = None,
+        canonical_version: str | None = None,
+        species: SpeciesKind | str | None = None,
+        now: str | None = None,
+    ) -> CharacterEntry:
+        self.get_character_entry(character_id)
+        updates: dict[str, Any] = {}
+        if name is not None:
+            new_name = name.strip()
+            if not new_name:
+                raise DatabaseError(DatabaseErrorCode.INVALID_CHARACTER, "name must be non-empty")
+            updates["name"] = new_name
+        if aliases is not None:
+            updates["aliases"] = [str(a).strip() for a in aliases if str(a).strip()]
+        if canonical_version is not None:
+            new_ver = canonical_version.strip()
+            if not new_ver:
+                raise DatabaseError(
+                    DatabaseErrorCode.INVALID_CHARACTER, "canonical_version must be non-empty"
+                )
+            updates["canonical_version"] = new_ver
+        if species is not None:
+            new_sp = species if isinstance(species, SpeciesKind) else SpeciesKind(str(species))
+            updates["species"] = new_sp.value
+        if not updates:
+            return self.get_character_entry(character_id)
+        updates["updated_at"] = now or _utc_now()
+        self._db["characters"].update_one(
+            {"_id": character_id},
+            {"$set": updates},
+        )
+        return self.get_character_entry(character_id)
+
     def update_image_metadata(
         self,
         character_id: str,

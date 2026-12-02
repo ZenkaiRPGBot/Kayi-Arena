@@ -40,7 +40,7 @@ from app.persistence.models import (
     timeout_policy_to_dict,
 )
 
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 6
 
 _MIGRATIONS: dict[int, tuple[str, ...]] = {
     1: (
@@ -226,6 +226,47 @@ _MIGRATIONS: dict[int, tuple[str, ...]] = {
         )
         """,
         "CREATE INDEX IF NOT EXISTS idx_admin_staff_role ON admin_staff(role_id)",
+    ),
+    6: (
+        """
+        CREATE TABLE IF NOT EXISTS character_descriptions (
+            character_id TEXT PRIMARY KEY,
+            draft_text TEXT NOT NULL,
+            published_text TEXT NOT NULL,
+            approved INTEGER NOT NULL DEFAULT 0,
+            updated_by TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            published_at TEXT
+        )
+        """,
+        """
+        CREATE TABLE IF NOT EXISTS character_revisions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            character_id TEXT NOT NULL,
+            revision_kind TEXT NOT NULL,
+            payload_json TEXT NOT NULL,
+            actor_id TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        )
+        """,
+        "CREATE INDEX IF NOT EXISTS idx_char_rev_cid ON character_revisions(character_id, revision_kind, id DESC)",
+        """
+        CREATE TABLE IF NOT EXISTS character_wizard_drafts (
+            admin_id TEXT PRIMARY KEY,
+            universe_id TEXT NOT NULL,
+            payload_json TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        )
+        """,
+        """
+        CREATE TABLE IF NOT EXISTS character_archive_state (
+            character_id TEXT PRIMARY KEY,
+            is_archived INTEGER NOT NULL DEFAULT 0,
+            gameplay_enabled INTEGER NOT NULL DEFAULT 1,
+            updated_by TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        )
+        """,
     ),
 }
 
@@ -1404,3 +1445,267 @@ class SqliteMatchStore:
             }
             for r in rows
         ]
+
+    # ------------------------------------------------------------------
+    # Character Management 2.0 Persistence
+    # ------------------------------------------------------------------
+
+    def get_character_description_state(self, character_id: str) -> dict[str, Any] | None:
+        row = self._conn.execute(
+            "SELECT * FROM character_descriptions WHERE character_id = ?",
+            (character_id,),
+        ).fetchone()
+        if row is None:
+            return None
+        return {
+            "character_id": str(row["character_id"]),
+            "draft_text": str(row["draft_text"]),
+            "published_text": str(row["published_text"]),
+            "approved": bool(row["approved"]),
+            "updated_by": str(row["updated_by"]),
+            "updated_at": str(row["updated_at"]),
+            "published_at": str(row["published_at"]) if row["published_at"] is not None else None,
+        }
+
+    def list_character_description_states(self) -> list[dict[str, Any]]:
+        rows = self._conn.execute("SELECT * FROM character_descriptions").fetchall()
+        return [
+            {
+                "character_id": str(r["character_id"]),
+                "draft_text": str(r["draft_text"]),
+                "published_text": str(r["published_text"]),
+                "approved": bool(r["approved"]),
+                "updated_by": str(r["updated_by"]),
+                "updated_at": str(r["updated_at"]),
+                "published_at": str(r["published_at"]) if r["published_at"] is not None else None,
+            }
+            for r in rows
+        ]
+
+    def save_character_description_state(
+        self,
+        character_id: str,
+        *,
+        draft_text: str,
+        published_text: str,
+        approved: bool,
+        updated_by: str,
+        published_at: str | None = None,
+    ) -> None:
+        now = _utc_iso()
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            self._conn.execute(
+                """
+                INSERT INTO character_descriptions (
+                    character_id, draft_text, published_text, approved,
+                    updated_by, updated_at, published_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(character_id) DO UPDATE SET
+                    draft_text = excluded.draft_text,
+                    published_text = excluded.published_text,
+                    approved = excluded.approved,
+                    updated_by = excluded.updated_by,
+                    updated_at = excluded.updated_at,
+                    published_at = COALESCE(excluded.published_at, character_descriptions.published_at)
+                """,
+                (
+                    character_id,
+                    draft_text,
+                    published_text,
+                    1 if approved else 0,
+                    str(updated_by),
+                    now,
+                    published_at,
+                ),
+            )
+            self._conn.execute("COMMIT")
+        except Exception as exc:
+            self._conn.execute("ROLLBACK")
+            raise PersistenceError(f"Failed saving character description {character_id}: {exc}") from exc
+
+    def record_character_revision(
+        self,
+        character_id: str,
+        *,
+        revision_kind: str,
+        payload: dict[str, Any],
+        actor_id: str,
+    ) -> str:
+        now = _utc_iso()
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            cur = self._conn.execute(
+                """
+                INSERT INTO character_revisions (character_id, revision_kind, payload_json, actor_id, created_at)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (
+                    character_id,
+                    revision_kind,
+                    json.dumps(payload, separators=(",", ":"), default=str),
+                    str(actor_id),
+                    now,
+                ),
+            )
+            self._conn.execute("COMMIT")
+            return str(cur.lastrowid)
+        except Exception as exc:
+            self._conn.execute("ROLLBACK")
+            raise PersistenceError(f"Failed recording character revision: {exc}") from exc
+
+    def list_character_revisions(
+        self,
+        character_id: str,
+        *,
+        revision_kind: str | None = None,
+        limit: int = 10,
+    ) -> list[dict[str, Any]]:
+        if revision_kind is None:
+            rows = self._conn.execute(
+                "SELECT * FROM character_revisions WHERE character_id = ? ORDER BY id DESC LIMIT ?",
+                (character_id, limit),
+            ).fetchall()
+        else:
+            rows = self._conn.execute(
+                "SELECT * FROM character_revisions WHERE character_id = ? AND revision_kind = ? ORDER BY id DESC LIMIT ?",
+                (character_id, revision_kind, limit),
+            ).fetchall()
+        return [
+            {
+                "revision_id": str(r["id"]),
+                "character_id": str(r["character_id"]),
+                "revision_kind": str(r["revision_kind"]),
+                "payload": json.loads(r["payload_json"]),
+                "actor_id": str(r["actor_id"]),
+                "created_at": str(r["created_at"]),
+            }
+            for r in rows
+        ]
+
+    def get_character_revision(self, revision_id: str | int) -> dict[str, Any] | None:
+        try:
+            rid = int(revision_id)
+        except (TypeError, ValueError):
+            return None
+        row = self._conn.execute(
+            "SELECT * FROM character_revisions WHERE id = ?", (rid,)
+        ).fetchone()
+        if row is None:
+            return None
+        return {
+            "revision_id": str(row["id"]),
+            "character_id": str(row["character_id"]),
+            "revision_kind": str(row["revision_kind"]),
+            "payload": json.loads(row["payload_json"]),
+            "actor_id": str(row["actor_id"]),
+            "created_at": str(row["created_at"]),
+        }
+
+    def get_character_wizard_draft(self, admin_id: str) -> dict[str, Any] | None:
+        row = self._conn.execute(
+            "SELECT * FROM character_wizard_drafts WHERE admin_id = ?", (str(admin_id),)
+        ).fetchone()
+        if row is None:
+            return None
+        return {
+            "admin_id": str(row["admin_id"]),
+            "universe_id": str(row["universe_id"]),
+            "payload": json.loads(row["payload_json"]),
+            "updated_at": str(row["updated_at"]),
+        }
+
+    def save_character_wizard_draft(
+        self, admin_id: str, universe_id: str, payload: dict[str, Any]
+    ) -> None:
+        now = _utc_iso()
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            self._conn.execute(
+                """
+                INSERT INTO character_wizard_drafts (admin_id, universe_id, payload_json, updated_at)
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT(admin_id) DO UPDATE SET
+                    universe_id = excluded.universe_id,
+                    payload_json = excluded.payload_json,
+                    updated_at = excluded.updated_at
+                """,
+                (str(admin_id), universe_id, json.dumps(payload, separators=(",", ":"), default=str), now),
+            )
+            self._conn.execute("COMMIT")
+        except Exception as exc:
+            self._conn.execute("ROLLBACK")
+            raise PersistenceError(f"Failed saving wizard draft: {exc}") from exc
+
+    def clear_character_wizard_draft(self, admin_id: str) -> None:
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            self._conn.execute(
+                "DELETE FROM character_wizard_drafts WHERE admin_id = ?", (str(admin_id),)
+            )
+            self._conn.execute("COMMIT")
+        except Exception:
+            self._conn.execute("ROLLBACK")
+
+    def get_character_archive_state(self, character_id: str) -> dict[str, Any] | None:
+        row = self._conn.execute(
+            "SELECT * FROM character_archive_state WHERE character_id = ?", (character_id,)
+        ).fetchone()
+        if row is None:
+            return None
+        return {
+            "character_id": str(row["character_id"]),
+            "is_archived": bool(row["is_archived"]),
+            "gameplay_enabled": bool(row["gameplay_enabled"]),
+            "updated_by": str(row["updated_by"]),
+            "updated_at": str(row["updated_at"]),
+        }
+
+    def set_character_archive_state(
+        self,
+        character_id: str,
+        *,
+        is_archived: bool,
+        gameplay_enabled: bool = True,
+        updated_by: str,
+    ) -> None:
+        now = _utc_iso()
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            self._conn.execute(
+                """
+                INSERT INTO character_archive_state (
+                    character_id, is_archived, gameplay_enabled, updated_by, updated_at
+                )
+                VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT(character_id) DO UPDATE SET
+                    is_archived = excluded.is_archived,
+                    gameplay_enabled = excluded.gameplay_enabled,
+                    updated_by = excluded.updated_by,
+                    updated_at = excluded.updated_at
+                """,
+                (
+                    character_id,
+                    1 if is_archived else 0,
+                    1 if gameplay_enabled else 0,
+                    str(updated_by),
+                    now,
+                ),
+            )
+            self._conn.execute("COMMIT")
+        except Exception as exc:
+            self._conn.execute("ROLLBACK")
+            raise PersistenceError(f"Failed saving archive state for {character_id}: {exc}") from exc
+
+    def list_archived_character_ids(self) -> set[str]:
+        rows = self._conn.execute(
+            "SELECT character_id FROM character_archive_state WHERE is_archived = 1"
+        ).fetchall()
+        return {str(r["character_id"]) for r in rows}
+
+    def list_disabled_gameplay_character_ids(self) -> set[str]:
+        rows = self._conn.execute(
+            "SELECT character_id FROM character_archive_state WHERE is_archived = 1 OR gameplay_enabled = 0"
+        ).fetchall()
+        return {str(r["character_id"]) for r in rows}

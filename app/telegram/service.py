@@ -194,6 +194,17 @@ class ArenaTelegramCoordinator:
         self.public_info_map: dict[str, PublicCharacterInfo] = (
             dict(public_info_map) if public_info_map is not None else load_public_character_info_map()
         )
+        if store is not None:
+            try:
+                for row in store.list_character_description_states():
+                    if row.get("approved") and row.get("published_text"):
+                        self.apply_published_description(
+                            str(row["character_id"]),
+                            str(row["published_text"]),
+                            approved=True,
+                        )
+            except Exception:
+                pass
         self.browser_service = CharacterBrowserService(db, dataset_kind=config.dataset_kind)
         self.media_resolver = CharacterMediaResolver(store)
         self.gameplay_logger = GameplayLogger(bot, channel_id=config.arena_log_channel_id)
@@ -225,6 +236,7 @@ class ArenaTelegramCoordinator:
         self._admin_active_tab: dict[str, str] = {}
         self._admin_preview_role: dict[str, str] = {}
         self._admin_role_expanded_cats: dict[str, set[str]] = {}
+        self._char_profile_expanded: dict[str, set[str]] = {}
         self._welcome_video_override: str | None = None
         self._handbook_illustrations: dict[str, str] = {}
         self._handbook_owners: dict[tuple[str, int], str] = {}
@@ -349,6 +361,40 @@ class ArenaTelegramCoordinator:
             return False
         cats.add(category_id)
         return True
+
+    def get_expanded_char_sections(self, admin_id: str) -> set[str]:
+        return self._char_profile_expanded.setdefault(admin_id, set())
+
+    def toggle_expanded_char_section(self, admin_id: str, section_id: str) -> bool:
+        secs = self._char_profile_expanded.setdefault(admin_id, set())
+        if section_id in secs:
+            secs.discard(section_id)
+            return False
+        secs.add(section_id)
+        return True
+
+    def apply_published_description(
+        self, character_id: str, text: str, *, approved: bool = True
+    ) -> None:
+        existing = self.public_info_map.get(character_id)
+        if existing is not None:
+            self.public_info_map[character_id] = PublicCharacterInfo(
+                character_id=character_id,
+                draft_description=text,
+                overview=existing.overview or text,
+                abilities=existing.abilities,
+                affiliation=existing.affiliation,
+                breakdown_context=existing.breakdown_context,
+                canonical_version_label=existing.canonical_version_label,
+                approved=approved,
+            )
+        else:
+            self.public_info_map[character_id] = PublicCharacterInfo(
+                character_id=character_id,
+                draft_description=text,
+                overview=text,
+                approved=approved,
+            )
 
     def get_char_browser_filter(self, admin_id: str, universe_id: str) -> dict[str, str]:
         flt = self._char_browser_filters.get(admin_id)
@@ -508,6 +554,12 @@ class ArenaTelegramCoordinator:
         while len(self._char_cache) > self._char_cache_max:
             self._char_cache.popitem(last=False)
         return rec
+
+    def invalidate_character_cache(self, character_id: str | None = None) -> None:
+        if character_id is None:
+            self._char_cache.clear()
+        else:
+            self._char_cache.pop(character_id, None)
 
     def char_lookup_for_match(self, match: ManagedMatch) -> dict[str, CharacterEntry]:
         lookup: dict[str, CharacterEntry] = {}
