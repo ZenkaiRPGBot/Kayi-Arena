@@ -19,7 +19,7 @@ from aiogram.exceptions import (
     TelegramNetworkError,
     TelegramRetryAfter,
 )
-from aiogram.types import CallbackQuery, InlineKeyboardMarkup, InputMediaPhoto, Message
+from aiogram.types import CallbackQuery, InlineKeyboardMarkup, InputMediaPhoto, Message, ReplyParameters
 
 logger = logging.getLogger(__name__)
 
@@ -359,12 +359,17 @@ async def send_rich_message_safe(
             rich_payload = document.to_aiogram_input_rich_message()
             send_fn = getattr(bot, "send_rich_message", None)
             if callable(send_fn):
+                reply_params = (
+                    ReplyParameters(message_id=reply_to_message_id)
+                    if reply_to_message_id is not None
+                    else None
+                )
                 return await _call_with_retry(
                     lambda: send_fn(
                         chat_id=chat_id,
                         rich_message=rich_payload,
                         reply_markup=outer_markup,
-                        reply_to_message_id=reply_to_message_id,
+                        reply_parameters=reply_params,
                     )
                 )
             logger.warning("Native sendRichMessage fallback [screen=%s op=send]: bot has no send_rich_message", screen_name)

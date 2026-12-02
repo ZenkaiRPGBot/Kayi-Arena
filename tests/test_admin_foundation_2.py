@@ -183,16 +183,28 @@ async def test_rich_message_safe_send_and_edit_fallback() -> None:
         ),
         footer_buttons=((RichButton("Close", callback_data="adm:close", style=STYLE_DANGER),),),
     )
-    sent = await send_rich_message_safe(bot, chat_id=1001, document=doc, prefer_native=True)
+    sent = await send_rich_message_safe(bot, chat_id=1001, document=doc, prefer_native=True, reply_to_message_id=42)
     assert sent is not None
     assert len(bot.sent_rich_messages) == 1
     assert "<details open>" in bot.sent_rich_messages[0]["rich_message"].html
     assert '<tg-button type="callback_data" data="adm:act">Action</tg-button>' in bot.sent_rich_messages[0]["rich_message"].html
 
+    # Verify native send/edit kwargs strictly match real aiogram 3.34.0 Bot signatures
+    import inspect
+    from aiogram import Bot
+    from aiogram.types import ReplyParameters
+
+    send_sig = inspect.signature(Bot.send_rich_message)
+    send_sig.bind(None, **bot.sent_rich_messages[0])
+    assert isinstance(bot.sent_rich_messages[0]["reply_parameters"], ReplyParameters)
+    assert bot.sent_rich_messages[0]["reply_parameters"].message_id == 42
+
     ok = await edit_rich_message_safe(bot, chat_id=1001, message_id=1, document=doc, prefer_native=True)
     assert ok is True
     assert len(bot.edited_rich_messages) == 1
     assert "rich_message" in bot.edited_rich_messages[0]
+    edit_sig = inspect.signature(Bot.edit_message_text)
+    edit_sig.bind(None, **bot.edited_rich_messages[0])
 
     # Verify fallback logs and succeeds if native send_rich_message fails
     from aiogram.exceptions import TelegramBadRequest
