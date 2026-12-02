@@ -151,6 +151,9 @@ def render_config_center(coordinator: ArenaTelegramCoordinator) -> RichDocument:
     )
 
 
+from app.telegram.identity import esc_html as _esc_id, format_user_identity
+
+
 def render_audit_logs(
     coordinator: ArenaTelegramCoordinator, *, filter_action: str = ""
 ) -> RichDocument:
@@ -159,14 +162,18 @@ def render_audit_logs(
         q = filter_action.strip().lower()
         rows_raw = [r for r in rows_raw if q in str(r.get("action", "")).lower() or q in str(r.get("actor_id", "")).lower()]
     lines = [
-        f"• [{_to_ist(str(r.get('created_at', '')))}] {r.get('actor_id')} -> {r.get('action')} ({r.get('target_type')}:{r.get('target_id')})"
+        (
+            f"• [{_esc_id(_to_ist(str(r.get('created_at', ''))))}] "
+            f"{format_user_identity(r.get('actor_id'), coordinator=coordinator, show_id=True)} "
+            f"-&gt; {_esc_id(r.get('action'))} ({_esc_id(r.get('target_type'))}:{_esc_id(r.get('target_id'))})"
+        )
         for r in rows_raw[:15]
     ]
     return RichDocument(
         title="📜 Administrative Audit Logs",
         subtitle=f"{len(rows_raw)} record(s) (IST timestamps)",
         blocks=(
-            RichExpandableQuote("\n".join(lines) if lines else "No audit entries.", label="Recent Events"),
+            RichExpandableQuote("\n".join(lines) if lines else "No audit entries.", label="Recent Events", raw_html=True),
         ),
         top_buttons=(
             (

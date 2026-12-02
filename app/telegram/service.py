@@ -529,10 +529,20 @@ class ArenaTelegramCoordinator:
         return "Player"
 
     def display_name(self, player_id: str) -> str:
-        return self._player_names.get(player_id, player_id)
+        cached = self._player_names.get(player_id, "").strip()
+        if cached and cached != str(player_id):
+            return cached
+        if self.store is not None and hasattr(self.store, "get_player_profile"):
+            try:
+                prof = self.store.get_player_profile(str(player_id))
+                if prof is not None and prof.display_name and prof.display_name != str(player_id):
+                    return prof.display_name
+            except Exception:
+                pass
+        return player_id
 
     def player_names_for_match(self, match: ManagedMatch) -> dict[str, str]:
-        return {pid: self.first_name(pid) for pid in match.players}
+        return {pid: self.display_name(pid) for pid in match.players}
 
     def universe_name(self, universe_id: str) -> str:
         if universe_id.strip().lower() == "random":

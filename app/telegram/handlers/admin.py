@@ -1987,8 +1987,11 @@ async def handle_admin_callback(
 
 
 def build_admin_router() -> Router:
+    from app.telegram.handlers.admin_quick import register_quick_commands
+
     r = Router(name="kayi_arena_admin")
     r.message.register(cmd_admin, Command("admin"))
+    register_quick_commands(r)
     r.message.register(
         handle_admin_input,
         F.chat.type == "private",

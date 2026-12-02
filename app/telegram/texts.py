@@ -503,16 +503,12 @@ def render_universe_selection(
     return clamp_text("\n".join(lines))
 
 
+from app.telegram.identity import format_user_link
+
+
 def format_user_mention(user_id: str | int, first_name: str | None) -> str:
-    """Render a clickable Telegram tg://user mention using escaped first_name."""
-    uid_str = str(user_id).strip()
-    label = (first_name or "").strip()
-    if not label or label == uid_str:
-        label = "Player"
-    safe_label = esc(label)
-    if uid_str.isdigit():
-        return f'<a href="tg://user?id={uid_str}">{safe_label}</a>'
-    return safe_label
+    """Render a clickable Telegram tg://user mention using escaped display name."""
+    return format_user_link(user_id, first_name, fallback_label="Player")
 
 
 def _format_challenge_ttl(seconds: float) -> str:
@@ -1638,7 +1634,7 @@ def render_profile(profile: PlayerProfileView | None, *, fallback_name: str) -> 
     return clamp_text(
         "\n".join(
             [
-                f"👤 <b>{esc(profile.display_name)}</b>",
+                f"👤 <b>{format_user_link(profile.player_id, profile.display_name, fallback_label='Player')}</b>",
                 f"Rank: <b>{esc(profile.rank_name)}</b> ({profile.rating})",
                 "",
                 f"Matches: {profile.matches_played} ({profile.wins}W / {profile.losses}L / {profile.draws}D)",
@@ -1676,7 +1672,9 @@ def render_leaderboard(
 
     lines = [title, ""]
     for row in entries:
-        lines.append(f"{row.position}. {esc(row.display_name)} — <b>{row.rating}</b>")
+        lines.append(
+            f"{row.position}. {format_user_link(row.player_id, row.display_name, fallback_label='Player')} — <b>{row.rating}</b>"
+        )
     if requester_position is not None:
         lines.append("")
         lines.append(f"Your position: #{requester_position}")

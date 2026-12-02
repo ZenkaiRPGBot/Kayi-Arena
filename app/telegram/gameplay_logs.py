@@ -48,15 +48,11 @@ def _esc(value: object) -> str:
     return html.escape(str(value or ""), quote=True)
 
 
+from app.telegram.identity import format_user_link
+
+
 def _mention(user_id: str, first_name: str | None) -> str:
-    uid_str = str(user_id).strip()
-    label = (first_name or "").strip()
-    if not label or label == uid_str:
-        label = "Player"
-    safe = _esc(label)
-    if uid_str.isdigit():
-        return f'<a href="tg://user?id={uid_str}">{safe}</a>'
-    return safe
+    return format_user_link(user_id, first_name, fallback_label="Player")
 
 
 def _format_duration_hms(seconds: float) -> str:

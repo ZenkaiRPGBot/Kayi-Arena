@@ -152,10 +152,12 @@ class RichExpandableQuote:
 
     text: str
     label: str | None = None
+    raw_html: bool = False
 
     def render_conventional(self) -> str:
         header = f"<b>{esc_html(self.label)}</b>\n" if self.label else ""
-        return f"{header}<blockquote expandable>{esc_html(self.text)}</blockquote>"
+        body = self.text if self.raw_html else esc_html(self.text)
+        return f"{header}<blockquote expandable>{body}</blockquote>"
 
     def render_native_html(self) -> str:
         return self.render_conventional()
@@ -168,6 +170,7 @@ class RichTable:
     headers: tuple[str, ...]
     rows: tuple[tuple[str, ...], ...]
     title: str | None = None
+    raw_html: bool = False
 
     def render_conventional(self) -> str:
         lines: list[str] = []
@@ -175,10 +178,12 @@ class RichTable:
             lines.append(f"<b>{esc_html(self.title)}</b>")
         for row in self.rows:
             if len(self.headers) == 2 and len(row) == 2:
-                lines.append(f"• <b>{esc_html(row[0])}:</b> {esc_html(row[1])}")
+                key = row[0] if self.raw_html else esc_html(row[0])
+                val = row[1] if self.raw_html else esc_html(row[1])
+                lines.append(f"• <b>{key}:</b> {val}")
             else:
                 parts = [
-                    f"<b>{esc_html(h)}:</b> {esc_html(v)}" if h else esc_html(v)
+                    f"<b>{esc_html(h)}:</b> {v if self.raw_html else esc_html(v)}" if h else (v if self.raw_html else esc_html(v))
                     for h, v in zip(self.headers, row)
                 ]
                 lines.append("• " + " · ".join(parts))
@@ -190,7 +195,7 @@ class RichTable:
             parts.append(f"<p><b>{esc_html(self.title)}</b></p>")
         head = "".join(f"<th>{esc_html(h)}</th>" for h in self.headers)
         body_rows = "".join(
-            "<tr>" + "".join(f"<td>{esc_html(cell)}</td>" for cell in row) + "</tr>"
+            "<tr>" + "".join(f"<td>{cell if self.raw_html else esc_html(cell)}</td>" for cell in row) + "</tr>"
             for row in self.rows
         )
         parts.append(f"<table><tr>{head}</tr>{body_rows}</table>")

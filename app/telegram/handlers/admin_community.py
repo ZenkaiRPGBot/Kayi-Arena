@@ -78,11 +78,25 @@ def create_support_ticket(
     return ticket
 
 
+from app.telegram.identity import esc_html as _esc_id, format_user_identity, resolve_user_display_name
+
+
 def render_users_directory(
     coordinator: ArenaTelegramCoordinator, *, search: str = ""
 ) -> RichDocument:
     users = coordinator.store.list_known_users(limit=20, search=search) if coordinator.store else []
-    rows = tuple((f"{u['display_name']} ({u['user_id']})", f"@{u['username']}" if u.get("username") else "—") for u in users[:10])
+    rows = tuple(
+        (
+            format_user_identity(
+                u["user_id"],
+                coordinator=coordinator,
+                historical_name=u.get("display_name"),
+                show_id=True,
+            ),
+            f"@{_esc_id(u['username'])}" if u.get("username") else "—",
+        )
+        for u in users[:10]
+    )
     buttons: list[tuple[RichButton, ...]] = [
         (RichButton("🔍 Search Users", callback_data="adm:comm:usearch", style=STYLE_PRIMARY),)
     ]
@@ -93,7 +107,7 @@ def render_users_directory(
     return RichDocument(
         title="👤 User Management",
         subtitle=f"{len(users)} player(s) shown" + (f" · Search: {search}" if search else ""),
-        blocks=(RichTable(headers=("Player", "Username"), rows=rows) if rows else RichParagraph("No players found."),),
+        blocks=(RichTable(headers=("Player", "Username"), rows=rows, raw_html=True) if rows else RichParagraph("No players found."),),
         top_buttons=tuple(buttons),
         footer_buttons=((RichButton("« Back to Admin", callback_data="adm:dash", style=STYLE_PRIMARY),),),
     )
@@ -107,15 +121,16 @@ def _render_user_detail(
     stats = coordinator.store.get_player_stats(user_id) if coordinator.store and hasattr(coordinator.store, "get_player_stats") else None
     hist = coordinator.store.list_match_history(player_id=user_id, limit=5) if coordinator.store else []
     warnings = mod.get("warnings", [])
+    uname = resolve_user_display_name(user_id, coordinator=coordinator)
 
     rows = [
-        ("User ID", user_id),
-        ("Matches", str(len(hist)) + ("+" if len(hist) == 5 else "")),
-        ("Warnings", str(len(warnings))),
-        ("Restriction", f"{rtype}" + (f" ({reason})" if reason else "")),
+        ("Player", format_user_identity(user_id, coordinator=coordinator, show_id=True)),
+        ("Matches", _esc_id(str(len(hist)) + ("+" if len(hist) == 5 else ""))),
+        ("Warnings", _esc_id(str(len(warnings)))),
+        ("Restriction", _esc_id(f"{rtype}" + (f" ({reason})" if reason else ""))),
     ]
     if stats is not None:
-        rows.append(("Record", f"{stats.wins}W / {stats.losses}L / {stats.draws}D"))
+        rows.append(("Record", _esc_id(f"{stats.wins}W / {stats.losses}L / {stats.draws}D")))
 
     buttons: list[tuple[RichButton, ...]] = []
     if access.has("community.users.edit"):
@@ -133,9 +148,9 @@ def _render_user_detail(
             )
         )
     return RichDocument(
-        title=f"👤 Player · {user_id}",
+        title=f"👤 {uname}",
         blocks=(
-            RichTable(headers=("Field", "Value"), rows=tuple(rows)),
+            RichTable(headers=("Field", "Value"), rows=tuple(rows), raw_html=True),
             RichExpandableQuote(mod.get("staff_note") or "No private staff notes.", label="Private Staff Note"),
         ),
         top_buttons=tuple(buttons),
@@ -261,6 +276,10 @@ def _render_ticket_detail(
         title=f"🎫 {t['ticket_id']} · {t['subject']}",
         subtitle=f"User {t['user_id']} · {t['category']} · {t['status']}",
         blocks=(
+            RichParagraph(
+                f"Requester: {format_user_identity(t['user_id'], coordinator=coordinator, show_id=True)}",
+                raw_html=True,
+            ),
             RichExpandableQuote(msgs_txt or "No messages.", label="Conversation"),
             RichExpandableQuote(notes_txt or "No private notes.", label="Staff Notes"),
         ),

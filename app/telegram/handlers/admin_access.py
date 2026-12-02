@@ -9,6 +9,7 @@ from typing import Any
 from aiogram.types import CallbackQuery, InlineKeyboardMarkup, Message
 
 from app.telegram.constants import STYLE_DANGER, STYLE_PRIMARY, STYLE_SUCCESS
+from app.telegram.identity import esc_html as _esc_id, format_user_identity
 from app.telegram.permissions import (
     ASSIGNABLE_PERMISSION_KEYS,
     CATEGORY_BY_ID,
@@ -335,14 +336,20 @@ def _render_staff_list(coordinator: ArenaTelegramCoordinator) -> RichDocument:
         if state == "active" and st.is_expired(now=now):
             state = "expired"
         badge = "✅" if state == "active" else ("⏸️" if state == "suspended" else "⌛")
-        rows.append((f"{badge} {st.display_name} ({st.user_id})", f"{role_label} · {state}"))
+        ident = format_user_identity(
+            st.user_id,
+            coordinator=coordinator,
+            historical_name=st.display_name,
+            show_id=True,
+        )
+        rows.append((f"{badge} {ident}", f"{_esc_id(role_label)} · {_esc_id(state)}"))
         buttons.append(
             (RichButton(f"{badge} {st.display_name} ({st.user_id})", callback_data=f"adm:sview:{st.user_id}"),)
         )
     return RichDocument(
         title="👥 Staff Management",
         subtitle="One role per staff member. Protected Owner cannot be modified.",
-        blocks=(RichTable(headers=("Member", "Role & Status"), rows=tuple(rows)),),
+        blocks=(RichTable(headers=("Member", "Role & Status"), rows=tuple(rows), raw_html=True),),
         top_buttons=tuple(buttons),
         footer_buttons=((_back_to_admin_btn(),),),
     )
@@ -426,12 +433,21 @@ def _render_staff_detail(
             RichTable(
                 headers=("Field", "Value"),
                 rows=(
-                    ("User ID", str(staff.user_id)),
-                    ("Username", f"@{staff.username}" if staff.username else "—"),
-                    ("Role", role_label),
-                    ("Status", state),
-                    ("Expires", exp_txt),
+                    (
+                        "Member",
+                        format_user_identity(
+                            staff.user_id,
+                            coordinator=coordinator,
+                            historical_name=staff.display_name,
+                            show_id=True,
+                        ),
+                    ),
+                    ("Username", _esc_id(f"@{staff.username}" if staff.username else "—")),
+                    ("Role", _esc_id(role_label)),
+                    ("Status", _esc_id(state)),
+                    ("Expires", _esc_id(exp_txt)),
                 ),
+                raw_html=True,
             ),
             RichExpandableQuote(
                 "\n".join(granted_labels) if granted_labels else "No active permissions.",

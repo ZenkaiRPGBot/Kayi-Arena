@@ -1,0 +1,255 @@
+"""Router wiring, /adminhelp handlers, and confirmation callbacks for quick admin commands."""
+
+from __future__ import annotations
+
+from functools import partial
+from typing import Awaitable, Callable
+
+from aiogram import F, Router
+from aiogram.filters import Command
+from aiogram.types import CallbackQuery, Message
+
+from app.telegram.handlers import admin_quick_mod_staff as mod_staff
+from app.telegram.handlers import admin_quick_ops as ops
+from app.telegram.handlers.admin_quick_core import (
+    get_quick_confirmation,
+    pop_quick_confirmation,
+    split_command_args,
+)
+from app.telegram.handlers.admin_quick_spec import (
+    QUICK_SPEC_BY_CMD,
+    is_command_authorized,
+    render_admin_help_detail_doc,
+    render_admin_help_doc,
+)
+from app.telegram.permissions import EffectiveAccess
+from app.telegram.safe_api import (
+    answer_callback_safe,
+    edit_message_text_safe,
+    edit_rich_message_safe,
+    send_message_safe,
+    send_rich_message_safe,
+)
+from app.telegram.service import ArenaTelegramCoordinator
+
+QuickHandler = Callable[[Message, ArenaTelegramCoordinator, EffectiveAccess], Awaitable[None]]
+
+
+def _wrap_quick(cmd_name: str, fn: QuickHandler):
+    async def _handler(message: Message, coordinator: ArenaTelegramCoordinator) -> None:
+        if message.from_user is None or getattr(message, "sender_chat", None) is not None:
+            return
+        access = coordinator.get_effective_access(message.from_user.id)
+        if not access.is_active:
+            await send_message_safe(
+                coordinator.bot,
+                chat_id=message.chat.id,
+                text="⛔ You are not authorized to use administrative commands.",
+            )
+            return
+        spec = QUICK_SPEC_BY_CMD.get(cmd_name)
+        in_group = getattr(message.chat, "type", "private") in {"group", "supergroup"}
+        if in_group and spec is not None and not spec.allow_in_group:
+            await send_message_safe(
+                coordinator.bot,
+                chat_id=message.chat.id,
+                text=f"🔒 Use <code>/{cmd_name}</code> in private chat.",
+            )
+            return
+        await fn(message, coordinator, access)
+
+    return _handler
+
+
+async def cmd_adminhelp(
+    message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
+) -> None:
+    if getattr(message.chat, "type", "private") in {"group", "supergroup"}:
+        await send_message_safe(coordinator.bot, chat_id=message.chat.id, text="🔒 Use <code>/adminhelp</code> in private chat.")
+        return
+    args = split_command_args(message.text)
+    if args:
+        doc = render_admin_help_detail_doc(access, args[0])
+    else:
+        uid = str(message.from_user.id)
+        expanded = getattr(coordinator, "_help_expanded_cats", {}).get(uid, set())
+        doc = render_admin_help_doc(coordinator, access, expanded_cats=expanded)
+    await send_rich_message_safe(coordinator.bot, chat_id=message.chat.id, document=doc)
+
+
+async def handle_adminhelp_callback(
+    query: CallbackQuery, coordinator: ArenaTelegramCoordinator
+) -> None:
+    if query.from_user is None or query.message is None:
+        return
+    access = coordinator.get_effective_access(query.from_user.id)
+    if not access.is_active:
+        await answer_callback_safe(query, "⛔ Unauthorized.", show_alert=True)
+        return
+    data = query.data or ""
+    uid = str(query.from_user.id)
+    store_map = getattr(coordinator, "_help_expanded_cats", None)
+    if store_map is None:
+        store_map = {}
+        setattr(coordinator, "_help_expanded_cats", store_map)
+    expanded: set[str] = store_map.setdefault(uid, set())
+
+    if data == "admhelp:home":
+        doc = render_admin_help_doc(coordinator, access, expanded_cats=expanded)
+    elif data.startswith("admhelp:cat:"):
+        cat_id = data.split(":", 2)[2]
+        if cat_id in expanded:
+            expanded.remove(cat_id)
+        else:
+            expanded.add(cat_id)
+        doc = render_admin_help_doc(coordinator, access, expanded_cats=expanded)
+    else:
+        await answer_callback_safe(query)
+        return
+    await edit_rich_message_safe(
+        coordinator.bot, chat_id=query.message.chat.id, message_id=query.message.message_id, document=doc
+    )
+    await answer_callback_safe(query)
+
+
+async def handle_quick_confirm_callback(
+    query: CallbackQuery, coordinator: ArenaTelegramCoordinator
+) -> None:
+    if query.from_user is None or query.message is None:
+        return
+    data = query.data or ""
+    parts = data.split(":", 2)
+    if len(parts) != 3:
+        await answer_callback_safe(query)
+        return
+    _, decision, token = parts
+    actor_id = str(query.from_user.id)
+    pending = get_quick_confirmation(coordinator, token)
+    if pending is None:
+        await answer_callback_safe(query, "⌛ Confirmation expired or already used.", show_alert=True)
+        return
+    if pending.actor_id != actor_id:
+        await answer_callback_safe(query, "⛔ Only the initiating admin can confirm this action.", show_alert=True)
+        return
+
+    popped = pop_quick_confirmation(coordinator, token)
+    if popped is None or popped.consumed:
+        await answer_callback_safe(query, "⌛ Confirmation already processed.", show_alert=True)
+        return
+    popped.consumed = True
+
+    if decision == "no":
+        await edit_message_text_safe(
+            coordinator.bot,
+            chat_id=query.message.chat.id,
+            message_id=query.message.message_id,
+            text="✖ Cancelled.",
+        )
+        await answer_callback_safe(query, "Cancelled.")
+        return
+
+    result_html = await popped.execute()
+    await edit_message_text_safe(
+        coordinator.bot,
+        chat_id=query.message.chat.id,
+        message_id=query.message.message_id,
+        text=result_html,
+    )
+    await answer_callback_safe(query, "Done.")
+
+
+QUICK_COMMAND_HANDLERS: dict[str, QuickHandler] = {
+    # Moderation
+    "restrict": mod_staff.cmd_quick_restrict,
+    "unrestrict": mod_staff.cmd_quick_unrestrict,
+    "warn": mod_staff.cmd_quick_warn,
+    "unwarn": mod_staff.cmd_quick_unwarn,
+    "warnings": mod_staff.cmd_quick_warnings,
+    "restrictions": mod_staff.cmd_quick_restrictions,
+    "userinfo": mod_staff.cmd_quick_userinfo,
+    "id": mod_staff.cmd_quick_id,
+    "note": mod_staff.cmd_quick_note,
+    "notes": mod_staff.cmd_quick_notes,
+    "notify": mod_staff.cmd_quick_notify,
+    # Staff & Roles
+    "promote": partial(mod_staff.cmd_quick_promote_or_setrole, cmd_name="promote"),
+    "demote": mod_staff.cmd_quick_demote,
+    "setrole": partial(mod_staff.cmd_quick_promote_or_setrole, cmd_name="setrole"),
+    "suspendstaff": partial(mod_staff.cmd_quick_suspend_or_restore_staff, suspend=True),
+    "restorestaff": partial(mod_staff.cmd_quick_suspend_or_restore_staff, suspend=False),
+    "staff": mod_staff.cmd_quick_staff_list,
+    "roles": mod_staff.cmd_quick_roles_list,
+    "permissions": mod_staff.cmd_quick_permissions_list,
+    "roleinfo": mod_staff.cmd_quick_roleinfo,
+    "createrole": mod_staff.cmd_quick_createrole,
+    "renamerole": mod_staff.cmd_quick_renamerole,
+    "grant": partial(mod_staff.cmd_quick_grant_or_revoke, grant=True),
+    "revoke": partial(mod_staff.cmd_quick_grant_or_revoke, grant=False),
+    # Content
+    "charinfo": ops.cmd_quick_charinfo,
+    "addchar": ops.cmd_quick_addchar,
+    "enablechar": partial(ops.cmd_quick_toggle_char, enable=True),
+    "disablechar": partial(ops.cmd_quick_toggle_char, enable=False),
+    "setdesc": ops.cmd_quick_setdesc,
+    "publishdesc": ops.cmd_quick_publishdesc,
+    "setart": ops.cmd_quick_setart,
+    "setpower": ops.cmd_quick_setpower,
+    "setfit": ops.cmd_quick_setfit,
+    "universes": ops.cmd_quick_universes,
+    "universeinfo": ops.cmd_quick_universeinfo,
+    "adduniverse": ops.cmd_quick_adduniverse,
+    "activateuniverse": partial(ops.cmd_quick_toggle_universe, active=True),
+    "deactivateuniverse": partial(ops.cmd_quick_toggle_universe, active=False),
+    "pending": ops.cmd_quick_pending,
+    "publish": ops.cmd_quick_publish,
+    # Bulk & Media
+    "exportchars": ops.cmd_quick_exportchars,
+    "importchars": ops.cmd_quick_importchars,
+    "chartemplate": ops.cmd_quick_chartemplate,
+    "starterkit": ops.cmd_quick_starterkit,
+    "syncmedia": partial(ops.cmd_quick_media_sync, retry=False),
+    "retrymedia": partial(ops.cmd_quick_media_sync, retry=True),
+    "mediastatus": ops.cmd_quick_mediastatus,
+    "refreshart": ops.cmd_quick_refreshart,
+    # Matches & Groups
+    "activegames": ops.cmd_quick_activegames,
+    "matchinfo": ops.cmd_quick_matchinfo,
+    "recovermatch": ops.cmd_quick_recovermatch,
+    "endmatch": ops.cmd_quick_endmatch,
+    "groupinfo": ops.cmd_quick_groupinfo,
+    "restrictgroup": partial(ops.cmd_quick_toggle_group, restrict=True),
+    "unrestrictgroup": partial(ops.cmd_quick_toggle_group, restrict=False),
+    "leavegroup": ops.cmd_quick_leavegroup,
+    # Communication
+    "broadcast": ops.cmd_quick_broadcast,
+    "broadcaststatus": ops.cmd_quick_broadcaststatus,
+    "cancelbroadcast": ops.cmd_quick_cancelbroadcast,
+    "tickets": ops.cmd_quick_tickets,
+    "ticket": ops.cmd_quick_ticket,
+    "replyticket": ops.cmd_quick_replyticket,
+    "assignticket": ops.cmd_quick_assignticket,
+    "resolveticket": partial(ops.cmd_quick_ticket_status, status="resolved"),
+    "reopenticket": partial(ops.cmd_quick_ticket_status, status="open"),
+    # System (/ping is intentionally handled by commands.py to avoid collision)
+    "adminhelp": cmd_adminhelp,
+    "uptime": ops.cmd_quick_uptime,
+    "health": ops.cmd_quick_health,
+    "version": ops.cmd_quick_version,
+    "botstats": ops.cmd_quick_botstats,
+    "maintenance": ops.cmd_quick_maintenance,
+    "restart": ops.cmd_quick_restart,
+    "backup": ops.cmd_quick_backup,
+    "backupstatus": ops.cmd_quick_backupstatus,
+    "jobs": ops.cmd_quick_jobs,
+    "jobstatus": ops.cmd_quick_jobstatus,
+    "canceljob": ops.cmd_quick_canceljob,
+    "audit": ops.cmd_quick_audit,
+}
+
+
+def register_quick_commands(router: Router) -> None:
+    """Register all quick admin commands, /adminhelp, and confirmation callbacks."""
+    for cmd_name, handler in QUICK_COMMAND_HANDLERS.items():
+        router.message.register(_wrap_quick(cmd_name, handler), Command(cmd_name))
+    router.callback_query.register(handle_quick_confirm_callback, F.data.startswith("admqc:"))
+    router.callback_query.register(handle_adminhelp_callback, F.data.startswith("admhelp:"))

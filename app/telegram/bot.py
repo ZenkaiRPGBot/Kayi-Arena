@@ -179,8 +179,9 @@ async def register_bot_commands(
     config: BotConfig | None = None,
     *,
     previous_admin_ids: Iterable[int] = (),
+    store: Any | None = None,
 ) -> None:
-    """Register private, group, and per-admin BotCommand scopes safely."""
+    """Register private, group, and per-admin/staff BotCommand scopes safely."""
     try:
         await bot.set_my_commands(
             list(PUBLIC_BOT_COMMANDS),
@@ -223,15 +224,25 @@ async def register_bot_commands(
                     type(exc).__name__,
                 )
 
-    for admin_id in sorted(current_admins):
-        try:
-            await bot.set_my_commands(
-                list(ADMIN_BOT_COMMANDS),
-                scope=BotCommandScopeChat(chat_id=admin_id),
-            )
-        except Exception as exc:
-            logger.warning(
-                "Failed setting admin commands for %s: %s",
-                admin_id,
-                type(exc).__name__,
-            )
+    if config is not None and store is not None:
+        from app.telegram.handlers.admin_quick_spec import refresh_staff_command_scopes
+
+        await refresh_staff_command_scopes(
+            bot,
+            config,
+            store,
+            base_public=PUBLIC_BOT_COMMANDS,
+        )
+    else:
+        for admin_id in sorted(current_admins):
+            try:
+                await bot.set_my_commands(
+                    list(ADMIN_BOT_COMMANDS),
+                    scope=BotCommandScopeChat(chat_id=admin_id),
+                )
+            except Exception as exc:
+                logger.warning(
+                    "Failed setting admin commands for %s: %s",
+                    admin_id,
+                    type(exc).__name__,
+                )
