@@ -197,7 +197,7 @@ async def test_admin_workflows_universe_character_dataset_match_maintenance_broa
     await dp.feed_update(bot, _cb_upd(3, chat_id=1000, chat_type="private", msg_id=panel_id, user=admin, data="adm:stats"))
     assert "<b>Active Matches:</b> 1" in bot.edited_messages[-1]["text"]
     await dp.feed_update(bot, _cb_upd(4, chat_id=1000, chat_type="private", msg_id=panel_id, user=admin, data="adm:diag"))
-    assert "Database integrity: <b>OK</b>" in bot.edited_messages[-1]["text"]
+    assert "<b>Database:</b> OK" in bot.edited_messages[-1]["text"]
 
     # Approve REVIEW character naruto_c15
     await dp.feed_update(
@@ -462,9 +462,9 @@ async def test_admin_ui_2_tabbed_dashboard_and_navigation(tmp_path: Path) -> Non
         assert _btn_style(footer[0]) == STYLE_PRIMARY
         assert _btn_style(footer[1]) == STYLE_DANGER
 
-        # Unimplemented buttons must remain hidden
+        # Overview exposes Audit Logs for authorized owner
         all_labels = [b.text for row in kb.inline_keyboard for b in row]
-        assert not any("Audit Log" in lbl for lbl in all_labels)
+        assert any("Audit Log" in lbl for lbl in all_labels)
 
         def _make_query(data: str) -> MagicMock:
             q = MagicMock(spec=CallbackQuery)
@@ -501,7 +501,7 @@ async def test_admin_ui_2_tabbed_dashboard_and_navigation(tmp_path: Path) -> Non
         await handle_admin_callback(_make_query("adm:tab:system"), coordinator)
         sys_labels = [b.text for row in bot.edited_messages[-1]["reply_markup"].inline_keyboard for b in row]
         assert "🩺 Diagnostics" in sys_labels and "💾 Backups" in sys_labels
-        assert not any(x in lbl for lbl in sys_labels for x in ("Restart", "Settings"))
+        assert "⚙️ Settings" in sys_labels and "🔄 Restart" in sys_labels
 
         # 5. Welcome Video Cancel uses adm:wvidc and returns to Welcome Video
         await handle_admin_callback(_make_query("adm:wvidset"), coordinator)

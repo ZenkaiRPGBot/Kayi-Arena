@@ -87,6 +87,11 @@ from app.telegram.handlers.admin_analytics import (
     handle_analytics_input,
     render_analytics_screen,
 )
+from app.telegram.handlers.admin_system import (
+    handle_system_callback,
+    handle_system_input,
+    render_diagnostics_center,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -215,6 +220,8 @@ def _render_dashboard(
             ov_row.append(_btn("📊 Statistics", "adm:stats"))
         if _can("matches.view"):
             ov_row.append(_btn("🎮 Active Matches", "adm:matches"))
+        if _can("overview.audit.view"):
+            ov_row.append(_btn("📜 Audit Logs", "adm:sys:audit"))
         if ov_row:
             action_rows.append(ov_row)
     elif active_tab == "game":
@@ -298,6 +305,13 @@ def _render_dashboard(
             srow2.append(_btn("🎬 Welcome Video", "adm:wvid"))
         if srow2:
             action_rows.append(srow2)
+        srow3: list[InlineKeyboardButton] = []
+        if _can("system.settings.edit"):
+            srow3.append(_btn("⚙️ Settings", "adm:sys:cfg"))
+        if _can("system.restart"):
+            srow3.append(_btn("🔄 Restart", "adm:sys:restart"))
+        if srow3:
+            action_rows.append(srow3)
         if access is None or access.is_owner:
             action_rows.append(
                 [
@@ -575,6 +589,11 @@ async def handle_admin_input(
             if handled:
                 return
 
+        if mode.startswith("sys_"):
+            handled = await handle_system_input(message, coordinator, access, mode, target_id)
+            if handled:
+                return
+
         if mode == "char_search" and target_id:
             if not access.has("characters.view", universe_id=target_id):
                 coordinator.clear_admin_input_state(uid)
@@ -830,6 +849,9 @@ async def handle_admin_callback(
     if await handle_analytics_callback(query, coordinator, access, action, args):
         return
 
+    if await handle_system_callback(query, coordinator, access, action, args):
+        return
+
     if action == "close":
         await edit_message_text_safe(
             coordinator.bot,
@@ -890,24 +912,8 @@ async def handle_admin_callback(
         return
 
     if action == "diag":
-        db_ok, db_msg = coordinator.store.integrity_check() if coordinator.store else (True, "in-memory")
-        text = clamp_text(
-            "\n".join(
-                [
-                    "🩺 <b>System Diagnostics</b>",
-                    "",
-                    f"Uptime: <code>{_format_uptime(coordinator.uptime_seconds())}</code>",
-                    f"Python: <code>{platform.python_version()}</code> ({esc(platform.system())})",
-                    f"Transport mode: <code>{esc(coordinator.config.transport_mode)}</code>",
-                    f"Dataset kind: <code>{esc(coordinator.config.dataset_kind.value)}</code>",
-                    f"Database integrity: <b>{'OK' if db_ok else 'FAILED'}</b> ({esc(db_msg)})",
-                    f"Maintenance mode: <b>{'ON' if coordinator.is_maintenance_mode() else 'OFF'}</b>",
-                ]
-            )
-        )
-        await edit_message_text_safe(
-            coordinator.bot, chat_id=chat_id, message_id=msg_id, text=text, reply_markup=_back_kb()
-        )
+        doc = render_diagnostics_center(coordinator, access)
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
         await answer_callback_safe(query)
         return
 
