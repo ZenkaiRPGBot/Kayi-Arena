@@ -222,6 +222,7 @@ class ArenaTelegramCoordinator:
         self._broadcast_compose: set[str] = set()
         self._broadcast_drafts: dict[str, str] = {}
         self._admin_input_state: dict[str, tuple[str, str]] = {}
+        self._admin_active_tab: dict[str, str] = {}
         self._welcome_video_override: str | None = None
         self._handbook_illustrations: dict[str, str] = {}
         self._handbook_owners: dict[tuple[str, int], str] = {}
@@ -287,6 +288,15 @@ class ArenaTelegramCoordinator:
 
     def clear_admin_input_state(self, admin_id: str) -> None:
         self._admin_input_state.pop(admin_id, None)
+
+    def get_admin_tab(self, admin_id: str) -> str:
+        tab = self._admin_active_tab.get(admin_id, "overview")
+        return tab if tab in {"overview", "game", "community", "system"} else "overview"
+
+    def set_admin_tab(self, admin_id: str, tab: str) -> str:
+        valid = tab if tab in {"overview", "game", "community", "system"} else "overview"
+        self._admin_active_tab[admin_id] = valid
+        return valid
 
     def get_char_browser_filter(self, admin_id: str, universe_id: str) -> dict[str, str]:
         flt = self._char_browser_filters.get(admin_id)

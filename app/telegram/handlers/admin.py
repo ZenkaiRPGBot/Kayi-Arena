@@ -34,7 +34,14 @@ from app.database import (
 )
 from app.engine import TerminationReason
 from app.scoring import DatasetKind, SCORING_ROLES
-from app.telegram.constants import STYLE_DANGER, STYLE_PRIMARY, STYLE_SUCCESS
+from app.telegram.constants import (
+    SECTION_SEPARATOR,
+    STYLE_DANGER,
+    STYLE_PRIMARY,
+    STYLE_SUCCESS,
+    to_bold_serif,
+    to_small_caps_digits,
+)
 from app.telegram.media import MediaPipeline, UnsafeMediaURLError, validate_media_url
 from app.telegram.safe_api import (
     answer_callback_safe,
@@ -46,6 +53,13 @@ from app.telegram.service import ArenaTelegramCoordinator
 from app.telegram.texts import clamp_text, esc
 
 logger = logging.getLogger(__name__)
+
+ADMIN_TABS: tuple[tuple[str, str], ...] = (
+    ("overview", "Overview"),
+    ("game", "Game"),
+    ("community", "Community"),
+    ("system", "System"),
+)
 
 
 def _btn(
@@ -82,58 +96,143 @@ def _format_uptime(seconds: float) -> str:
     return f"{mins}m {secs}s"
 
 
-def _render_dashboard(coordinator: ArenaTelegramCoordinator) -> tuple[str, InlineKeyboardMarkup]:
+def _render_dashboard(
+    coordinator: ArenaTelegramCoordinator,
+    *,
+    tab: str = "overview",
+) -> tuple[str, InlineKeyboardMarkup]:
+    active_tab = tab if tab in {"overview", "game", "community", "system"} else "overview"
+    tab_label = dict(ADMIN_TABS)[active_tab]
+
     uptime = _format_uptime(coordinator.uptime_seconds())
     db_ok, db_msg = coordinator.store.integrity_check() if coordinator.store else (True, "in-memory")
     stats = coordinator.store.get_stats_snapshot() if coordinator.store else {}
-    total_users = stats.get("total_users", len(coordinator._player_names))
-    active_matches = stats.get("active_matches", len(coordinator.manager._matches))
-    pending_challenges = stats.get("open_challenges", 0)
-    avail_universes = len(coordinator.eligible_universes())
-    maint = "ON 🔧" if coordinator.is_maintenance_mode() else "OFF"
+    media_stats = coordinator.store.get_media_stats() if coordinator.store else {}
 
-    text = clamp_text(
-        "\n".join(
+    total_users = stats.get("total_users", len(coordinator._player_names))
+    group_chats = stats.get("group_chats", 0)
+    private_chats = stats.get("private_chats", 0)
+    active_matches = stats.get("active_matches", len(coordinator.manager._matches))
+    open_challenges = stats.get("open_challenges", 0)
+
+    all_universes = coordinator.db.list_universes(active_only=False)
+    eligible_universes = coordinator.eligible_universes()
+    eligible_ids = {u.universe_id for u in eligible_universes}
+    maint_on = coordinator.is_maintenance_mode()
+    maint = "ON 🔧" if maint_on else "OFF"
+
+    lines: list[str] = [
+        f"⚙️ <b>{to_bold_serif('Kayi Arena Admin')}</b>",
+        esc(to_small_caps_digits(f"{tab_label} · Admin Control")),
+        "",
+        SECTION_SEPARATOR,
+        "",
+    ]
+    action_rows: list[list[InlineKeyboardButton]] = []
+
+    if active_tab == "overview":
+        review_chars = sum(
+            len(coordinator.db.list_characters(u.universe_id, status=EvaluationStatus.REVIEW))
+            for u in all_universes
+        )
+        media_failed = int(media_stats.get("failed", 0) or 0)
+        attention: list[str] = []
+        if maint_on:
+            attention.append("• 🔧 Maintenance mode is ON")
+        if not db_ok:
+            attention.append("• ⚠️ Database integrity check failed")
+        if media_failed > 0:
+            attention.append(f"• 🖼️ {media_failed} media upload(s) failed")
+        if review_chars > 0:
+            attention.append(f"• 📚 {review_chars} character(s) awaiting review")
+        if open_challenges > 0:
+            attention.append(f"• ⚔️ {open_challenges} open challenge(s)")
+        if not attention:
+            attention.append("• ✅ All systems nominal")
+
+        lines.extend(
             [
-                "⚙️ <b>KAYI ARENA ADMIN</b>",
+                "◆ <b>Status:</b> Online",
+                f"◆ <b>Uptime:</b> <code>{uptime}</code>",
+                f"◆ <b>Players:</b> <b>{total_users}</b> · <b>Groups:</b> <b>{group_chats}</b>",
+                f"◆ <b>Active Matches:</b> <b>{active_matches}</b> · <b>Playable Universes:</b> <b>{len(eligible_universes)}</b>",
                 "",
-                "Bot status: <b>Online</b>",
-                f"Uptime: <code>{uptime}</code>",
-                f"Database: <b>{'OK' if db_ok else 'ERROR'}</b> ({esc(db_msg)})",
-                f"Maintenance mode: <b>{maint}</b>",
-                f"Total users: <b>{total_users}</b>",
-                f"Active matches: <b>{active_matches}</b>",
-                f"Pending challenges: <b>{pending_challenges}</b>",
-                f"Available universes: <b>{avail_universes}</b>",
+                "<b>Attention</b>",
+                *attention,
             ]
         )
-    )
-    kb = InlineKeyboardMarkup(
-        inline_keyboard=[
+        action_rows.append(
             [
-                _btn("📊 Bot Statistics", "adm:stats"),
-                _btn("🩺 Diagnostics", "adm:diag"),
-            ],
-            [_btn("🌐 Manage Universes", "adm:univ")],
-            [_btn("📚 Manage Characters", "adm:chars:menu")],
-            [_btn("🖼️ Media Manager", "adm:media"), _btn("🎬 Welcome Video", "adm:wvid")],
-            [_btn("📦 Manage Datasets", "adm:dsets")],
-            [_btn("🎮 Active Matches", "adm:matches")],
-            [_btn("📢 Broadcast", "adm:bcast")],
-            [_btn("💾 Database Backup", "adm:backup")],
-            [_btn("🔧 Maintenance Mode", "adm:maint")],
+                _btn("📊 Statistics", "adm:stats"),
+                _btn("🎮 Active Matches", "adm:matches"),
+            ]
+        )
+    elif active_tab == "game":
+        public_universes = coordinator.browser_service.list_public_universes()
+        playable_chars = sum(u.draft_eligible_characters for u in public_universes)
+        total_chars = sum(len(coordinator.db.list_characters(u.universe_id)) for u in all_universes)
+        staged_chars = max(0, total_chars - playable_chars)
+        published_descs = sum(1 for info in coordinator.public_info_map.values() if info.approved)
+
+        lines.extend(
             [
-                _btn("🔄 Refresh", "adm:dash", style=STYLE_PRIMARY),
-                _btn("✖ Close", "adm:close", style=STYLE_DANGER),
-            ],
-        ]
-    )
-    return text, kb
+                f"◆ <b>Universes:</b> <b>{len(all_universes)}</b> ({len(eligible_universes)} playable)",
+                f"◆ <b>Playable Characters:</b> <b>{playable_chars}</b>",
+                f"◆ <b>Staged Characters:</b> <b>{staged_chars}</b>",
+                f"◆ <b>Published Descriptions:</b> <b>{published_descs}</b>",
+            ]
+        )
+        action_rows.extend(
+            [
+                [_btn("🌐 Universes", "adm:univ"), _btn("📚 Characters", "adm:chars:menu")],
+                [_btn("🖼️ Artwork", "adm:media"), _btn("📦 Datasets", "adm:dsets")],
+                [_btn("🎮 Matches", "adm:matches")],
+            ]
+        )
+    elif active_tab == "community":
+        lines.extend(
+            [
+                f"◆ <b>Registered Players:</b> <b>{total_users}</b>",
+                f"◆ <b>Known Groups:</b> <b>{group_chats}</b>",
+                f"◆ <b>Private Chats:</b> <b>{private_chats}</b>",
+            ]
+        )
+        action_rows.append([_btn("📢 Broadcast", "adm:bcast")])
+    else:  # system
+        lines.extend(
+            [
+                "◆ <b>Operational Status:</b> Online",
+                f"◆ <b>Database Health:</b> <b>{'OK' if db_ok else 'ERROR'}</b> ({esc(db_msg)})",
+                f"◆ <b>Maintenance Mode:</b> <b>{maint}</b>",
+                f"◆ <b>Uptime:</b> <code>{uptime}</code>",
+            ]
+        )
+        action_rows.extend(
+            [
+                [_btn("🩺 Diagnostics", "adm:diag"), _btn("💾 Backups", "adm:backup")],
+                [_btn("🔧 Maintenance", "adm:maint"), _btn("🎬 Welcome Video", "adm:wvid")],
+            ]
+        )
+
+    tab_row = [
+        _btn(
+            label,
+            f"adm:tab:{key}",
+            style=STYLE_SUCCESS if key == active_tab else None,
+        )
+        for key, label in ADMIN_TABS
+    ]
+    footer_row = [
+        _btn("🔄 Refresh", f"adm:tab:{active_tab}", style=STYLE_PRIMARY),
+        _btn("✖ Close", "adm:close", style=STYLE_DANGER),
+    ]
+    kb = InlineKeyboardMarkup(inline_keyboard=[tab_row, *action_rows, footer_row])
+    return clamp_text("\n".join(lines)), kb
 
 
 def _back_kb() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(
-        inline_keyboard=[[_btn("« Back to Admin", "adm:dash")]]
+        inline_keyboard=[[_btn("« Back to Admin", "adm:dash", style=STYLE_PRIMARY)]]
     )
 
 
@@ -233,7 +332,7 @@ def _render_char_browser(
     if safe_page + 1 < total_pages:
         nav.append(_btn("›", f"adm:chars:{uid}:{st_flt}:{safe_page + 1}"))
     rows.append(nav)
-    rows.append([_btn("« Back to Admin", "adm:dash")])
+    rows.append([_btn("« Back to Admin", "adm:dash", style=STYLE_PRIMARY)])
     return clamp_text("\n".join(lines)), InlineKeyboardMarkup(inline_keyboard=rows)
 
 
@@ -242,7 +341,9 @@ async def cmd_admin(message: Message, coordinator: ArenaTelegramCoordinator) -> 
     if not ok:
         await send_message_safe(coordinator.bot, chat_id=message.chat.id, text=err)
         return
-    text, kb = _render_dashboard(coordinator)
+    assert message.from_user is not None
+    tab = coordinator.get_admin_tab(str(message.from_user.id))
+    text, kb = _render_dashboard(coordinator, tab=tab)
     await send_message_safe(
         coordinator.bot, chat_id=message.chat.id, text=text, reply_markup=kb
     )
@@ -457,8 +558,18 @@ async def handle_admin_callback(
         await answer_callback_safe(query)
         return
 
+    if action == "tab" and args:
+        selected = coordinator.set_admin_tab(actor_id, args[0])
+        text, kb = _render_dashboard(coordinator, tab=selected)
+        await edit_message_text_safe(
+            coordinator.bot, chat_id=chat_id, message_id=msg_id, text=text, reply_markup=kb
+        )
+        await answer_callback_safe(query)
+        return
+
     if action == "dash":
-        text, kb = _render_dashboard(coordinator)
+        selected = coordinator.get_admin_tab(actor_id)
+        text, kb = _render_dashboard(coordinator, tab=selected)
         await edit_message_text_safe(
             coordinator.bot, chat_id=chat_id, message_id=msg_id, text=text, reply_markup=kb
         )
@@ -524,7 +635,7 @@ async def handle_admin_callback(
             rows.append([_btn(btn_lbl, f"adm:utog:{u.universe_id}")])
         if not universes:
             lines.append("No universes registered.")
-        rows.append([_btn("« Back to Admin", "adm:dash")])
+        rows.append([_btn("« Back to Admin", "adm:dash", style=STYLE_PRIMARY)])
         await edit_message_text_safe(
             coordinator.bot,
             chat_id=chat_id,
@@ -597,7 +708,7 @@ async def handle_admin_callback(
             for u in universes:
                 cnt = len(coordinator.db.list_characters(u.universe_id))
                 rows.append([_btn(f"{u.name} ({cnt})", f"adm:chars:{u.universe_id}:all:0")])
-            rows.append([_btn("« Back to Admin", "adm:dash")])
+            rows.append([_btn("« Back to Admin", "adm:dash", style=STYLE_PRIMARY)])
             await edit_message_text_safe(
                 coordinator.bot,
                 chat_id=chat_id,
@@ -934,7 +1045,7 @@ async def handle_admin_callback(
                     _btn(f"🧪 Publish Test ({u.name})", f"adm:dpubt:{u.universe_id}", style=STYLE_PRIMARY),
                 ]
             )
-        rows.append([_btn("« Back to Admin", "adm:dash")])
+        rows.append([_btn("« Back to Admin", "adm:dash", style=STYLE_PRIMARY)])
         await edit_message_text_safe(
             coordinator.bot,
             chat_id=chat_id,
@@ -1055,7 +1166,7 @@ async def handle_admin_callback(
             )
         if not active:
             lines.append("No active matches.")
-        rows.append([_btn("« Back to Admin", "adm:dash")])
+        rows.append([_btn("« Back to Admin", "adm:dash", style=STYLE_PRIMARY)])
         await edit_message_text_safe(
             coordinator.bot,
             chat_id=chat_id,
@@ -1263,7 +1374,7 @@ async def handle_admin_callback(
         ]
         if stats.get("failed", 0) > 0:
             kb_rows.insert(1, [_btn(f"🔁 Retry Failed ({stats['failed']})", "adm:mretry", style=STYLE_PRIMARY)])
-        kb_rows.append([_btn("« Back to Admin", "adm:dash")])
+        kb_rows.append([_btn("« Back to Admin", "adm:dash", style=STYLE_PRIMARY)])
         kb = InlineKeyboardMarkup(inline_keyboard=kb_rows)
         await edit_message_text_safe(
             coordinator.bot, chat_id=chat_id, message_id=msg_id, text=text, reply_markup=kb
@@ -1523,7 +1634,7 @@ async def handle_admin_callback(
             inline_keyboard=[
                 [_btn("📹 Set / Update Video", "adm:wvidset", style=STYLE_PRIMARY)],
                 [_btn("🗑️ Clear Video", "adm:wvidclr", style=STYLE_DANGER)],
-                [_btn("« Back to Admin", "adm:dash")],
+                [_btn("« Back to Admin", "adm:dash", style=STYLE_PRIMARY)],
             ]
         )
         await edit_message_text_safe(
@@ -1544,7 +1655,21 @@ async def handle_admin_callback(
             message_id=msg_id,
             text="🎬 Send the welcome video file now (audio preserved) or paste a Telegram video <code>file_id</code>.",
             reply_markup=InlineKeyboardMarkup(
-                inline_keyboard=[[_btn("✖ Cancel", "adm:mrepc", style=STYLE_DANGER)]]
+                inline_keyboard=[[_btn("✖ Cancel", "adm:wvidc", style=STYLE_DANGER)]]
+            ),
+        )
+        await answer_callback_safe(query)
+        return
+
+    if action == "wvidc":
+        coordinator.clear_admin_input_state(actor_id)
+        await edit_message_text_safe(
+            coordinator.bot,
+            chat_id=chat_id,
+            message_id=msg_id,
+            text="✖ Welcome video input cancelled.",
+            reply_markup=InlineKeyboardMarkup(
+                inline_keyboard=[[_btn("« Back to Welcome Video", "adm:wvid", style=STYLE_PRIMARY)]]
             ),
         )
         await answer_callback_safe(query)

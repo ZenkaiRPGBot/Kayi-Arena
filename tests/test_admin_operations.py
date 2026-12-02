@@ -155,8 +155,10 @@ async def test_admin_authorization_and_private_chat_restriction(tmp_path: Path) 
     # Authorized admin in private chat gets real dashboard
     await dp.feed_update(bot, _msg_upd(4, chat_id=1000, chat_type="private", user=admin, text="/admin"))
     dash = bot.sent_messages[-1]["text"]
-    assert "KAYI ARENA ADMIN" in dash
-    assert "Database: <b>OK</b>" in dash
+    from app.telegram.texts import to_bold_serif
+
+    assert to_bold_serif("Kayi Arena Admin") in dash
+    assert "<b>Status:</b> Online" in dash
     assert "secret_token" not in dash
 
     await coordinator.shutdown()
@@ -418,3 +420,102 @@ async def test_health_endpoints_liveness_readiness_and_self_ping_config(
     )
     assert sessions_created == 1
     assert get_calls == 2
+
+
+@pytest.mark.asyncio
+async def test_admin_ui_2_tabbed_dashboard_and_navigation(tmp_path: Path) -> None:
+    from app.telegram.constants import STYLE_DANGER, STYLE_PRIMARY, STYLE_SUCCESS
+    from app.telegram.handlers.admin import cmd_admin, handle_admin_callback
+
+    with CharacterDatabase(tmp_path / "chars.db") as db:
+        db.create_universe("naruto", "Naruto", active=True)
+        store = SqliteMatchStore(tmp_path / "state.db")
+        mgr = MatchManager(db, dataset_kind=DatasetKind.TEST, store=store)
+        bot = MockAdminBot()
+        cfg = BotConfig(bot_token="123:test", owner_id=777, admin_ids=(777,))
+        _, coordinator = create_dispatcher(bot=bot, config=cfg, db=db, manager=mgr, store=store)
+
+        user = MagicMock(spec=User)
+        user.id = 777
+        priv_chat = MagicMock(spec=Chat)
+        priv_chat.id = 777
+        priv_chat.type = "private"
+
+        def _btn_style(btn) -> str | None:
+            return (btn.model_extra or {}).get("style")
+
+        # 1. /admin opens Overview tab with green active tab, blue Refresh, red Close
+        msg = MagicMock(spec=Message)
+        msg.from_user = user
+        msg.chat = priv_chat
+        await cmd_admin(msg, coordinator)
+        assert len(bot.sent_messages) == 1
+        kb = bot.sent_messages[-1]["reply_markup"]
+        tab_row = kb.inline_keyboard[0]
+        assert [(b.text, _btn_style(b)) for b in tab_row] == [
+            ("Overview", STYLE_SUCCESS),
+            ("Game", None),
+            ("Community", None),
+            ("System", None),
+        ]
+        footer = kb.inline_keyboard[-1]
+        assert _btn_style(footer[0]) == STYLE_PRIMARY
+        assert _btn_style(footer[1]) == STYLE_DANGER
+
+        # Unimplemented buttons must remain hidden
+        all_labels = [b.text for row in kb.inline_keyboard for b in row]
+        assert not any("Audit Log" in lbl for lbl in all_labels)
+
+        def _make_query(data: str) -> MagicMock:
+            q = MagicMock(spec=CallbackQuery)
+            q.id = "cbq-1"
+            q.from_user = user
+            q.data = data
+            q.message = MagicMock(spec=Message)
+            q.message.chat = priv_chat
+            q.message.message_id = 301
+            return q
+
+        # 2. Switch to Game tab via message edit and verify unimplemented buttons hidden
+        await handle_admin_callback(_make_query("adm:tab:game"), coordinator)
+        game_edit = bot.edited_messages[-1]
+        game_labels = [b.text for row in game_edit["reply_markup"].inline_keyboard for b in row]
+        assert _btn_style(game_edit["reply_markup"].inline_keyboard[0][1]) == STYLE_SUCCESS
+        assert "🌐 Universes" in game_labels and "📚 Characters" in game_labels
+        assert not any("Descriptions" in lbl for lbl in game_labels)
+
+        # 3. Navigate to submenu (adm:univ) and return via adm:dash -> preserves Game tab
+        await handle_admin_callback(_make_query("adm:univ"), coordinator)
+        univ_kb = bot.edited_messages[-1]["reply_markup"]
+        assert _btn_style(univ_kb.inline_keyboard[-1][0]) == STYLE_PRIMARY
+        await handle_admin_callback(_make_query("adm:dash"), coordinator)
+        back_kb = bot.edited_messages[-1]["reply_markup"]
+        assert _btn_style(back_kb.inline_keyboard[0][1]) == STYLE_SUCCESS
+
+        # 4. Community & System tabs hide unimplemented buttons and preserve tab on Back
+        await handle_admin_callback(_make_query("adm:tab:community"), coordinator)
+        comm_labels = [b.text for row in bot.edited_messages[-1]["reply_markup"].inline_keyboard for b in row]
+        assert "📢 Broadcast" in comm_labels
+        assert not any(x in lbl for lbl in comm_labels for x in ("Users", "Groups", "Support"))
+
+        await handle_admin_callback(_make_query("adm:tab:system"), coordinator)
+        sys_labels = [b.text for row in bot.edited_messages[-1]["reply_markup"].inline_keyboard for b in row]
+        assert "🩺 Diagnostics" in sys_labels and "💾 Backups" in sys_labels
+        assert not any(x in lbl for lbl in sys_labels for x in ("Restart", "Settings"))
+
+        # 5. Welcome Video Cancel uses adm:wvidc and returns to Welcome Video
+        await handle_admin_callback(_make_query("adm:wvidset"), coordinator)
+        assert bot.edited_messages[-1]["reply_markup"].inline_keyboard[0][0].callback_data == "adm:wvidc"
+        await handle_admin_callback(_make_query("adm:wvidc"), coordinator)
+        assert bot.edited_messages[-1]["reply_markup"].inline_keyboard[0][0].callback_data == "adm:wvid"
+
+        # 6. Non-private chat remains blocked
+        grp_msg = MagicMock(spec=Message)
+        grp_msg.from_user = user
+        grp_msg.chat = MagicMock(spec=Chat)
+        grp_msg.chat.id = -1001
+        grp_msg.chat.type = "supergroup"
+        await cmd_admin(grp_msg, coordinator)
+        assert "private chats" in bot.sent_messages[-1]["text"]
+
+        store.close()
