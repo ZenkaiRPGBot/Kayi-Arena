@@ -23,7 +23,7 @@ from app.scoring import DatasetKind
 ONE_PIECE_UNIVERSE_ID = "one_piece"
 ONE_PIECE_UNIVERSE_NAME = "One Piece"
 ONE_PIECE_DATASET_PATH = Path("data/audit/one_piece_audited_candidate_dataset.json")
-ONE_PIECE_DATASET_SHA256 = "3088ed1fc75e43adf7673fb6a8bac5c799077b8cea110233417bc7d7c786b846"
+ONE_PIECE_DATASET_SHA256 = "d5ff3a8846eff6075fb096d7deb4c13f2c0f545e8b7cd60a47eaa2977e71999b"
 ONE_PIECE_ARTWORK_MANIFEST_PATH = Path("docs/ONE_PIECE_ARTWORK_MANIFEST.json")
 ONE_PIECE_SNAPSHOT_PATH = Path("data/approved_one_piece_snapshot.json")
 
