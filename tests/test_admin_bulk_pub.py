@@ -161,7 +161,7 @@ async def test_publication_center_diff_history_restore_and_rbac(tmp_path: Path) 
     priv = _make_chat(1001, "private")
 
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:dsets"), coord)
-    assert "Publication Center" in bot.edited_messages[-1]["text"]
+    assert "𝐏𝐮𝐛𝐥𝐢𝐜𝐚𝐭𝐢𝐨𝐧 𝐂𝐞𝐧𝐭𝐞𝐫" in bot.edited_messages[-1]["text"]
 
     await handle_admin_callback(_make_query(bot, owner, priv, f"adm:pub:rest:naruto:{v1}"), coord)
     assert "Published" in bot.callback_answers[-1]["text"]

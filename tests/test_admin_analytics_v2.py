@@ -33,10 +33,10 @@ async def test_analytics_windows_universal_search_and_rbac(tmp_path: Path) -> No
     priv = _make_chat(1001, "private")
 
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:stats"), coord)
-    assert "Analytics · All Time" in bot.edited_messages[-1]["text"]
+    assert "𝐀𝐧𝐚𝐥𝐲𝐭𝐢𝐜𝐬 · 𝐀𝐥𝐥 𝐓𝐢𝐦𝐞" in bot.edited_messages[-1]["text"]
 
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:ov:win:7d"), coord)
-    assert "Analytics · 7 Days" in bot.edited_messages[-1]["text"]
+    assert "𝐀𝐧𝐚𝐥𝐲𝐭𝐢𝐜𝐬 · 𝟕 𝐃𝐚𝐲𝐬" in bot.edited_messages[-1]["text"]
 
     # Universal search finds both character and user
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:ov:search"), coord)

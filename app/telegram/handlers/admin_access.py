@@ -234,25 +234,29 @@ def _render_role_detail(
         if role.is_archived
         else RichButton("Archive Role", callback_data=f"adm:rarch:{role.role_id}", style=STYLE_DANGER)
     )
-    top_buttons = (
-        (
-            RichButton("✏️ Rename", callback_data=f"adm:rname:{role.role_id}"),
-            RichButton("😀 Emoji", callback_data=f"adm:remoji:{role.role_id}"),
-            RichButton("📝 Desc", callback_data=f"adm:rdesc:{role.role_id}"),
-        ),
-        (
-            RichButton("🌐 Universes", callback_data=f"adm:runiv:{role.role_id}"),
-            RichButton("📋 Duplicate", callback_data=f"adm:rdup:{role.role_id}"),
-            arch_btn,
-        ),
-        (
-            RichButton("👁️ Preview UI", callback_data=f"adm:rprev:{role.role_id}", style=STYLE_PRIMARY),
+    actions_section = RichCollapsibleSection(
+        summary="Role Actions & Preview",
+        expanded=True,
+        embedded_buttons=(
+            (
+                RichButton("✏️ Rename", callback_data=f"adm:rname:{role.role_id}"),
+                RichButton("😀 Emoji", callback_data=f"adm:remoji:{role.role_id}"),
+                RichButton("📝 Desc", callback_data=f"adm:rdesc:{role.role_id}"),
+            ),
+            (
+                RichButton("🌐 Universes", callback_data=f"adm:runiv:{role.role_id}"),
+                RichButton("📋 Duplicate", callback_data=f"adm:rdup:{role.role_id}"),
+                arch_btn,
+            ),
+            (
+                RichButton("👁️ Preview UI", callback_data=f"adm:rprev:{role.role_id}", style=STYLE_PRIMARY),
+            ),
         ),
     )
+    blocks.insert(2, actions_section)
     return RichDocument(
         title=f"{role.emoji} Role: {role.name}",
         blocks=tuple(blocks),
-        top_buttons=top_buttons,
         footer_buttons=(
             (
                 RichButton("« Back to Roles", callback_data="adm:roles", style=STYLE_PRIMARY),
@@ -608,13 +612,11 @@ async def handle_access_callback(
     if action == "rprev" and args and args[0] == "exit":
         coordinator.set_admin_preview_role(actor_id, None)
         coordinator.record_admin_audit(actor_id, "role_preview_exit", target_type="role", target_id="")
-        from app.telegram.handlers.admin import _render_dashboard
+        from app.telegram.handlers.admin import _render_dashboard_doc
 
-        text, kb = _render_dashboard(coordinator, tab="system", user_id=query.from_user.id)
-        from app.telegram.safe_api import edit_message_text_safe
-
-        await edit_message_text_safe(
-            coordinator.bot, chat_id=chat_id, message_id=msg_id, text=text, reply_markup=kb
+        doc = _render_dashboard_doc(coordinator, tab="system", user_id=query.from_user.id)
+        await edit_rich_message_safe(
+            coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc
         )
         await answer_callback_safe(query, "Exited role preview.")
         return True
@@ -944,13 +946,12 @@ async def handle_access_callback(
         coordinator.record_admin_audit(
             actor_id, "role_preview_enter", target_type="role", target_id=role.role_id
         )
-        from app.telegram.handlers.admin import _render_dashboard
-        from app.telegram.safe_api import edit_message_text_safe
+        from app.telegram.handlers.admin import _render_dashboard_doc
 
         tab = coordinator.get_admin_tab(actor_id)
-        text, kb = _render_dashboard(coordinator, tab=tab, user_id=query.from_user.id)
-        await edit_message_text_safe(
-            coordinator.bot, chat_id=chat_id, message_id=msg_id, text=text, reply_markup=kb
+        doc = _render_dashboard_doc(coordinator, tab=tab, user_id=query.from_user.id)
+        await edit_rich_message_safe(
+            coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc
         )
         await answer_callback_safe(query, f"Previewing {role.name}")
         return True

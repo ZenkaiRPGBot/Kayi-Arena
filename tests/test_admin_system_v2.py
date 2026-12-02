@@ -22,7 +22,7 @@ async def test_system_diagnostics_backups_config_audit_restart_and_rbac(
 
     # 1. Diagnostics & Operation Center
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:diag"), coord)
-    assert "Diagnostics &amp; Operation Center" in bot.edited_messages[-1]["text"]
+    assert "𝐃𝐢𝐚𝐠𝐧𝐨𝐬𝐭𝐢𝐜𝐬 &amp; 𝐎𝐩𝐞𝐫𝐚𝐭𝐢𝐨𝐧 𝐂𝐞𝐧𝐭𝐞𝐫" in bot.edited_messages[-1]["text"]
 
     # 2. Backup & Owner-only Restore validation
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:sys:mkbak"), coord)
@@ -37,7 +37,7 @@ async def test_system_diagnostics_backups_config_audit_restart_and_rbac(
     # 3. Configuration (no secrets exposed)
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:sys:cfg"), coord)
     cfg_txt = bot.edited_messages[-1]["text"]
-    assert "System Configuration" in cfg_txt
+    assert "𝐒𝐲𝐬𝐭𝐞𝐦 𝐂𝐨𝐧𝐟𝐢𝐠𝐮𝐫𝐚𝐭𝐢𝐨𝐧" in cfg_txt
     assert "TESTTOKEN" not in cfg_txt
 
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:sys:set:maintenance_notice"), coord)
@@ -52,7 +52,7 @@ async def test_system_diagnostics_backups_config_audit_restart_and_rbac(
 
     # 5. Restart Center
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:sys:restart"), coord)
-    assert "Restart &amp; Release Center" in bot.edited_messages[-1]["text"]
+    assert "𝐑𝐞𝐬𝐭𝐚𝐫𝐭 &amp; 𝐑𝐞𝐥𝐞𝐚𝐬𝐞 𝐂𝐞𝐧𝐭𝐞𝐫" in bot.edited_messages[-1]["text"]
 
     # 6. RBAC: non-owner cannot restore backups or access settings/audit without perms
     store.save_admin_role(

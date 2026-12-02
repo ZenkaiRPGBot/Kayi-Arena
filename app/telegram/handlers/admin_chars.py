@@ -26,6 +26,7 @@ from app.telegram.rich_messages import (
     RichCollapsibleSection,
     RichDocument,
     RichExpandableQuote,
+    RichMediaBlock,
     RichParagraph,
     RichTable,
 )
@@ -208,109 +209,201 @@ def render_char_browser_v2(
     page_items = filtered[safe_page * CHARS_PER_PAGE : (safe_page + 1) * CHARS_PER_PAGE]
     start_num = safe_page * CHARS_PER_PAGE + 1
 
-    range_idx = int(flt.get("range", "0") or 0)
-    max_range = max(0, (len(page_items) - 1) // RANGE_SIZE)
-    range_idx = max(0, min(range_idx, max_range))
-
-    lines_list: list[str] = []
-    for idx, ch in enumerate(page_items):
-        num = start_num + idx
-        st_icon = (
-            "✅"
-            if ch.status is EvaluationStatus.APPROVED
-            else ("🔍" if ch.status is EvaluationStatus.REVIEW else "📝")
-        )
-        lines_list.append(f"{num}. {st_icon} {ch.name} [{ch.rarity}] ({ch.character_id})")
+    # Compact two-column numbered character list (48/page, continuous numbering)
+    two_col_lines: list[str] = []
+    for idx in range(0, len(page_items), 2):
+        c1 = page_items[idx]
+        n1 = start_num + idx
+        col1 = f"<b>{n1}.</b> {esc(c1.name[:16])}"
+        if idx + 1 < len(page_items):
+            c2 = page_items[idx + 1]
+            n2 = start_num + idx + 1
+            col2 = f"<b>{n2}.</b> {esc(c2.name[:16])}"
+            two_col_lines.append(f"{col1}  ·  {col2}")
+        else:
+            two_col_lines.append(col1)
 
     summary = RichParagraph(
-        f"Total {counts['total']} · Approved {counts['approved']} · Review {counts['review']} · Archived {counts['archived']} · Matching {len(filtered)}",
-        bold_label="Counts",
+        f"Total {counts['total']} · Approved {counts['approved']} · Review {counts['review']} · Matching {len(filtered)}",
+        bold_label="Roster",
     )
-    flt_line = RichParagraph(
-        f"Avail={flt.get('avail', 'active')} · Status={flt['status']} · Rarity={flt['rarity']} · Img={flt['image']} · Desc={flt.get('desc', 'all')}"
-        + (f" · Search={flt['query']}" if flt.get("query") else ""),
-        bold_label="Filters",
-    )
-    list_block = RichExpandableQuote(
-        "\n".join(lines_list) if lines_list else "No characters match the current filters.",
-        label=f"Page {safe_page + 1}/{total_pages} ({len(page_items)} shown)",
+    list_block = RichParagraph(
+        "\n".join(two_col_lines) if two_col_lines else "<i>No characters match the current filters.</i>",
+        raw_html=True,
     )
 
-    buttons: list[tuple[RichButton, ...]] = []
-    # Four selectable ranges of 12 characters
+    blocks: list[Any] = [summary, list_block]
+
+    # Four range buttons covering 12 characters each (no 48 individual buttons!)
     range_btns: list[RichButton] = []
     for r_i in range(4):
         r_start = r_i * RANGE_SIZE
         if r_start >= len(page_items):
             break
         r_end = min(len(page_items), (r_i + 1) * RANGE_SIZE)
-        lbl = f"{start_num + r_start}–{start_num + r_end - 1}"
         range_btns.append(
             RichButton(
-                lbl,
-                callback_data=f"adm:chflt:{universe_id}:range:{r_i}:{safe_page}",
-                style=STYLE_SUCCESS if r_i == range_idx else None,
+                f"{start_num + r_start}–{start_num + r_end - 1}",
+                callback_data=f"adm:chrange:{universe_id}:{r_i}:{safe_page}",
             )
         )
+
+    top_buttons: list[tuple[RichButton, ...]] = []
     if range_btns:
-        buttons.append(tuple(range_btns))
+        top_buttons.append(tuple(range_btns))
 
-    # 12 selectable character buttons in active range (2 per row)
-    active_slice = page_items[range_idx * RANGE_SIZE : (range_idx + 1) * RANGE_SIZE]
-    pair: list[RichButton] = []
-    for offset, ch in enumerate(active_slice):
-        num = start_num + range_idx * RANGE_SIZE + offset
-        pair.append(
-            RichButton(f"{num}. {ch.name[:16]}", callback_data=f"adm:chview:{ch.character_id}")
+    ctrl_row: list[RichButton] = [
+        RichButton("🎛️ Filters", callback_data=f"adm:chfltscreen:{universe_id}"),
+        RichButton("🔍 Search", callback_data=f"adm:chsearch:{universe_id}", style=STYLE_PRIMARY),
+    ]
+    if access is None or access.has("characters.create", universe_id=universe_id):
+        ctrl_row.append(
+            RichButton("+ Add", callback_data=f"adm:chwiz:start:{universe_id}", style=STYLE_SUCCESS)
         )
-        if len(pair) == 2:
-            buttons.append(tuple(pair))
-            pair = []
-    if pair:
-        buttons.append(tuple(pair))
-
-    # Compact filter controls
-    buttons.append(
-        (
-            RichButton("Status", callback_data=f"adm:chflt:{universe_id}:status:cycle"),
-            RichButton("Rarity", callback_data=f"adm:chflt:{universe_id}:rarity:cycle"),
-            RichButton("Artwork", callback_data=f"adm:chflt:{universe_id}:image:cycle"),
-        )
-    )
-    buttons.append(
-        (
-            RichButton("Desc", callback_data=f"adm:chflt:{universe_id}:desc:cycle"),
-            RichButton("Avail", callback_data=f"adm:chflt:{universe_id}:avail:cycle"),
-            RichButton("🔍 Search", callback_data=f"adm:chsearch:{universe_id}", style=STYLE_PRIMARY),
-            RichButton("Reset", callback_data=f"adm:chreset:{universe_id}"),
-        )
-    )
+    top_buttons.append(tuple(ctrl_row))
 
     if access is None or access.has("characters.approve", universe_id=universe_id):
-        buttons.append(
-            (
-                RichButton("Submit Drafts", callback_data=f"adm:chsuball:{universe_id}", style=STYLE_PRIMARY),
-                RichButton("Approve Non-Held", callback_data=f"adm:chappall:{universe_id}", style=STYLE_SUCCESS),
+        blocks.append(
+            RichCollapsibleSection(
+                summary="Batch Actions",
+                expanded=False,
+                blocks=(RichParagraph("Submit drafts or approve non-held Review characters."),),
+                embedded_buttons=(
+                    (
+                        RichButton("Submit Drafts", callback_data=f"adm:chsuball:{universe_id}", style=STYLE_PRIMARY),
+                        RichButton("Approve Non-Held", callback_data=f"adm:chappall:{universe_id}", style=STYLE_SUCCESS),
+                    ),
+                ),
             )
         )
-    if access is None or access.has("characters.create", universe_id=universe_id):
-        buttons.append(
-            (RichButton("+ Add Character", callback_data=f"adm:chwiz:start:{universe_id}", style=STYLE_SUCCESS),)
-        )
 
-    nav: list[RichButton] = []
+    # Default-colored navigation arrows + green current page indicator
+    page_nav: list[RichButton] = []
     if safe_page > 0:
-        nav.append(RichButton("« Prev", callback_data=f"adm:chars:{universe_id}:{flt['status']}:{safe_page - 1}"))
-    nav.append(RichButton("« Universes", callback_data="adm:chars:menu", style=STYLE_PRIMARY))
+        page_nav.append(RichButton("«", callback_data=f"adm:chars:{universe_id}:{flt['status']}:{safe_page - 1}"))
+    page_nav.append(
+        RichButton(
+            f"Page {safe_page + 1}/{total_pages}",
+            callback_data=f"adm:chars:{universe_id}:{flt['status']}:{safe_page}",
+            style=STYLE_SUCCESS,
+        )
+    )
     if safe_page + 1 < total_pages:
-        nav.append(RichButton("Next »", callback_data=f"adm:chars:{universe_id}:{flt['status']}:{safe_page + 1}"))
-    buttons.append(tuple(nav))
+        page_nav.append(RichButton("»", callback_data=f"adm:chars:{universe_id}:{flt['status']}:{safe_page + 1}"))
 
     return RichDocument(
-        title=f"📚 Manage Characters — {universe_id}",
-        blocks=(summary, flt_line, list_block),
-        top_buttons=tuple(buttons[:-1]),
-        footer_buttons=(buttons[-1], (RichButton("« Back to Admin", callback_data="adm:dash", style=STYLE_PRIMARY),)),
+        title=f"📚 {universe_id} Characters",
+        subtitle=f"Avail: {flt.get('avail', 'active')} · Status: {flt['status']}"
+        + (f" · Search: {flt['query']}" if flt.get("query") else ""),
+        blocks=tuple(blocks),
+        top_buttons=tuple(top_buttons),
+        footer_buttons=(
+            tuple(page_nav),
+            (
+                RichButton("« Universes", callback_data="adm:chars:menu", style=STYLE_PRIMARY),
+                RichButton("« Admin", callback_data="adm:dash", style=STYLE_PRIMARY),
+            ),
+        ),
+    )
+
+
+def render_char_range_picker(
+    coordinator: ArenaTelegramCoordinator,
+    admin_id: str,
+    universe_id: str,
+    *,
+    range_idx: int = 0,
+    page: int = 0,
+) -> RichDocument:
+    """Dedicated numbered selection screen for one 12-character range."""
+    filtered, flt, _counts = _filter_characters(coordinator, admin_id, universe_id)
+    total_pages = max(1, (len(filtered) + CHARS_PER_PAGE - 1) // CHARS_PER_PAGE)
+    safe_page = max(0, min(page, total_pages - 1))
+    page_items = filtered[safe_page * CHARS_PER_PAGE : (safe_page + 1) * CHARS_PER_PAGE]
+    start_num = safe_page * CHARS_PER_PAGE + 1
+    safe_range = max(0, min(range_idx, 3))
+    slice_items = page_items[safe_range * RANGE_SIZE : (safe_range + 1) * RANGE_SIZE]
+    range_start = start_num + safe_range * RANGE_SIZE
+    range_end = range_start + max(0, len(slice_items) - 1)
+
+    lines = [
+        f"<b>{range_start + i}.</b> {esc(ch.name)} ({esc(ch.rarity)})"
+        for i, ch in enumerate(slice_items)
+    ]
+    num_rows: list[tuple[RichButton, ...]] = []
+    row: list[RichButton] = []
+    for i, ch in enumerate(slice_items):
+        num = range_start + i
+        row.append(RichButton(str(num), callback_data=f"adm:chview:{ch.character_id}"))
+        if len(row) == 4:
+            num_rows.append(tuple(row))
+            row = []
+    if row:
+        num_rows.append(tuple(row))
+
+    return RichDocument(
+        title=f"🔢 Select Character ({range_start}–{range_end})",
+        subtitle=f"{universe_id} · Page {safe_page + 1}/{total_pages}",
+        blocks=(
+            RichParagraph("\n".join(lines) if lines else "Empty range.", raw_html=True),
+        ),
+        top_buttons=tuple(num_rows),
+        footer_buttons=(
+            (
+                RichButton(
+                    "« Back to List",
+                    callback_data=f"adm:chars:{universe_id}:{flt['status']}:{safe_page}",
+                    style=STYLE_PRIMARY,
+                ),
+            ),
+        ),
+    )
+
+
+def render_char_filter_screen(
+    coordinator: ArenaTelegramCoordinator, admin_id: str, universe_id: str
+) -> RichDocument:
+    """Separate combined filter screen for Character Browser."""
+    flt = _get_browser_filters(coordinator, admin_id, universe_id)
+    return RichDocument(
+        title=f"🎛️ Filters · {universe_id}",
+        subtitle="Combined character browser filters",
+        blocks=(
+            RichTable(
+                headers=("Filter", "Active"),
+                rows=(
+                    ("Availability", flt.get("avail", "active")),
+                    ("Status", flt.get("status", "all")),
+                    ("Rarity", flt.get("rarity", "all")),
+                    ("Artwork", flt.get("image", "all")),
+                    ("Description", flt.get("desc", "all")),
+                    ("Search", flt.get("query") or "—"),
+                ),
+            ),
+        ),
+        top_buttons=(
+            (
+                RichButton(f"Avail: {flt.get('avail', 'active')}", callback_data=f"adm:chflt:{universe_id}:avail:cycle"),
+                RichButton(f"Status: {flt['status']}", callback_data=f"adm:chflt:{universe_id}:status:cycle"),
+            ),
+            (
+                RichButton(f"Rarity: {flt['rarity']}", callback_data=f"adm:chflt:{universe_id}:rarity:cycle"),
+                RichButton(f"Artwork: {flt['image']}", callback_data=f"adm:chflt:{universe_id}:image:cycle"),
+            ),
+            (
+                RichButton(f"Desc: {flt.get('desc', 'all')}", callback_data=f"adm:chflt:{universe_id}:desc:cycle"),
+                RichButton("Reset All", callback_data=f"adm:chreset:{universe_id}", style=STYLE_DANGER),
+            ),
+        ),
+        footer_buttons=(
+            (
+                RichButton(
+                    "« Apply & Back",
+                    callback_data=f"adm:chars:{universe_id}:{flt['status']}:0",
+                    style=STYLE_PRIMARY,
+                ),
+            ),
+        ),
     )
 
 
@@ -371,7 +464,16 @@ def render_char_profile_v2(
         ),
     )
 
-    sections: list[Any] = [overview_table]
+    sections: list[Any] = []
+    asset = coordinator.store.get_media_asset_by_character(ch.character_id) if coordinator.store is not None else None
+    photo_ref = (
+        str(asset.get("telegram_file_id") or "").strip()
+        if asset and asset.get("upload_status") == "uploaded"
+        else ""
+    ) or ch.image.url_or_ref.strip()
+    if photo_ref:
+        sections.append(RichMediaBlock(kind="photo", ref=photo_ref, caption=f"{ch.name} ({ch.character_id})"))
+    sections.append(overview_table)
 
     # 1. Identity section
     id_btns: list[tuple[RichButton, ...]] = []
@@ -765,13 +867,35 @@ async def handle_chars_callback(
     args: list[str],
 ) -> bool:
     """Handle Character Management 2.0 callbacks. Returns True if handled."""
-    if action not in {"ch2sec", "ch2", "chwiz"}:
+    if action not in {"ch2sec", "ch2", "chwiz", "chrange", "chfltscreen"}:
         return False
 
     assert query.message is not None and query.from_user is not None
     actor_id = str(query.from_user.id)
     chat_id = str(query.message.chat.id)
     msg_id = query.message.message_id
+
+    if action == "chrange" and len(args) >= 3:
+        univ_id = args[0]
+        r_idx = int(args[1]) if args[1].isdigit() else 0
+        pg = int(args[2]) if args[2].isdigit() else 0
+        if not access.has("characters.view", universe_id=univ_id):
+            await answer_callback_safe(query, "⛔ Permission denied.", show_alert=True)
+            return True
+        doc = render_char_range_picker(coordinator, actor_id, univ_id, range_idx=r_idx, page=pg)
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+        await answer_callback_safe(query)
+        return True
+
+    if action == "chfltscreen" and args:
+        univ_id = args[0]
+        if not access.has("characters.view", universe_id=univ_id):
+            await answer_callback_safe(query, "⛔ Permission denied.", show_alert=True)
+            return True
+        doc = render_char_filter_screen(coordinator, actor_id, univ_id)
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+        await answer_callback_safe(query)
+        return True
 
     if action == "ch2sec" and len(args) >= 2:
         cid, sec = args[0], args[1]

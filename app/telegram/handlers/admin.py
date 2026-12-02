@@ -44,6 +44,13 @@ from app.telegram.constants import (
 )
 from app.telegram.media import MediaPipeline, UnsafeMediaURLError, validate_media_url
 from app.telegram.permissions import EffectiveAccess, build_role_preview_access
+from app.telegram.rich_messages import (
+    RichButton,
+    RichCollapsibleSection,
+    RichDocument,
+    RichParagraph,
+    RichTable,
+)
 from app.telegram.safe_api import (
     answer_callback_safe,
     edit_message_text_safe,
@@ -64,6 +71,7 @@ from app.telegram.handlers.admin_chars import (
     handle_chars_callback,
     handle_chars_input,
     render_char_browser_v2,
+    render_char_filter_screen,
     render_char_profile_v2,
     render_chars_home,
 )
@@ -138,12 +146,12 @@ def _format_uptime(seconds: float) -> str:
     return f"{mins}m {secs}s"
 
 
-def _render_dashboard(
+def _render_dashboard_doc(
     coordinator: ArenaTelegramCoordinator,
     *,
     tab: str = "overview",
     user_id: int | None = None,
-) -> tuple[str, InlineKeyboardMarkup]:
+) -> RichDocument:
     active_tab = tab if tab in {"overview", "game", "community", "system"} else "overview"
     tab_label = dict(ADMIN_TABS)[active_tab]
 
@@ -175,14 +183,11 @@ def _render_dashboard(
     maint_on = coordinator.is_maintenance_mode()
     maint = "ON 🔧" if maint_on else "OFF"
 
-    lines: list[str] = [
-        f"⚙️ <b>{to_bold_serif('Kayi Arena Admin')}</b>",
-        esc(to_small_caps_digits(f"{tab_label} · Admin Control")),
-    ]
+    blocks: list[Any] = []
     if preview_role is not None:
-        lines.append(f"👁️ <b>Previewing Role:</b> {esc(preview_role.emoji)} {esc(preview_role.name)}")
-    lines.extend(["", SECTION_SEPARATOR, ""])
-    action_rows: list[list[InlineKeyboardButton]] = []
+        blocks.append(
+            RichParagraph(f"{preview_role.emoji} {preview_role.name}", bold_label="Previewing Role")
+        )
 
     if active_tab == "overview":
         review_chars = sum(
@@ -204,26 +209,34 @@ def _render_dashboard(
         if not attention:
             attention.append("• ✅ All systems nominal")
 
-        lines.extend(
-            [
-                "◆ <b>Status:</b> Online",
-                f"◆ <b>Uptime:</b> <code>{uptime}</code>",
-                f"◆ <b>Players:</b> <b>{total_users}</b> · <b>Groups:</b> <b>{group_chats}</b>",
-                f"◆ <b>Active Matches:</b> <b>{active_matches}</b> · <b>Playable Universes:</b> <b>{len(eligible_universes)}</b>",
-                "",
-                "<b>Attention</b>",
-                *attention,
-            ]
+        blocks.append(
+            RichParagraph(
+                f"Online · Uptime {uptime} · Players {total_users} · Groups {group_chats}",
+                bold_label="Status",
+            )
         )
-        ov_row: list[InlineKeyboardButton] = []
+        blocks.append(
+            RichParagraph(
+                f"Active Matches {active_matches} · Playable Universes {len(eligible_universes)}",
+                bold_label="Arena",
+            )
+        )
+        ov_btns: list[RichButton] = []
         if _can("overview.stats.view"):
-            ov_row.append(_btn("📊 Statistics", "adm:stats"))
+            ov_btns.append(RichButton("📊 Statistics", callback_data="adm:stats"))
         if _can("matches.view"):
-            ov_row.append(_btn("🎮 Active Matches", "adm:matches"))
+            ov_btns.append(RichButton("🎮 Active Matches", callback_data="adm:matches"))
         if _can("overview.audit.view"):
-            ov_row.append(_btn("📜 Audit Logs", "adm:sys:audit"))
-        if ov_row:
-            action_rows.append(ov_row)
+            ov_btns.append(RichButton("📜 Audit Logs", callback_data="adm:sys:audit"))
+        blocks.append(
+            RichCollapsibleSection(
+                summary="Attention & Quick Actions",
+                count_label=f"{len(attention)} item(s)",
+                expanded=True,
+                blocks=tuple(RichParagraph(line, raw_html=False) for line in attention),
+                embedded_buttons=(tuple(ov_btns),) if ov_btns else (),
+            )
+        )
     elif active_tab == "game":
         public_universes = coordinator.browser_service.list_public_universes()
         playable_chars = sum(u.draft_eligible_characters for u in public_universes)
@@ -231,112 +244,177 @@ def _render_dashboard(
         staged_chars = max(0, total_chars - playable_chars)
         published_descs = sum(1 for info in coordinator.public_info_map.values() if info.approved)
 
-        lines.extend(
-            [
-                f"◆ <b>Universes:</b> <b>{len(all_universes)}</b> ({len(eligible_universes)} playable)",
-                f"◆ <b>Playable Characters:</b> <b>{playable_chars}</b>",
-                f"◆ <b>Staged Characters:</b> <b>{staged_chars}</b>",
-                f"◆ <b>Published Descriptions:</b> <b>{published_descs}</b>",
-            ]
+        blocks.append(
+            RichTable(
+                headers=("Metric", "Value"),
+                rows=(
+                    ("Universes", f"{len(all_universes)} ({len(eligible_universes)} playable)"),
+                    ("Playable / Staged", f"{playable_chars} / {staged_chars}"),
+                    ("Descriptions", str(published_descs)),
+                ),
+            )
         )
-        row1: list[InlineKeyboardButton] = []
+        g_rows: list[tuple[RichButton, ...]] = []
+        r1: list[RichButton] = []
         if _can("universes.view"):
-            row1.append(_btn("🌐 Universes", "adm:univ"))
+            r1.append(RichButton("🌐 Universes", callback_data="adm:univ"))
         if _can("characters.view"):
-            row1.append(_btn("📚 Characters", "adm:chars:menu"))
-        if row1:
-            action_rows.append(row1)
-        row2: list[InlineKeyboardButton] = []
+            r1.append(RichButton("📚 Characters", callback_data="adm:chars:menu"))
+        if r1:
+            g_rows.append(tuple(r1))
+        r2: list[RichButton] = []
         if _can("media.view"):
-            row2.append(_btn("🖼️ Artwork", "adm:media"))
+            r2.append(RichButton("🖼️ Artwork", callback_data="adm:media"))
         if _can("datasets.view"):
-            row2.append(_btn("📦 Datasets", "adm:dsets"))
-        if row2:
-            action_rows.append(row2)
-        row3: list[InlineKeyboardButton] = []
+            r2.append(RichButton("📦 Datasets", callback_data="adm:dsets"))
+        if r2:
+            g_rows.append(tuple(r2))
+        r3: list[RichButton] = []
         if _can("matches.view"):
-            row3.append(_btn("🎮 Matches", "adm:matches"))
+            r3.append(RichButton("🎮 Matches", callback_data="adm:matches"))
         if _can("characters.export") or _can("characters.import"):
-            row3.append(_btn("📥 Bulk & Kit", "adm:blk:home"))
-        if row3:
-            action_rows.append(row3)
+            r3.append(RichButton("📥 Bulk & Kit", callback_data="adm:blk:home"))
+        if r3:
+            g_rows.append(tuple(r3))
+        if g_rows:
+            blocks.append(
+                RichCollapsibleSection(
+                    summary="Game Operations",
+                    expanded=True,
+                    embedded_buttons=tuple(g_rows),
+                )
+            )
     elif active_tab == "community":
-        lines.extend(
-            [
-                f"◆ <b>Registered Players:</b> <b>{total_users}</b>",
-                f"◆ <b>Known Groups:</b> <b>{group_chats}</b>",
-                f"◆ <b>Private Chats:</b> <b>{private_chats}</b>",
-            ]
+        blocks.append(
+            RichTable(
+                headers=("Metric", "Count"),
+                rows=(
+                    ("Registered Players", str(total_users)),
+                    ("Known Groups", str(group_chats)),
+                    ("Private Chats", str(private_chats)),
+                ),
+            )
         )
-        crow1: list[InlineKeyboardButton] = []
+        c_rows: list[tuple[RichButton, ...]] = []
+        cr1: list[RichButton] = []
         if _can("community.users.view"):
-            crow1.append(_btn("👤 Users", "adm:comm:users"))
+            cr1.append(RichButton("👤 Users", callback_data="adm:comm:users"))
         if _can("community.groups.view"):
-            crow1.append(_btn("👥 Groups", "adm:comm:groups"))
-        if crow1:
-            action_rows.append(crow1)
-        crow2: list[InlineKeyboardButton] = []
+            cr1.append(RichButton("👥 Groups", callback_data="adm:comm:groups"))
+        if cr1:
+            c_rows.append(tuple(cr1))
+        cr2: list[RichButton] = []
         if _can("community.broadcast"):
-            crow2.append(_btn("📢 Broadcast", "adm:bcast"))
+            cr2.append(RichButton("📢 Broadcast", callback_data="adm:bcast"))
         if _can("community.support.view"):
-            crow2.append(_btn("🎫 Support", "adm:comm:support:open"))
-        if crow2:
-            action_rows.append(crow2)
+            cr2.append(RichButton("🎫 Support", callback_data="adm:comm:support:open"))
+        if cr2:
+            c_rows.append(tuple(cr2))
+        if c_rows:
+            blocks.append(
+                RichCollapsibleSection(
+                    summary="Community & Support",
+                    expanded=True,
+                    embedded_buttons=tuple(c_rows),
+                )
+            )
     else:  # system
-        lines.extend(
-            [
-                "◆ <b>Operational Status:</b> Online",
-                f"◆ <b>Database Health:</b> <b>{'OK' if db_ok else 'ERROR'}</b> ({esc(db_msg)})",
-                f"◆ <b>Maintenance Mode:</b> <b>{maint}</b>",
-                f"◆ <b>Uptime:</b> <code>{uptime}</code>",
-            ]
+        blocks.append(
+            RichTable(
+                headers=("System", "Status"),
+                rows=(
+                    ("Database", f"{'OK' if db_ok else 'ERROR'} ({db_msg})"),
+                    ("Maintenance", maint),
+                    ("Uptime", uptime),
+                ),
+            )
         )
-        srow1: list[InlineKeyboardButton] = []
+        s_rows: list[tuple[RichButton, ...]] = []
+        sr1: list[RichButton] = []
         if _can("overview.diagnostics.view"):
-            srow1.append(_btn("🩺 Diagnostics", "adm:diag"))
+            sr1.append(RichButton("🩺 Diagnostics", callback_data="adm:diag"))
         if _can("system.backup.export"):
-            srow1.append(_btn("💾 Backups", "adm:backup"))
-        if srow1:
-            action_rows.append(srow1)
-        srow2: list[InlineKeyboardButton] = []
+            sr1.append(RichButton("💾 Backups", callback_data="adm:backup"))
+        if sr1:
+            s_rows.append(tuple(sr1))
+        sr2: list[RichButton] = []
         if _can("system.maintenance"):
-            srow2.append(_btn("🔧 Maintenance", "adm:maint"))
+            sr2.append(RichButton("🔧 Maintenance", callback_data="adm:maint"))
         if _can("media.welcome_video"):
-            srow2.append(_btn("🎬 Welcome Video", "adm:wvid"))
-        if srow2:
-            action_rows.append(srow2)
-        srow3: list[InlineKeyboardButton] = []
+            sr2.append(RichButton("🎬 Welcome Video", callback_data="adm:wvid"))
+        if sr2:
+            s_rows.append(tuple(sr2))
+        sr3: list[RichButton] = []
         if _can("system.settings.edit"):
-            srow3.append(_btn("⚙️ Settings", "adm:sys:cfg"))
+            sr3.append(RichButton("⚙️ Settings", callback_data="adm:sys:cfg"))
         if _can("system.restart"):
-            srow3.append(_btn("🔄 Restart", "adm:sys:restart"))
-        if srow3:
-            action_rows.append(srow3)
+            sr3.append(RichButton("🔄 Restart", callback_data="adm:sys:restart"))
+        if sr3:
+            s_rows.append(tuple(sr3))
+        if s_rows:
+            blocks.append(
+                RichCollapsibleSection(
+                    summary="System Controls",
+                    expanded=True,
+                    embedded_buttons=tuple(s_rows),
+                )
+            )
         if access is None or access.is_owner:
-            action_rows.append(
-                [
-                    _btn("🛡️ Roles & Permissions", "adm:roles"),
-                    _btn("👥 Staff", "adm:staff"),
-                ]
+            blocks.append(
+                RichCollapsibleSection(
+                    summary="Access Control",
+                    expanded=False,
+                    blocks=(RichParagraph("Owner-only custom roles and staff assignments."),),
+                    embedded_buttons=(
+                        (
+                            RichButton("🛡️ Roles & Permissions", callback_data="adm:roles"),
+                            RichButton("👥 Staff", callback_data="adm:staff"),
+                        ),
+                    ),
+                )
             )
 
-    if preview_role is not None:
-        action_rows.append([_btn("✖ Exit Role Preview", "adm:rprev:exit", style=STYLE_DANGER)])
-
-    tab_row = [
-        _btn(
+    tab_row = tuple(
+        RichButton(
             label,
-            f"adm:tab:{key}",
+            callback_data=f"adm:tab:{key}",
             style=STYLE_SUCCESS if key == active_tab else None,
         )
         for key, label in ADMIN_TABS
-    ]
-    footer_row = [
-        _btn("🔄 Refresh", f"adm:tab:{active_tab}", style=STYLE_PRIMARY),
-        _btn("✖ Close", "adm:close", style=STYLE_DANGER),
-    ]
-    kb = InlineKeyboardMarkup(inline_keyboard=[tab_row, *action_rows, footer_row])
-    return clamp_text("\n".join(lines)), kb
+    )
+    footer_rows: list[tuple[RichButton, ...]] = []
+    if preview_role is not None:
+        footer_rows.append(
+            (RichButton("✖ Exit Role Preview", callback_data="adm:rprev:exit", style=STYLE_DANGER),)
+        )
+    footer_rows.append(
+        (
+            RichButton("🔄 Refresh", callback_data=f"adm:tab:{active_tab}", style=STYLE_PRIMARY),
+            RichButton("✖ Close", callback_data="adm:close", style=STYLE_DANGER),
+        )
+    )
+    return RichDocument(
+        title="⚙️ Kayi Arena Admin",
+        subtitle=f"{tab_label} · Admin Control",
+        blocks=tuple(blocks),
+        top_buttons=(tab_row,),
+        footer_buttons=tuple(footer_rows),
+        use_separator=True,
+        serif_title=True,
+    )
+
+
+def _render_dashboard(
+    coordinator: ArenaTelegramCoordinator,
+    *,
+    tab: str = "overview",
+    user_id: int | None = None,
+) -> tuple[str, InlineKeyboardMarkup]:
+    text, markup, _media = _render_dashboard_doc(
+        coordinator, tab=tab, user_id=user_id
+    ).render_conventional()
+    assert markup is not None
+    return text, markup
 
 
 def _back_kb() -> InlineKeyboardMarkup:
@@ -453,6 +531,8 @@ _ACTION_PERMISSION_MAP: dict[str, str] = {
     "utog": "universes.edit",
     "chars": "characters.view",
     "chflt": "characters.view",
+    "chfltscreen": "characters.view",
+    "chrange": "characters.view",
     "chreset": "characters.view",
     "chsearch": "characters.view",
     "chview": "characters.view",
@@ -498,7 +578,7 @@ def _resolve_action_universe(
 ) -> str | None:
     if not args:
         return None
-    if action in {"uconf", "utog", "chflt", "chreset", "chsearch", "chsuball", "chappall", "chappallc", "dpub", "dpubt", "dpubc"}:
+    if action in {"uconf", "utog", "chflt", "chfltscreen", "chrange", "chreset", "chsearch", "chsuball", "chappall", "chappallc", "dpub", "dpubt", "dpubc"}:
         return args[0]
     if action == "chars" and args[0] != "menu":
         return args[0]
@@ -528,9 +608,9 @@ async def cmd_admin(message: Message, coordinator: ArenaTelegramCoordinator) -> 
         return
     assert message.from_user is not None
     tab = coordinator.get_admin_tab(str(message.from_user.id))
-    text, kb = _render_dashboard(coordinator, tab=tab, user_id=message.from_user.id)
-    await send_message_safe(
-        coordinator.bot, chat_id=message.chat.id, text=text, reply_markup=kb
+    doc = _render_dashboard_doc(coordinator, tab=tab, user_id=message.from_user.id)
+    await send_rich_message_safe(
+        coordinator.bot, chat_id=message.chat.id, document=doc
     )
 
 
@@ -865,18 +945,18 @@ async def handle_admin_callback(
 
     if action == "tab" and args:
         selected = coordinator.set_admin_tab(actor_id, args[0])
-        text, kb = _render_dashboard(coordinator, tab=selected, user_id=query.from_user.id)
-        await edit_message_text_safe(
-            coordinator.bot, chat_id=chat_id, message_id=msg_id, text=text, reply_markup=kb
+        doc = _render_dashboard_doc(coordinator, tab=selected, user_id=query.from_user.id)
+        await edit_rich_message_safe(
+            coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc
         )
         await answer_callback_safe(query)
         return
 
     if action == "dash":
         selected = coordinator.get_admin_tab(actor_id)
-        text, kb = _render_dashboard(coordinator, tab=selected, user_id=query.from_user.id)
-        await edit_message_text_safe(
-            coordinator.bot, chat_id=chat_id, message_id=msg_id, text=text, reply_markup=kb
+        doc = _render_dashboard_doc(coordinator, tab=selected, user_id=query.from_user.id)
+        await edit_rich_message_safe(
+            coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc
         )
         await answer_callback_safe(query)
         return
@@ -1037,7 +1117,10 @@ async def handle_admin_callback(
             cur = flt.get("batch", "all")
             nxt = order_b[(order_b.index(cur) + 1) % len(order_b)] if cur in order_b else "all"
             coordinator.set_char_browser_filter(actor_id, uid, batch=nxt)
-        doc = render_char_browser_v2(coordinator, actor_id, uid, page=page_num, access=access)
+        if val == "cycle":
+            doc = render_char_filter_screen(coordinator, actor_id, uid)
+        else:
+            doc = render_char_browser_v2(coordinator, actor_id, uid, page=page_num, access=access)
         await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
         await answer_callback_safe(query)
         return
@@ -1047,7 +1130,7 @@ async def handle_admin_callback(
         coordinator.set_char_browser_filter(
             actor_id, uid, status="all", rarity="all", image="all", desc="all", avail="active", batch="all", range="0", query=""
         )
-        doc = render_char_browser_v2(coordinator, actor_id, uid, page=0, access=access)
+        doc = render_char_filter_screen(coordinator, actor_id, uid)
         await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
         await answer_callback_safe(query, "Filters reset.")
         return

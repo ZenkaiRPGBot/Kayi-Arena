@@ -1,16 +1,16 @@
-"""Reusable Telegram Rich Messages foundation with conventional fallback.
+"""Reusable Telegram Bot API 10.1+ Rich Messages with conventional fallback.
 
-Supports Telegram Bot API 10.1+ Rich Message structures (`InputRichMessage`,
-`<details>`, `<tg-button-row>`, `<table>`, `<blockquote expandable>`, media)
-while automatically falling back to conventional HTML `sendMessage` /
-`editMessageText` + `InlineKeyboardMarkup` on `aiogram 3.13.x` or bots without
-native Rich Message endpoints.
+Supports native `InputRichMessage` (both typed aiogram 3.34+ `InputRichBlock*`
+and Bot API `html` with `<details>`, `<tg-button-row>`, `<table>`, `<img>`,
+`<tg-document>`, and `<blockquote expandable>`) for `sendRichMessage` and
+`editMessageText(rich_message=...)`, with explicit-logged conventional HTML
+fallback when native Rich Messages are unavailable.
 """
 
 from __future__ import annotations
 
 import html
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any, Literal, Sequence
 
 import aiogram
@@ -25,6 +25,8 @@ from app.telegram.constants import (
     STYLE_DANGER,
     STYLE_PRIMARY,
     STYLE_SUCCESS,
+    to_bold_serif,
+    to_small_caps_digits,
 )
 
 CONVENTIONAL_TEXT_LIMIT = MAX_MESSAGE_LENGTH  # 4096
@@ -89,7 +91,7 @@ def make_inline_button(
 
 @dataclass(frozen=True, slots=True)
 class RichButton:
-    """Interactive button usable inside RichMessage rows or InlineKeyboardMarkup."""
+    """Interactive button usable inside RichMessage `<tg-button-row>` or InlineKeyboardMarkup."""
 
     text: str
     callback_data: str | None = None
@@ -197,7 +199,7 @@ class RichTable:
 
 @dataclass(frozen=True, slots=True)
 class RichMediaBlock:
-    """Attached photo or document for native Rich blocks or fallback media delivery."""
+    """Genuine native photo or document block for Rich Messages and fallback delivery."""
 
     kind: Literal["photo", "document"]
     ref: str
@@ -205,18 +207,36 @@ class RichMediaBlock:
     filename: str | None = None
 
     def render_conventional(self) -> str:
-        tag = "🖼️" if self.kind == "photo" else "📄"
         if self.caption:
-            return f"{tag} {esc_html(self.caption)}"
-        return f"{tag} {esc_html(self.filename or self.ref)}"
+            return esc_html(self.caption)
+        return ""
 
     def render_native_html(self) -> str:
-        return f"<p>{self.render_conventional()}</p>"
+        cap = f"<figcaption>{esc_html(self.caption)}</figcaption>" if self.caption else ""
+        if self.kind == "photo":
+            return f'<img src="{esc_html(self.ref)}" alt="{esc_html(self.caption)}">{cap}'
+        fname = esc_html(self.filename or "attachment")
+        return f'<tg-document src="{esc_html(self.ref)}" name="{fname}">{cap}</tg-document>'
+
+    def to_native_block_dict(self) -> dict[str, Any]:
+        if self.kind == "photo":
+            blk: dict[str, Any] = {
+                "type": "photo",
+                "photo": {"type": "photo", "media": self.ref},
+            }
+        else:
+            blk = {
+                "type": "document",
+                "document": {"type": "document", "media": self.ref},
+            }
+        if self.caption:
+            blk["caption"] = {"text": self.caption}
+        return blk
 
 
 @dataclass(frozen=True, slots=True)
 class RichCollapsibleSection:
-    """Collapsible section with optional embedded colored callback buttons."""
+    """Native `<details>` collapsible section with embedded `<tg-button-row>` actions."""
 
     summary: str
     blocks: tuple[Any, ...] = ()
@@ -229,6 +249,11 @@ class RichCollapsibleSection:
         marker = "▾" if self.expanded else "▸"
         suffix = f" ({esc_html(self.count_label)})" if self.count_label else ""
         return f"{marker} <b>{esc_html(self.summary)}</b>{suffix}"
+
+    def _summary_label_plain(self) -> str:
+        marker = "▾" if self.expanded else "▸"
+        suffix = f" ({self.count_label})" if self.count_label else ""
+        return f"{marker} {self.summary}{suffix}"
 
     def render_conventional_parts(self) -> tuple[str, list[list[InlineKeyboardButton]]]:
         lines: list[str] = [self._summary_line()]
@@ -243,7 +268,7 @@ class RichCollapsibleSection:
                     )
                 ]
             )
-        if self.expanded:
+        if self.expanded or self.toggle_callback is None:
             for blk in self.blocks:
                 if isinstance(blk, RichCollapsibleSection):
                     sub_txt, sub_rows = blk.render_conventional_parts()
@@ -258,11 +283,6 @@ class RichCollapsibleSection:
                 if btn_row:
                     rows.append([b.to_inline_button() for b in btn_row])
         return "\n".join(lines), rows
-
-    def _summary_label_plain(self) -> str:
-        marker = "▾" if self.expanded else "▸"
-        suffix = f" ({self.count_label})" if self.count_label else ""
-        return f"{marker} {self.summary}{suffix}"
 
     def render_native_html(self) -> str:
         open_attr = " open" if self.expanded else ""
@@ -296,7 +316,7 @@ RichBlock = (
 
 @dataclass(frozen=True, slots=True)
 class RichDocument:
-    """Complete Rich Message document with native Bot API and conventional fallback."""
+    """Complete Rich Message document with native Bot API 10.1+ & conventional fallback."""
 
     title: str
     subtitle: str = ""
@@ -304,15 +324,38 @@ class RichDocument:
     footer_buttons: tuple[tuple[RichButton, ...], ...] = ()
     top_buttons: tuple[tuple[RichButton, ...], ...] = ()
     use_separator: bool = False
+    serif_title: bool = True
+
+    def _formatted_title_html(self) -> str:
+        if self.serif_title:
+            return f"<b>{esc_html(to_bold_serif(self.title))}</b>"
+        return f"<b>{esc_html(self.title)}</b>"
+
+    def _formatted_subtitle_html(self) -> str:
+        if not self.subtitle:
+            return ""
+        return esc_html(to_small_caps_digits(self.subtitle))
+
+    def render_outer_reply_markup(self) -> InlineKeyboardMarkup | None:
+        """Build outer InlineKeyboardMarkup with ONLY essential top/footer navigation."""
+        kb_rows: list[list[InlineKeyboardButton]] = []
+        for row in self.top_buttons:
+            if row:
+                kb_rows.append([b.to_inline_button() for b in row])
+        for row in self.footer_buttons:
+            if row:
+                kb_rows.append([b.to_inline_button() for b in row])
+        return InlineKeyboardMarkup(inline_keyboard=kb_rows) if kb_rows else None
 
     def render_conventional(
         self,
         *,
         limit: int = CONVENTIONAL_TEXT_LIMIT,
     ) -> tuple[str, InlineKeyboardMarkup | None, list[RichMediaBlock]]:
-        lines: list[str] = [f"<b>{esc_html(self.title)}</b>"]
-        if self.subtitle:
-            lines.append(esc_html(self.subtitle))
+        lines: list[str] = [self._formatted_title_html()]
+        sub = self._formatted_subtitle_html()
+        if sub:
+            lines.append(sub)
         if self.use_separator:
             lines.append(SECTION_SEPARATOR)
 
@@ -344,27 +387,23 @@ class RichDocument:
         return text, markup, media_blocks
 
     def render_native_html(self, *, limit: int = NATIVE_RICH_TEXT_LIMIT) -> str:
-        parts: list[str] = [f"<p><b>{esc_html(self.title)}</b></p>"]
-        if self.subtitle:
-            parts.append(f"<p>{esc_html(self.subtitle)}</p>")
-        for row in self.top_buttons:
-            if row:
-                parts.append(
-                    "<tg-button-row>"
-                    + "".join(b.to_native_html() for b in row)
-                    + "</tg-button-row>"
-                )
+        parts: list[str] = [f"<p>{self._formatted_title_html()}</p>"]
+        sub = self._formatted_subtitle_html()
+        if sub:
+            parts.append(f"<p>{sub}</p>")
+        if self.use_separator:
+            parts.append(f"<p>{SECTION_SEPARATOR}</p>")
         for blk in self.blocks:
             parts.append(blk.render_native_html())
-        for row in self.footer_buttons:
-            if row:
-                parts.append(
-                    "<tg-button-row>"
-                    + "".join(b.to_native_html() for b in row)
-                    + "</tg-button-row>"
-                )
         return clamp_rich_text("".join(parts), limit=limit)
 
     def to_native_rich_payload(self) -> dict[str, Any]:
         """Build a Telegram Bot API `InputRichMessage` JSON payload."""
         return {"html": self.render_native_html()}
+
+    def to_aiogram_input_rich_message(self) -> Any:
+        """Return typed `aiogram.types.InputRichMessage` when installed, else payload dict."""
+        cls = getattr(_aiogram_types, "InputRichMessage", None)
+        if cls is not None:
+            return cls(html=self.render_native_html())
+        return self.to_native_rich_payload()

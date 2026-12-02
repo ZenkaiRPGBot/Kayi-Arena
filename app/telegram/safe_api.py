@@ -151,6 +151,7 @@ async def send_photo_or_text_safe(
     caption: str,
     reply_markup: InlineKeyboardMarkup | None = None,
     fallback_photo: str | None = None,
+    reply_to_message_id: int | None = None,
 ) -> tuple[Message | None, bool]:
     """Send a photo card, falling back cleanly to fallback_photo or plain text.
 
@@ -166,6 +167,7 @@ async def send_photo_or_text_safe(
                     caption=caption,
                     parse_mode=ParseMode.HTML,
                     reply_markup=reply_markup,
+                    reply_to_message_id=reply_to_message_id,
                 )
             )
             return msg, True
@@ -184,6 +186,7 @@ async def send_photo_or_text_safe(
         chat_id=chat_id,
         text=caption,
         reply_markup=reply_markup,
+        reply_to_message_id=reply_to_message_id,
     )
     return msg, False
 
@@ -224,6 +227,7 @@ async def send_video_or_text_safe(
         chat_id=chat_id,
         text=caption,
         reply_markup=reply_markup,
+        reply_to_message_id=reply_to_message_id,
     )
     return msg, False
 
@@ -339,31 +343,54 @@ async def send_rich_message_safe(
     *,
     chat_id: int | str,
     document: Any,
-    prefer_native: bool = False,
+    prefer_native: bool = True,
     reply_to_message_id: int | None = None,
     disable_web_page_preview: bool = True,
 ) -> Message | None:
-    """Send a RichDocument using native Rich Messages when supported, else fallback."""
+    """Send a RichDocument using native `sendRichMessage` by default, with logged fallback."""
     from app.telegram.rich_messages import supports_native_rich_messages
 
+    outer_markup = document.render_outer_reply_markup()
     if prefer_native and (supports_native_rich_messages() or hasattr(bot, "send_rich_message")):
         try:
-            payload = document.to_native_rich_payload()
+            rich_payload = document.to_aiogram_input_rich_message()
             send_fn = getattr(bot, "send_rich_message", None)
             if callable(send_fn):
                 return await _call_with_retry(
                     lambda: send_fn(
                         chat_id=chat_id,
-                        rich_message=payload,
+                        rich_message=rich_payload,
+                        reply_markup=outer_markup,
                         reply_to_message_id=reply_to_message_id,
                     )
                 )
+            logger.warning("Native sendRichMessage fallback: bot has no send_rich_message method")
+        except TelegramForbiddenError:
+            logger.info("Cannot send rich message to chat %s (bot removed or blocked)", chat_id)
+            return None
         except TelegramBadRequest as exc:
-            logger.info("Native sendRichMessage failed (%s); falling back to HTML", exc)
+            logger.warning("Native sendRichMessage fallback (TelegramBadRequest): %s", exc)
         except Exception as exc:
-            logger.info("Native sendRichMessage unavailable (%s); falling back", type(exc).__name__)
+            logger.warning(
+                "Native sendRichMessage fallback (%s): %s",
+                type(exc).__name__,
+                str(exc)[:160],
+            )
+    elif prefer_native:
+        logger.debug("Native sendRichMessage unavailable in installed aiogram; using HTML fallback")
 
-    text, markup, _media = document.render_conventional()
+    text, markup, media_blocks = document.render_conventional()
+    photo_blocks = [m for m in media_blocks if m.kind == "photo" and m.ref]
+    if photo_blocks:
+        sent, _ = await send_photo_or_text_safe(
+            bot,
+            chat_id=chat_id,
+            photo=photo_blocks[0].ref,
+            caption=text,
+            reply_markup=markup,
+            reply_to_message_id=reply_to_message_id,
+        )
+        return sent
     return await send_message_safe(
         bot,
         chat_id=chat_id,
@@ -380,38 +407,47 @@ async def edit_rich_message_safe(
     chat_id: int | str,
     message_id: int,
     document: Any,
-    prefer_native: bool = False,
+    prefer_native: bool = True,
     disable_web_page_preview: bool = True,
 ) -> bool:
-    """Edit a message with a RichDocument using native Rich Messages or HTML fallback."""
+    """Edit a message with a RichDocument via `editMessageText(rich_message=...)`, with logged fallback."""
     from app.telegram.rich_messages import supports_native_rich_messages
 
+    outer_markup = document.render_outer_reply_markup()
     if prefer_native and (
-        supports_native_rich_messages() or hasattr(bot, "edit_message_rich_message")
+        supports_native_rich_messages() or hasattr(bot, "send_rich_message")
     ):
         try:
-            payload = document.to_native_rich_payload()
-            edit_fn = getattr(bot, "edit_message_rich_message", None)
-            if callable(edit_fn):
-                await _call_with_retry(
-                    lambda: edit_fn(
-                        chat_id=chat_id,
-                        message_id=message_id,
-                        rich_message=payload,
-                    )
+            rich_payload = document.to_aiogram_input_rich_message()
+            await _call_with_retry(
+                lambda: bot.edit_message_text(
+                    chat_id=chat_id,
+                    message_id=message_id,
+                    rich_message=rich_payload,
+                    reply_markup=outer_markup,
                 )
-                return True
+            )
+            return True
         except TelegramBadRequest as exc:
             if _is_not_modified_error(exc):
                 return True
             if _is_missing_message_error(exc):
                 return False
-            logger.info("Native editMessageRichMessage failed (%s); falling back to HTML", exc)
-        except Exception as exc:
-            logger.info(
-                "Native editMessageRichMessage unavailable (%s); falling back",
-                type(exc).__name__,
+            logger.warning(
+                "Native editMessageText(rich_message) fallback (TelegramBadRequest): %s",
+                exc,
             )
+        except TelegramForbiddenError:
+            logger.info("Cannot edit rich message in chat %s (bot removed or blocked)", chat_id)
+            return False
+        except Exception as exc:
+            logger.warning(
+                "Native editMessageText(rich_message) fallback (%s): %s",
+                type(exc).__name__,
+                str(exc)[:160],
+            )
+    elif prefer_native:
+        logger.debug("Native editMessageText(rich_message) unavailable in installed aiogram; using HTML fallback")
 
     text, markup, _media = document.render_conventional()
     return await edit_message_text_safe(

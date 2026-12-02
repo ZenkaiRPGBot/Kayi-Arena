@@ -18,6 +18,7 @@ from app.telegram.media import UnsafeMediaURLError, validate_media_url
 from app.telegram.permissions import EffectiveAccess
 from app.telegram.rich_messages import (
     RichButton,
+    RichCollapsibleSection,
     RichDocument,
     RichExpandableQuote,
     RichParagraph,
@@ -159,25 +160,43 @@ def render_universe_detail(
             )
         )
 
+    blocks: list[Any] = [
+        RichTable(
+            headers=("Property", "Value"),
+            rows=(
+                ("Aliases", ", ".join(meta.get("aliases", [])) or "—"),
+                ("Readiness", "Ready" if ready else "; ".join(issues)),
+                ("Roster", rarity_txt),
+                ("Weights", weights_txt),
+            ),
+        ),
+        RichExpandableQuote(
+            meta.get("canon_guidelines") or "No canon guidelines set.",
+            label="Canon & Incarnation Guidelines",
+        ),
+    ]
+    cfg_rows = [row for row in top_buttons if not any("Archive" in b.text or "Restore" in b.text for b in row)]
+    danger_rows = [row for row in top_buttons if any("Archive" in b.text or "Restore" in b.text for b in row)]
+    if cfg_rows:
+        blocks.append(
+            RichCollapsibleSection(
+                summary="Configuration & Roster",
+                expanded=True,
+                embedded_buttons=tuple(cfg_rows),
+            )
+        )
+    if danger_rows:
+        blocks.append(
+            RichCollapsibleSection(
+                summary="Archive & Availability",
+                expanded=False,
+                embedded_buttons=tuple(danger_rows),
+            )
+        )
     return RichDocument(
         title=f"{meta.get('emoji', '🌌')} {u.name}",
         subtitle=f"ID: {u.universe_id} · {'Archived' if is_arch else ('Active' if u.active else 'Inactive')}",
-        blocks=(
-            RichTable(
-                headers=("Property", "Value"),
-                rows=(
-                    ("Aliases", ", ".join(meta.get("aliases", [])) or "—"),
-                    ("Readiness", "Ready" if ready else "; ".join(issues)),
-                    ("Roster", rarity_txt),
-                    ("Weights", weights_txt),
-                ),
-            ),
-            RichExpandableQuote(
-                meta.get("canon_guidelines") or "No canon guidelines set.",
-                label="Canon & Incarnation Guidelines",
-            ),
-        ),
-        top_buttons=tuple(top_buttons),
+        blocks=tuple(blocks),
         footer_buttons=(
             (
                 RichButton("« All Universes", callback_data="adm:univ", style=STYLE_PRIMARY),

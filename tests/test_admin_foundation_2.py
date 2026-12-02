@@ -139,7 +139,7 @@ def test_rich_messages_rendering_limits_and_fallback() -> None:
     )
 
     text, markup, _media = doc.render_conventional()
-    assert "<b>Roles Overview</b>" in text
+    assert "<b>𝐑𝐨𝐥𝐞𝐬 𝐎𝐯𝐞𝐫𝐯𝐢𝐞𝐰</b>" in text
     assert "<blockquote expandable>" in text
     assert "• <b>Mod:</b> 4/20" in text
     assert markup is not None
@@ -164,17 +164,38 @@ async def test_rich_message_safe_send_and_edit_fallback() -> None:
     bot = MockAdminBot()
     doc = RichDocument(
         title="Test Rich",
-        blocks=(RichParagraph("Hello"),),
+        blocks=(
+            RichCollapsibleSection(
+                summary="Details",
+                expanded=True,
+                blocks=(RichParagraph("Hello"),),
+                embedded_buttons=((RichButton("Action", callback_data="adm:act"),),),
+            ),
+        ),
         footer_buttons=((RichButton("Close", callback_data="adm:close", style=STYLE_DANGER),),),
     )
     sent = await send_rich_message_safe(bot, chat_id=1001, document=doc, prefer_native=True)
     assert sent is not None
-    assert len(bot.sent_messages) == 1
-    assert "<b>Test Rich</b>" in bot.sent_messages[0]["text"]
+    assert len(bot.sent_rich_messages) == 1
+    assert "<details open>" in bot.sent_rich_messages[0]["rich_message"]["html"]
+    assert "<tg-button-row>" in bot.sent_rich_messages[0]["rich_message"]["html"]
 
     ok = await edit_rich_message_safe(bot, chat_id=1001, message_id=1, document=doc, prefer_native=True)
     assert ok is True
-    assert len(bot.edited_messages) == 1
+    assert len(bot.edited_rich_messages) == 1
+    assert "rich_message" in bot.edited_rich_messages[0]
+
+    # Verify fallback logs and succeeds if native send_rich_message fails
+    from aiogram.exceptions import TelegramBadRequest
+    from aiogram.methods import SendMessage
+
+    async def _fail_rich(**_kwargs):
+        raise TelegramBadRequest(method=SendMessage(chat_id=1001, text="x"), message="Rich unsupported")
+
+    bot.send_rich_message = _fail_rich  # type: ignore[method-assign]
+    fallback_sent = await send_rich_message_safe(bot, chat_id=1001, document=doc)
+    assert fallback_sent is not None
+    assert len(bot.sent_messages) == 2
 
 
 def test_rbac_registry_defaults_and_safe_admin_migration(tmp_path: Path) -> None:
@@ -242,11 +263,11 @@ async def test_owner_roles_staff_ui_preview_and_execution_time_enforcement(tmp_p
     priv_owner = _make_chat(1001, "private")
     priv_staff = _make_chat(3003, "private")
 
-    # 1. Owner opens System tab -> sees Roles & Permissions and Staff buttons
+    # 1. Owner opens System tab -> sees Roles & Permissions and Staff embedded in native Rich Message
     await handle_admin_callback(_make_query(bot, owner, priv_owner, "adm:tab:system"), coord)
-    sys_labels = [b.text for row in bot.edited_messages[-1]["reply_markup"].inline_keyboard for b in row]
-    assert "🛡️ Roles & Permissions" in sys_labels
-    assert "👥 Staff" in sys_labels
+    sys_html = bot.edited_messages[-1]["text"]
+    assert "🛡️ Roles &amp; Permissions" in sys_html or "🛡️ Roles & Permissions" in sys_html
+    assert "👥 Staff" in sys_html
 
     # 2. Owner creates a role from preset, renames it, scopes to one_piece only
     await handle_admin_callback(_make_query(bot, owner, priv_owner, "adm:rpreset:analyst"), coord)
@@ -277,10 +298,10 @@ async def test_owner_roles_staff_ui_preview_and_execution_time_enforcement(tmp_p
     # 5. Staff 3003 opens /admin -> personalized dashboard hides unauthorized buttons (maintenance, backup, roles, staff)
     await cmd_admin(_make_msg(staff_user, priv_staff, "/admin"), coord)
     await handle_admin_callback(_make_query(bot, staff_user, priv_staff, "adm:tab:system"), coord)
-    staff_sys_labels = [b.text for row in bot.edited_messages[-1]["reply_markup"].inline_keyboard for b in row]
-    assert "🩺 Diagnostics" in staff_sys_labels
-    assert "🔧 Maintenance" not in staff_sys_labels
-    assert "🛡️ Roles & Permissions" not in staff_sys_labels
+    staff_sys_html = bot.edited_messages[-1]["text"]
+    assert "🩺 Diagnostics" in staff_sys_html
+    assert "🔧 Maintenance" not in staff_sys_html
+    assert "🛡️ Roles &amp; Permissions" not in staff_sys_html and "🛡️ Roles & Permissions" not in staff_sys_html
 
     # 6. Server-side enforcement: 3003 cannot execute hidden maintenance, roles, or naruto universe callbacks
     await handle_admin_callback(_make_query(bot, staff_user, priv_staff, "adm:maint"), coord)
@@ -302,7 +323,7 @@ async def test_owner_roles_staff_ui_preview_and_execution_time_enforcement(tmp_p
 
     # Allowed universe works
     await handle_admin_callback(_make_query(bot, staff_user, priv_staff, "adm:chars:one_piece:all:0"), coord)
-    assert "one_piece" in bot.edited_messages[-1]["text"]
+    assert "𝐨𝐧𝐞_𝐩𝐢𝐞𝐜𝐞" in bot.edited_messages[-1]["text"]
 
     # 7. Expiration check invalidates access at execution time
     st = store.get_admin_staff(3003)

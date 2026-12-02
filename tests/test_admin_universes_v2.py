@@ -22,7 +22,7 @@ async def test_dynamic_universe_lifecycle_weights_pool_archive_and_rbac(tmp_path
 
     # 1. Open Universe Management home & create a new dynamic universe
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:univ"), coord)
-    assert "Universe Management" in bot.edited_messages[-1]["text"]
+    assert "𝐔𝐧𝐢𝐯𝐞𝐫𝐬𝐞 𝐌𝐚𝐧𝐚𝐠𝐞𝐦𝐞𝐧𝐭" in bot.edited_messages[-1]["text"]
 
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:u2:create"), coord)
     await handle_admin_input(_make_msg(owner, priv, "Bleach"), coord)

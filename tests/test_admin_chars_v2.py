@@ -52,26 +52,32 @@ async def test_character_browser_48_per_page_ranges_search_and_filters(tmp_path:
     priv = _make_chat(1001, "private")
 
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:chars:menu"), coord)
-    assert "Character Management 2.0" in bot.edited_messages[-1]["text"]
+    assert "𝐂𝐡𝐚𝐫𝐚𝐜𝐭𝐞𝐫 𝐌𝐚𝐧𝐚𝐠𝐞𝐦𝐞𝐧𝐭 𝟐.𝟎" in bot.edited_messages[-1]["text"]
 
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:chars:naruto:all:0"), coord)
     page1_msg = bot.edited_messages[-1]
-    assert "Page 1/2 (48 shown)" in page1_msg["text"]
+    assert "<b>1.</b> Shinobi 01  ·  <b>2.</b> Shinobi 02" in page1_msg["text"]
     labels = [b.text for row in page1_msg["reply_markup"].inline_keyboard for b in row]
     assert "1–12" in labels and "13–24" in labels and "25–36" in labels and "37–48" in labels
-    assert "1. Shinobi 01" in labels and "12. Shinobi 12" in labels
-    assert "13. Shinobi 13" not in labels
+    # Must NOT display 48 or 12 individual character buttons on main browser screen
+    assert not any("Shinobi" in lbl for lbl in labels)
+    # Current page indicator is green, arrows are default
+    page_btn = next(b for row in page1_msg["reply_markup"].inline_keyboard for b in row if b.text.startswith("Page "))
+    assert (page_btn.model_extra or {}).get("style") == "success"
 
-    # Select range 2 (13-24)
-    await handle_admin_callback(_make_query(bot, owner, priv, "adm:chflt:naruto:range:1:0"), coord)
+    # Select range 2 (13-24) -> opens numbered selection for 13..24
+    await handle_admin_callback(_make_query(bot, owner, priv, "adm:chrange:naruto:1:0"), coord)
     r2_labels = [b.text for row in bot.edited_messages[-1]["reply_markup"].inline_keyboard for b in row]
-    assert "13. Shinobi 13" in r2_labels and "24. Shinobi 24" in r2_labels
+    assert "13" in r2_labels and "24" in r2_labels
+
+    # Separate combined filter screen
+    await handle_admin_callback(_make_query(bot, owner, priv, "adm:chfltscreen:naruto"), coord)
+    assert "𝐅𝐢𝐥𝐭𝐞𝐫𝐬" in bot.edited_messages[-1]["text"]
 
     # Page 2 continuous numbering (49..55)
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:chars:naruto:all:1"), coord)
-    assert "Page 2/2 (7 shown)" in bot.edited_messages[-1]["text"]
-    p2_labels = [b.text for row in bot.edited_messages[-1]["reply_markup"].inline_keyboard for b in row]
-    assert "49. Shinobi 49" in p2_labels and "55. Shinobi 55" in p2_labels
+    assert "<b>49.</b> Shinobi 49" in bot.edited_messages[-1]["text"]
+    assert "<b>55.</b> Shinobi 55" in bot.edited_messages[-1]["text"]
 
     # Search by alias
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:chsearch:naruto"), coord)
@@ -103,7 +109,7 @@ async def test_character_profile_edits_description_publish_artwork_eval_and_wiza
 
     # Open profile & toggle identity, update aliases without dataset publication
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:chview:op_zoro"), coord)
-    assert "Roronoa Zoro" in bot.edited_messages[-1]["text"]
+    assert "𝐑𝐨𝐫𝐨𝐧𝐨𝐚 𝐙𝐨𝐫𝐨" in bot.edited_messages[-1]["text"]
 
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:ch2:aliases:op_zoro"), coord)
     await handle_admin_input(_make_msg(owner, priv, "Pirate Hunter, King of Hell"), coord)

@@ -51,7 +51,7 @@ async def test_media_manager_v2_sync_skip_cancel_resume_and_attribution(tmp_path
     priv = _make_chat(1001, "private")
 
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:media"), coord)
-    assert "Bulk Media Manager" in bot.edited_messages[-1]["text"]
+    assert "𝐁𝐮𝐥𝐤 𝐌𝐞𝐝𝐢𝐚 𝐌𝐚𝐧𝐚𝐠𝐞𝐫" in bot.edited_messages[-1]["text"]
 
     # Sync naruto skips already cached sasuke
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:med2:sync:naruto"), coord)
@@ -97,7 +97,7 @@ async def test_match_management_v2_browse_search_inspect_terminate_and_rbac(tmp_
     priv = _make_chat(1001, "private")
 
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:matches"), coord)
-    assert "Match Management (Active)" in bot.edited_messages[-1]["text"]
+    assert "𝐌𝐚𝐭𝐜𝐡 𝐌𝐚𝐧𝐚𝐠𝐞𝐦𝐞𝐧𝐭 (𝐀𝐜𝐭𝐢𝐯𝐞)" in bot.edited_messages[-1]["text"]
     assert match.match_id[:12] in bot.edited_messages[-1]["text"]
 
     # Search by player ID
@@ -131,7 +131,7 @@ async def test_match_management_v2_browse_search_inspect_terminate_and_rbac(tmp_
     # Owner terminates -> moves to history
     await handle_admin_callback(_make_query(bot, owner, priv, f"adm:mtermc:{match.match_id}"), coord)
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:m2:tab:history:0"), coord)
-    assert "Match Management (History)" in bot.edited_messages[-1]["text"]
+    assert "𝐌𝐚𝐭𝐜𝐡 𝐌𝐚𝐧𝐚𝐠𝐞𝐦𝐞𝐧𝐭 (𝐇𝐢𝐬𝐭𝐨𝐫𝐲)" in bot.edited_messages[-1]["text"]
     assert match.match_id[:12] in bot.edited_messages[-1]["text"]
 
     await coord.shutdown()

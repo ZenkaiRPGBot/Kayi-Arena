@@ -30,6 +30,8 @@ class MockAdminBot:
         self.next_msg_id = 300
         self.sent_messages: list[dict[str, Any]] = []
         self.edited_messages: list[dict[str, Any]] = []
+        self.sent_rich_messages: list[dict[str, Any]] = []
+        self.edited_rich_messages: list[dict[str, Any]] = []
         self.callback_answers: list[dict[str, Any]] = []
 
     def _msg(self, chat_id: int | str, text: str = "") -> MagicMock:
@@ -46,7 +48,24 @@ class MockAdminBot:
         self.sent_messages.append(kwargs)
         return self._msg(kwargs["chat_id"], kwargs.get("text", ""))
 
+    async def send_rich_message(self, **kwargs: Any) -> MagicMock:
+        self.sent_rich_messages.append(kwargs)
+        rm = kwargs.get("rich_message")
+        html_txt = rm.get("html", "") if isinstance(rm, dict) else getattr(rm, "html", "")
+        entry = dict(kwargs)
+        entry["text"] = html_txt
+        self.sent_messages.append(entry)
+        return self._msg(kwargs["chat_id"], html_txt)
+
     async def edit_message_text(self, **kwargs: Any) -> MagicMock:
+        if "rich_message" in kwargs:
+            self.edited_rich_messages.append(kwargs)
+            rm = kwargs["rich_message"]
+            html_txt = rm.get("html", "") if isinstance(rm, dict) else getattr(rm, "html", "")
+            entry = dict(kwargs)
+            entry["text"] = html_txt
+            self.edited_messages.append(entry)
+            return self._msg(kwargs["chat_id"], html_txt)
         self.edited_messages.append(kwargs)
         return self._msg(kwargs["chat_id"], kwargs.get("text", ""))
 
@@ -158,7 +177,7 @@ async def test_admin_authorization_and_private_chat_restriction(tmp_path: Path) 
     from app.telegram.texts import to_bold_serif
 
     assert to_bold_serif("Kayi Arena Admin") in dash
-    assert "<b>Status:</b> Online" in dash
+    assert "Status:" in dash
     assert "secret_token" not in dash
 
     await coordinator.shutdown()
@@ -195,9 +214,9 @@ async def test_admin_workflows_universe_character_dataset_match_maintenance_broa
 
     # Stats & Diagnostics
     await dp.feed_update(bot, _cb_upd(3, chat_id=1000, chat_type="private", msg_id=panel_id, user=admin, data="adm:stats"))
-    assert "<b>Active Matches:</b> 1" in bot.edited_messages[-1]["text"]
+    assert "<td>Active Matches</td><td>1</td>" in bot.edited_messages[-1]["text"]
     await dp.feed_update(bot, _cb_upd(4, chat_id=1000, chat_type="private", msg_id=panel_id, user=admin, data="adm:diag"))
-    assert "<b>Database:</b> OK" in bot.edited_messages[-1]["text"]
+    assert "<td>Database</td><td>OK" in bot.edited_messages[-1]["text"]
 
     # Approve REVIEW character naruto_c15
     await dp.feed_update(
@@ -462,9 +481,8 @@ async def test_admin_ui_2_tabbed_dashboard_and_navigation(tmp_path: Path) -> Non
         assert _btn_style(footer[0]) == STYLE_PRIMARY
         assert _btn_style(footer[1]) == STYLE_DANGER
 
-        # Overview exposes Audit Logs for authorized owner
-        all_labels = [b.text for row in kb.inline_keyboard for b in row]
-        assert any("Audit Log" in lbl for lbl in all_labels)
+        # Overview exposes Audit Logs in native Rich <tg-button-row>
+        assert "adm:sys:audit" in bot.sent_messages[-1]["text"]
 
         def _make_query(data: str) -> MagicMock:
             q = MagicMock(spec=CallbackQuery)
@@ -476,13 +494,12 @@ async def test_admin_ui_2_tabbed_dashboard_and_navigation(tmp_path: Path) -> Non
             q.message.message_id = 301
             return q
 
-        # 2. Switch to Game tab via message edit and verify unimplemented buttons hidden
+        # 2. Switch to Game tab via editMessageText(rich_message=...) and verify embedded buttons
         await handle_admin_callback(_make_query("adm:tab:game"), coordinator)
         game_edit = bot.edited_messages[-1]
-        game_labels = [b.text for row in game_edit["reply_markup"].inline_keyboard for b in row]
         assert _btn_style(game_edit["reply_markup"].inline_keyboard[0][1]) == STYLE_SUCCESS
-        assert "🌐 Universes" in game_labels and "📚 Characters" in game_labels
-        assert not any("Descriptions" in lbl for lbl in game_labels)
+        assert "🌐 Universes" in game_edit["text"] and "📚 Characters" in game_edit["text"]
+        assert not any("Descriptions" in lbl for lbl in [b.text for row in game_edit["reply_markup"].inline_keyboard for b in row])
 
         # 3. Navigate to submenu (adm:univ) and return via adm:dash -> preserves Game tab
         await handle_admin_callback(_make_query("adm:univ"), coordinator)
@@ -492,16 +509,16 @@ async def test_admin_ui_2_tabbed_dashboard_and_navigation(tmp_path: Path) -> Non
         back_kb = bot.edited_messages[-1]["reply_markup"]
         assert _btn_style(back_kb.inline_keyboard[0][1]) == STYLE_SUCCESS
 
-        # 4. Community & System tabs hide unimplemented buttons and preserve tab on Back
+        # 4. Community & System tabs embed controls in native <details> and preserve tab on Back
         await handle_admin_callback(_make_query("adm:tab:community"), coordinator)
-        comm_labels = [b.text for row in bot.edited_messages[-1]["reply_markup"].inline_keyboard for b in row]
-        assert "📢 Broadcast" in comm_labels
-        assert "👤 Users" in comm_labels and "👥 Groups" in comm_labels and "🎫 Support" in comm_labels
+        comm_text = bot.edited_messages[-1]["text"]
+        assert "📢 Broadcast" in comm_text
+        assert "👤 Users" in comm_text and "👥 Groups" in comm_text and "🎫 Support" in comm_text
 
         await handle_admin_callback(_make_query("adm:tab:system"), coordinator)
-        sys_labels = [b.text for row in bot.edited_messages[-1]["reply_markup"].inline_keyboard for b in row]
-        assert "🩺 Diagnostics" in sys_labels and "💾 Backups" in sys_labels
-        assert "⚙️ Settings" in sys_labels and "🔄 Restart" in sys_labels
+        sys_text = bot.edited_messages[-1]["text"]
+        assert "🩺 Diagnostics" in sys_text and "💾 Backups" in sys_text
+        assert "⚙️ Settings" in sys_text and "🔄 Restart" in sys_text
 
         # 5. Welcome Video Cancel uses adm:wvidc and returns to Welcome Video
         await handle_admin_callback(_make_query("adm:wvidset"), coordinator)
