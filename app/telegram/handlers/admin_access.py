@@ -180,40 +180,38 @@ def _render_role_detail(
         assignable_perms = [p for p in cat.permissions if not p.owner_only]
         cat_granted = sum(1 for p in assignable_perms if p.key in granted)
         is_exp = cat.category_id in expanded
-        embedded: list[tuple[RichButton, ...]] = []
-        if is_exp:
-            embedded.append(
-                (
-                    RichButton(
-                        "Grant All",
-                        callback_data=f"adm:rgrant:{role.role_id}:{cat.category_id}",
-                        style=STYLE_SUCCESS,
-                    ),
-                    RichButton(
-                        "Clear All",
-                        callback_data=f"adm:rclear:{role.role_id}:{cat.category_id}",
-                        style=STYLE_DANGER,
-                    ),
+        embedded: list[tuple[RichButton, ...]] = [
+            (
+                RichButton(
+                    "Grant All",
+                    callback_data=f"adm:rgrant:{role.role_id}:{cat.category_id}",
+                    style=STYLE_SUCCESS,
+                ),
+                RichButton(
+                    "Clear All",
+                    callback_data=f"adm:rclear:{role.role_id}:{cat.category_id}",
+                    style=STYLE_DANGER,
+                ),
+            )
+        ]
+        perm_rows: list[RichButton] = []
+        for idx, perm in enumerate(cat.permissions):
+            if perm.owner_only:
+                continue
+            is_on = perm.key in granted
+            mark = "✅" if is_on else "⬜"
+            perm_rows.append(
+                RichButton(
+                    f"{mark} {perm.label}",
+                    callback_data=f"adm:rperm:{role.role_id}:{cat.category_id}:{idx}",
+                    style=STYLE_SUCCESS if is_on else None,
                 )
             )
-            perm_rows: list[RichButton] = []
-            for idx, perm in enumerate(cat.permissions):
-                if perm.owner_only:
-                    continue
-                is_on = perm.key in granted
-                mark = "✅" if is_on else "⬜"
-                perm_rows.append(
-                    RichButton(
-                        f"{mark} {perm.label}",
-                        callback_data=f"adm:rperm:{role.role_id}:{cat.category_id}:{idx}",
-                        style=STYLE_SUCCESS if is_on else None,
-                    )
-                )
-                if len(perm_rows) == 2:
-                    embedded.append(tuple(perm_rows))
-                    perm_rows = []
-            if perm_rows:
+            if len(perm_rows) == 2:
                 embedded.append(tuple(perm_rows))
+                perm_rows = []
+        if perm_rows:
+            embedded.append(tuple(perm_rows))
 
         blocks.append(
             RichCollapsibleSection(
@@ -827,6 +825,8 @@ async def handle_access_callback(
             updated_at=utc_now_iso(),
         )
         coordinator.store.save_admin_role(updated)
+        if cat_id not in coordinator.get_expanded_role_categories(actor_id):
+            coordinator.toggle_expanded_role_category(actor_id, cat_id)
         coordinator.record_admin_audit(
             actor_id,
             "role_permission_toggled",
@@ -866,6 +866,8 @@ async def handle_access_callback(
             updated_at=utc_now_iso(),
         )
         coordinator.store.save_admin_role(updated)
+        if cat_id not in coordinator.get_expanded_role_categories(actor_id):
+            coordinator.toggle_expanded_role_category(actor_id, cat_id)
         coordinator.record_admin_audit(
             actor_id,
             "role_category_grant_all" if action == "rgrant" else "role_category_clear_all",

@@ -144,6 +144,13 @@ class RichButton:
         return f"<tg-button{attr_str}>{esc_html(self.text)}</tg-button>"
 
 
+def _native_lines(text: str, *, raw_html: bool = False) -> str:
+    """Escape text if needed and convert newlines to `<br/>` for Telegram Rich HTML."""
+    normalized = str(text or "").replace("\r\n", "\n").replace("\r", "\n")
+    body = normalized if raw_html else esc_html(normalized)
+    return body.replace("\n", "<br/>")
+
+
 @dataclass(frozen=True, slots=True)
 class RichParagraph:
     """Compact text paragraph with optional ordinary bold label."""
@@ -159,7 +166,18 @@ class RichParagraph:
         return body
 
     def render_native_html(self) -> str:
-        return f"<p>{self.render_conventional()}</p>"
+        normalized = str(self.text or "").replace("\r\n", "\n").replace("\r", "\n")
+        chunks = [c for c in normalized.split("\n\n") if c.strip()]
+        if not chunks:
+            chunks = [""]
+        rendered: list[str] = []
+        for idx, chunk in enumerate(chunks):
+            body = _native_lines(chunk, raw_html=self.raw_html)
+            if idx == 0 and self.bold_label:
+                rendered.append(f"<p><b>{esc_html(self.bold_label)}:</b> {body}</p>")
+            else:
+                rendered.append(f"<p>{body}</p>")
+        return "".join(rendered)
 
 
 @dataclass(frozen=True, slots=True)
@@ -176,7 +194,9 @@ class RichExpandableQuote:
         return f"{header}<blockquote expandable>{body}</blockquote>"
 
     def render_native_html(self) -> str:
-        return self.render_conventional()
+        header = f"<p><b>{esc_html(self.label)}</b></p>" if self.label else ""
+        body = _native_lines(self.text, raw_html=self.raw_html)
+        return f"{header}<blockquote expandable>{body}</blockquote>"
 
 
 @dataclass(frozen=True, slots=True)
@@ -211,7 +231,7 @@ class RichTable:
             parts.append(f"<p><b>{esc_html(self.title)}</b></p>")
         head = "".join(f"<th>{esc_html(h)}</th>" for h in self.headers)
         body_rows = "".join(
-            "<tr>" + "".join(f"<td>{cell if self.raw_html else esc_html(cell)}</td>" for cell in row) + "</tr>"
+            "<tr>" + "".join(f"<td>{_native_lines(cell, raw_html=self.raw_html)}</td>" for cell in row) + "</tr>"
             for row in self.rows
         )
         parts.append(f"<table><tr>{head}</tr>{body_rows}</table>")

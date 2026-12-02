@@ -374,14 +374,15 @@ def _render_dashboard_doc(
                 )
             )
 
-    tab_row = tuple(
+    tab_btns = [
         RichButton(
             label,
             callback_data=f"adm:tab:{key}",
             style=STYLE_SUCCESS if key == active_tab else None,
         )
         for key, label in ADMIN_TABS
-    )
+    ]
+    top_rows = (tuple(tab_btns[:2]), tuple(tab_btns[2:4]))
     footer_rows: list[tuple[RichButton, ...]] = []
     if preview_role is not None:
         footer_rows.append(
@@ -397,7 +398,7 @@ def _render_dashboard_doc(
         title="⚙️ Kayi Arena Admin",
         subtitle=f"{tab_label} · Admin Control",
         blocks=tuple(blocks),
-        top_buttons=(tab_row,),
+        top_buttons=top_rows,
         footer_buttons=tuple(footer_rows),
         use_separator=True,
         serif_title=True,

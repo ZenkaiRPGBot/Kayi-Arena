@@ -164,6 +164,17 @@ def test_rich_messages_rendering_limits_and_fallback() -> None:
     url_btn = RichButton("Docs", url="https://example.com", style=STYLE_PRIMARY)
     assert url_btn.to_native_html() == '<tg-button type="url" url="https://example.com" style="primary">Docs</tg-button>'
 
+    multi = RichDocument(
+        title="Guide",
+        blocks=(
+            RichParagraph("Line 1\nLine 2\n\nLine 3"),
+            RichExpandableQuote("1. Step one\n2. Step two", label="Checklist"),
+        ),
+    )
+    m_html = multi.render_native_html()
+    assert "<p>Line 1<br/>Line 2</p><p>Line 3</p>" in m_html
+    assert "<p><b>Checklist</b></p><blockquote expandable>1. Step one<br/>2. Step two</blockquote>" in m_html
+
     with pytest.raises(ValueError, match="64 bytes"):
         RichButton("Too long", callback_data="x" * 65).to_inline_button()
 
@@ -299,6 +310,10 @@ async def test_owner_roles_staff_ui_preview_and_execution_time_enforcement(tmp_p
     await handle_admin_callback(_make_query(bot, owner, priv_owner, f"adm:rname:{rid}"), coord)
     await handle_admin_input(_make_msg(owner, priv_owner, "OP Analyst"), coord)
     assert store.get_admin_role(rid).name == "OP Analyst"
+    role_html = bot.sent_messages[-1]["text"]
+    assert f"adm:rgrant:{rid}:" in role_html
+    assert f"adm:rclear:{rid}:" in role_html
+    assert f"adm:rperm:{rid}:" in role_html
 
     await handle_admin_callback(_make_query(bot, owner, priv_owner, f"adm:runivtog:{rid}:one_piece"), coord)
     role_updated = store.get_admin_role(rid)

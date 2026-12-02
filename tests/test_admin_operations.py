@@ -474,16 +474,19 @@ async def test_admin_ui_2_tabbed_dashboard_and_navigation(tmp_path: Path) -> Non
         await cmd_admin(msg, coordinator)
         assert len(bot.sent_messages) == 1
         kb = bot.sent_messages[-1]["reply_markup"]
-        tab_row = kb.inline_keyboard[0]
-        assert [(b.text, _btn_style(b)) for b in tab_row] == [
+        assert [(b.text, _btn_style(b)) for b in kb.inline_keyboard[0]] == [
             ("Overview", STYLE_SUCCESS),
             ("Game", None),
+        ]
+        assert [(b.text, _btn_style(b)) for b in kb.inline_keyboard[1]] == [
             ("Community", None),
             ("System", None),
         ]
         footer = kb.inline_keyboard[-1]
-        assert _btn_style(footer[0]) == STYLE_PRIMARY
-        assert _btn_style(footer[1]) == STYLE_DANGER
+        assert [(b.text, _btn_style(b)) for b in footer] == [
+            ("🔄 Refresh", STYLE_PRIMARY),
+            ("✖ Close", STYLE_DANGER),
+        ]
 
         # Overview exposes Audit Logs in native Rich <tg-button-row>
         assert "adm:sys:audit" in bot.sent_messages[-1]["text"]
