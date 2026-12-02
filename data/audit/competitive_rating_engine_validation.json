@@ -1,0 +1,261 @@
+{
+  "missing_specifications": [
+    "Model F",
+    "Model B+"
+  ],
+  "universes": {
+    "naruto": {
+      "roster_size": 236,
+      "matches": 400,
+      "draw_rate": 0.005,
+      "ev_vs_random_winrate": 0.8261,
+      "models": {
+        "glicko1": {
+          "spearman": 0.6315,
+          "convergence_by_matches": {
+            "100": 0.5518,
+            "200": 0.5089,
+            "300": 0.6009,
+            "400": 0.6315
+          },
+          "mirror_spread_mean_sd": 47.6,
+          "mean_by_policy": {
+            "GREEDY": 1587.4,
+            "EV": 1559.5,
+            "COUNTER": 1546.4,
+            "EV_NO_SKIP": 1523.8,
+            "RANDOM": 1237.3
+          },
+          "rank_distribution": {
+            "Platinum": 3,
+            "Gold": 12,
+            "Silver": 1,
+            "Bronze": 4
+          }
+        },
+        "prov_elo": {
+          "spearman": 0.7296,
+          "convergence_by_matches": {
+            "100": 0.5518,
+            "200": 0.6009,
+            "300": 0.7174,
+            "400": 0.7296
+          },
+          "mirror_spread_mean_sd": 30.47,
+          "mean_by_policy": {
+            "GREEDY": 1566.8,
+            "EV": 1548.8,
+            "COUNTER": 1528.3,
+            "EV_NO_SKIP": 1513.9,
+            "RANDOM": 1345.4
+          },
+          "rank_distribution": {
+            "Platinum": 1,
+            "Gold": 14,
+            "Silver": 5
+          }
+        },
+        "elo_k16": {
+          "spearman": 0.748,
+          "convergence_by_matches": {
+            "100": 0.5518,
+            "200": 0.6315,
+            "300": 0.7051,
+            "400": 0.748
+          },
+          "mirror_spread_mean_sd": 22.09,
+          "mean_by_policy": {
+            "GREEDY": 1549.9,
+            "EV": 1532.4,
+            "COUNTER": 1521.3,
+            "EV_NO_SKIP": 1508.0,
+            "RANDOM": 1388.4
+          },
+          "rank_distribution": {
+            "Gold": 16,
+            "Silver": 4
+          }
+        },
+        "elo_k24": {
+          "spearman": 0.7296,
+          "convergence_by_matches": {
+            "100": 0.5518,
+            "200": 0.5947,
+            "300": 0.7603,
+            "400": 0.7296
+          },
+          "mirror_spread_mean_sd": 28.12,
+          "mean_by_policy": {
+            "GREEDY": 1560.3,
+            "EV": 1543.3,
+            "COUNTER": 1528.5,
+            "EV_NO_SKIP": 1513.7,
+            "RANDOM": 1354.2
+          },
+          "rank_distribution": {
+            "Platinum": 1,
+            "Gold": 15,
+            "Silver": 4
+          }
+        },
+        "elo_k32": {
+          "spearman": 0.7051,
+          "convergence_by_matches": {
+            "100": 0.5518,
+            "200": 0.5886,
+            "300": 0.7787,
+            "400": 0.7051
+          },
+          "mirror_spread_mean_sd": 33.21,
+          "mean_by_policy": {
+            "GREEDY": 1566.8,
+            "EV": 1551.8,
+            "COUNTER": 1534.4,
+            "EV_NO_SKIP": 1518.7,
+            "RANDOM": 1328.3
+          },
+          "rank_distribution": {
+            "Platinum": 1,
+            "Gold": 15,
+            "Silver": 4
+          }
+        }
+      }
+    },
+    "one_piece": {
+      "roster_size": 178,
+      "matches": 400,
+      "draw_rate": 0.005,
+      "ev_vs_random_winrate": 0.9259,
+      "models": {
+        "glicko1": {
+          "spearman": 0.7603,
+          "convergence_by_matches": {
+            "100": 0.8155,
+            "200": 0.748,
+            "300": 0.6315,
+            "400": 0.7603
+          },
+          "mirror_spread_mean_sd": 53.08,
+          "mean_by_policy": {
+            "GREEDY": 1617.1,
+            "EV": 1592.0,
+            "COUNTER": 1523.5,
+            "EV_NO_SKIP": 1539.5,
+            "RANDOM": 1157.4
+          },
+          "rank_distribution": {
+            "Platinum": 3,
+            "Gold": 13,
+            "Bronze": 4
+          }
+        },
+        "prov_elo": {
+          "spearman": 0.7971,
+          "convergence_by_matches": {
+            "100": 0.7971,
+            "200": 0.6928,
+            "300": 0.6745,
+            "400": 0.7971
+          },
+          "mirror_spread_mean_sd": 31.44,
+          "mean_by_policy": {
+            "GREEDY": 1580.1,
+            "EV": 1560.4,
+            "COUNTER": 1515.5,
+            "EV_NO_SKIP": 1526.1,
+            "RANDOM": 1294.4
+          },
+          "rank_distribution": {
+            "Gold": 14,
+            "Platinum": 2,
+            "Silver": 2,
+            "Bronze": 2
+          }
+        },
+        "elo_k16": {
+          "spearman": 0.7787,
+          "convergence_by_matches": {
+            "100": 0.7909,
+            "200": 0.7112,
+            "300": 0.7296,
+            "400": 0.7787
+          },
+          "mirror_spread_mean_sd": 24.36,
+          "mean_by_policy": {
+            "GREEDY": 1565.8,
+            "EV": 1541.2,
+            "COUNTER": 1516.4,
+            "EV_NO_SKIP": 1519.6,
+            "RANDOM": 1357.0
+          },
+          "rank_distribution": {
+            "Gold": 16,
+            "Silver": 4
+          }
+        },
+        "elo_k24": {
+          "spearman": 0.7542,
+          "convergence_by_matches": {
+            "100": 0.7909,
+            "200": 0.7174,
+            "300": 0.6806,
+            "400": 0.7542
+          },
+          "mirror_spread_mean_sd": 32.48,
+          "mean_by_policy": {
+            "GREEDY": 1583.7,
+            "EV": 1550.9,
+            "COUNTER": 1521.9,
+            "EV_NO_SKIP": 1526.9,
+            "RANDOM": 1316.6
+          },
+          "rank_distribution": {
+            "Platinum": 2,
+            "Gold": 14,
+            "Silver": 3,
+            "Bronze": 1
+          }
+        },
+        "elo_k32": {
+          "spearman": 0.7358,
+          "convergence_by_matches": {
+            "100": 0.7848,
+            "200": 0.6928,
+            "300": 0.6377,
+            "400": 0.7358
+          },
+          "mirror_spread_mean_sd": 40.15,
+          "mean_by_policy": {
+            "GREEDY": 1597.6,
+            "EV": 1557.0,
+            "COUNTER": 1526.3,
+            "EV_NO_SKIP": 1532.7,
+            "RANDOM": 1286.3
+          },
+          "rank_distribution": {
+            "Platinum": 3,
+            "Gold": 13,
+            "Silver": 2,
+            "Bronze": 2
+          }
+        }
+      }
+    }
+  },
+  "farming_30_matches": {
+    "glicko1": {
+      "unrestricted_gain": 344.85,
+      "diminishing_3_floor25_7d_gain": 280.31
+    },
+    "elo_k24": {
+      "unrestricted_gain": 174.77,
+      "diminishing_3_floor25_7d_gain": 97.18
+    }
+  },
+  "forfeits_quitter_delta": {
+    "unrated": 239.21,
+    "rated_both": -70.68,
+    "penalty_only": -369.4
+  }
+}
