@@ -72,6 +72,12 @@ from app.telegram.handlers.admin_universes import (
     handle_universes_input,
     render_universes_home,
 )
+from app.telegram.handlers.admin_media_matches import (
+    handle_media_match_callback,
+    handle_media_match_input,
+    render_match_browser_v2,
+    render_media_manager_v2,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -533,6 +539,11 @@ async def handle_admin_input(
             if handled:
                 return
 
+        if mode == "m2_search":
+            handled = await handle_media_match_input(message, coordinator, access, mode, target_id)
+            if handled:
+                return
+
         if mode == "char_search" and target_id:
             if not access.has("characters.view", universe_id=target_id):
                 coordinator.clear_admin_input_state(uid)
@@ -777,6 +788,9 @@ async def handle_admin_callback(
         return
 
     if await handle_universes_callback(query, coordinator, access, action, args):
+        return
+
+    if await handle_media_match_callback(query, coordinator, access, action, args):
         return
 
     if action == "close":
@@ -1327,26 +1341,8 @@ async def handle_admin_callback(
     # Active Matches & Administrative Termination
     # ------------------------------------------------------------------
     if action == "matches":
-        active = list(coordinator.manager._matches.values())
-        lines = [f"🎮 <b>Active Matches</b> ({len(active)})", ""]
-        rows = []
-        for m in active[:10]:
-            lines.append(
-                f"• <code>#{esc(m.match_id)}</code> — {esc(m.universe_id)} ({esc(m.game_mode)}, gen={m.generation})"
-            )
-            rows.append(
-                [_btn(f"Terminate #{m.match_id[:10]}", f"adm:mterm:{m.match_id}", style=STYLE_DANGER)]
-            )
-        if not active:
-            lines.append("No active matches.")
-        rows.append([_btn("« Back to Admin", "adm:dash", style=STYLE_PRIMARY)])
-        await edit_message_text_safe(
-            coordinator.bot,
-            chat_id=chat_id,
-            message_id=msg_id,
-            text=clamp_text("\n".join(lines)),
-            reply_markup=InlineKeyboardMarkup(inline_keyboard=rows),
-        )
+        doc = render_match_browser_v2(coordinator, actor_id, access, tab="active", page=0)
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
         await answer_callback_safe(query)
         return
 
@@ -1515,43 +1511,8 @@ async def handle_admin_callback(
     # Media Manager & Welcome Video
     # ------------------------------------------------------------------
     if action == "media":
-        stats = coordinator.store.get_media_stats() if coordinator.store else {}
-        universes = coordinator.db.list_universes(active_only=False)
-        total_chars = sum(len(coordinator.db.list_characters(u.universe_id)) for u in universes)
-        ch_status = (
-            f"<code>{coordinator.config.media_channel_id}</code>"
-            if coordinator.config.media_channel_id
-            else "<i>Not configured</i>"
-        )
-        text = clamp_text(
-            "\n".join(
-                [
-                    "🖼️ <b>Media Manager</b>",
-                    "",
-                    f"Total characters in DB: <b>{total_chars}</b>",
-                    f"Media channel: {ch_status}",
-                    f"Cached / Uploaded: <b>{stats.get('uploaded', 0)}</b>",
-                    f"Pending: <b>{stats.get('pending', 0)}</b> | Failed: <b>{stats.get('failed', 0)}</b>",
-                ]
-            )
-        )
-        kb_rows = [
-            [
-                _btn("🔄 Sync Images", "adm:msync"),
-                _btn("⬆️ Upload Missing", "adm:mup"),
-            ],
-            [
-                _btn("👀 Review Images", "adm:mrev:0"),
-                _btn("📊 Media Status", "adm:mstat"),
-            ],
-        ]
-        if stats.get("failed", 0) > 0:
-            kb_rows.insert(1, [_btn(f"🔁 Retry Failed ({stats['failed']})", "adm:mretry", style=STYLE_PRIMARY)])
-        kb_rows.append([_btn("« Back to Admin", "adm:dash", style=STYLE_PRIMARY)])
-        kb = InlineKeyboardMarkup(inline_keyboard=kb_rows)
-        await edit_message_text_safe(
-            coordinator.bot, chat_id=chat_id, message_id=msg_id, text=text, reply_markup=kb
-        )
+        doc = render_media_manager_v2(coordinator, access)
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
         await answer_callback_safe(query)
         return
 
