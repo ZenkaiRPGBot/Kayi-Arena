@@ -40,7 +40,7 @@ from app.persistence.models import (
     timeout_policy_to_dict,
 )
 
-SCHEMA_VERSION = 6
+SCHEMA_VERSION = 7
 
 _MIGRATIONS: dict[int, tuple[str, ...]] = {
     1: (
@@ -267,6 +267,20 @@ _MIGRATIONS: dict[int, tuple[str, ...]] = {
             updated_at TEXT NOT NULL
         )
         """,
+    ),
+    7: (
+        """
+        CREATE TABLE IF NOT EXISTS bulk_import_history (
+            import_id TEXT PRIMARY KEY,
+            universe_id TEXT NOT NULL,
+            actor_id TEXT NOT NULL,
+            summary_json TEXT NOT NULL,
+            undo_payload_json TEXT NOT NULL,
+            undone INTEGER NOT NULL DEFAULT 0,
+            created_at TEXT NOT NULL
+        )
+        """,
+        "CREATE INDEX IF NOT EXISTS idx_bulk_import_created ON bulk_import_history(created_at DESC)",
     ),
 }
 
@@ -1709,3 +1723,84 @@ class SqliteMatchStore:
             "SELECT character_id FROM character_archive_state WHERE is_archived = 1 OR gameplay_enabled = 0"
         ).fetchall()
         return {str(r["character_id"]) for r in rows}
+
+    # ------------------------------------------------------------------
+    # Bulk Import History
+    # ------------------------------------------------------------------
+
+    def record_bulk_import(
+        self,
+        *,
+        import_id: str,
+        universe_id: str,
+        actor_id: str,
+        summary: dict[str, Any],
+        undo_payload: dict[str, Any],
+    ) -> None:
+        now = _utc_iso()
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            self._conn.execute(
+                """
+                INSERT INTO bulk_import_history (
+                    import_id, universe_id, actor_id, summary_json, undo_payload_json, undone, created_at
+                )
+                VALUES (?, ?, ?, ?, ?, 0, ?)
+                """,
+                (
+                    import_id,
+                    universe_id,
+                    str(actor_id),
+                    json.dumps(summary, separators=(",", ":"), default=str),
+                    json.dumps(undo_payload, separators=(",", ":"), default=str),
+                    now,
+                ),
+            )
+            self._conn.execute("COMMIT")
+        except Exception as exc:
+            self._conn.execute("ROLLBACK")
+            raise PersistenceError(f"Failed recording bulk import {import_id}: {exc}") from exc
+
+    def list_bulk_imports(self, *, limit: int = 10) -> list[dict[str, Any]]:
+        rows = self._conn.execute(
+            "SELECT * FROM bulk_import_history ORDER BY created_at DESC LIMIT ?", (limit,)
+        ).fetchall()
+        return [
+            {
+                "import_id": str(r["import_id"]),
+                "universe_id": str(r["universe_id"]),
+                "actor_id": str(r["actor_id"]),
+                "summary": json.loads(r["summary_json"]),
+                "undo_payload": json.loads(r["undo_payload_json"]),
+                "undone": bool(r["undone"]),
+                "created_at": str(r["created_at"]),
+            }
+            for r in rows
+        ]
+
+    def get_bulk_import(self, import_id: str) -> dict[str, Any] | None:
+        row = self._conn.execute(
+            "SELECT * FROM bulk_import_history WHERE import_id = ?", (import_id,)
+        ).fetchone()
+        if row is None:
+            return None
+        return {
+            "import_id": str(row["import_id"]),
+            "universe_id": str(row["universe_id"]),
+            "actor_id": str(row["actor_id"]),
+            "summary": json.loads(row["summary_json"]),
+            "undo_payload": json.loads(row["undo_payload_json"]),
+            "undone": bool(row["undone"]),
+            "created_at": str(row["created_at"]),
+        }
+
+    def mark_bulk_import_undone(self, import_id: str) -> None:
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            self._conn.execute(
+                "UPDATE bulk_import_history SET undone = 1 WHERE import_id = ?", (import_id,)
+            )
+            self._conn.execute("COMMIT")
+        except Exception as exc:
+            self._conn.execute("ROLLBACK")
+            raise PersistenceError(f"Failed marking bulk import {import_id} undone: {exc}") from exc

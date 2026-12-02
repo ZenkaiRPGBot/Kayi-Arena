@@ -1234,3 +1234,68 @@ class MongoMatchStore:
                 {"character_id": 1},
             )
         }
+
+    # ------------------------------------------------------------------
+    # Bulk Import History
+    # ------------------------------------------------------------------
+
+    def record_bulk_import(
+        self,
+        *,
+        import_id: str,
+        universe_id: str,
+        actor_id: str,
+        summary: dict[str, Any],
+        undo_payload: dict[str, Any],
+    ) -> None:
+        self._db["bulk_import_history"].insert_one(
+            {
+                "_id": import_id,
+                "import_id": import_id,
+                "universe_id": universe_id,
+                "actor_id": str(actor_id),
+                "summary": summary,
+                "undo_payload": undo_payload,
+                "undone": False,
+                "created_at": _utc_now(),
+            }
+        )
+
+    def list_bulk_imports(self, *, limit: int = 10) -> list[dict[str, Any]]:
+        cursor = (
+            self._db["bulk_import_history"]
+            .find({})
+            .sort("created_at", -1)
+            .limit(max(1, int(limit)))
+        )
+        return [
+            {
+                "import_id": str(d["import_id"]),
+                "universe_id": str(d["universe_id"]),
+                "actor_id": str(d.get("actor_id", "")),
+                "summary": dict(d.get("summary", {})),
+                "undo_payload": dict(d.get("undo_payload", {})),
+                "undone": bool(d.get("undone", False)),
+                "created_at": str(d.get("created_at", "")),
+            }
+            for d in cursor
+        ]
+
+    def get_bulk_import(self, import_id: str) -> dict[str, Any] | None:
+        d = self._db["bulk_import_history"].find_one({"_id": import_id})
+        if d is None:
+            return None
+        return {
+            "import_id": str(d["import_id"]),
+            "universe_id": str(d["universe_id"]),
+            "actor_id": str(d.get("actor_id", "")),
+            "summary": dict(d.get("summary", {})),
+            "undo_payload": dict(d.get("undo_payload", {})),
+            "undone": bool(d.get("undone", False)),
+            "created_at": str(d.get("created_at", "")),
+        }
+
+    def mark_bulk_import_undone(self, import_id: str) -> None:
+        self._db["bulk_import_history"].update_one(
+            {"_id": import_id}, {"$set": {"undone": True}}
+        )

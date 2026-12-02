@@ -55,6 +55,11 @@ from app.telegram.safe_api import (
 from app.telegram.service import ArenaTelegramCoordinator
 from app.telegram.texts import clamp_text, esc
 from app.telegram.handlers.admin_access import handle_access_callback, handle_access_input
+from app.telegram.handlers.admin_bulk import (
+    handle_bulk_callback,
+    handle_bulk_input,
+    render_publication_center,
+)
 from app.telegram.handlers.admin_chars import (
     handle_chars_callback,
     handle_chars_input,
@@ -221,8 +226,13 @@ def _render_dashboard(
             row2.append(_btn("📦 Datasets", "adm:dsets"))
         if row2:
             action_rows.append(row2)
+        row3: list[InlineKeyboardButton] = []
         if _can("matches.view"):
-            action_rows.append([_btn("🎮 Matches", "adm:matches")])
+            row3.append(_btn("🎮 Matches", "adm:matches"))
+        if _can("characters.export") or _can("characters.import"):
+            row3.append(_btn("📥 Bulk & Kit", "adm:blk:home"))
+        if row3:
+            action_rows.append(row3)
     elif active_tab == "community":
         lines.extend(
             [
@@ -508,6 +518,11 @@ async def handle_admin_input(
             if handled:
                 return
 
+        if mode == "bulk_import":
+            handled = await handle_bulk_input(message, coordinator, access, mode, target_id)
+            if handled:
+                return
+
         if mode == "char_search" and target_id:
             if not access.has("characters.view", universe_id=target_id):
                 coordinator.clear_admin_input_state(uid)
@@ -746,6 +761,9 @@ async def handle_admin_callback(
         return
 
     if await handle_chars_callback(query, coordinator, access, action, args):
+        return
+
+    if await handle_bulk_callback(query, coordinator, access, action, args):
         return
 
     if action == "close":
@@ -1212,40 +1230,8 @@ async def handle_admin_callback(
     # Dataset Management & Publication
     # ------------------------------------------------------------------
     if action == "dsets":
-        universes = [
-            u for u in coordinator.db.list_universes(active_only=False)
-            if access.can_access_universe(u.universe_id)
-        ]
-        lines = [
-            "📦 <b>Manage Datasets</b>",
-            f"Active bot mode: <code>{esc(coordinator.config.dataset_kind.value)}</code>",
-            "",
-        ]
-        rows = []
-        for u in universes:
-            latest_prod = coordinator.db.get_latest_published_version(
-                u.universe_id, kind=DatasetKind.PRODUCTION
-            )
-            latest_test = coordinator.db.get_latest_published_version(
-                u.universe_id, kind=DatasetKind.TEST
-            )
-            lines.append(
-                f"• <b>{esc(u.name)}</b> — Prod: <code>{esc(latest_prod or 'none')}</code> | Test: <code>{esc(latest_test or 'none')}</code>"
-            )
-            rows.append(
-                [
-                    _btn(f"🚀 Publish Prod ({u.name})", f"adm:dpub:{u.universe_id}", style=STYLE_SUCCESS),
-                    _btn(f"🧪 Publish Test ({u.name})", f"adm:dpubt:{u.universe_id}", style=STYLE_PRIMARY),
-                ]
-            )
-        rows.append([_btn("« Back to Admin", "adm:dash", style=STYLE_PRIMARY)])
-        await edit_message_text_safe(
-            coordinator.bot,
-            chat_id=chat_id,
-            message_id=msg_id,
-            text=clamp_text("\n".join(lines)),
-            reply_markup=InlineKeyboardMarkup(inline_keyboard=rows),
-        )
+        doc = render_publication_center(coordinator, access)
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
         await answer_callback_safe(query)
         return
 

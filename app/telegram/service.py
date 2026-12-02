@@ -237,6 +237,7 @@ class ArenaTelegramCoordinator:
         self._admin_preview_role: dict[str, str] = {}
         self._admin_role_expanded_cats: dict[str, set[str]] = {}
         self._char_profile_expanded: dict[str, set[str]] = {}
+        self._pending_bulk_imports: dict[str, Any] = {}
         self._welcome_video_override: str | None = None
         self._handbook_illustrations: dict[str, str] = {}
         self._handbook_owners: dict[tuple[str, int], str] = {}
@@ -372,6 +373,12 @@ class ArenaTelegramCoordinator:
             return False
         secs.add(section_id)
         return True
+
+    def set_pending_bulk_import(self, admin_id: str, preview: Any) -> None:
+        self._pending_bulk_imports[admin_id] = preview
+
+    def pop_pending_bulk_import(self, admin_id: str) -> Any | None:
+        return self._pending_bulk_imports.pop(admin_id, None)
 
     def apply_published_description(
         self, character_id: str, text: str, *, approved: bool = True

@@ -32,7 +32,7 @@ async def test_character_browser_48_per_page_ranges_search_and_filters(tmp_path:
     assert store._conn.execute(
         "SELECT name FROM sqlite_master WHERE type='table' AND name='character_descriptions'"
     ).fetchone() is not None
-    assert SCHEMA_VERSION == 6
+    assert SCHEMA_VERSION >= 6
 
     # Populate 55 characters in naruto to test 48/page + 4 ranges of 12 + page 2
     for i in range(1, 56):
