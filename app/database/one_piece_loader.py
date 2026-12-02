@@ -23,7 +23,7 @@ from app.scoring import DatasetKind
 ONE_PIECE_UNIVERSE_ID = "one_piece"
 ONE_PIECE_UNIVERSE_NAME = "One Piece"
 ONE_PIECE_DATASET_PATH = Path("data/audit/one_piece_audited_candidate_dataset.json")
-ONE_PIECE_DATASET_SHA256 = "d5ff3a8846eff6075fb096d7deb4c13f2c0f545e8b7cd60a47eaa2977e71999b"
+ONE_PIECE_DATASET_SHA256 = "3088ed1fc75e43adf7673fb6a8bac5c799077b8cea110233417bc7d7c786b846"
 ONE_PIECE_ARTWORK_MANIFEST_PATH = Path("docs/ONE_PIECE_ARTWORK_MANIFEST.json")
 ONE_PIECE_SNAPSHOT_PATH = Path("data/approved_one_piece_snapshot.json")
 
@@ -104,23 +104,59 @@ def _attach_artwork_metadata(
     enriched: list[dict[str, Any]] = []
     for row in rows:
         art = artwork_by_cid.get(row["character_id"])
-        if not art or not art.get("candidate_image_url"):
+        if not art:
             enriched.append(row)
             continue
+        unresolved_usage = "unresolved_wiki_fair_use_pending_owner_clearance"
+        usage_rights_status = (
+            str(art.get("usage_rights_status") or "").strip() or unresolved_usage
+        )
         is_cleared = bool(
             art.get("publication_cleared")
             and art.get("technical_validation_status") == "technically_valid_candidate"
+            and art.get("identity_verification_status") in {"verified", "correctly_matched"}
+            and bool(art.get("candidate_image_url"))
+            and usage_rights_status not in {
+                unresolved_usage,
+                "unresolved",
+                "unknown",
+            }
         )
+        technically_valid = art.get("technical_validation_status") == "technically_valid_candidate"
+        identity_verified = art.get("identity_verification_status") in {"verified", "correctly_matched"}
         copy_row = dict(row)
+        # Separate artwork metadata; audited evaluation values are never touched.
         copy_row["image"] = {
-            "url_or_ref": art["candidate_image_url"],
+            "url_or_ref": art.get("candidate_image_url") or "",
             "source_ref": art.get("source_attribution", ""),
             "mime_type": art.get("mime_type", ""),
             "width": art.get("width"),
             "height": art.get("height"),
+            "checksum": art.get("checksum", art.get("sha256", "")),
             "status": "verified" if is_cleared else "pending",
         }
+        copy_row["artwork"] = {
+            "canonical_incarnation": art.get("canonical_incarnation", ""),
+            "wiki_page_title": art.get("wiki_page_title", ""),
+            "source_attribution": art.get("source_attribution", ""),
+            "candidate_image_url": art.get("candidate_image_url") or "",
+            "technical_validation_status": art.get("technical_validation_status", "unreviewed"),
+            "technical_validation": art.get("technical_validation", {}),
+            "identity_verification_status": art.get("identity_verification_status", "unreviewed"),
+            "appropriate_visual_representation": art.get("appropriate_visual_representation"),
+            "unrelated_characters_absent": art.get("unrelated_characters_absent"),
+            "incorrect_transformations_absent": art.get("incorrect_transformations_absent"),
+            "naruto_presentation_consistent": art.get("naruto_presentation_consistent"),
+            "usage_rights_status": usage_rights_status,
+            "usage_permission_cleared": bool(art.get("usage_permission_cleared") or art.get("usage_rights_cleared")),
+            "publication_cleared": bool(art.get("publication_cleared")),
+            "telegram_caching_status": art.get("telegram_caching_status", "not_cached"),
+            "telegram_file_id_present": bool(art.get("telegram_file_id")),
+            "technically_valid": technically_valid,
+            "identity_verified": identity_verified,
+        }
         enriched.append(copy_row)
+        continue
     return enriched
 
 

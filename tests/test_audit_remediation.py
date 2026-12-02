@@ -819,6 +819,14 @@ async def test_startup_closes_all_resources_when_webhook_registration_fails(
     monkeypatch.setattr(main_module, "create_match_store", lambda _config: FakeStore())
     monkeypatch.setattr(
         main_module,
+        "bootstrap_one_piece_database",
+        lambda *_args, **_kwargs: SimpleNamespace(
+            total_in_dataset=0, newly_imported=0, draft_count=0, approved_count=0,
+            universe_active=False, published_production_version=None,
+        ),
+    )
+    monkeypatch.setattr(
+        main_module,
         "bootstrap_naruto_database",
         lambda *_args, **_kwargs: SimpleNamespace(
             total_loaded=0,
@@ -939,6 +947,14 @@ async def test_startup_propagates_polling_failure_and_cleans_up(
     monkeypatch.setattr(main_module, "validate_startup_config", lambda _config: [])
     monkeypatch.setattr(main_module, "create_character_database", lambda _config: FakeDb())
     monkeypatch.setattr(main_module, "create_match_store", lambda _config: FakeStore())
+    monkeypatch.setattr(
+        main_module,
+        "bootstrap_one_piece_database",
+        lambda *_args, **_kwargs: SimpleNamespace(
+            total_in_dataset=0, newly_imported=0, draft_count=0, approved_count=0,
+            universe_active=False, published_production_version=None,
+        ),
+    )
     monkeypatch.setattr(
         main_module,
         "bootstrap_naruto_database",

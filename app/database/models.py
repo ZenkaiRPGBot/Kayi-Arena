@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
 import time
 from types import MappingProxyType
@@ -172,8 +172,10 @@ class CharacterEntry:
     revision_ref: str
     created_at: str
     updated_at: str
+    artwork: Mapping[str, Any] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
+        object.__setattr__(self, "artwork", MappingProxyType(dict(self.artwork or {})))
         if self.fit is not None:
             object.__setattr__(
                 self,
@@ -205,6 +207,7 @@ class CharacterEntry:
             "evidence": [e.to_dict() for e in self.evidence],
             "source_references": list(self.source_references),
             "image": self.image.to_dict(),
+            "artwork": dict(self.artwork or {}),
             "status": self.status.value,
             "revision_ref": self.revision_ref,
             "created_at": self.created_at,

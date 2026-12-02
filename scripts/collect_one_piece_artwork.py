@@ -222,8 +222,16 @@ def collect_one_piece_artwork(*, offline: bool = False) -> dict[str, Any]:
                 "height": height,
                 "mime_type": mime,
                 "technical_validation_status": tech_status,
+                "identity_verification_status": "unreviewed",
+                "appropriate_visual_representation": None,
+                "unrelated_characters_absent": None,
+                "incorrect_transformations_absent": None,
+                "naruto_presentation_consistent": None,
                 "usage_rights_status": "unresolved_wiki_fair_use_pending_owner_clearance",
+                "usage_permission_cleared": False,
                 "publication_cleared": False,
+                "telegram_caching_status": "not_cached",
+                "telegram_file_id": None,
             }
         )
 
@@ -256,17 +264,34 @@ def _write_contact_sheet(manifest: dict[str, Any]) -> None:
         )
         dims = f'{e["width"]}×{e["height"]} · {e["mime_type"] or "?"}' if e["width"] else "No dimensions"
         tech_cls = "ok" if e["technical_validation_status"] == "technically_valid_candidate" else "warn"
+        incarnation_html = str(e.get("canonical_incarnation") or "Incarnation unreviewed")
+        source_html = str(e.get("source_attribution") or "")
+        identity = str(e.get("identity_verification_status") or "unreviewed")
+        usage = str(e.get("usage_rights_status") or "unresolved_wiki_fair_use_pending_owner_clearance")
+        telegram = str(e.get("telegram_caching_status") or "not_cached")
+        problem = (
+            e["technical_validation_status"] != "technically_valid_candidate"
+            or identity not in ("verified", "correctly_matched")
+            or usage in ("unresolved_wiki_fair_use_pending_owner_clearance", "unresolved", "unknown")
+            or telegram not in ("cached", "uploaded", "cached_file_id", "uploaded_file_id")
+            or not e["candidate_image_url"]
+        )
         cards.append(
             f"""
-            <div class="card">
+            <div class="card" data-problem="{str(problem).lower()}">
               <div class="thumb">{img_html}</div>
               <div class="meta">
                 <div class="name">{e["name"]}</div>
                 <div class="cid">{e["character_id"]}</div>
+                <div class="dims">Selected incarnation: {incarnation_html}</div>
+                <div class="dims">Source: <a href="{source_html}">{source_html}</a></div>
                 <div class="dims">{dims}</div>
                 <div class="badges">
                   <span class="badge {tech_cls}">{e["technical_validation_status"]}</span>
-                  <span class="badge rights">Rights: Unresolved</span>
+                  <span class="badge rights">Identity: {identity}</span>
+                  <span class="badge ok">Technical: {e["technical_validation_status"]}</span>
+                  <span class="badge rights">Usage: {usage}</span>
+                  <span class="badge rights">Telegram: {telegram}</span>
                 </div>
               </div>
             </div>"""

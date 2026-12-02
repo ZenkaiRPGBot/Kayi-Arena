@@ -147,6 +147,7 @@ def import_catalogue_batch(
                 evidence=ev,
                 source_references=tuple(item.get("source_references") or ()),
                 image=img,
+                artwork=dict(item.get("artwork") or {}) if isinstance(item.get("artwork"), Mapping) else {},
                 status=EvaluationStatus.DRAFT,  # candidates always enter as draft
                 revision_ref=str(item.get("revision_ref", "import-1")),
                 config=config,

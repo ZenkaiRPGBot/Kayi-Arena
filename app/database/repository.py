@@ -202,6 +202,7 @@ class CharacterDatabase:
                     evidence_json TEXT NOT NULL,
                     source_references_json TEXT NOT NULL,
                     image_json TEXT NOT NULL,
+                    artwork_json TEXT NOT NULL DEFAULT '{}',
                     status TEXT NOT NULL,
                     revision_ref TEXT NOT NULL,
                     created_at TEXT NOT NULL,
@@ -244,6 +245,15 @@ class CharacterDatabase:
                     ON published_dataset_records(dataset_version, rarity);
                 """
             )
+            # Migration for existing SQLite catalogues created before artwork
+            # metadata was persisted separately from evaluation fields. Check
+            # first; a failed required migration must propagate, not continue
+            # into inserts that reference the missing column.
+            cols = {r[1] for r in self._conn.execute("PRAGMA table_info(characters)").fetchall()}
+            if "artwork_json" not in cols:
+                self._conn.execute(
+                    "ALTER TABLE characters ADD COLUMN artwork_json TEXT NOT NULL DEFAULT '{}'"
+                )
 
     # ------------------------------------------------------------------
     # Universe management
@@ -413,6 +423,7 @@ class CharacterDatabase:
             ),
             source_references=tuple(json.loads(row["source_references_json"])),
             image=ImageMetadata.from_dict(json.loads(row["image_json"])),
+            artwork=json.loads(row["artwork_json"] or "{}") if "artwork_json" in row.keys() else {},
             status=EvaluationStatus(row["status"]),
             revision_ref=row["revision_ref"],
             created_at=row["created_at"],
@@ -435,6 +446,7 @@ class CharacterDatabase:
         evidence: Sequence[EvidenceItem] = (),
         source_references: Sequence[str] = (),
         image: ImageMetadata | None = None,
+        artwork: Mapping[str, Any] | None = None,
         status: EvaluationStatus | str = EvaluationStatus.DRAFT,
         revision_ref: str = "rev-1",
         config: ScoringConfig = SCORE_1_0_CONFIG,
@@ -474,8 +486,8 @@ class CharacterDatabase:
                         character_id, universe_id, name, aliases_json, species,
                         canonical_version, rarity, power, fit_json, scores_json,
                         scoring_version, evidence_json, source_references_json,
-                        image_json, status, revision_ref, created_at, updated_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        image_json, artwork_json, status, revision_ref, created_at, updated_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         cid,
@@ -492,6 +504,7 @@ class CharacterDatabase:
                         json.dumps([e.to_dict() for e in evidence]),
                         json.dumps([str(s) for s in source_references]),
                         json.dumps(img.to_dict(), sort_keys=True),
+                        json.dumps(dict(artwork or {}), sort_keys=True, default=str),
                         st.value,
                         revision_ref,
                         ts,
