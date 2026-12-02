@@ -47,7 +47,7 @@ def _seed_naruto_min_pool(db) -> None:
 
 def test_bulk_export_csv_starter_kit_import_preview_commit_and_undo(tmp_path: Path) -> None:
     db, store, _bot, coord = _setup_env(tmp_path, admin_ids=())
-    assert SCHEMA_VERSION == 7
+    assert SCHEMA_VERSION >= 7
     db.add_character(
         character_id="op_luffy",
         universe_id="one_piece",

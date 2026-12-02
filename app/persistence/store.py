@@ -40,7 +40,7 @@ from app.persistence.models import (
     timeout_policy_to_dict,
 )
 
-SCHEMA_VERSION = 7
+SCHEMA_VERSION = 8
 
 _MIGRATIONS: dict[int, tuple[str, ...]] = {
     1: (
@@ -281,6 +281,21 @@ _MIGRATIONS: dict[int, tuple[str, ...]] = {
         )
         """,
         "CREATE INDEX IF NOT EXISTS idx_bulk_import_created ON bulk_import_history(created_at DESC)",
+    ),
+    8: (
+        """
+        CREATE TABLE IF NOT EXISTS universe_metadata (
+            universe_id TEXT PRIMARY KEY,
+            aliases_json TEXT NOT NULL,
+            emoji TEXT NOT NULL,
+            artwork_url TEXT NOT NULL,
+            canon_guidelines TEXT NOT NULL,
+            ranked_enabled INTEGER NOT NULL DEFAULT 1,
+            friendly_enabled INTEGER NOT NULL DEFAULT 1,
+            is_archived INTEGER NOT NULL DEFAULT 0,
+            updated_at TEXT NOT NULL
+        )
+        """,
     ),
 }
 
@@ -1804,3 +1819,76 @@ class SqliteMatchStore:
         except Exception as exc:
             self._conn.execute("ROLLBACK")
             raise PersistenceError(f"Failed marking bulk import {import_id} undone: {exc}") from exc
+
+    # ------------------------------------------------------------------
+    # Dynamic Universe Metadata
+    # ------------------------------------------------------------------
+
+    def get_universe_metadata(self, universe_id: str) -> dict[str, Any]:
+        row = self._conn.execute(
+            "SELECT * FROM universe_metadata WHERE universe_id = ?", (universe_id,)
+        ).fetchone()
+        if row is None:
+            return {
+                "universe_id": universe_id,
+                "aliases": [],
+                "emoji": "🌌",
+                "artwork_url": "",
+                "canon_guidelines": "",
+                "ranked_enabled": True,
+                "friendly_enabled": True,
+                "is_archived": False,
+                "updated_at": "",
+            }
+        return {
+            "universe_id": str(row["universe_id"]),
+            "aliases": list(json.loads(row["aliases_json"])),
+            "emoji": str(row["emoji"]),
+            "artwork_url": str(row["artwork_url"]),
+            "canon_guidelines": str(row["canon_guidelines"]),
+            "ranked_enabled": bool(row["ranked_enabled"]),
+            "friendly_enabled": bool(row["friendly_enabled"]),
+            "is_archived": bool(row["is_archived"]),
+            "updated_at": str(row["updated_at"]),
+        }
+
+    def save_universe_metadata(self, universe_id: str, **updates: Any) -> dict[str, Any]:
+        cur = self.get_universe_metadata(universe_id)
+        cur.update(updates)
+        now = _utc_iso()
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            self._conn.execute(
+                """
+                INSERT INTO universe_metadata (
+                    universe_id, aliases_json, emoji, artwork_url, canon_guidelines,
+                    ranked_enabled, friendly_enabled, is_archived, updated_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(universe_id) DO UPDATE SET
+                    aliases_json = excluded.aliases_json,
+                    emoji = excluded.emoji,
+                    artwork_url = excluded.artwork_url,
+                    canon_guidelines = excluded.canon_guidelines,
+                    ranked_enabled = excluded.ranked_enabled,
+                    friendly_enabled = excluded.friendly_enabled,
+                    is_archived = excluded.is_archived,
+                    updated_at = excluded.updated_at
+                """,
+                (
+                    universe_id,
+                    json.dumps(list(cur.get("aliases", [])), separators=(",", ":")),
+                    str(cur.get("emoji") or "🌌"),
+                    str(cur.get("artwork_url") or ""),
+                    str(cur.get("canon_guidelines") or ""),
+                    1 if cur.get("ranked_enabled", True) else 0,
+                    1 if cur.get("friendly_enabled", True) else 0,
+                    1 if cur.get("is_archived", False) else 0,
+                    now,
+                ),
+            )
+            self._conn.execute("COMMIT")
+            return self.get_universe_metadata(universe_id)
+        except Exception as exc:
+            self._conn.execute("ROLLBACK")
+            raise PersistenceError(f"Failed saving universe metadata {universe_id}: {exc}") from exc

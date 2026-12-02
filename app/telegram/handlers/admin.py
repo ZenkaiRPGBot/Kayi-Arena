@@ -67,6 +67,11 @@ from app.telegram.handlers.admin_chars import (
     render_char_profile_v2,
     render_chars_home,
 )
+from app.telegram.handlers.admin_universes import (
+    handle_universes_callback,
+    handle_universes_input,
+    render_universes_home,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -523,6 +528,11 @@ async def handle_admin_input(
             if handled:
                 return
 
+        if mode.startswith("u2_"):
+            handled = await handle_universes_input(message, coordinator, access, mode, target_id)
+            if handled:
+                return
+
         if mode == "char_search" and target_id:
             if not access.has("characters.view", universe_id=target_id):
                 coordinator.clear_admin_input_state(uid)
@@ -766,6 +776,9 @@ async def handle_admin_callback(
     if await handle_bulk_callback(query, coordinator, access, action, args):
         return
 
+    if await handle_universes_callback(query, coordinator, access, action, args):
+        return
+
     if action == "close":
         await edit_message_text_safe(
             coordinator.bot,
@@ -868,27 +881,8 @@ async def handle_admin_callback(
     # Universe Management
     # ------------------------------------------------------------------
     if action == "univ":
-        universes = [
-            u for u in coordinator.db.list_universes(active_only=False)
-            if access.can_access_universe(u.universe_id)
-        ]
-        lines = ["🌐 <b>Manage Universes</b>", ""]
-        rows: list[list[InlineKeyboardButton]] = []
-        for u in universes:
-            state_lbl = "✅ Active" if u.active else "⏸ Inactive"
-            lines.append(f"• <b>{esc(u.name)}</b> (<code>{esc(u.universe_id)}</code>) — {state_lbl}")
-            btn_lbl = f"Deactivate {u.name}" if u.active else f"Activate {u.name}"
-            rows.append([_btn(btn_lbl, f"adm:utog:{u.universe_id}")])
-        if not universes:
-            lines.append("No universes registered.")
-        rows.append([_btn("« Back to Admin", "adm:dash", style=STYLE_PRIMARY)])
-        await edit_message_text_safe(
-            coordinator.bot,
-            chat_id=chat_id,
-            message_id=msg_id,
-            text=clamp_text("\n".join(lines)),
-            reply_markup=InlineKeyboardMarkup(inline_keyboard=rows),
-        )
+        doc = render_universes_home(coordinator, access)
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
         await answer_callback_safe(query)
         return
 

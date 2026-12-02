@@ -1299,3 +1299,55 @@ class MongoMatchStore:
         self._db["bulk_import_history"].update_one(
             {"_id": import_id}, {"$set": {"undone": True}}
         )
+
+    # ------------------------------------------------------------------
+    # Dynamic Universe Metadata
+    # ------------------------------------------------------------------
+
+    def get_universe_metadata(self, universe_id: str) -> dict[str, Any]:
+        d = self._db["universe_metadata"].find_one({"_id": universe_id})
+        if d is None:
+            return {
+                "universe_id": universe_id,
+                "aliases": [],
+                "emoji": "🌌",
+                "artwork_url": "",
+                "canon_guidelines": "",
+                "ranked_enabled": True,
+                "friendly_enabled": True,
+                "is_archived": False,
+                "updated_at": "",
+            }
+        return {
+            "universe_id": str(d["universe_id"]),
+            "aliases": list(d.get("aliases", [])),
+            "emoji": str(d.get("emoji", "🌌")),
+            "artwork_url": str(d.get("artwork_url", "")),
+            "canon_guidelines": str(d.get("canon_guidelines", "")),
+            "ranked_enabled": bool(d.get("ranked_enabled", True)),
+            "friendly_enabled": bool(d.get("friendly_enabled", True)),
+            "is_archived": bool(d.get("is_archived", False)),
+            "updated_at": str(d.get("updated_at", "")),
+        }
+
+    def save_universe_metadata(self, universe_id: str, **updates: Any) -> dict[str, Any]:
+        cur = self.get_universe_metadata(universe_id)
+        cur.update(updates)
+        now = _utc_now()
+        self._db["universe_metadata"].replace_one(
+            {"_id": universe_id},
+            {
+                "_id": universe_id,
+                "universe_id": universe_id,
+                "aliases": list(cur.get("aliases", [])),
+                "emoji": str(cur.get("emoji") or "🌌"),
+                "artwork_url": str(cur.get("artwork_url") or ""),
+                "canon_guidelines": str(cur.get("canon_guidelines") or ""),
+                "ranked_enabled": bool(cur.get("ranked_enabled", True)),
+                "friendly_enabled": bool(cur.get("friendly_enabled", True)),
+                "is_archived": bool(cur.get("is_archived", False)),
+                "updated_at": now,
+            },
+            upsert=True,
+        )
+        return self.get_universe_metadata(universe_id)

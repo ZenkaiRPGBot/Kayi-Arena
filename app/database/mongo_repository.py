@@ -236,6 +236,39 @@ class MongoCharacterDatabase:
         )
         return self.get_universe(universe_id)
 
+    def rename_universe(
+        self, universe_id: str, name: str, *, now: str | None = None
+    ) -> Universe:
+        self.get_universe(universe_id)
+        cleaned = name.strip()
+        if not cleaned:
+            raise DatabaseError(
+                DatabaseErrorCode.INVALID_UNIVERSE_CONFIG,
+                "Universe name must be non-empty",
+            )
+        ts = now or _utc_now()
+        self._db["universes"].update_one(
+            {"_id": universe_id},
+            {"$set": {"name": cleaned, "updated_at": ts}},
+        )
+        return self.get_universe(universe_id)
+
+    def update_universe_pool_size(
+        self, universe_id: str, min_pool_size: int, *, now: str | None = None
+    ) -> Universe:
+        self.get_universe(universe_id)
+        if int(min_pool_size) < MIN_POOL_SIZE:
+            raise DatabaseError(
+                DatabaseErrorCode.INVALID_UNIVERSE_CONFIG,
+                f"min_pool_size must be at least {MIN_POOL_SIZE}",
+            )
+        ts = now or _utc_now()
+        self._db["universes"].update_one(
+            {"_id": universe_id},
+            {"$set": {"min_pool_size": int(min_pool_size), "updated_at": ts}},
+        )
+        return self.get_universe(universe_id)
+
     # ------------------------------------------------------------------
     # Character catalogue & evaluation lifecycle
     # ------------------------------------------------------------------
