@@ -1351,3 +1351,133 @@ class MongoMatchStore:
             upsert=True,
         )
         return self.get_universe_metadata(universe_id)
+
+    # ------------------------------------------------------------------
+    # Community: User Moderation, Groups, Support & Broadcasts
+    # ------------------------------------------------------------------
+
+    def get_user_moderation(self, user_id: str | int) -> dict[str, Any]:
+        d = self._db["user_moderation"].find_one({"_id": str(user_id)})
+        if d is None:
+            return {
+                "user_id": str(user_id),
+                "warnings": [],
+                "restriction_type": "none",
+                "restricted_until": None,
+                "reason": "",
+                "staff_note": "",
+                "updated_by": "",
+                "updated_at": "",
+            }
+        return {
+            "user_id": str(d["user_id"]),
+            "warnings": list(d.get("warnings", [])),
+            "restriction_type": str(d.get("restriction_type", "none")),
+            "restricted_until": d.get("restricted_until"),
+            "reason": str(d.get("reason", "")),
+            "staff_note": str(d.get("staff_note", "")),
+            "updated_by": str(d.get("updated_by", "")),
+            "updated_at": str(d.get("updated_at", "")),
+        }
+
+    def save_user_moderation(self, user_id: str | int, **updates: Any) -> dict[str, Any]:
+        cur = self.get_user_moderation(user_id)
+        cur.update(updates)
+        cur["_id"] = str(user_id)
+        cur["user_id"] = str(user_id)
+        cur["updated_at"] = _utc_now()
+        self._db["user_moderation"].replace_one({"_id": str(user_id)}, cur, upsert=True)
+        return self.get_user_moderation(user_id)
+
+    def list_known_groups(self, *, limit: int = 30, search: str = "") -> list[dict[str, Any]]:
+        import re
+
+        query: dict[str, Any] = {"chat_type": {"$ne": "private"}}
+        if search.strip():
+            pat = re.escape(search.strip())
+            query["$or"] = [
+                {"title": {"$regex": pat, "$options": "i"}},
+                {"chat_id": {"$regex": pat, "$options": "i"}},
+            ]
+        cursor = self._db["known_chats"].find(query).sort("updated_at", -1).limit(max(1, int(limit)))
+        return [
+            {
+                "chat_id": str(d["chat_id"]),
+                "chat_type": str(d.get("chat_type", "group")),
+                "title": str(d.get("title") or d["chat_id"]),
+                "updated_at": str(d.get("updated_at", "")),
+            }
+            for d in cursor
+        ]
+
+    def get_group_settings(self, chat_id: str | int) -> dict[str, Any]:
+        d = self._db["group_settings"].find_one({"_id": str(chat_id)})
+        if d is None:
+            return {
+                "chat_id": str(chat_id),
+                "ranked_enabled": True,
+                "friendly_enabled": True,
+                "allowed_universes": [],
+                "is_restricted": False,
+                "updated_by": "",
+                "updated_at": "",
+            }
+        return {
+            "chat_id": str(d["chat_id"]),
+            "ranked_enabled": bool(d.get("ranked_enabled", True)),
+            "friendly_enabled": bool(d.get("friendly_enabled", True)),
+            "allowed_universes": list(d.get("allowed_universes", [])),
+            "is_restricted": bool(d.get("is_restricted", False)),
+            "updated_by": str(d.get("updated_by", "")),
+            "updated_at": str(d.get("updated_at", "")),
+        }
+
+    def save_group_settings(self, chat_id: str | int, **updates: Any) -> dict[str, Any]:
+        cur = self.get_group_settings(chat_id)
+        cur.update(updates)
+        cur["_id"] = str(chat_id)
+        cur["chat_id"] = str(chat_id)
+        cur["updated_at"] = _utc_now()
+        self._db["group_settings"].replace_one({"_id": str(chat_id)}, cur, upsert=True)
+        return self.get_group_settings(chat_id)
+
+    def save_support_ticket(self, ticket: dict[str, Any]) -> None:
+        doc = dict(ticket)
+        doc["_id"] = str(ticket["ticket_id"])
+        doc["updated_at"] = _utc_now()
+        doc.setdefault("created_at", doc["updated_at"])
+        self._db["support_tickets"].replace_one({"_id": doc["_id"]}, doc, upsert=True)
+
+    def get_support_ticket(self, ticket_id: str) -> dict[str, Any] | None:
+        d = self._db["support_tickets"].find_one({"_id": ticket_id})
+        if d is None:
+            return None
+        d.pop("_id", None)
+        return dict(d)
+
+    def list_support_tickets(
+        self, *, user_id: str | None = None, status: str | None = None, limit: int = 30
+    ) -> list[dict[str, Any]]:
+        query: dict[str, Any] = {}
+        if user_id is not None:
+            query["user_id"] = str(user_id)
+        if status is not None and status != "all":
+            query["status"] = status
+        cursor = self._db["support_tickets"].find(query).sort("updated_at", -1).limit(max(1, int(limit)))
+        out = []
+        for d in cursor:
+            d.pop("_id", None)
+            out.append(dict(d))
+        return out
+
+    def record_broadcast_history(self, record: dict[str, Any]) -> None:
+        doc = dict(record)
+        doc["_id"] = str(record["broadcast_id"])
+        doc.setdefault("created_at", _utc_now())
+        self._db["broadcast_history"].insert_one(doc)
+
+    def list_broadcast_history(self, *, limit: int = 10) -> list[dict[str, Any]]:
+        return [
+            {k: v for k, v in d.items() if k != "_id"}
+            for d in self._db["broadcast_history"].find({}).sort("created_at", -1).limit(max(1, int(limit)))
+        ]

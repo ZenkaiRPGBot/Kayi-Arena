@@ -78,6 +78,10 @@ from app.telegram.handlers.admin_media_matches import (
     render_match_browser_v2,
     render_media_manager_v2,
 )
+from app.telegram.handlers.admin_community import (
+    handle_community_callback,
+    handle_community_input,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -252,8 +256,20 @@ def _render_dashboard(
                 f"◆ <b>Private Chats:</b> <b>{private_chats}</b>",
             ]
         )
+        crow1: list[InlineKeyboardButton] = []
+        if _can("community.users.view"):
+            crow1.append(_btn("👤 Users", "adm:comm:users"))
+        if _can("community.groups.view"):
+            crow1.append(_btn("👥 Groups", "adm:comm:groups"))
+        if crow1:
+            action_rows.append(crow1)
+        crow2: list[InlineKeyboardButton] = []
         if _can("community.broadcast"):
-            action_rows.append([_btn("📢 Broadcast", "adm:bcast")])
+            crow2.append(_btn("📢 Broadcast", "adm:bcast"))
+        if _can("community.support.view"):
+            crow2.append(_btn("🎫 Support", "adm:comm:support:open"))
+        if crow2:
+            action_rows.append(crow2)
     else:  # system
         lines.extend(
             [
@@ -544,6 +560,11 @@ async def handle_admin_input(
             if handled:
                 return
 
+        if mode.startswith("comm_"):
+            handled = await handle_community_input(message, coordinator, access, mode, target_id)
+            if handled:
+                return
+
         if mode == "char_search" and target_id:
             if not access.has("characters.view", universe_id=target_id):
                 coordinator.clear_admin_input_state(uid)
@@ -791,6 +812,9 @@ async def handle_admin_callback(
         return
 
     if await handle_media_match_callback(query, coordinator, access, action, args):
+        return
+
+    if await handle_community_callback(query, coordinator, access, action, args):
         return
 
     if action == "close":

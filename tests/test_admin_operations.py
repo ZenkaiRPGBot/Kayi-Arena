@@ -496,7 +496,7 @@ async def test_admin_ui_2_tabbed_dashboard_and_navigation(tmp_path: Path) -> Non
         await handle_admin_callback(_make_query("adm:tab:community"), coordinator)
         comm_labels = [b.text for row in bot.edited_messages[-1]["reply_markup"].inline_keyboard for b in row]
         assert "📢 Broadcast" in comm_labels
-        assert not any(x in lbl for lbl in comm_labels for x in ("Users", "Groups", "Support"))
+        assert "👤 Users" in comm_labels and "👥 Groups" in comm_labels and "🎫 Support" in comm_labels
 
         await handle_admin_callback(_make_query("adm:tab:system"), coordinator)
         sys_labels = [b.text for row in bot.edited_messages[-1]["reply_markup"].inline_keyboard for b in row]

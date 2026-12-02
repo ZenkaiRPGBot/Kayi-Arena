@@ -40,7 +40,7 @@ from app.persistence.models import (
     timeout_policy_to_dict,
 )
 
-SCHEMA_VERSION = 8
+SCHEMA_VERSION = 9
 
 _MIGRATIONS: dict[int, tuple[str, ...]] = {
     1: (
@@ -294,6 +294,59 @@ _MIGRATIONS: dict[int, tuple[str, ...]] = {
             friendly_enabled INTEGER NOT NULL DEFAULT 1,
             is_archived INTEGER NOT NULL DEFAULT 0,
             updated_at TEXT NOT NULL
+        )
+        """,
+    ),
+    9: (
+        """
+        CREATE TABLE IF NOT EXISTS user_moderation (
+            user_id TEXT PRIMARY KEY,
+            warnings_json TEXT NOT NULL,
+            restriction_type TEXT NOT NULL,
+            restricted_until TEXT,
+            reason TEXT NOT NULL,
+            staff_note TEXT NOT NULL,
+            updated_by TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        )
+        """,
+        """
+        CREATE TABLE IF NOT EXISTS group_settings (
+            chat_id TEXT PRIMARY KEY,
+            ranked_enabled INTEGER NOT NULL DEFAULT 1,
+            friendly_enabled INTEGER NOT NULL DEFAULT 1,
+            allowed_universes_json TEXT NOT NULL,
+            is_restricted INTEGER NOT NULL DEFAULT 0,
+            updated_by TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        )
+        """,
+        """
+        CREATE TABLE IF NOT EXISTS support_tickets (
+            ticket_id TEXT PRIMARY KEY,
+            user_id TEXT NOT NULL,
+            category TEXT NOT NULL,
+            priority TEXT NOT NULL,
+            status TEXT NOT NULL,
+            subject TEXT NOT NULL,
+            messages_json TEXT NOT NULL,
+            staff_notes_json TEXT NOT NULL,
+            assigned_to TEXT,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        )
+        """,
+        "CREATE INDEX IF NOT EXISTS idx_tickets_user ON support_tickets(user_id, updated_at DESC)",
+        """
+        CREATE TABLE IF NOT EXISTS broadcast_history (
+            broadcast_id TEXT PRIMARY KEY,
+            actor_id TEXT NOT NULL,
+            audience TEXT NOT NULL,
+            text TEXT NOT NULL,
+            status TEXT NOT NULL,
+            sent_count INTEGER NOT NULL DEFAULT 0,
+            failed_count INTEGER NOT NULL DEFAULT 0,
+            created_at TEXT NOT NULL
         )
         """,
     ),
@@ -1892,3 +1945,288 @@ class SqliteMatchStore:
         except Exception as exc:
             self._conn.execute("ROLLBACK")
             raise PersistenceError(f"Failed saving universe metadata {universe_id}: {exc}") from exc
+
+    # ------------------------------------------------------------------
+    # Community: User Moderation, Groups, Support & Broadcasts
+    # ------------------------------------------------------------------
+
+    def get_user_moderation(self, user_id: str | int) -> dict[str, Any]:
+        row = self._conn.execute(
+            "SELECT * FROM user_moderation WHERE user_id = ?", (str(user_id),)
+        ).fetchone()
+        if row is None:
+            return {
+                "user_id": str(user_id),
+                "warnings": [],
+                "restriction_type": "none",
+                "restricted_until": None,
+                "reason": "",
+                "staff_note": "",
+                "updated_by": "",
+                "updated_at": "",
+            }
+        return {
+            "user_id": str(row["user_id"]),
+            "warnings": list(json.loads(row["warnings_json"])),
+            "restriction_type": str(row["restriction_type"]),
+            "restricted_until": str(row["restricted_until"]) if row["restricted_until"] is not None else None,
+            "reason": str(row["reason"]),
+            "staff_note": str(row["staff_note"]),
+            "updated_by": str(row["updated_by"]),
+            "updated_at": str(row["updated_at"]),
+        }
+
+    def save_user_moderation(self, user_id: str | int, **updates: Any) -> dict[str, Any]:
+        cur = self.get_user_moderation(user_id)
+        cur.update(updates)
+        now = _utc_iso()
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            self._conn.execute(
+                """
+                INSERT INTO user_moderation (
+                    user_id, warnings_json, restriction_type, restricted_until,
+                    reason, staff_note, updated_by, updated_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(user_id) DO UPDATE SET
+                    warnings_json = excluded.warnings_json,
+                    restriction_type = excluded.restriction_type,
+                    restricted_until = excluded.restricted_until,
+                    reason = excluded.reason,
+                    staff_note = excluded.staff_note,
+                    updated_by = excluded.updated_by,
+                    updated_at = excluded.updated_at
+                """,
+                (
+                    str(user_id),
+                    json.dumps(list(cur.get("warnings", [])), separators=(",", ":")),
+                    str(cur.get("restriction_type") or "none"),
+                    cur.get("restricted_until"),
+                    str(cur.get("reason") or ""),
+                    str(cur.get("staff_note") or ""),
+                    str(cur.get("updated_by") or ""),
+                    now,
+                ),
+            )
+            self._conn.execute("COMMIT")
+            return self.get_user_moderation(user_id)
+        except Exception as exc:
+            self._conn.execute("ROLLBACK")
+            raise PersistenceError(f"Failed saving moderation for {user_id}: {exc}") from exc
+
+    def list_known_groups(self, *, limit: int = 30, search: str = "") -> list[dict[str, Any]]:
+        q = search.strip().lower()
+        if q:
+            like = f"%{q}%"
+            rows = self._conn.execute(
+                """
+                SELECT chat_id, chat_type, title, updated_at
+                FROM known_chats
+                WHERE chat_type != 'private'
+                  AND (LOWER(COALESCE(title, '')) LIKE ? OR LOWER(chat_id) LIKE ?)
+                ORDER BY updated_at DESC
+                LIMIT ?
+                """,
+                (like, like, limit),
+            ).fetchall()
+        else:
+            rows = self._conn.execute(
+                "SELECT chat_id, chat_type, title, updated_at FROM known_chats WHERE chat_type != 'private' ORDER BY updated_at DESC LIMIT ?",
+                (limit,),
+            ).fetchall()
+        return [
+            {
+                "chat_id": str(r["chat_id"]),
+                "chat_type": str(r["chat_type"]),
+                "title": str(r["title"] or r["chat_id"]),
+                "updated_at": str(r["updated_at"]),
+            }
+            for r in rows
+        ]
+
+    def get_group_settings(self, chat_id: str | int) -> dict[str, Any]:
+        row = self._conn.execute(
+            "SELECT * FROM group_settings WHERE chat_id = ?", (str(chat_id),)
+        ).fetchone()
+        if row is None:
+            return {
+                "chat_id": str(chat_id),
+                "ranked_enabled": True,
+                "friendly_enabled": True,
+                "allowed_universes": [],
+                "is_restricted": False,
+                "updated_by": "",
+                "updated_at": "",
+            }
+        return {
+            "chat_id": str(row["chat_id"]),
+            "ranked_enabled": bool(row["ranked_enabled"]),
+            "friendly_enabled": bool(row["friendly_enabled"]),
+            "allowed_universes": list(json.loads(row["allowed_universes_json"])),
+            "is_restricted": bool(row["is_restricted"]),
+            "updated_by": str(row["updated_by"]),
+            "updated_at": str(row["updated_at"]),
+        }
+
+    def save_group_settings(self, chat_id: str | int, **updates: Any) -> dict[str, Any]:
+        cur = self.get_group_settings(chat_id)
+        cur.update(updates)
+        now = _utc_iso()
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            self._conn.execute(
+                """
+                INSERT INTO group_settings (
+                    chat_id, ranked_enabled, friendly_enabled, allowed_universes_json,
+                    is_restricted, updated_by, updated_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(chat_id) DO UPDATE SET
+                    ranked_enabled = excluded.ranked_enabled,
+                    friendly_enabled = excluded.friendly_enabled,
+                    allowed_universes_json = excluded.allowed_universes_json,
+                    is_restricted = excluded.is_restricted,
+                    updated_by = excluded.updated_by,
+                    updated_at = excluded.updated_at
+                """,
+                (
+                    str(chat_id),
+                    1 if cur.get("ranked_enabled", True) else 0,
+                    1 if cur.get("friendly_enabled", True) else 0,
+                    json.dumps(list(cur.get("allowed_universes", [])), separators=(",", ":")),
+                    1 if cur.get("is_restricted", False) else 0,
+                    str(cur.get("updated_by") or ""),
+                    now,
+                ),
+            )
+            self._conn.execute("COMMIT")
+            return self.get_group_settings(chat_id)
+        except Exception as exc:
+            self._conn.execute("ROLLBACK")
+            raise PersistenceError(f"Failed saving group settings {chat_id}: {exc}") from exc
+
+    def save_support_ticket(self, ticket: dict[str, Any]) -> None:
+        now = _utc_iso()
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            self._conn.execute(
+                """
+                INSERT INTO support_tickets (
+                    ticket_id, user_id, category, priority, status, subject,
+                    messages_json, staff_notes_json, assigned_to, created_at, updated_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(ticket_id) DO UPDATE SET
+                    priority = excluded.priority,
+                    status = excluded.status,
+                    messages_json = excluded.messages_json,
+                    staff_notes_json = excluded.staff_notes_json,
+                    assigned_to = excluded.assigned_to,
+                    updated_at = excluded.updated_at
+                """,
+                (
+                    str(ticket["ticket_id"]),
+                    str(ticket["user_id"]),
+                    str(ticket.get("category", "general")),
+                    str(ticket.get("priority", "normal")),
+                    str(ticket.get("status", "open")),
+                    str(ticket.get("subject", "")),
+                    json.dumps(list(ticket.get("messages", [])), separators=(",", ":")),
+                    json.dumps(list(ticket.get("staff_notes", [])), separators=(",", ":")),
+                    ticket.get("assigned_to"),
+                    str(ticket.get("created_at") or now),
+                    now,
+                ),
+            )
+            self._conn.execute("COMMIT")
+        except Exception as exc:
+            self._conn.execute("ROLLBACK")
+            raise PersistenceError(f"Failed saving support ticket: {exc}") from exc
+
+    def get_support_ticket(self, ticket_id: str) -> dict[str, Any] | None:
+        r = self._conn.execute(
+            "SELECT * FROM support_tickets WHERE ticket_id = ?", (ticket_id,)
+        ).fetchone()
+        if r is None:
+            return None
+        return {
+            "ticket_id": str(r["ticket_id"]),
+            "user_id": str(r["user_id"]),
+            "category": str(r["category"]),
+            "priority": str(r["priority"]),
+            "status": str(r["status"]),
+            "subject": str(r["subject"]),
+            "messages": list(json.loads(r["messages_json"])),
+            "staff_notes": list(json.loads(r["staff_notes_json"])),
+            "assigned_to": str(r["assigned_to"]) if r["assigned_to"] is not None else None,
+            "created_at": str(r["created_at"]),
+            "updated_at": str(r["updated_at"]),
+        }
+
+    def list_support_tickets(
+        self, *, user_id: str | None = None, status: str | None = None, limit: int = 30
+    ) -> list[dict[str, Any]]:
+        clauses: list[str] = []
+        params: list[Any] = []
+        if user_id is not None:
+            clauses.append("user_id = ?")
+            params.append(str(user_id))
+        if status is not None and status != "all":
+            clauses.append("status = ?")
+            params.append(status)
+        where = ("WHERE " + " AND ".join(clauses)) if clauses else ""
+        params.append(limit)
+        rows = self._conn.execute(
+            f"SELECT * FROM support_tickets {where} ORDER BY updated_at DESC LIMIT ?",
+            tuple(params),
+        ).fetchall()
+        return [
+            {
+                "ticket_id": str(r["ticket_id"]),
+                "user_id": str(r["user_id"]),
+                "category": str(r["category"]),
+                "priority": str(r["priority"]),
+                "status": str(r["status"]),
+                "subject": str(r["subject"]),
+                "messages": list(json.loads(r["messages_json"])),
+                "staff_notes": list(json.loads(r["staff_notes_json"])),
+                "assigned_to": str(r["assigned_to"]) if r["assigned_to"] is not None else None,
+                "created_at": str(r["created_at"]),
+                "updated_at": str(r["updated_at"]),
+            }
+            for r in rows
+        ]
+
+    def record_broadcast_history(self, record: dict[str, Any]) -> None:
+        now = _utc_iso()
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            self._conn.execute(
+                """
+                INSERT INTO broadcast_history (
+                    broadcast_id, actor_id, audience, text, status, sent_count, failed_count, created_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    str(record["broadcast_id"]),
+                    str(record["actor_id"]),
+                    str(record.get("audience", "all")),
+                    str(record.get("text", "")),
+                    str(record.get("status", "completed")),
+                    int(record.get("sent_count", 0)),
+                    int(record.get("failed_count", 0)),
+                    str(record.get("created_at") or now),
+                ),
+            )
+            self._conn.execute("COMMIT")
+        except Exception as exc:
+            self._conn.execute("ROLLBACK")
+            raise PersistenceError(f"Failed recording broadcast history: {exc}") from exc
+
+    def list_broadcast_history(self, *, limit: int = 10) -> list[dict[str, Any]]:
+        rows = self._conn.execute(
+            "SELECT * FROM broadcast_history ORDER BY created_at DESC LIMIT ?", (limit,)
+        ).fetchall()
+        return [dict(r) for r in rows]
