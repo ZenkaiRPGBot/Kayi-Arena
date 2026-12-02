@@ -344,12 +344,15 @@ async def send_rich_message_safe(
     chat_id: int | str,
     document: Any,
     prefer_native: bool = True,
+    allow_fallback: bool = True,
+    screen: str = "",
     reply_to_message_id: int | None = None,
     disable_web_page_preview: bool = True,
 ) -> Message | None:
     """Send a RichDocument using native `sendRichMessage` by default, with logged fallback."""
     from app.telegram.rich_messages import supports_native_rich_messages
 
+    screen_name = screen or str(getattr(document, "title", "") or "unknown")[:60]
     outer_markup = document.render_outer_reply_markup()
     if prefer_native and (supports_native_rich_messages() or hasattr(bot, "send_rich_message")):
         try:
@@ -364,20 +367,28 @@ async def send_rich_message_safe(
                         reply_to_message_id=reply_to_message_id,
                     )
                 )
-            logger.warning("Native sendRichMessage fallback: bot has no send_rich_message method")
+            logger.warning("Native sendRichMessage fallback [screen=%s op=send]: bot has no send_rich_message", screen_name)
         except TelegramForbiddenError:
             logger.info("Cannot send rich message to chat %s (bot removed or blocked)", chat_id)
             return None
         except TelegramBadRequest as exc:
-            logger.warning("Native sendRichMessage fallback (TelegramBadRequest): %s", exc)
+            logger.warning("Native sendRichMessage fallback [screen=%s op=send] (TelegramBadRequest): %s", screen_name, str(exc)[:160])
+            if not allow_fallback:
+                raise
         except Exception as exc:
             logger.warning(
-                "Native sendRichMessage fallback (%s): %s",
+                "Native sendRichMessage fallback [screen=%s op=send] (%s): %s",
+                screen_name,
                 type(exc).__name__,
                 str(exc)[:160],
             )
+            if not allow_fallback:
+                raise
     elif prefer_native:
-        logger.debug("Native sendRichMessage unavailable in installed aiogram; using HTML fallback")
+        logger.debug("Native sendRichMessage unavailable [screen=%s op=send]; using HTML fallback", screen_name)
+
+    if not allow_fallback:
+        raise RuntimeError(f"Native sendRichMessage unavailable for screen={screen_name}")
 
     text, markup, media_blocks = document.render_conventional()
     photo_blocks = [m for m in media_blocks if m.kind == "photo" and m.ref]
@@ -408,11 +419,14 @@ async def edit_rich_message_safe(
     message_id: int,
     document: Any,
     prefer_native: bool = True,
+    allow_fallback: bool = True,
+    screen: str = "",
     disable_web_page_preview: bool = True,
 ) -> bool:
     """Edit a message with a RichDocument via `editMessageText(rich_message=...)`, with logged fallback."""
     from app.telegram.rich_messages import supports_native_rich_messages
 
+    screen_name = screen or str(getattr(document, "title", "") or "unknown")[:60]
     outer_markup = document.render_outer_reply_markup()
     if prefer_native and (
         supports_native_rich_messages() or hasattr(bot, "send_rich_message")
@@ -434,20 +448,29 @@ async def edit_rich_message_safe(
             if _is_missing_message_error(exc):
                 return False
             logger.warning(
-                "Native editMessageText(rich_message) fallback (TelegramBadRequest): %s",
-                exc,
+                "Native editMessageText(rich_message) fallback [screen=%s op=edit] (TelegramBadRequest): %s",
+                screen_name,
+                str(exc)[:160],
             )
+            if not allow_fallback:
+                raise
         except TelegramForbiddenError:
             logger.info("Cannot edit rich message in chat %s (bot removed or blocked)", chat_id)
             return False
         except Exception as exc:
             logger.warning(
-                "Native editMessageText(rich_message) fallback (%s): %s",
+                "Native editMessageText(rich_message) fallback [screen=%s op=edit] (%s): %s",
+                screen_name,
                 type(exc).__name__,
                 str(exc)[:160],
             )
+            if not allow_fallback:
+                raise
     elif prefer_native:
-        logger.debug("Native editMessageText(rich_message) unavailable in installed aiogram; using HTML fallback")
+        logger.debug("Native editMessageText(rich_message) unavailable [screen=%s op=edit]; using HTML fallback", screen_name)
+
+    if not allow_fallback:
+        raise RuntimeError(f"Native editMessageText(rich_message) unavailable for screen={screen_name}")
 
     text, markup, _media = document.render_conventional()
     return await edit_message_text_safe(

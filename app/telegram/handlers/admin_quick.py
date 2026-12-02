@@ -9,6 +9,7 @@ from aiogram import F, Router
 from aiogram.filters import Command
 from aiogram.types import CallbackQuery, Message
 
+from app.telegram.constants import STYLE_DANGER, STYLE_PRIMARY, STYLE_SUCCESS
 from app.telegram.handlers import admin_quick_mod_staff as mod_staff
 from app.telegram.handlers import admin_quick_ops as ops
 from app.telegram.handlers.admin_quick_core import (
@@ -23,6 +24,15 @@ from app.telegram.handlers.admin_quick_spec import (
     render_admin_help_doc,
 )
 from app.telegram.permissions import EffectiveAccess
+from app.telegram.rich_messages import (
+    RichButton,
+    RichCollapsibleSection,
+    RichDocument,
+    RichExpandableQuote,
+    RichMediaBlock,
+    RichParagraph,
+    RichTable,
+)
 from app.telegram.safe_api import (
     answer_callback_safe,
     edit_message_text_safe,
@@ -59,6 +69,142 @@ def _wrap_quick(cmd_name: str, fn: QuickHandler):
         await fn(message, coordinator, access)
 
     return _handler
+
+
+def _find_cached_artwork_ref(coordinator: ArenaTelegramCoordinator) -> str | None:
+    if coordinator.store is not None:
+        for u in coordinator.db.list_universes(active_only=False):
+            for ch in coordinator.db.list_characters(u.universe_id):
+                asset = coordinator.store.get_media_asset_by_character(ch.character_id)
+                if asset and asset.get("upload_status") == "uploaded" and asset.get("telegram_file_id"):
+                    return str(asset["telegram_file_id"]).strip()
+    return None
+
+
+def _build_richtest_doc(
+    coordinator: ArenaTelegramCoordinator,
+    *,
+    stage: str = "sent",
+    artwork_ref: str | None = None,
+) -> RichDocument:
+    blocks: list[object] = [
+        RichTable(
+            headers=("Check", "Value"),
+            rows=(
+                ("Stage", stage),
+                ("Native API", "sendRichMessage + editMessageText"),
+                ("Cached Artwork", "Included" if artwork_ref else "None cached"),
+            ),
+        ),
+        RichCollapsibleSection(
+            summary="Interactive Diagnostic Controls",
+            count_label="4 buttons",
+            expanded=True,
+            blocks=(RichParagraph("Test embedded colored callbacks and native edit below."),),
+            embedded_buttons=(
+                (
+                    RichButton("Blue", callback_data="admrichtest:blue", style=STYLE_PRIMARY),
+                    RichButton("Green", callback_data="admrichtest:green", style=STYLE_SUCCESS),
+                    RichButton("Red", callback_data="admrichtest:red", style=STYLE_DANGER),
+                ),
+                (RichButton("Test Native Edit", callback_data="admrichtest:edit", style=STYLE_PRIMARY),),
+            ),
+        ),
+        RichExpandableQuote(
+            "Expandable quotation block for native Rich HTML verification.",
+            label="Diagnostic Quote",
+        ),
+    ]
+    if artwork_ref:
+        blocks.append(RichMediaBlock(kind="photo", ref=artwork_ref, caption="Cached artwork check"))
+    return RichDocument(
+        title="🧪 Native Rich Message Diagnostic",
+        subtitle="Owner-only live verification · No conventional fallback",
+        blocks=tuple(blocks),
+        footer_buttons=((RichButton("✖ Close", callback_data="adm:close", style=STYLE_DANGER),),),
+    )
+
+
+async def cmd_richtest(
+    message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
+) -> None:
+    if not access.is_owner:
+        await send_message_safe(coordinator.bot, chat_id=message.chat.id, text="⛔ Owner-only command.")
+        return
+    if getattr(message.chat, "type", "private") in {"group", "supergroup"}:
+        await send_message_safe(coordinator.bot, chat_id=message.chat.id, text="🔒 Use <code>/richtest</code> in private chat.")
+        return
+    art_ref = _find_cached_artwork_ref(coordinator)
+    doc = _build_richtest_doc(coordinator, stage="initial_send", artwork_ref=art_ref)
+    try:
+        sent = await send_rich_message_safe(
+            coordinator.bot,
+            chat_id=message.chat.id,
+            document=doc,
+            prefer_native=True,
+            allow_fallback=False,
+            screen="richtest",
+        )
+        has_rich = getattr(sent, "rich_message", None) is not None if sent is not None else False
+        if sent is None or not has_rich:
+            await send_message_safe(
+                coordinator.bot,
+                chat_id=message.chat.id,
+                text="❌ Native Rich diagnostic failed: Telegram response did not include `rich_message`.",
+            )
+            return
+        edited_doc = _build_richtest_doc(coordinator, stage="native_edit_verified", artwork_ref=art_ref)
+        edited_ok = await edit_rich_message_safe(
+            coordinator.bot,
+            chat_id=message.chat.id,
+            message_id=sent.message_id,
+            document=edited_doc,
+            prefer_native=True,
+            allow_fallback=False,
+            screen="richtest",
+        )
+        if not edited_ok:
+            await send_message_safe(
+                coordinator.bot,
+                chat_id=message.chat.id,
+                text="❌ Native Rich diagnostic failed: `editMessageText(rich_message=...)` returned False.",
+            )
+    except Exception as exc:
+        await send_message_safe(
+            coordinator.bot,
+            chat_id=message.chat.id,
+            text=f"❌ Native Rich diagnostic failed ({type(exc).__name__}): {str(exc)[:200]}",
+        )
+
+
+async def handle_richtest_callback(
+    query: CallbackQuery, coordinator: ArenaTelegramCoordinator
+) -> None:
+    if query.from_user is None or query.message is None:
+        return
+    access = coordinator.get_effective_access(query.from_user.id)
+    if not access.is_owner:
+        await answer_callback_safe(query, "⛔ Owner-only diagnostic.", show_alert=True)
+        return
+    tag = (query.data or "").split(":", 1)[1] if ":" in (query.data or "") else "ok"
+    art_ref = _find_cached_artwork_ref(coordinator)
+    doc = _build_richtest_doc(coordinator, stage=f"callback:{tag}", artwork_ref=art_ref)
+    try:
+        ok = await edit_rich_message_safe(
+            coordinator.bot,
+            chat_id=query.message.chat.id,
+            message_id=query.message.message_id,
+            document=doc,
+            prefer_native=True,
+            allow_fallback=False,
+            screen="richtest",
+        )
+        if not ok:
+            await answer_callback_safe(query, "❌ Native edit returned False", show_alert=True)
+            return
+        await answer_callback_safe(query, f"Native callback OK: {tag}")
+    except Exception as exc:
+        await answer_callback_safe(query, f"Native edit failed: {type(exc).__name__}", show_alert=True)
 
 
 async def cmd_adminhelp(
@@ -232,6 +378,7 @@ QUICK_COMMAND_HANDLERS: dict[str, QuickHandler] = {
     "reopenticket": partial(ops.cmd_quick_ticket_status, status="open"),
     # System (/ping is intentionally handled by commands.py to avoid collision)
     "adminhelp": cmd_adminhelp,
+    "richtest": cmd_richtest,
     "uptime": ops.cmd_quick_uptime,
     "health": ops.cmd_quick_health,
     "version": ops.cmd_quick_version,
@@ -253,3 +400,4 @@ def register_quick_commands(router: Router) -> None:
         router.message.register(_wrap_quick(cmd_name, handler), Command(cmd_name))
     router.callback_query.register(handle_quick_confirm_callback, F.data.startswith("admqc:"))
     router.callback_query.register(handle_adminhelp_callback, F.data.startswith("admhelp:"))
+    router.callback_query.register(handle_richtest_callback, F.data.startswith("admrichtest:"))

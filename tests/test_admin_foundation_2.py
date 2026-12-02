@@ -46,8 +46,7 @@ from tests.test_admin_operations import MockAdminBot
 
 
 def _btn_style(btn: object) -> str | None:
-    extra = getattr(btn, "model_extra", None) or {}
-    return extra.get("style")
+    return getattr(btn, "style", None) or (getattr(btn, "model_extra", None) or {}).get("style")
 
 
 def _make_user(uid: int, name: str = "User") -> MagicMock:
@@ -153,7 +152,17 @@ def test_rich_messages_rendering_limits_and_fallback() -> None:
     native_html = doc.render_native_html()
     assert "<details open>" in native_html
     assert "<tg-button-row>" in native_html
+    assert '<tg-button type="callback_data" data="adm:rgrant:r1:universes" style="success">Grant All</tg-button>' in native_html
+    assert '<tg-button callback=' not in native_html
     assert "<table>" in native_html
+
+    from aiogram.types import InputRichMessage
+    rich_obj = doc.to_aiogram_input_rich_message()
+    assert isinstance(rich_obj, InputRichMessage)
+    assert rich_obj.html == native_html
+
+    url_btn = RichButton("Docs", url="https://example.com", style=STYLE_PRIMARY)
+    assert url_btn.to_native_html() == '<tg-button type="url" url="https://example.com" style="primary">Docs</tg-button>'
 
     with pytest.raises(ValueError, match="64 bytes"):
         RichButton("Too long", callback_data="x" * 65).to_inline_button()
@@ -177,8 +186,8 @@ async def test_rich_message_safe_send_and_edit_fallback() -> None:
     sent = await send_rich_message_safe(bot, chat_id=1001, document=doc, prefer_native=True)
     assert sent is not None
     assert len(bot.sent_rich_messages) == 1
-    assert "<details open>" in bot.sent_rich_messages[0]["rich_message"]["html"]
-    assert "<tg-button-row>" in bot.sent_rich_messages[0]["rich_message"]["html"]
+    assert "<details open>" in bot.sent_rich_messages[0]["rich_message"].html
+    assert '<tg-button type="callback_data" data="adm:act">Action</tg-button>' in bot.sent_rich_messages[0]["rich_message"].html
 
     ok = await edit_rich_message_safe(bot, chat_id=1001, message_id=1, document=doc, prefer_native=True)
     assert ok is True

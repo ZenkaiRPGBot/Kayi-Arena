@@ -315,6 +315,28 @@ async def test_content_staging_preserves_published_snapshot_and_publish_confirm(
     assert "Confirm Production Publication" in bot.sent_messages[-1]["text"]
     assert bot.sent_messages[-1]["reply_markup"] is not None
 
+    # /botstats works cleanly
+    await dp.feed_update(
+        bot,
+        _rich_msg_upd(3, chat_id=1001, chat_type="private", user=owner, text="/botstats"),
+    )
+    assert "Bot Statistics" in bot.sent_messages[-1]["text"]
+
+    # /richtest sends native InputRichMessage with table, details, colored buttons, quote, and runs native edit
+    await dp.feed_update(
+        bot,
+        _rich_msg_upd(4, chat_id=1001, chat_type="private", user=owner, text="/richtest"),
+    )
+    assert len(bot.sent_rich_messages) >= 1
+    assert len(bot.edited_rich_messages) >= 1
+    rt_html = bot.edited_rich_messages[-1]["rich_message"].html
+    assert "<table>" in rt_html
+    assert "<details open>" in rt_html
+    assert '<tg-button type="callback_data" data="admrichtest:blue" style="primary">Blue</tg-button>' in rt_html
+    assert '<tg-button type="callback_data" data="admrichtest:green" style="success">Green</tg-button>' in rt_html
+    assert '<tg-button type="callback_data" data="admrichtest:red" style="danger">Red</tg-button>' in rt_html
+    assert "<blockquote expandable>" in rt_html
+
     await coord.shutdown()
     store.close()
     db.close()

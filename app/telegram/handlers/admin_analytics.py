@@ -10,7 +10,7 @@ from typing import Any
 from aiogram.types import BufferedInputFile, CallbackQuery, Message
 
 from app.database import EvaluationStatus, ImageValidationStatus
-from app.matches import MatchOutcomeReason
+from app.matches import MatchLifecycleStatus, MatchOutcomeReason
 from app.telegram.constants import STYLE_PRIMARY, STYLE_SUCCESS
 from app.telegram.permissions import EffectiveAccess
 from app.telegram.rich_messages import (
@@ -37,16 +37,25 @@ ANALYTICS_WINDOWS = (
 )
 
 
+IST = timezone(timedelta(hours=5, minutes=30))
+
+
 def _window_cutoff_ts(window: str) -> float | None:
     now = time.time()
     if window == "today":
-        dt = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+        dt = datetime.now(IST).replace(hour=0, minute=0, second=0, microsecond=0)
         return dt.timestamp()
     if window == "7d":
         return now - 7 * 86400
     if window == "30d":
         return now - 30 * 86400
     return None
+
+
+def _iter_all_match_history(store: Any) -> list[Any]:
+    if store is None:
+        return []
+    return list(store.list_match_history(limit=None, offset=0))
 
 
 def compute_analytics_snapshot(
@@ -58,7 +67,7 @@ def compute_analytics_snapshot(
     """Compute permission-filtered analytics strictly from actual recorded data."""
     cutoff = _window_cutoff_ts(window)
     stats = coordinator.store.get_stats_snapshot() if coordinator.store else {}
-    hist = coordinator.store.list_match_history(limit=1000, offset=0) if coordinator.store else []
+    hist = _iter_all_match_history(coordinator.store)
     filtered_hist = [
         h
         for h in hist
@@ -66,12 +75,19 @@ def compute_analytics_snapshot(
         and (cutoff is None or h.completed_at >= cutoff)
     ]
 
-    completed = sum(1 for h in filtered_hist if h.outcome_reason is MatchOutcomeReason.NORMAL_COMPLETION)
-    forfeited = sum(1 for h in filtered_hist if h.outcome_reason is MatchOutcomeReason.FORFEIT)
-    abandoned = sum(
+    completed = sum(
         1
         for h in filtered_hist
-        if h.outcome_reason in {MatchOutcomeReason.ABANDONED, MatchOutcomeReason.INACTIVITY_FORFEIT, MatchOutcomeReason.TIMEOUT_FORFEIT}
+        if h.outcome_reason in {MatchOutcomeReason.NORMAL_MATCHUP_COUNT, MatchOutcomeReason.NORMAL_COMBINED_SCORE}
+    )
+    draws = sum(1 for h in filtered_hist if h.outcome_reason is MatchOutcomeReason.NORMAL_DRAW)
+    forfeited = sum(1 for h in filtered_hist if h.outcome_reason is MatchOutcomeReason.VOLUNTARY_FORFEITURE)
+    inactivity = sum(1 for h in filtered_hist if h.outcome_reason is MatchOutcomeReason.INACTIVITY_VICTORY)
+    abandoned = sum(1 for h in filtered_hist if h.outcome_reason is MatchOutcomeReason.MUTUAL_INACTIVITY_ABANDONMENT)
+    terminated = sum(
+        1
+        for h in filtered_hist
+        if h.outcome_reason in {MatchOutcomeReason.ADMINISTRATIVE_TERMINATION, MatchOutcomeReason.TECHNICAL_TERMINATION}
     )
     ranked = sum(1 for h in filtered_hist if h.game_mode == "ranked")
     friendly = sum(1 for h in filtered_hist if h.game_mode == "friendly")
@@ -91,15 +107,24 @@ def compute_analytics_snapshot(
         approved_chars += sum(1 for c in chars if c.status is EvaluationStatus.APPROVED)
         verified_art += sum(1 for c in chars if c.image.status is ImageValidationStatus.VERIFIED)
 
+    active_matches = sum(
+        1
+        for m in coordinator.manager._matches.values()
+        if m.status is MatchLifecycleStatus.DRAFTING and access.can_access_universe(m.universe_id)
+    )
+
     return {
         "window": window,
         "registered_players": int(stats.get("total_users", len(coordinator._player_names))),
         "known_groups": int(stats.get("group_chats", 0)),
-        "active_matches": int(stats.get("active_matches", len(coordinator.manager._matches))),
+        "active_matches": active_matches,
         "matches_in_window": len(filtered_hist),
         "completed": completed,
+        "draws": draws,
         "forfeited": forfeited,
+        "inactivity": inactivity,
         "abandoned": abandoned,
+        "terminated": terminated,
         "ranked": ranked,
         "friendly": friendly,
         "unique_match_players": unique_players,
@@ -132,7 +157,11 @@ def render_analytics_screen(
                 ("Known Groups", str(snap["known_groups"])),
                 ("Active Matches", str(snap["active_matches"])),
                 (f"Matches ({window_label})", f"{snap['matches_in_window']} (Ranked {snap['ranked']} / Friendly {snap['friendly']})"),
-                ("Outcomes", f"Completed {snap['completed']} · Forfeited {snap['forfeited']} · Abandoned {snap['abandoned']}"),
+                (
+                    "Outcomes",
+                    f"Completed {snap['completed']} · Draws {snap['draws']} · Forfeited {snap['forfeited']} · "
+                    f"Inactivity {snap['inactivity']} · Abandoned {snap['abandoned']} · Terminated {snap['terminated']}",
+                ),
                 ("Unique Players (Window)", str(snap["unique_match_players"])),
                 ("Content Readiness", f"{snap['approved_characters']}/{snap['total_characters']} approved · {snap['verified_artwork']} verified art"),
             ),

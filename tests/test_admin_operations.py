@@ -55,7 +55,9 @@ class MockAdminBot:
         entry = dict(kwargs)
         entry["text"] = html_txt
         self.sent_messages.append(entry)
-        return self._msg(kwargs["chat_id"], html_txt)
+        msg = self._msg(kwargs["chat_id"], html_txt or "")
+        msg.rich_message = rm
+        return msg
 
     async def edit_message_text(self, **kwargs: Any) -> MagicMock:
         if "rich_message" in kwargs:
@@ -65,7 +67,9 @@ class MockAdminBot:
             entry = dict(kwargs)
             entry["text"] = html_txt
             self.edited_messages.append(entry)
-            return self._msg(kwargs["chat_id"], html_txt)
+            msg = self._msg(kwargs["chat_id"], html_txt or "")
+            msg.rich_message = rm
+            return msg
         self.edited_messages.append(kwargs)
         return self._msg(kwargs["chat_id"], kwargs.get("text", ""))
 
@@ -461,7 +465,7 @@ async def test_admin_ui_2_tabbed_dashboard_and_navigation(tmp_path: Path) -> Non
         priv_chat.type = "private"
 
         def _btn_style(btn) -> str | None:
-            return (btn.model_extra or {}).get("style")
+            return getattr(btn, "style", None) or (btn.model_extra or {}).get("style")
 
         # 1. /admin opens Overview tab with green active tab, blue Refresh, red Close
         msg = MagicMock(spec=Message)

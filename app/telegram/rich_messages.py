@@ -116,11 +116,27 @@ class RichButton:
             payload["style"] = self.style
         return payload
 
+    def to_aiogram_rich_button(self) -> Any:
+        """Build a typed `aiogram.types.RichMessageButton` when installed, else native dict."""
+        cls = getattr(_aiogram_types, "RichMessageButton", None)
+        if cls is not None:
+            kwargs: dict[str, Any] = {"text": self.text}
+            if self.callback_data is not None:
+                kwargs["callback_data"] = validate_callback_data(self.callback_data)
+            elif self.url is not None:
+                kwargs["url"] = self.url
+            if self.style is not None:
+                kwargs["style"] = self.style
+            return cls(**kwargs)
+        return self.to_native_dict()
+
     def to_native_html(self) -> str:
         attrs: list[str] = []
         if self.callback_data is not None:
-            attrs.append(f'callback="{esc_html(validate_callback_data(self.callback_data))}"')
+            attrs.append('type="callback_data"')
+            attrs.append(f'data="{esc_html(validate_callback_data(self.callback_data))}"')
         elif self.url is not None:
+            attrs.append('type="url"')
             attrs.append(f'url="{esc_html(self.url)}"')
         if self.style is not None:
             attrs.append(f'style="{esc_html(self.style)}"')
@@ -218,6 +234,11 @@ class RichMediaBlock:
 
     def render_native_html(self) -> str:
         cap = f"<figcaption>{esc_html(self.caption)}</figcaption>" if self.caption else ""
+        is_url = self.ref.startswith(("http://", "https://", "attach://"))
+        if not is_url:
+            # Telegram Rich HTML <img src> / <tg-document src> require HTTP(S)/attach URLs;
+            # cached file_id references are delivered via typed InputRichBlockPhoto/Document.
+            return ""
         if self.kind == "photo":
             return f'<img src="{esc_html(self.ref)}" alt="{esc_html(self.caption)}">{cap}'
         fname = esc_html(self.filename or "attachment")
@@ -406,9 +427,91 @@ class RichDocument:
         """Build a Telegram Bot API `InputRichMessage` JSON payload."""
         return {"html": self.render_native_html()}
 
+    def _has_file_id_media(self) -> bool:
+        for blk in self.blocks:
+            if isinstance(blk, RichMediaBlock) and blk.ref and not blk.ref.startswith(("http://", "https://", "attach://")):
+                return True
+        return False
+
+    def to_aiogram_typed_blocks(self) -> list[Any] | None:
+        """Build typed `InputRichBlock*` list when needed (e.g., cached Telegram file_id media)."""
+        if not hasattr(_aiogram_types, "InputRichBlockParagraph"):
+            return None
+        blocks_out: list[Any] = [
+            _aiogram_types.InputRichBlockParagraph(text=self.title if not self.serif_title else to_bold_serif(self.title))
+        ]
+        if self.subtitle:
+            blocks_out.append(_aiogram_types.InputRichBlockParagraph(text=to_small_caps_digits(self.subtitle)))
+        for blk in self.blocks:
+            if isinstance(blk, RichMediaBlock) and blk.ref:
+                cap_obj = _aiogram_types.RichBlockCaption(text=blk.caption) if blk.caption else None
+                if blk.kind == "photo":
+                    blocks_out.append(
+                        _aiogram_types.InputRichBlockPhoto(
+                            photo=_aiogram_types.InputMediaPhoto(media=blk.ref),
+                            caption=cap_obj,
+                        )
+                    )
+                else:
+                    blocks_out.append(
+                        _aiogram_types.InputRichBlockDocument(
+                            document=_aiogram_types.InputMediaDocument(media=blk.ref),
+                            caption=cap_obj,
+                        )
+                    )
+            elif isinstance(blk, RichParagraph):
+                txt = f"{blk.bold_label}: {blk.text}" if blk.bold_label else blk.text
+                blocks_out.append(_aiogram_types.InputRichBlockParagraph(text=txt))
+            elif isinstance(blk, RichTable):
+                cell_cls = _aiogram_types.RichBlockTableCell
+                rows = [[cell_cls(text=h, align="left", valign="top", is_header=True) for h in blk.headers]]
+                rows.extend([[cell_cls(text=str(c), align="left", valign="top") for c in r] for r in blk.rows])
+                blocks_out.append(_aiogram_types.InputRichBlockTable(cells=rows, is_compact=True))
+            elif isinstance(blk, RichExpandableQuote):
+                blocks_out.append(
+                    _aiogram_types.InputRichBlockExpandableBlockQuotation(
+                        blocks=[_aiogram_types.InputRichBlockParagraph(text=blk.text)]
+                    )
+                )
+            elif isinstance(blk, RichCollapsibleSection):
+                inner: list[Any] = []
+                for sub in blk.blocks:
+                    if isinstance(sub, RichParagraph):
+                        inner.append(_aiogram_types.InputRichBlockParagraph(text=sub.text))
+                    elif isinstance(sub, RichExpandableQuote):
+                        inner.append(
+                            _aiogram_types.InputRichBlockExpandableBlockQuotation(
+                                blocks=[_aiogram_types.InputRichBlockParagraph(text=sub.text)]
+                            )
+                        )
+                    elif isinstance(sub, RichTable):
+                        cell_cls = _aiogram_types.RichBlockTableCell
+                        rows = [[cell_cls(text=h, align="left", valign="top", is_header=True) for h in sub.headers]]
+                        rows.extend([[cell_cls(text=str(c), align="left", valign="top") for c in r] for r in sub.rows])
+                        inner.append(_aiogram_types.InputRichBlockTable(cells=rows, is_compact=True))
+                for brow in blk.embedded_buttons:
+                    if brow:
+                        inner.append(
+                            _aiogram_types.InputRichBlockButtons(
+                                buttons=[b.to_aiogram_rich_button() for b in brow]
+                            )
+                        )
+                blocks_out.append(
+                    _aiogram_types.InputRichBlockDetails(
+                        summary=blk.summary,
+                        blocks=inner or [_aiogram_types.InputRichBlockParagraph(text="—")],
+                        is_open=blk.expanded,
+                    )
+                )
+        return blocks_out
+
     def to_aiogram_input_rich_message(self) -> Any:
         """Return typed `aiogram.types.InputRichMessage` when installed, else payload dict."""
         cls = getattr(_aiogram_types, "InputRichMessage", None)
         if cls is not None:
+            if self._has_file_id_media():
+                typed_blocks = self.to_aiogram_typed_blocks()
+                if typed_blocks:
+                    return cls(blocks=typed_blocks)
             return cls(html=self.render_native_html())
         return self.to_native_rich_payload()

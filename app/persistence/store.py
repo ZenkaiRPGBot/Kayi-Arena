@@ -909,22 +909,37 @@ class SqliteMatchStore:
         return self._row_to_history(row) if row is not None else None
 
     def list_match_history(
-        self, player_id: str | None = None, *, limit: int = 20, offset: int = 0
+        self, player_id: str | None = None, *, limit: int | None = 20, offset: int = 0
     ) -> list[HistoricalMatchRecord]:
         if player_id is None:
-            rows = self._conn.execute(
-                "SELECT * FROM match_history ORDER BY completed_at DESC LIMIT ? OFFSET ?",
-                (limit, offset),
-            ).fetchall()
+            if limit is None:
+                rows = self._conn.execute(
+                    "SELECT * FROM match_history ORDER BY completed_at DESC"
+                ).fetchall()
+            else:
+                rows = self._conn.execute(
+                    "SELECT * FROM match_history ORDER BY completed_at DESC LIMIT ? OFFSET ?",
+                    (limit, offset),
+                ).fetchall()
         else:
-            rows = self._conn.execute(
-                """
-                SELECT * FROM match_history
-                WHERE player_1_id = ? OR player_2_id = ?
-                ORDER BY completed_at DESC LIMIT ? OFFSET ?
-                """,
-                (player_id, player_id, limit, offset),
-            ).fetchall()
+            if limit is None:
+                rows = self._conn.execute(
+                    """
+                    SELECT * FROM match_history
+                    WHERE player_1_id = ? OR player_2_id = ?
+                    ORDER BY completed_at DESC
+                    """,
+                    (player_id, player_id),
+                ).fetchall()
+            else:
+                rows = self._conn.execute(
+                    """
+                    SELECT * FROM match_history
+                    WHERE player_1_id = ? OR player_2_id = ?
+                    ORDER BY completed_at DESC LIMIT ? OFFSET ?
+                    """,
+                    (player_id, player_id, limit, offset),
+                ).fetchall()
         return [self._row_to_history(r) for r in rows]
 
     def query_player_history(

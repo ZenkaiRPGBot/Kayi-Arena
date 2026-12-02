@@ -61,9 +61,10 @@ def _find_character(coordinator: ArenaTelegramCoordinator, query_str: str):
     except Exception:
         pass
     ql = q.lower()
-    for ch in coordinator.db.list_characters():
-        if ch.character_id.lower() == ql or ch.name.lower() == ql or any(a.lower() == ql for a in ch.aliases):
-            return ch
+    for u in coordinator.db.list_universes(active_only=False):
+        for ch in coordinator.db.list_characters(u.universe_id):
+            if ch.character_id.lower() == ql or ch.name.lower() == ql or any(a.lower() == ql for a in ch.aliases):
+                return ch
     return None
 
 
@@ -693,7 +694,13 @@ async def cmd_quick_activegames(message: Message, coordinator: ArenaTelegramCoor
     if not access.has("matches.view"):
         await _reply(coordinator, message.chat.id, "⛔ Permission denied (<code>matches.view</code>).")
         return
-    matches = [m for m in coordinator.manager.list_active_matches() if access.can_access_universe(m.universe_id)]
+    from app.matches import MatchLifecycleStatus
+
+    matches = [
+        m
+        for m in coordinator.manager._matches.values()
+        if m.status is MatchLifecycleStatus.DRAFTING and access.can_access_universe(m.universe_id)
+    ]
     if not matches:
         await _reply(coordinator, message.chat.id, "🎮 No active matches.")
         return
@@ -1137,16 +1144,27 @@ async def cmd_quick_botstats(message: Message, coordinator: ArenaTelegramCoordin
     if not access.has("overview.stats.view"):
         await _reply(coordinator, message.chat.id, "⛔ Permission denied.")
         return
-    stats = coordinator.store.get_admin_dashboard_stats() if coordinator.store else {}
-    active_m = len(coordinator.manager.list_active_matches())
+    stats = coordinator.store.get_stats_snapshot() if coordinator.store else {}
+    from app.matches import MatchLifecycleStatus
+
+    active_m = sum(
+        1
+        for m in coordinator.manager._matches.values()
+        if m.status is MatchLifecycleStatus.DRAFTING and access.can_access_universe(m.universe_id)
+    )
+    scoped_chars = sum(
+        len(coordinator.db.list_characters(u.universe_id))
+        for u in coordinator.db.list_universes(active_only=False)
+        if access.can_access_universe(u.universe_id)
+    )
     await _reply(
         coordinator,
         message.chat.id,
         (
             f"📊 <b>Bot Statistics</b>\n"
-            f"• Players: <b>{stats.get('players', 0)}</b> · Groups: <b>{stats.get('groups', 0)}</b>\n"
+            f"• Players: <b>{stats.get('total_users', len(coordinator._player_names))}</b> · Groups: <b>{stats.get('group_chats', 0)}</b>\n"
             f"• Active Matches: <b>{active_m}</b>\n"
-            f"• Characters: <b>{len(coordinator.db.list_characters())}</b>"
+            f"• Characters: <b>{scoped_chars}</b>"
         ),
     )
 

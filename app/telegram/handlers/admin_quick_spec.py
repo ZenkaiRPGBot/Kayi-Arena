@@ -121,6 +121,7 @@ QUICK_COMMAND_SPECS: tuple[QuickCommandSpec, ...] = (
     QuickCommandSpec("reopenticket", "communication", "/reopenticket <ticket_id>", "Reopen a resolved support ticket.", None, permission="community.support.view"),
     # System & Diagnostics
     QuickCommandSpec("adminhelp", "system", "/adminhelp [command]", "Show authorized admin quick commands or detailed usage.", None, permission=None),
+    QuickCommandSpec("richtest", "system", "/richtest", "Run live native Rich Message diagnostic (owner only, no fallback).", None, owner_only=True),
     QuickCommandSpec("ping", "system", "/ping", "Check bot, DB, and Telegram API latency.", None, permission=None, allow_in_group=True),
     QuickCommandSpec("uptime", "system", "/uptime", "Show bot uptime and runtime environment.", None, permission="overview.diagnostics.view"),
     QuickCommandSpec("health", "system", "/health", "Check database, media cache, and service health.", None, permission="overview.diagnostics.view"),

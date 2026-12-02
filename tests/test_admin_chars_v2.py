@@ -63,7 +63,7 @@ async def test_character_browser_48_per_page_ranges_search_and_filters(tmp_path:
     assert not any("Shinobi" in lbl for lbl in labels)
     # Current page indicator is green, arrows are default
     page_btn = next(b for row in page1_msg["reply_markup"].inline_keyboard for b in row if b.text.startswith("Page "))
-    assert (page_btn.model_extra or {}).get("style") == "success"
+    assert (getattr(page_btn, "style", None) or (page_btn.model_extra or {}).get("style")) == "success"
 
     # Select range 2 (13-24) -> opens numbered selection for 13..24
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:chrange:naruto:1:0"), coord)

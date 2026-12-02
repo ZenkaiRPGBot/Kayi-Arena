@@ -605,14 +605,17 @@ class MongoMatchStore:
         return _doc_to_history(doc) if doc is not None else None
 
     def list_match_history(
-        self, *, player_id: str | None = None, limit: int = 20, offset: int = 0
+        self, *, player_id: str | None = None, limit: int | None = 20, offset: int = 0
     ) -> list[HistoricalMatchRecord]:
         query: dict[str, Any] = {}
         if player_id is not None:
             query = {"$or": [{"player_1_id": player_id}, {"player_2_id": player_id}]}
-        docs = list(self._db["match_history"].find(query))
-        docs.sort(key=lambda d: float(d.get("completed_at", 0.0)), reverse=True)
-        return [_doc_to_history(d) for d in docs[offset : offset + limit]]
+        cursor = self._db["match_history"].find(query).sort("completed_at", -1)
+        if offset:
+            cursor = cursor.skip(offset)
+        if limit is not None:
+            cursor = cursor.limit(limit)
+        return [_doc_to_history(d) for d in cursor]
 
     def query_player_history(
         self,
