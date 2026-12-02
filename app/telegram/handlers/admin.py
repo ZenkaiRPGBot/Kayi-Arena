@@ -82,6 +82,11 @@ from app.telegram.handlers.admin_community import (
     handle_community_callback,
     handle_community_input,
 )
+from app.telegram.handlers.admin_analytics import (
+    handle_analytics_callback,
+    handle_analytics_input,
+    render_analytics_screen,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -565,6 +570,11 @@ async def handle_admin_input(
             if handled:
                 return
 
+        if mode == "ov_search":
+            handled = await handle_analytics_input(message, coordinator, access, mode, target_id)
+            if handled:
+                return
+
         if mode == "char_search" and target_id:
             if not access.has("characters.view", universe_id=target_id):
                 coordinator.clear_admin_input_state(uid)
@@ -817,6 +827,9 @@ async def handle_admin_callback(
     if await handle_community_callback(query, coordinator, access, action, args):
         return
 
+    if await handle_analytics_callback(query, coordinator, access, action, args):
+        return
+
     if action == "close":
         await edit_message_text_safe(
             coordinator.bot,
@@ -871,25 +884,8 @@ async def handle_admin_callback(
             return
 
     if action == "stats":
-        stats = coordinator.store.get_stats_snapshot() if coordinator.store else {}
-        text = clamp_text(
-            "\n".join(
-                [
-                    "📊 <b>Bot Statistics</b>",
-                    "",
-                    f"Registered players: <b>{stats.get('total_users', len(coordinator._player_names))}</b>",
-                    f"Known private chats: <b>{stats.get('private_chats', 0)}</b>",
-                    f"Known group chats: <b>{stats.get('group_chats', 0)}</b>",
-                    f"Active matches: <b>{stats.get('active_matches', len(coordinator.manager._matches))}</b>",
-                    f"Completed matches: <b>{stats.get('completed_matches', 0)}</b>",
-                    f"Total historical matches: <b>{stats.get('total_history', 0)}</b>",
-                    f"Open challenges: <b>{stats.get('open_challenges', 0)}</b>",
-                ]
-            )
-        )
-        await edit_message_text_safe(
-            coordinator.bot, chat_id=chat_id, message_id=msg_id, text=text, reply_markup=_back_kb()
-        )
+        doc = render_analytics_screen(coordinator, access, window="all")
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
         await answer_callback_safe(query)
         return
 
