@@ -77,17 +77,17 @@ def render_media_manager_v2(
             buttons.append(
                 (
                     RichButton(f"🔄 Sync {u.name}", callback_data=f"adm:med2:sync:{u.universe_id}", style=STYLE_PRIMARY),
-                    RichButton(f"♻️ Retry {u.name}", callback_data=f"adm:med2:retry:{u.universe_id}"),
-                )
-            )
-            buttons.append(
-                (
-                    RichButton(f"🔍 Review {u.name}", callback_data=f"adm:med2:attr:{u.universe_id}"),
                     RichButton(
                         f"⚠️ View Failures ({failed_cnt})",
                         callback_data=f"adm:med2:fail:{u.universe_id}:0",
                         style=STYLE_DANGER if failed_cnt else None,
                     ),
+                )
+            )
+            buttons.append(
+                (
+                    RichButton(f"🎨 Manage {u.name}", callback_data=f"adm:med2:mgr:{u.universe_id}:0"),
+                    RichButton(f"🧹 Clean {u.name}", callback_data=f"adm:med2:cleanprev:{u.universe_id}"),
                 )
             )
 
@@ -99,12 +99,10 @@ def render_media_manager_v2(
             ctrl.append(RichButton("▶️ Resume Sync", callback_data="adm:med2:resume", style=STYLE_SUCCESS))
         buttons.append(tuple(ctrl))
 
-    buttons.append(
-        (
-            RichButton("🔎 Review Queue", callback_data="adm:mrev:0"),
-            RichButton("📊 Media Stats", callback_data="adm:mstat"),
-        )
-    )
+    bottom_row: list[RichButton] = [RichButton("📊 Media Stats", callback_data="adm:mstat")]
+    if access.is_owner:
+        bottom_row.append(RichButton("🛠️ Channel Maintenance", callback_data="adm:med2:maint"))
+    buttons.append(tuple(bottom_row))
 
     return RichDocument(
         title="🖼️ Bulk Media Manager",
@@ -196,18 +194,24 @@ def render_media_failures_doc(
         if access.has("media.edit", universe_id=item["universe_id"]) or access.has(
             "media.sync", universe_id=item["universe_id"]
         ):
-            cur_row.append(
-                RichButton(
-                    f"♻️ Retry {item['name'][:14]}",
-                    callback_data=f"adm:med2:retry1:{item['character_id']}:{scope_label}:{safe_page}",
-                    style=STYLE_PRIMARY,
+            retry_buttons.append(
+                (
+                    RichButton(
+                        f"♻️ Retry {item['name'][:12]}",
+                        callback_data=f"adm:med2:retry1:{item['character_id']}:{scope_label}:{safe_page}",
+                        style=STYLE_PRIMARY,
+                    ),
+                    RichButton(
+                        f"🔧 Inspect {item['name'][:10]}",
+                        callback_data=f"adm:med2:faildet:{item['character_id']}",
+                    ),
                 )
             )
-            if len(cur_row) == 2:
-                retry_buttons.append(tuple(cur_row))
-                cur_row = []
-    if cur_row:
-        retry_buttons.append(tuple(cur_row))
+
+    if access.has("media.edit") or access.has("media.sync"):
+        retry_buttons.append(
+            (RichButton("♻️ Retry Recoverable", callback_data=f"adm:med2:retryrec:{scope_label}", style=STYLE_SUCCESS),)
+        )
 
     nav_row: list[RichButton] = []
     if safe_page > 0:
@@ -482,6 +486,239 @@ async def _run_universe_media_sync(
     return final_job
 
 
+def render_manage_artwork_list(
+    coordinator: ArenaTelegramCoordinator,
+    admin_id: str,
+    access: EffectiveAccess,
+    *,
+    universe_id: str,
+    page: int = 0,
+    page_size: int = 6,
+) -> RichDocument:
+    """Searchable, paginated Artwork Manager listing per universe."""
+    from app.telegram.media_maintenance import classify_character_artwork_status
+
+    flt = coordinator._char_browser_filters.get(f"art:{admin_id}:{universe_id}", {"q": ""})
+    query_str = str(flt.get("q") or "").strip().lower()
+    chars = coordinator.db.list_characters(universe_id)
+    if query_str:
+        chars = [
+            c
+            for c in chars
+            if query_str in c.name.lower()
+            or query_str in c.character_id.lower()
+            or any(query_str in a.lower() for a in c.aliases)
+        ]
+
+    total = len(chars)
+    total_pages = max(1, (total + page_size - 1) // page_size)
+    safe_page = max(0, min(int(page), total_pages - 1))
+    chunk = chars[safe_page * page_size : (safe_page + 1) * page_size]
+
+    lines: list[str] = []
+    buttons: list[tuple[RichButton, ...]] = [
+        (
+            RichButton("🔍 Search", callback_data=f"adm:med2:search:{universe_id}", style=STYLE_PRIMARY),
+            RichButton("🔄 Clear Search" if query_str else "📊 Audit", callback_data=f"adm:med2:clearsearch:{universe_id}" if query_str else f"adm:med2:audit:{universe_id}"),
+        )
+    ]
+    row: list[RichButton] = []
+    badges = {"Ready": "✅", "Missing": "⚠️", "Failed": "❌", "Outdated": "🔄", "Processing": "⏳"}
+    for c in chunk:
+        asset = coordinator.store.get_media_asset_by_character(c.character_id) if coordinator.store else None
+        st = classify_character_artwork_status(c, asset)
+        lines.append(f"{badges.get(st, '•')} {c.name} — {st}")
+        row.append(RichButton(f"{badges.get(st, '•')} {c.name[:16]}", callback_data=f"adm:med2:art:{c.character_id}"))
+        if len(row) == 2:
+            buttons.append(tuple(row))
+            row = []
+    if row:
+        buttons.append(tuple(row))
+
+    nav: list[RichButton] = []
+    if safe_page > 0:
+        nav.append(RichButton("« Prev", callback_data=f"adm:med2:mgr:{universe_id}:{safe_page - 1}", style=STYLE_PRIMARY))
+    if safe_page + 1 < total_pages:
+        nav.append(RichButton("Next »", callback_data=f"adm:med2:mgr:{universe_id}:{safe_page + 1}", style=STYLE_PRIMARY))
+    if nav:
+        buttons.append(tuple(nav))
+
+    return RichDocument(
+        title=f"🎨 Manage Artwork · {universe_id}",
+        subtitle=f"{total} character(s) · Page {safe_page + 1}/{total_pages}" + (f" · Filter: {query_str}" if query_str else ""),
+        blocks=(RichParagraph("\n".join(lines) if lines else "No matching characters."),),
+        top_buttons=tuple(buttons),
+        footer_buttons=((RichButton("« Back to Media", callback_data="adm:media", style=STYLE_PRIMARY),),),
+    )
+
+
+def render_artwork_detail_doc(
+    coordinator: ArenaTelegramCoordinator,
+    access: EffectiveAccess,
+    character_id: str,
+) -> RichDocument:
+    """Individual artwork management screen with status, source, permissions, and actions."""
+    from app.telegram.media_maintenance import classify_character_artwork_status
+
+    ch = coordinator.db.get_character_entry(character_id)
+    asset = coordinator.store.get_media_asset_by_character(character_id) if coordinator.store else None
+    st = classify_character_artwork_status(ch, asset)
+    art = dict(ch.artwork)
+    rows = (
+        ("Character", f"{ch.name} ({ch.character_id})"),
+        ("Status", st),
+        ("Validation", ch.image.status.value),
+        ("Cached File ID", "Yes" if (asset and asset.get("telegram_file_id")) else "No"),
+        ("Channel Post", str(asset.get("channel_message_id") or "—") if asset else "—"),
+        ("Source Ref", ch.image.source_ref or "—"),
+        ("Usage Rights", "Cleared" if art.get("usage_rights_cleared") else "Unreviewed"),
+    )
+    buttons: list[tuple[RichButton, ...]] = [
+        (
+            RichButton("👁️ Preview", callback_data=f"adm:mprev:{ch.character_id}"),
+            RichButton("🔁 Replace", callback_data=f"adm:mrep:{ch.character_id}", style=STYLE_PRIMARY),
+        ),
+        (
+            RichButton("🔄 Refresh", callback_data=f"adm:med2:refresh1:{ch.character_id}"),
+            RichButton("👤 Profile", callback_data=f"adm:chview:{ch.character_id}"),
+        ),
+    ]
+    art_revs = (
+        coordinator.store.list_character_revisions(character_id, revision_kind="artwork", limit=1)
+        if coordinator.store
+        else []
+    )
+    extra_row: list[RichButton] = []
+    if art_revs:
+        extra_row.append(
+            RichButton("↩️ Restore Previous", callback_data=f"adm:ch2:rev:{art_revs[0]['revision_id']}")
+        )
+    raw_ref = ch.image.url_or_ref.strip()
+    if raw_ref.startswith(("http://", "https://")):
+        extra_row.append(RichButton("🔗 Open Source", url=raw_ref))
+    if extra_row:
+        buttons.append(tuple(extra_row))
+
+    return RichDocument(
+        title=f"🖼️ {ch.name}",
+        subtitle=f"{ch.universe_id} · Artwork Status: {st}",
+        blocks=(
+            RichTable(headers=("Field", "Value"), rows=rows),
+            RichExpandableQuote(raw_ref or "No source URL or Telegram file_id.", label="Source"),
+        ),
+        top_buttons=tuple(buttons),
+        footer_buttons=(
+            (RichButton("« Back to Artwork List", callback_data=f"adm:med2:mgr:{ch.universe_id}:0", style=STYLE_PRIMARY),),
+        ),
+    )
+
+
+def render_failed_artwork_detail_doc(
+    coordinator: ArenaTelegramCoordinator,
+    character_id: str,
+    *,
+    scope_label: str = "all",
+    page: int = 0,
+) -> RichDocument:
+    """Actionable failed-artwork inspection screen with retry, replace, reverify, and open source."""
+    ch = coordinator.db.get_character_entry(character_id)
+    asset = coordinator.store.get_media_asset_by_character(character_id) if coordinator.store else None
+    err = str((asset or {}).get("last_error") or "Unknown error")
+    cat, action_hint = categorize_media_error(err)
+    raw_ref = ch.image.url_or_ref.strip()
+
+    buttons: list[tuple[RichButton, ...]] = [
+        (
+            RichButton("♻️ Retry Upload", callback_data=f"adm:med2:retry1:{ch.character_id}:{scope_label}:{page}", style=STYLE_PRIMARY),
+            RichButton("🔁 Replace Artwork", callback_data=f"adm:mrep:{ch.character_id}", style=STYLE_SUCCESS),
+        ),
+        (
+            RichButton("🔎 Reverify Artwork", callback_data=f"adm:med2:reverify:{ch.character_id}"),
+            RichButton("👁️ Preview", callback_data=f"adm:mprev:{ch.character_id}"),
+        ),
+    ]
+    if raw_ref.startswith(("http://", "https://")):
+        buttons.append((RichButton("🔗 Open Source", url=raw_ref),))
+
+    return RichDocument(
+        title=f"⚠️ Failed Artwork · {ch.name}",
+        subtitle=f"{ch.character_id} · {cat}",
+        blocks=(
+            RichTable(
+                headers=("Field", "Value"),
+                rows=(
+                    ("Category", cat),
+                    ("Error", err[:180]),
+                    ("Recommended", action_hint),
+                    ("Source", raw_ref[:120] or "None"),
+                ),
+            ),
+        ),
+        top_buttons=tuple(buttons),
+        footer_buttons=(
+            (RichButton("« Back to Failures", callback_data=f"adm:med2:fail:{scope_label}:{page}", style=STYLE_PRIMARY),),
+        ),
+    )
+
+
+def render_media_maintenance_doc(
+    coordinator: ArenaTelegramCoordinator,
+) -> RichDocument:
+    """Owner-only Media Channel Maintenance screen."""
+    from app.telegram.media_maintenance import audit_media_consistency, get_channel_rebuild_state
+
+    audit = audit_media_consistency(coordinator)
+    rb = get_channel_rebuild_state(coordinator)
+    rb_txt = "No rebuild in progress."
+    if rb:
+        rb_txt = (
+            f"Target: {rb.get('target_channel_id')} · Status: {rb.get('status')} · "
+            f"Uploaded: {rb.get('uploaded', 0)} · Failed: {rb.get('failed', 0)}"
+        )
+
+    rows = (
+        ("Characters", str(audit["total_characters"])),
+        ("Ready / Missing / Failed", f"{audit['Ready']} / {audit['Missing']} / {audit['Failed']}"),
+        ("Outdated", str(audit["Outdated"])),
+        ("Tracked Active Posts", str(audit["tracked_active_posts"])),
+        ("Duplicate Active / Pending Del", f"{audit['duplicate_post_count']} / {audit['pending_deletions']}"),
+        ("Inconsistent Cache", str(len(audit["inconsistent_cache"]))),
+    )
+    buttons: list[tuple[RichButton, ...]] = [
+        (
+            RichButton("🔍 Audit Consistency", callback_data="adm:med2:audit:all", style=STYLE_PRIMARY),
+            RichButton("🔧 Repair Cache", callback_data="adm:med2:repair"),
+        ),
+        (
+            RichButton("👀 Preview Cleanup", callback_data="adm:med2:cleanprev:all"),
+            RichButton("🧹 Clean Duplicates", callback_data="adm:med2:cleanconf:all", style=STYLE_DANGER),
+        ),
+        (
+            RichButton("🏗️ Rebuild Channel", callback_data="adm:med2:rebuild"),
+            RichButton("↩️ Rollback Rebuild", callback_data="adm:med2:rbback"),
+        ),
+    ]
+    if rb and rb.get("status") == "running":
+        buttons.append((RichButton("⏹ Cancel Rebuild", callback_data="adm:med2:rbcancel", style=STYLE_DANGER),))
+    elif rb and rb.get("status") == "cancelled":
+        buttons.append((RichButton("▶️ Resume Rebuild", callback_data="adm:med2:rbresume", style=STYLE_SUCCESS),))
+
+    return RichDocument(
+        title="🛠️ Media Channel Maintenance",
+        subtitle="Audit, duplicate cleanup, cache repair, and safe fresh-channel rebuild",
+        blocks=(
+            RichTable(headers=("Metric", "Value"), rows=rows),
+            RichParagraph(rb_txt, bold_label="Channel Rebuild"),
+            RichParagraph(
+                "Note: Telegram Bot API does not allow bots to enumerate historical channel messages not recorded by the bot. "
+                "Duplicate cleanup deletes tracked bot-managed posts; use Rebuild Channel for a clean new channel.",
+            ),
+        ),
+        top_buttons=tuple(buttons),
+        footer_buttons=((RichButton("« Back to Media", callback_data="adm:media", style=STYLE_PRIMARY),),),
+    )
+
+
 async def handle_media_match_input(
     message: Message,
     coordinator: ArenaTelegramCoordinator,
@@ -489,9 +726,33 @@ async def handle_media_match_input(
     mode: str,
     target_id: str,
 ) -> bool:
-    if mode != "m2_search":
+    if mode not in {"m2_search", "med2_search", "med2_rebuild"}:
         return False
     uid = str(message.from_user.id)
+    if mode == "med2_search":
+        univ_id = target_id
+        if not access.has("media.view", universe_id=univ_id):
+            coordinator.clear_admin_input_state(uid)
+            await send_message_safe(coordinator.bot, chat_id=message.chat.id, text="⛔ Permission denied.")
+            return True
+        flt = coordinator._char_browser_filters.setdefault(f"art:{uid}:{univ_id}", {"q": ""})
+        flt["q"] = (message.text or "").strip()
+        coordinator.clear_admin_input_state(uid)
+        doc = render_manage_artwork_list(coordinator, uid, access, universe_id=univ_id, page=0)
+        await send_rich_message_safe(coordinator.bot, chat_id=message.chat.id, document=doc)
+        return True
+    if mode == "med2_rebuild":
+        from app.telegram.media_maintenance import start_channel_rebuild
+
+        if not access.is_owner:
+            coordinator.clear_admin_input_state(uid)
+            await send_message_safe(coordinator.bot, chat_id=message.chat.id, text="⛔ Owner-only action.")
+            return True
+        target_ch = (message.text or "").strip()
+        coordinator.clear_admin_input_state(uid)
+        _ok, msg = await start_channel_rebuild(coordinator, target_channel_id=target_ch, actor_id=uid)
+        await send_message_safe(coordinator.bot, chat_id=message.chat.id, text=msg)
+        return True
     if not access.has("matches.view"):
         coordinator.clear_admin_input_state(uid)
         await send_message_safe(coordinator.bot, chat_id=message.chat.id, text="⛔ Permission denied.")
@@ -582,10 +843,10 @@ async def handle_media_match_callback(
             await answer_callback_safe(query)
             return True
 
-        if sub == "retry1" and len(args) >= 2:
-            cid = args[1]
-            univ_arg = args[2] if len(args) >= 3 else "all"
-            page = int(args[3]) if len(args) >= 4 and args[3].isdigit() else 0
+        if sub == "retry1" and len(args) >= 4:
+            page = int(args[-1]) if args[-1].isdigit() else 0
+            univ_arg = args[-2]
+            cid = ":".join(args[1:-2])
             try:
                 entry = coordinator.db.get_character_entry(cid)
             except Exception:
@@ -616,6 +877,267 @@ async def handle_media_match_callback(
                 await answer_callback_safe(query, f"✅ Retried {entry.name}: uploaded.")
             else:
                 await answer_callback_safe(query, f"❌ {entry.name}: {(err_reason or 'failed')[:120]}", show_alert=True)
+            return True
+
+        if sub == "mgr" and len(args) >= 2:
+            univ_id = args[1]
+            page = int(args[2]) if len(args) >= 3 and args[2].isdigit() else 0
+            if not access.has("media.view", universe_id=univ_id):
+                await answer_callback_safe(query, "⛔ Permission denied.", show_alert=True)
+                return True
+            doc = render_manage_artwork_list(coordinator, actor_id, access, universe_id=univ_id, page=page)
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(query)
+            return True
+
+        if sub == "search" and len(args) >= 2:
+            univ_id = args[1]
+            coordinator.set_admin_input_state(actor_id, "med2_search", univ_id)
+            await send_message_safe(coordinator.bot, chat_id=chat_id, text=f"Send character name or ID to search in <b>{esc(univ_id)}</b>:")
+            await answer_callback_safe(query)
+            return True
+
+        if sub == "clearsearch" and len(args) >= 2:
+            univ_id = args[1]
+            if not access.has("media.view", universe_id=univ_id):
+                await answer_callback_safe(query, "⛔ Permission denied.", show_alert=True)
+                return True
+            coordinator._char_browser_filters.pop(f"art:{actor_id}:{univ_id}", None)
+            doc = render_manage_artwork_list(coordinator, actor_id, access, universe_id=univ_id, page=0)
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(query)
+            return True
+
+        if sub == "art" and len(args) >= 2:
+            cid = ":".join(args[1:])
+            entry = coordinator.db.get_character_entry(cid)
+            if not access.has("media.view", universe_id=entry.universe_id):
+                await answer_callback_safe(query, "⛔ Permission denied.", show_alert=True)
+                return True
+            doc = render_artwork_detail_doc(coordinator, access, cid)
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(query)
+            return True
+
+        if sub == "refresh1" and len(args) >= 2:
+            cid = ":".join(args[1:])
+            entry = coordinator.db.get_character_entry(cid)
+            if not access.has("media.edit", universe_id=entry.universe_id):
+                await answer_callback_safe(query, "⛔ Permission denied.", show_alert=True)
+                return True
+            if not coordinator.config.media_channel_id:
+                await answer_callback_safe(query, "⚠️ MEDIA_CHANNEL_ID is not configured.", show_alert=True)
+                return True
+            pipeline = MediaPipeline(coordinator.store) if coordinator.store else None
+            if pipeline is None:
+                await answer_callback_safe(query, "⚠️ Persistent store unavailable.", show_alert=True)
+                return True
+            fid, err_reason = await pipeline.upload_character_media_detailed(
+                coordinator.bot,
+                entry,
+                channel_id=coordinator.config.media_channel_id,
+                bot_username=coordinator.config.bot_username,
+                force=True,
+                entry_loader=coordinator.db.get_character_entry,
+            )
+            doc = render_artwork_detail_doc(coordinator, access, cid)
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(query, "✅ Refreshed." if fid else f"❌ {err_reason}", show_alert=not bool(fid))
+            return True
+
+        if sub == "faildet" and len(args) >= 2:
+            cid = ":".join(args[1:])
+            entry = coordinator.db.get_character_entry(cid)
+            if not access.has("media.view", universe_id=entry.universe_id):
+                await answer_callback_safe(query, "⛔ Permission denied.", show_alert=True)
+                return True
+            doc = render_failed_artwork_detail_doc(coordinator, cid)
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(query)
+            return True
+
+        if sub == "retryrec" and len(args) >= 2:
+            from app.telegram.media_maintenance import retry_recoverable_failures
+
+            univ_arg = args[1]
+            uid_scope = None if univ_arg == "all" else univ_arg
+            if not access.has("media.edit", universe_id=uid_scope):
+                await answer_callback_safe(query, "⛔ Permission denied.", show_alert=True)
+                return True
+            res = await retry_recoverable_failures(coordinator, universe_id=uid_scope, actor_id=actor_id)
+            doc = render_media_failures_doc(coordinator, access, universe_id=uid_scope, page=0)
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(
+                query,
+                f"Retried {res['retried']}: {res['succeeded']} fixed, {res['still_failed']} failed, {res['skipped_permanent']} permanent skipped.",
+                show_alert=True,
+            )
+            return True
+
+        if sub == "reverify" and len(args) >= 2:
+            from app.telegram.media_maintenance import reverify_character_artwork
+
+            cid = ":".join(args[1:])
+            entry = coordinator.db.get_character_entry(cid)
+            if not access.has("media.edit", universe_id=entry.universe_id):
+                await answer_callback_safe(query, "⛔ Permission denied.", show_alert=True)
+                return True
+            ok, msg = await reverify_character_artwork(coordinator, cid, actor_id=actor_id)
+            await send_message_safe(coordinator.bot, chat_id=chat_id, text=msg)
+            await answer_callback_safe(query, "Reverified." if ok else "Mismatch / failed.")
+            return True
+
+        if sub == "maint":
+            if not access.is_owner:
+                await answer_callback_safe(query, "⛔ Owner-only.", show_alert=True)
+                return True
+            doc = render_media_maintenance_doc(coordinator)
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(query)
+            return True
+
+        if sub == "audit":
+            from app.telegram.media_maintenance import audit_media_consistency
+
+            if not access.is_owner:
+                await answer_callback_safe(query, "⛔ Owner-only.", show_alert=True)
+                return True
+            univ_arg = args[1] if len(args) >= 2 else "all"
+            uid_scope = None if univ_arg == "all" else univ_arg
+            a = audit_media_consistency(coordinator, universe_id=uid_scope)
+            await send_message_safe(
+                coordinator.bot,
+                chat_id=chat_id,
+                text=(
+                    f"🔍 <b>Media Audit ({esc(a['universe_id'])})</b>\n"
+                    f"Total: {a['total_characters']} | Ready: {a['Ready']} | Missing: {a['Missing']} | "
+                    f"Failed: {a['Failed']} | Outdated: {a['Outdated']}\n"
+                    f"Active Posts: {a['tracked_active_posts']} | Duplicates: {a['duplicate_post_count']} | "
+                    f"Pending Deletions: {a['pending_deletions']} | Inconsistent Cache: {len(a['inconsistent_cache'])}"
+                ),
+            )
+            await answer_callback_safe(query, "Audit complete.")
+            return True
+
+        if sub == "cleanprev":
+            from app.telegram.media_maintenance import preview_duplicate_cleanup
+
+            if not access.is_owner:
+                await answer_callback_safe(query, "⛔ Owner-only.", show_alert=True)
+                return True
+            univ_arg = args[1] if len(args) >= 2 else "all"
+            uid_scope = None if univ_arg == "all" else univ_arg
+            prev = preview_duplicate_cleanup(coordinator, universe_id=uid_scope)
+            await send_message_safe(
+                coordinator.bot,
+                chat_id=chat_id,
+                text=(
+                    f"👀 <b>Duplicate Cleanup Preview ({esc(univ_arg)})</b>\n"
+                    f"Tracked duplicate active posts: <b>{prev['duplicate_active']}</b>\n"
+                    f"Tracked superseded/pending posts: <b>{prev['superseded']}</b>\n"
+                    f"Total deletable posts: <b>{len(prev['to_delete'])}</b>"
+                ),
+            )
+            await answer_callback_safe(query)
+            return True
+
+        if sub == "cleanconf":
+            if not access.is_owner:
+                await answer_callback_safe(query, "⛔ Owner-only.", show_alert=True)
+                return True
+            univ_arg = args[1] if len(args) >= 2 else "all"
+            doc = RichDocument(
+                title="⚠️ Confirm Duplicate Cleanup",
+                subtitle=f"Scope: {univ_arg}",
+                blocks=(
+                    RichParagraph("This will delete tracked duplicate and superseded bot-managed posts from the media channel. Active canonical posts and unrelated channel messages are preserved."),
+                ),
+                top_buttons=(
+                    (
+                        RichButton("✅ Confirm Cleanup", callback_data=f"adm:med2:cleanexec:{univ_arg}", style=STYLE_DANGER),
+                        RichButton("✖ Cancel", callback_data="adm:med2:maint"),
+                    ),
+                ),
+            )
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(query)
+            return True
+
+        if sub == "cleanexec":
+            from app.telegram.media_maintenance import execute_duplicate_cleanup
+
+            if not access.is_owner:
+                await answer_callback_safe(query, "⛔ Owner-only.", show_alert=True)
+                return True
+            univ_arg = args[1] if len(args) >= 2 else "all"
+            uid_scope = None if univ_arg == "all" else univ_arg
+            res = await execute_duplicate_cleanup(coordinator, universe_id=uid_scope, actor_id=actor_id)
+            doc = render_media_maintenance_doc(coordinator)
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(
+                query, f"Cleanup: {res['deleted']} deleted, {res['failed']} failed.", show_alert=True
+            )
+            return True
+
+        if sub == "repair":
+            from app.telegram.media_maintenance import repair_cache_inconsistencies
+
+            if not access.is_owner:
+                await answer_callback_safe(query, "⛔ Owner-only.", show_alert=True)
+                return True
+            res = repair_cache_inconsistencies(coordinator, actor_id=actor_id)
+            doc = render_media_maintenance_doc(coordinator)
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(query, f"Repaired {res['repaired']} cache entries.", show_alert=True)
+            return True
+
+        if sub == "rebuild":
+            if not access.is_owner:
+                await answer_callback_safe(query, "⛔ Owner-only.", show_alert=True)
+                return True
+            coordinator.set_admin_input_state(actor_id, "med2_rebuild", "")
+            await send_message_safe(
+                coordinator.bot,
+                chat_id=chat_id,
+                text="🏗️ Send the replacement Telegram channel ID (e.g. <code>-1001234567890</code>) where the bot is already an admin:",
+            )
+            await answer_callback_safe(query)
+            return True
+
+        if sub == "rbcancel":
+            from app.telegram.media_maintenance import cancel_channel_rebuild
+
+            if not access.is_owner:
+                await answer_callback_safe(query, "⛔ Owner-only.", show_alert=True)
+                return True
+            cancel_channel_rebuild(coordinator)
+            doc = render_media_maintenance_doc(coordinator)
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(query, "Rebuild cancelled.")
+            return True
+
+        if sub == "rbresume":
+            from app.telegram.media_maintenance import resume_channel_rebuild
+
+            if not access.is_owner:
+                await answer_callback_safe(query, "⛔ Owner-only.", show_alert=True)
+                return True
+            _ok, msg = await resume_channel_rebuild(coordinator, actor_id=actor_id)
+            doc = render_media_maintenance_doc(coordinator)
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(query, msg[:180], show_alert=True)
+            return True
+
+        if sub == "rbback":
+            from app.telegram.media_maintenance import rollback_channel_rebuild
+
+            if not access.is_owner:
+                await answer_callback_safe(query, "⛔ Owner-only.", show_alert=True)
+                return True
+            _ok, msg = rollback_channel_rebuild(coordinator, actor_id=actor_id)
+            doc = render_media_maintenance_doc(coordinator)
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(query, msg[:180], show_alert=True)
             return True
 
         if sub == "attr" and len(args) >= 2:

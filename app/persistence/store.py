@@ -42,7 +42,7 @@ from app.persistence.models import (
     timeout_policy_to_dict,
 )
 
-SCHEMA_VERSION = 13
+SCHEMA_VERSION = 14
 
 _MIGRATIONS: dict[int, tuple[str, ...]] = {
     1: (
@@ -382,6 +382,36 @@ _MIGRATIONS: dict[int, tuple[str, ...]] = {
     ),
     13: (
         "ALTER TABLE media_assets ADD COLUMN last_error TEXT NOT NULL DEFAULT ''",
+    ),
+    14: (
+        """
+        CREATE TABLE IF NOT EXISTS media_channel_posts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            character_id TEXT NOT NULL,
+            universe_id TEXT NOT NULL,
+            media_key TEXT NOT NULL,
+            channel_id TEXT NOT NULL,
+            message_id INTEGER NOT NULL,
+            telegram_file_id TEXT NOT NULL DEFAULT '',
+            status TEXT NOT NULL DEFAULT 'active',
+            superseded_reason TEXT NOT NULL DEFAULT '',
+            last_delete_error TEXT NOT NULL DEFAULT '',
+            delete_attempts INTEGER NOT NULL DEFAULT 0,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            UNIQUE(channel_id, message_id)
+        )
+        """,
+        "CREATE INDEX IF NOT EXISTS idx_mcp_char_status ON media_channel_posts(character_id, status)",
+        "CREATE INDEX IF NOT EXISTS idx_mcp_status ON media_channel_posts(status, universe_id)",
+        """
+        CREATE TABLE IF NOT EXISTS media_upload_locks (
+            lock_key TEXT PRIMARY KEY,
+            owner_id TEXT NOT NULL,
+            expires_at REAL NOT NULL,
+            updated_at TEXT NOT NULL
+        )
+        """,
     ),
 }
 
@@ -1366,6 +1396,201 @@ class SqliteMatchStore:
         ]
         failed.sort(key=lambda d: (str(d.get("universe_id", "")), str(d.get("character_id", ""))))
         return failed[:limit]
+
+    def list_media_assets(
+        self, universe_id: str | None = None, *, limit: int = 5000
+    ) -> list[dict[str, Any]]:
+        where = "WHERE universe_id = ?" if universe_id else ""
+        params: tuple[Any, ...] = (universe_id,) if universe_id else ()
+        rows = self._conn.execute(
+            f"SELECT * FROM media_assets {where} ORDER BY updated_at DESC, media_key ASC LIMIT ?",
+            (*params, limit),
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def record_media_channel_post(
+        self,
+        *,
+        character_id: str,
+        universe_id: str,
+        media_key: str,
+        channel_id: str,
+        message_id: int,
+        telegram_file_id: str = "",
+        status: str = "active",
+    ) -> None:
+        now = _utc_iso()
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            self._conn.execute(
+                """
+                INSERT INTO media_channel_posts (
+                    character_id, universe_id, media_key, channel_id, message_id,
+                    telegram_file_id, status, created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(channel_id, message_id) DO UPDATE SET
+                    character_id = excluded.character_id,
+                    universe_id = excluded.universe_id,
+                    media_key = excluded.media_key,
+                    telegram_file_id = excluded.telegram_file_id,
+                    status = excluded.status,
+                    updated_at = excluded.updated_at
+                """,
+                (
+                    character_id,
+                    universe_id,
+                    media_key,
+                    str(channel_id),
+                    int(message_id),
+                    telegram_file_id,
+                    status,
+                    now,
+                    now,
+                ),
+            )
+            self._conn.execute("COMMIT")
+        except Exception as exc:
+            self._conn.execute("ROLLBACK")
+            raise PersistenceError(f"Failed recording media channel post: {exc}") from exc
+
+    def list_media_channel_posts(
+        self,
+        universe_id: str | None = None,
+        *,
+        character_id: str | None = None,
+        status: str | None = None,
+        limit: int = 5000,
+    ) -> list[dict[str, Any]]:
+        clauses: list[str] = []
+        params: list[Any] = []
+        if universe_id:
+            clauses.append("universe_id = ?")
+            params.append(universe_id)
+        if character_id:
+            clauses.append("character_id = ?")
+            params.append(character_id)
+        if status:
+            clauses.append("status = ?")
+            params.append(status)
+        where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+        rows = self._conn.execute(
+            f"SELECT * FROM media_channel_posts {where} ORDER BY id DESC LIMIT ?",
+            (*params, limit),
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def mark_channel_post_superseded(
+        self,
+        *,
+        character_id: str,
+        keep_message_id: int | None = None,
+        channel_id: str | None = None,
+        reason: str = "replaced",
+    ) -> list[dict[str, Any]]:
+        now = _utc_iso()
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            clauses = ["character_id = ?", "status = 'active'"]
+            params: list[Any] = [character_id]
+            if keep_message_id is not None:
+                clauses.append("message_id != ?")
+                params.append(int(keep_message_id))
+            if channel_id is not None:
+                clauses.append("channel_id = ?")
+                params.append(str(channel_id))
+            where = " AND ".join(clauses)
+            rows = self._conn.execute(
+                f"SELECT * FROM media_channel_posts WHERE {where}",
+                tuple(params),
+            ).fetchall()
+            if rows:
+                self._conn.execute(
+                    f"UPDATE media_channel_posts SET status = 'superseded', superseded_reason = ?, updated_at = ? WHERE {where}",
+                    (reason, now, *params),
+                )
+            self._conn.execute("COMMIT")
+            return [dict(r) for r in rows]
+        except Exception:
+            self._conn.execute("ROLLBACK")
+            return []
+
+    def mark_channel_post_deleted(self, channel_id: str, message_id: int) -> None:
+        now = _utc_iso()
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            self._conn.execute(
+                "UPDATE media_channel_posts SET status = 'deleted', last_delete_error = '', updated_at = ? WHERE channel_id = ? AND message_id = ?",
+                (now, str(channel_id), int(message_id)),
+            )
+            self._conn.execute("COMMIT")
+        except Exception:
+            self._conn.execute("ROLLBACK")
+
+    def record_channel_post_delete_failure(
+        self, channel_id: str, message_id: int, error: str
+    ) -> None:
+        now = _utc_iso()
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            self._conn.execute(
+                """
+                UPDATE media_channel_posts
+                SET status = 'pending_deletion',
+                    last_delete_error = ?,
+                    delete_attempts = delete_attempts + 1,
+                    updated_at = ?
+                WHERE channel_id = ? AND message_id = ?
+                """,
+                (error[:300], now, str(channel_id), int(message_id)),
+            )
+            self._conn.execute("COMMIT")
+        except Exception:
+            self._conn.execute("ROLLBACK")
+
+    def acquire_media_upload_lock(
+        self, lock_key: str, owner_id: str, *, ttl_seconds: float = 60.0
+    ) -> bool:
+        import time as _time
+
+        now_ts = _time.time()
+        expires_at = now_ts + max(5.0, ttl_seconds)
+        now_iso = _utc_iso()
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            row = self._conn.execute(
+                "SELECT owner_id, expires_at FROM media_upload_locks WHERE lock_key = ?",
+                (lock_key,),
+            ).fetchone()
+            if row is not None and float(row["expires_at"]) > now_ts and str(row["owner_id"]) != owner_id:
+                self._conn.execute("COMMIT")
+                return False
+            self._conn.execute(
+                """
+                INSERT INTO media_upload_locks (lock_key, owner_id, expires_at, updated_at)
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT(lock_key) DO UPDATE SET
+                    owner_id = excluded.owner_id,
+                    expires_at = excluded.expires_at,
+                    updated_at = excluded.updated_at
+                """,
+                (lock_key, owner_id, expires_at, now_iso),
+            )
+            self._conn.execute("COMMIT")
+            return True
+        except Exception:
+            self._conn.execute("ROLLBACK")
+            return False
+
+    def release_media_upload_lock(self, lock_key: str, owner_id: str) -> None:
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            self._conn.execute(
+                "DELETE FROM media_upload_locks WHERE lock_key = ? AND owner_id = ?",
+                (lock_key, owner_id),
+            )
+            self._conn.execute("COMMIT")
+        except Exception:
+            self._conn.execute("ROLLBACK")
 
     # ------------------------------------------------------------------
     # Admin Audit Log, Settings, Known Chats, Diagnostics & Stats (v2)

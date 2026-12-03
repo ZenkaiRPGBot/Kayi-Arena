@@ -171,7 +171,7 @@ def test_lifecycle_validation_and_publication_safeguards() -> None:
         db.publish_dataset("u1", "u1-v1")
     assert e_pub_min.value.code is DatabaseErrorCode.PUBLICATION_BLOCKED
 
-    # Add 15th char with UNVERIFIED image -> still blocked for production
+    # Add 15th char with UNVERIFIED image -> artwork is decoupled from gameplay, so publication succeeds
     db.update_character_evaluation(
         "cand_1",
         power=4,
@@ -179,12 +179,6 @@ def test_lifecycle_validation_and_publication_safeguards() -> None:
     )
     db.submit_for_review("cand_1")
     db.approve_character("cand_1")
-    with pytest.raises(DatabaseError) as e_img:
-        db.publish_dataset("u1", "u1-v1")
-    assert e_img.value.code is DatabaseErrorCode.PUBLICATION_BLOCKED
-
-    # Verify image -> publishes cleanly even with zero healers (no mandatory healer quota)
-    db.update_image_metadata("cand_1", _verified_image("cand_1"))
     manifest, report = db.publish_dataset("u1", "u1-v1")
     assert len(manifest.records) == 15
     assert report.healer_capable_count == 0

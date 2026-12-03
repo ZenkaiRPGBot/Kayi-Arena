@@ -740,11 +740,6 @@ class MongoCharacterDatabase:
                         DatabaseErrorCode.PUBLICATION_BLOCKED,
                         f"Production publication blocked: {entry.character_id!r} is {entry.status.value}",
                     )
-                if entry.image.status is not ImageValidationStatus.VERIFIED:
-                    raise DatabaseError(
-                        DatabaseErrorCode.PUBLICATION_BLOCKED,
-                        f"Production publication blocked: {entry.character_id!r} image is {entry.image.status.value}",
-                    )
 
             if entry.power is None or entry.fit is None:
                 raise DatabaseError(
@@ -962,8 +957,9 @@ class MongoCharacterDatabase:
                     version = self.get_latest_published_version(
                         universe.universe_id, kind=kind
                     )
-                    if version is None or not self._published_images_verified(version):
+                    if version is None:
                         continue
+                    self.load_manifest(version, verify_payload=True)
                 except (DatasetValidationError, ValueError, KeyError, TypeError) as exc:
                     logger.warning(
                         "Production eligibility withheld for %s: %s",

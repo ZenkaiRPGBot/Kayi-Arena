@@ -916,11 +916,6 @@ class CharacterDatabase:
                         DatabaseErrorCode.PUBLICATION_BLOCKED,
                         f"Production publication blocked: {entry.character_id!r} is {entry.status.value}",
                     )
-                if entry.image.status is not ImageValidationStatus.VERIFIED:
-                    raise DatabaseError(
-                        DatabaseErrorCode.PUBLICATION_BLOCKED,
-                        f"Production publication blocked: {entry.character_id!r} image is {entry.image.status.value}",
-                    )
             if entry.power is None or entry.fit is None:
                 raise DatabaseError(
                     DatabaseErrorCode.PUBLICATION_BLOCKED,
@@ -1154,20 +1149,38 @@ class CharacterDatabase:
     ) -> tuple[Universe, ...]:
         """Return active universes with a published dataset of ``kind``.
 
-        Non-production datasets only need a publication to exist. Production
-        eligibility additionally requires every character in the latest
-        production publication to still have a verified image, so an artwork
-        regression hides the universe from selection.
+        Artwork is a presentation asset, not a gameplay dependency: any active
+        universe with a valid published dataset remains playable regardless of
+        individual artwork status.
         """
         eligible: list[Universe] = []
         for universe in self.list_universes(active_only=True):
             version = self.get_latest_published_version(universe.universe_id, kind=kind)
             if version is None:
                 continue
-            if kind is DatasetKind.PRODUCTION and not self._published_images_verified(
-                version
-            ):
-                continue
+            if kind is DatasetKind.PRODUCTION:
+                changes = self._conn.total_changes
+                cache = getattr(self, "_pub_manifest_valid_cache", None)
+                if cache is None:
+                    cache = {}
+                    self._pub_manifest_valid_cache = cache
+                cached = cache.get(version)
+                if cached is None or cached[0] != changes:
+                    try:
+                        self.load_manifest(version, verify_payload=True)
+                        cache[version] = (changes, True)
+                    except (
+                        DatabaseError,
+                        DatasetValidationError,
+                        KeyError,
+                        AttributeError,
+                        TypeError,
+                        ValueError,
+                    ):
+                        cache[version] = (changes, False)
+                        continue
+                elif not cached[1]:
+                    continue
             eligible.append(universe)
         return tuple(eligible)
 

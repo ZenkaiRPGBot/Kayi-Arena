@@ -37,6 +37,20 @@ MAX_CALLBACK_DATA_BYTES = 64
 VALID_BUTTON_STYLES = frozenset({STYLE_SUCCESS, STYLE_PRIMARY, STYLE_DANGER})
 
 
+def _build_expandable_quote_block(blk: RichExpandableQuote) -> Any:
+    """Construct InputRichBlockExpandableBlockQuotation compatible with both aiogram 3.31 and 3.34+."""
+    quote_cls = _aiogram_types.InputRichBlockExpandableBlockQuotation
+    fields = getattr(quote_cls, "model_fields", {})
+    kwargs: dict[str, Any] = {}
+    if "blocks" in fields:
+        kwargs["blocks"] = [_aiogram_types.InputRichBlockParagraph(text=blk.text)]
+    else:
+        kwargs["text"] = blk.text
+    if blk.label and "credit" in fields:
+        kwargs["credit"] = blk.label
+    return quote_cls(**kwargs)
+
+
 def supports_native_rich_messages() -> bool:
     """Return True if the installed aiogram package exposes native Rich Message types."""
     return hasattr(_aiogram_types, "InputRichMessage") and hasattr(
@@ -488,20 +502,14 @@ class RichDocument:
                 rows.extend([[cell_cls(text=str(c), align="left", valign="top") for c in r] for r in blk.rows])
                 blocks_out.append(_aiogram_types.InputRichBlockTable(cells=rows, is_compact=True))
             elif isinstance(blk, RichExpandableQuote):
-                quote_kwargs: dict[str, Any] = {"text": blk.text}
-                if blk.label:
-                    quote_kwargs["credit"] = blk.label
-                blocks_out.append(_aiogram_types.InputRichBlockExpandableBlockQuotation(**quote_kwargs))
+                blocks_out.append(_build_expandable_quote_block(blk))
             elif isinstance(blk, RichCollapsibleSection):
                 inner: list[Any] = []
                 for sub in blk.blocks:
                     if isinstance(sub, RichParagraph):
                         inner.append(_aiogram_types.InputRichBlockParagraph(text=sub.text))
                     elif isinstance(sub, RichExpandableQuote):
-                        sub_quote_kwargs: dict[str, Any] = {"text": sub.text}
-                        if sub.label:
-                            sub_quote_kwargs["credit"] = sub.label
-                        inner.append(_aiogram_types.InputRichBlockExpandableBlockQuotation(**sub_quote_kwargs))
+                        inner.append(_build_expandable_quote_block(sub))
                     elif isinstance(sub, RichTable):
                         cell_cls = _aiogram_types.RichBlockTableCell
                         rows = [[cell_cls(text=h, align="left", valign="top", is_header=True) for h in sub.headers]]

@@ -150,12 +150,12 @@
       "release_id": "2026.12.03-stabilization-and-admin-ui",
       "date": "2026-12-03",
       "build": "",
-      "title": "Critical Stabilization & Admin UI Completion",
+      "title": "Permanent Artwork Lifecycle Repair & Admin UI Stabilization",
       "notes": [
-        "Recovered all 236 approved Naruto character descriptions by normalizing dattebayo ID separators and preventing empty overwrites across restarts.",
-        "Stopped unexpected MEDIA_CHANNEL_ID uploads during gameplay/drafting/browser cache misses and added per-key upload locks to prevent concurrent duplicate uploads.",
-        "Fixed /setart (URL, file_id, and photo/image-document reply) via a shared artwork replacement flow that resets review state and invalidates only the target character cache.",
-        "Fixed numbered character selection buttons in Admin UI 2.0 by correcting InputRichBlockExpandableBlockQuotation fields for aiogram 3.34.0."
+        "Decoupled artwork verification from gameplay eligibility so Naruto and One Piece remain playable regardless of individual artwork failures.",
+        "Fixed numbered character selection in /admin for colon-separated IDs (Obito, Naruto) and aiogram 3.31/3.34 Rich Message compatibility with standard HTML fallback.",
+        "Simplified /setart and Admin artwork replacement with name/ID/partial matching, disambiguation picker, rollback on failure, superseded channel post cleanup, and immediate owner approval.",
+        "Redesigned Bulk Media Manager with searchable Manage Artwork, actionable failure recovery, Retry Recoverable, and owner-only Media Channel Maintenance (/mediaaudit, /mediaclean, /mediarebuild)."
       ]
     }
   ]

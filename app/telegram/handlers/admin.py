@@ -586,6 +586,8 @@ _ACTION_PERMISSION_MAP: dict[str, str] = {
     "mretry": "media.edit",
     "mrep": "media.edit",
     "mrepc": "media.edit",
+    "setartp": "media.edit",
+    "setartc": "media.edit",
     "wvid": "media.welcome_video",
     "wvidset": "media.welcome_video",
     "wvidc": "media.welcome_video",
@@ -604,11 +606,41 @@ def _resolve_action_universe(
         return args[0]
     if action == "chars" and args[0] != "menu":
         return args[0]
-    if action in {"chview", "chconf", "chsub", "chappr", "chreopen", "mprev", "mrep"}:
+    if action == "setartp" and args:
+        cid = ":".join(args[1:]) if len(args) >= 2 and len(args[0]) == 6 else ":".join(args)
         try:
-            return coordinator.db.get_character_entry(args[0]).universe_id
+            return coordinator.db.get_character_entry(cid).universe_id
         except Exception:
             return None
+    if action in {"chview", "chconf", "chsub", "chappr", "chreopen", "mprev", "mrep"}:
+        try:
+            return coordinator.db.get_character_entry(":".join(args)).universe_id
+        except Exception:
+            return None
+    if action == "ch2sec" and len(args) >= 2:
+        try:
+            return coordinator.db.get_character_entry(":".join(args[:-1])).universe_id
+        except Exception:
+            return None
+    if action == "ch2" and len(args) >= 2:
+        sub = args[0]
+        if sub == "rev" and coordinator.store is not None:
+            rev = coordinator.store.get_character_revision(args[1])
+            if rev is not None:
+                try:
+                    return coordinator.db.get_character_entry(rev["character_id"]).universe_id
+                except Exception:
+                    return None
+        elif sub == "restore" and len(args) >= 3:
+            try:
+                return coordinator.db.get_character_entry(":".join(args[1:-1])).universe_id
+            except Exception:
+                return None
+        else:
+            try:
+                return coordinator.db.get_character_entry(":".join(args[1:])).universe_id
+            except Exception:
+                return None
     if action in {"mterm", "mtermc"}:
         match = coordinator.manager.get_match(args[0])
         return match.universe_id if match is not None else None
@@ -1211,14 +1243,14 @@ async def _handle_admin_callback_inner(
         return
 
     if action == "chview" and args:
-        cid = args[0]
+        cid = ":".join(args)
         doc = render_char_profile_v2(coordinator, actor_id, cid, access)
         await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
         await answer_callback_safe(query)
         return
 
     if action == "chsub" and args:
-        cid = args[0]
+        cid = ":".join(args)
         entry = coordinator.db.submit_for_review(cid)
         if coordinator.store:
             coordinator.store.record_admin_action(
@@ -1232,7 +1264,7 @@ async def _handle_admin_callback_inner(
         return
 
     if action == "chappr" and args:
-        cid = args[0]
+        cid = ":".join(args)
         entry = coordinator.db.get_character_entry(cid)
         kb = InlineKeyboardMarkup(
             inline_keyboard=[
@@ -1253,7 +1285,7 @@ async def _handle_admin_callback_inner(
         return
 
     if action == "chconf" and args:
-        cid = args[0]
+        cid = ":".join(args)
         entry = coordinator.db.approve_character(cid)
         if coordinator.store:
             coordinator.store.record_admin_action(
@@ -1276,7 +1308,7 @@ async def _handle_admin_callback_inner(
         return
 
     if action == "chreopen" and args:
-        cid = args[0]
+        cid = ":".join(args)
         entry = coordinator.db.reopen_to_draft(cid)
         if coordinator.store:
             coordinator.store.record_admin_action(
@@ -2000,7 +2032,7 @@ async def _handle_admin_callback_inner(
         return
 
     if action == "mprev" and args:
-        cid = args[0]
+        cid = ":".join(args)
         entry = coordinator.db.get_character_entry(cid)
         photo = await coordinator.media_resolver.resolve_card_photo_async(
             coordinator.bot,
@@ -2032,7 +2064,7 @@ async def _handle_admin_callback_inner(
         return
 
     if action == "mrep" and args:
-        cid = args[0]
+        cid = ":".join(args)
         entry = coordinator.db.get_character_entry(cid)
         coordinator.set_admin_input_state(actor_id, "replace_image", cid)
         await edit_message_text_safe(
@@ -2060,6 +2092,64 @@ async def _handle_admin_callback_inner(
             reply_markup=InlineKeyboardMarkup(
                 inline_keyboard=[[_btn("« Back to Media", "adm:media")]]
             ),
+        )
+        await answer_callback_safe(query)
+        return
+
+    if action == "setartc":
+        pending = getattr(coordinator, "_pending_setart", {})
+        cur = pending.get(actor_id)
+        if args and cur and cur.get("pick_id") != args[0]:
+            await answer_callback_safe(query, "This picker has been superseded.", show_alert=True)
+            return
+        pending.pop(actor_id, None)
+        await edit_message_text_safe(
+            coordinator.bot,
+            chat_id=chat_id,
+            message_id=msg_id,
+            text="✖ Artwork replacement selection cancelled.",
+        )
+        await answer_callback_safe(query)
+        return
+
+    if action == "setartp" and args:
+        from app.telegram.media import replace_character_artwork
+
+        pending = getattr(coordinator, "_pending_setart", {})
+        cur = pending.get(actor_id)
+        if not cur:
+            await answer_callback_safe(query, "Selection expired. Please run /setart again.", show_alert=True)
+            return
+        if cur.get("pick_id") and len(args) >= 2:
+            if args[0] != cur["pick_id"]:
+                await answer_callback_safe(query, "This picker has been superseded. Use the latest picker.", show_alert=True)
+                return
+            cid = ":".join(args[1:])
+        else:
+            cid = ":".join(args)
+        payload = pending.pop(actor_id, None)
+        if not payload:
+            await answer_callback_safe(query, "Selection expired. Please run /setart again.", show_alert=True)
+            return
+        entry = coordinator.db.get_character_entry(cid)
+        if not access.can_access_universe(entry.universe_id):
+            await answer_callback_safe(query, "⛔ Universe scope denied.", show_alert=True)
+            return
+        res = await replace_character_artwork(
+            coordinator,
+            entry,
+            actor_id=actor_id,
+            url_or_file_id=str(payload.get("url_or_file_id") or ""),
+            telegram_file_id=str(payload.get("telegram_file_id") or ""),
+            telegram_file_unique_id=str(payload.get("telegram_file_unique_id") or ""),
+        )
+        if res.ok:
+            coordinator.record_admin_audit(actor_id, "char_art_set", target_type="character", target_id=cid)
+        await edit_message_text_safe(
+            coordinator.bot,
+            chat_id=chat_id,
+            message_id=msg_id,
+            text=res.message,
         )
         await answer_callback_safe(query)
         return

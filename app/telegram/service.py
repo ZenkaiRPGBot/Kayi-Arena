@@ -210,6 +210,13 @@ class ArenaTelegramCoordinator:
                 pass
         self.browser_service = CharacterBrowserService(db, dataset_kind=config.dataset_kind)
         self.media_resolver = CharacterMediaResolver(store)
+        if store is not None:
+            try:
+                from app.telegram.media import reconcile_owner_artwork_replacements
+
+                reconcile_owner_artwork_replacements(db, store, self.media_resolver)
+            except Exception:
+                pass
         self.gameplay_logger = GameplayLogger(bot, channel_id=config.arena_log_channel_id)
 
         self._player_names: dict[str, str] = {}

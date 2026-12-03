@@ -497,6 +497,9 @@ def categorize_media_error(last_error: str) -> tuple[str, str]:
     return "Other Error", "Inspect recorded error and retry or replace artwork via /setart."
 
 
+_SHARED_UPLOAD_LOCKS: dict[str, asyncio.Lock] = {}
+
+
 class MediaPipeline:
     """SSRF-safe image downloader, 960x540 standardizer, and Telegram media channel uploader."""
 
@@ -704,20 +707,39 @@ class MediaPipeline:
         if not raw_ref:
             return None, "missing source URL"
         cache_key = CharacterMediaResolver._cache_key(entry, raw_ref)
-        lock = self._upload_locks.setdefault(cache_key, asyncio.Lock())
+        lock_key = f"{entry.character_id}:{channel_id}"
+        lock = _SHARED_UPLOAD_LOCKS.setdefault(lock_key, asyncio.Lock())
         async with lock:
-            return await self._upload_character_media_detailed_locked(
-                bot,
-                entry,
-                raw_ref=raw_ref,
-                cache_key=cache_key,
-                channel_id=channel_id,
-                bot_username=bot_username,
-                force=force,
-                client=client,
-                resolve_dns=resolve_dns,
-                entry_loader=entry_loader,
-            )
+            import uuid as _uuid
+
+            lock_owner = _uuid.uuid4().hex
+            acquired_store_lock = False
+            if self._store is not None and hasattr(self._store, "acquire_media_upload_lock"):
+                for _attempt in range(3):
+                    acquired_store_lock = self._store.acquire_media_upload_lock(
+                        lock_key, lock_owner, ttl_seconds=60.0
+                    )
+                    if acquired_store_lock:
+                        break
+                    await asyncio.sleep(0.25)
+                if not acquired_store_lock:
+                    return None, "upload already in progress"
+            try:
+                return await self._upload_character_media_detailed_locked(
+                    bot,
+                    entry,
+                    raw_ref=raw_ref,
+                    cache_key=cache_key,
+                    channel_id=channel_id,
+                    bot_username=bot_username,
+                    force=force,
+                    client=client,
+                    resolve_dns=resolve_dns,
+                    entry_loader=entry_loader,
+                )
+            finally:
+                if acquired_store_lock and hasattr(self._store, "release_media_upload_lock"):
+                    self._store.release_media_upload_lock(lock_key, lock_owner)
 
     async def _upload_character_media_detailed_locked(
         self,
@@ -1048,6 +1070,30 @@ class MediaPipeline:
                 attribution=entry.image.source_ref,
                 last_error=last_error,
             )
+            if hasattr(self._store, "record_media_channel_post"):
+                self._store.record_media_channel_post(
+                    character_id=entry.character_id,
+                    universe_id=entry.universe_id,
+                    media_key=cache_key,
+                    channel_id=str(channel_id),
+                    message_id=message_id_to_store,
+                    telegram_file_id=file_id,
+                    status="active",
+                )
+                superseded = self._store.mark_channel_post_superseded(
+                    character_id=entry.character_id,
+                    keep_message_id=message_id_to_store,
+                    channel_id=str(channel_id),
+                    reason="replaced",
+                )
+                for old_post in superseded:
+                    old_pid = int(old_post["message_id"])
+                    if old_pid == old_msg_id and pending_delete_msg_id is None:
+                        self._store.mark_channel_post_deleted(str(channel_id), old_pid)
+                    elif old_pid == pending_delete_msg_id:
+                        self._store.record_channel_post_delete_failure(
+                            str(channel_id), old_pid, "delete_failed"
+                        )
         return file_id, None
 
     async def upload_character_media(
@@ -1783,16 +1829,105 @@ class ArtworkReplacementResult:
     uploaded_file_id: str | None = None
 
 
-def _reset_artwork_review_fields(existing_artwork: Mapping[str, Any]) -> dict[str, Any]:
+def _owner_artwork_fields(existing_artwork: Mapping[str, Any]) -> dict[str, Any]:
     return {
         **dict(existing_artwork),
-        "identity_verification_status": "unreviewed",
-        "incarnation_verification_status": "unreviewed",
-        "technical_validation_status": "pending",
-        "usage_rights_cleared": False,
-        "publication_status": "pending",
-        "publication_cleared": False,
+        "technical_validation_status": "verified",
+        "owner_approved": True,
+        "owner_replaced": True,
+        "usage_rights_cleared": bool(existing_artwork.get("usage_rights_cleared", False)),
     }
+
+
+def _persist_owner_artwork_override(
+    store: Any, character_id: str, url_or_ref: str, *, telegram_file_id: str = ""
+) -> None:
+    if store is None or not hasattr(store, "set_setting"):
+        return
+    import json as _json
+
+    payload = {
+        "character_id": character_id,
+        "url_or_ref": url_or_ref,
+        "telegram_file_id": telegram_file_id,
+    }
+    store.set_setting(f"owner_art:{character_id}", _json.dumps(payload, sort_keys=True))
+    if hasattr(store, "get_setting"):
+        raw_idx = store.get_setting("owner_art_index", "[]")
+        try:
+            idx = list(_json.loads(raw_idx))
+        except Exception:
+            idx = []
+        if character_id not in idx:
+            idx.append(character_id)
+            store.set_setting("owner_art_index", _json.dumps(idx))
+
+
+def reconcile_owner_artwork_replacements(
+    db: Any, store: Any, media_resolver: CharacterMediaResolver | None = None
+) -> int:
+    """Ensure intentional owner artwork replacements in store are not overwritten by dataset bootstrap."""
+    if store is None or not hasattr(store, "get_setting"):
+        return 0
+    import json as _json
+    from app.database import ImageMetadata, ImageValidationStatus
+
+    raw_idx = store.get_setting("owner_art_index", "[]")
+    try:
+        idx = list(_json.loads(raw_idx))
+    except Exception:
+        return 0
+    reconciled = 0
+    for cid in idx:
+        raw = store.get_setting(f"owner_art:{cid}", "")
+        if not raw:
+            continue
+        try:
+            data = _json.loads(raw)
+        except Exception:
+            continue
+        ref = str(data.get("url_or_ref") or "").strip()
+        tg_id = str(data.get("telegram_file_id") or "").strip()
+        if not ref:
+            continue
+        try:
+            entry = db.get_character_entry(cid)
+        except Exception:
+            continue
+        if entry.image.url_or_ref != ref or entry.image.status is not ImageValidationStatus.VERIFIED:
+            new_img = ImageMetadata(
+                url_or_ref=ref,
+                status=ImageValidationStatus.VERIFIED,
+                source_ref=entry.image.source_ref,
+                checksum="",
+            )
+            updated = db.update_image_metadata(
+                cid, new_img, artwork=_owner_artwork_fields(entry.artwork)
+            )
+            if media_resolver is not None and tg_id:
+                media_resolver.record_telegram_file_id(updated, tg_id, source_checksum="")
+            reconciled += 1
+    return reconciled
+
+
+async def _cleanup_superseded_posts_for_character(
+    bot: Any, store: Any, character_id: str, *, keep_message_id: int | None = None
+) -> None:
+    if store is None or not hasattr(store, "mark_channel_post_superseded"):
+        return
+    superseded = store.mark_channel_post_superseded(
+        character_id=character_id, keep_message_id=keep_message_id, reason="replaced"
+    )
+    for post in superseded:
+        ch_id = str(post.get("channel_id") or "")
+        msg_id = post.get("message_id")
+        if not ch_id or msg_id is None or not hasattr(bot, "delete_message"):
+            continue
+        try:
+            await bot.delete_message(chat_id=ch_id, message_id=int(msg_id))
+            store.mark_channel_post_deleted(ch_id, int(msg_id))
+        except Exception as exc:
+            store.record_channel_post_delete_failure(ch_id, int(msg_id), f"{type(exc).__name__}: {exc}")
 
 
 async def replace_character_artwork(
@@ -1804,11 +1939,30 @@ async def replace_character_artwork(
     telegram_file_id: str = "",
     telegram_file_unique_id: str = "",
 ) -> ArtworkReplacementResult:
-    """Shared artwork replacement flow for Admin UI and `/setart`.
+    """Shared artwork replacement flow for Admin UI and `/setart`."""
+    lock = _SHARED_UPLOAD_LOCKS.setdefault(f"replace:{entry.character_id}", asyncio.Lock())
+    async with lock:
+        return await _replace_character_artwork_locked(
+            coordinator,
+            entry,
+            actor_id=actor_id,
+            url_or_file_id=url_or_file_id,
+            telegram_file_id=telegram_file_id,
+            telegram_file_unique_id=telegram_file_unique_id,
+        )
 
-    Validates URLs, resets checksum and artwork review/publication state,
-    invalidates only this character's old cache, and caches/uploads the new ref.
-    """
+
+async def _replace_character_artwork_locked(
+    coordinator: Any,
+    entry: CharacterEntry,
+    *,
+    actor_id: str,
+    url_or_file_id: str = "",
+    telegram_file_id: str = "",
+    telegram_file_unique_id: str = "",
+) -> ArtworkReplacementResult:
+    """Serialized inner replacement implementation."""
+    from dataclasses import replace as _replace
     from html import escape as _esc_html
     from app.database import ImageMetadata, ImageValidationStatus
 
@@ -1837,17 +1991,20 @@ async def replace_character_artwork(
         coordinator.invalidate_character_cache(entry.character_id)
         new_img = ImageMetadata(
             url_or_ref=telegram_file_id,
-            status=ImageValidationStatus.PENDING,
+            status=ImageValidationStatus.VERIFIED,
             source_ref=entry.image.source_ref,
             checksum="",
         )
         updated_entry = coordinator.db.update_image_metadata(
             entry.character_id,
             new_img,
-            artwork=_reset_artwork_review_fields(entry.artwork),
+            artwork=_owner_artwork_fields(entry.artwork),
         )
         coordinator.media_resolver.record_telegram_file_id(
             updated_entry, telegram_file_id, source_checksum=""
+        )
+        await _cleanup_superseded_posts_for_character(
+            coordinator.bot, coordinator.store, entry.character_id
         )
         if coordinator.store:
             cache_key = coordinator.media_resolver._cache_key(updated_entry, telegram_file_id)
@@ -1866,6 +2023,9 @@ async def replace_character_artwork(
                 attribution=updated_entry.image.source_ref,
                 last_error="",
             )
+            _persist_owner_artwork_override(
+                coordinator.store, entry.character_id, telegram_file_id, telegram_file_id=telegram_file_id
+            )
             coordinator.store.record_admin_action(
                 actor_id=actor_id,
                 action="replace_character_image_photo",
@@ -1875,7 +2035,7 @@ async def replace_character_artwork(
             )
         return ArtworkReplacementResult(
             ok=True,
-            message=f"✅ Cached new Telegram artwork for <b>{_esc_html(entry.name)}</b> (review reset to pending).",
+            message=f"✅ Replaced & cached artwork for <b>{_esc_html(entry.name)}</b> (Ready for immediate use).",
             updated_entry=updated_entry,
             uploaded_file_id=telegram_file_id,
         )
@@ -1888,6 +2048,37 @@ async def replace_character_artwork(
             message=f"⚠️ Rejected unsafe URL: {_esc_html(str(exc))}",
         )
 
+    new_img = ImageMetadata(
+        url_or_ref=safe_url,
+        source_ref=entry.image.source_ref,
+        status=ImageValidationStatus.VERIFIED,
+        checksum="",
+    )
+    uploaded_id: str | None = None
+    upload_err: str | None = None
+    if coordinator.config.media_channel_id:
+        candidate_entry = _replace(
+            entry,
+            image=new_img,
+            artwork=_owner_artwork_fields(entry.artwork),
+        )
+        uploaded_id, upload_err = await coordinator.media_resolver._pipeline.upload_character_media_detailed(
+            coordinator.bot,
+            candidate_entry,
+            channel_id=coordinator.config.media_channel_id,
+            bot_username=coordinator.config.bot_username,
+            force=True,
+            entry_loader=None,
+        )
+        if not uploaded_id:
+            return ArtworkReplacementResult(
+                ok=False,
+                message=(
+                    f"❌ Artwork replacement failed for <b>{_esc_html(entry.name)}</b> "
+                    f"(previous artwork preserved): {_esc_html(upload_err or 'upload failed')}"
+                ),
+            )
+
     if coordinator.store:
         coordinator.store.record_character_revision(
             entry.character_id,
@@ -1897,46 +2088,34 @@ async def replace_character_artwork(
         )
     coordinator.media_resolver.invalidate_character_cache(entry)
     coordinator.invalidate_character_cache(entry.character_id)
-    new_img = ImageMetadata(
-        url_or_ref=safe_url,
-        source_ref=entry.image.source_ref,
-        status=ImageValidationStatus.PENDING,
-        checksum="",
-    )
     updated_entry = coordinator.db.update_image_metadata(
         entry.character_id,
         new_img,
-        artwork=_reset_artwork_review_fields(entry.artwork),
+        artwork=_owner_artwork_fields(entry.artwork),
     )
-
-    uploaded_id: str | None = None
-    upload_err: str | None = None
-    if coordinator.config.media_channel_id:
-        uploaded_id, upload_err = await coordinator.media_resolver._pipeline.upload_character_media_detailed(
-            coordinator.bot,
-            updated_entry,
-            channel_id=coordinator.config.media_channel_id,
-            bot_username=coordinator.config.bot_username,
-            force=True,
-            entry_loader=coordinator.db.get_character_entry,
+    if uploaded_id:
+        coordinator.media_resolver.record_telegram_file_id(
+            updated_entry, uploaded_id, source_checksum=""
         )
     if coordinator.store:
+        _persist_owner_artwork_override(
+            coordinator.store, entry.character_id, safe_url, telegram_file_id=uploaded_id or ""
+        )
         coordinator.store.record_admin_action(
             actor_id=actor_id,
             action="replace_character_image_url",
             target_type="character",
             target_id=entry.character_id,
-            details={"uploaded_to_channel": bool(uploaded_id), "error": upload_err or ""},
+            details={"uploaded_to_channel": bool(uploaded_id)},
         )
-    if uploaded_id:
-        status_note = "Uploaded & cached to media channel."
-    elif upload_err:
-        status_note = f"URL saved, but media channel upload failed: {_esc_html(upload_err)}"
-    else:
-        status_note = "URL saved (media channel not configured)."
+    status_note = (
+        "Uploaded, cached, and ready for immediate use."
+        if uploaded_id
+        else "URL validated, saved, and ready (media channel not configured)."
+    )
     return ArtworkReplacementResult(
         ok=True,
-        message=f"✅ Updated image for <b>{_esc_html(entry.name)}</b>.\n{status_note}",
+        message=f"✅ Replaced artwork for <b>{_esc_html(entry.name)}</b>.\n{status_note}",
         updated_entry=updated_entry,
         uploaded_file_id=uploaded_id,
     )

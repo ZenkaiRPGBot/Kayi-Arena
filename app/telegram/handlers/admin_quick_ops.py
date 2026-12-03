@@ -52,20 +52,41 @@ async def _reply(coordinator: ArenaTelegramCoordinator, chat_id: int | str, text
     await send_message_safe(coordinator.bot, chat_id=chat_id, text=text, **kwargs)
 
 
-def _find_character(coordinator: ArenaTelegramCoordinator, query_str: str):
+def _find_character_matches(coordinator: ArenaTelegramCoordinator, query_str: str) -> list[Any]:
     q = query_str.strip()
     if not q:
-        return None
+        return []
     try:
-        return coordinator.db.get_character_entry(q)
+        return [coordinator.db.get_character_entry(q)]
     except Exception:
         pass
     ql = q.lower()
-    for u in coordinator.db.list_universes(active_only=False):
-        for ch in coordinator.db.list_characters(u.universe_id):
-            if ch.character_id.lower() == ql or ch.name.lower() == ql or any(a.lower() == ql for a in ch.aliases):
-                return ch
-    return None
+    all_chars = [
+        ch
+        for u in coordinator.db.list_universes(active_only=False)
+        for ch in coordinator.db.list_characters(u.universe_id)
+    ]
+    exact = [
+        ch
+        for ch in all_chars
+        if ch.character_id.lower() == ql
+        or ch.name.lower() == ql
+        or any(a.lower() == ql for a in ch.aliases)
+    ]
+    if exact:
+        return exact
+    return [
+        ch
+        for ch in all_chars
+        if ql in ch.character_id.lower()
+        or ql in ch.name.lower()
+        or any(ql in a.lower() for a in ch.aliases)
+    ]
+
+
+def _find_character(coordinator: ArenaTelegramCoordinator, query_str: str):
+    matches = _find_character_matches(coordinator, query_str)
+    return matches[0] if len(matches) == 1 else None
 
 
 # ---------------------------------------------------------------------------
@@ -264,6 +285,7 @@ async def cmd_quick_publishdesc(message: Message, coordinator: ArenaTelegramCoor
 
 
 async def cmd_quick_setart(message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> None:
+    from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
     from app.telegram.media import replace_character_artwork
 
     if not await _private_gate(message, coordinator, "setart"):
@@ -284,39 +306,87 @@ async def cmd_quick_setart(message: Message, coordinator: ArenaTelegramCoordinat
             and str(getattr(doc_obj, "mime_type", "") or "").startswith("image/")
         )
     )
-    if not args or (len(args) < 2 and not has_media):
-        await _reply(
-            coordinator,
-            message.chat.id,
-            "❌ Usage: <code>/setart &lt;char_id&gt; &lt;url|file_id&gt;</code> or reply to a photo/image document with <code>/setart &lt;char_id&gt;</code>",
-        )
-        return
-    ch = _find_character(coordinator, args[0])
-    if ch is None:
-        await _reply(coordinator, message.chat.id, "❌ Character not found.")
-        return
-    if not access.can_access_universe(ch.universe_id):
-        await _reply(coordinator, message.chat.id, "⛔ Universe scope denied.")
-        return
+
     tg_file_id = ""
     tg_unique_id = ""
-    if has_media and len(args) < 2:
+    url_or_file_id = ""
+    char_query = ""
+    if has_media:
+        char_query = " ".join(args).strip()
         if photo_list:
             tg_file_id = str(photo_list[-1].file_id)
             tg_unique_id = str(getattr(photo_list[-1], "file_unique_id", "") or "")
         elif doc_obj is not None:
             tg_file_id = str(doc_obj.file_id)
             tg_unique_id = str(getattr(doc_obj, "file_unique_id", "") or "")
+    elif len(args) >= 2:
+        last = args[-1].strip()
+        if last.startswith(("http://", "https://")) or (len(last) >= 12 and ":" not in last):
+            url_or_file_id = last
+            char_query = " ".join(args[:-1]).strip()
+
+    if not char_query or (not has_media and not url_or_file_id):
+        await _reply(
+            coordinator,
+            message.chat.id,
+            "❌ Usage:\n"
+            "• Reply to a photo/image document with <code>/setart &lt;name or id&gt;</code>\n"
+            "• <code>/setart &lt;name or id&gt; &lt;url|file_id&gt;</code>",
+        )
+        return
+
+    matches = _find_character_matches(coordinator, char_query)
+    if not matches:
+        await _reply(coordinator, message.chat.id, f"❌ No character matched <code>{esc_html(char_query)}</code>.")
+        return
+
+    actor_id = str(message.from_user.id)
+    if len(matches) > 1:
+        import uuid as _uuid
+
+        pick_id = _uuid.uuid4().hex[:6]
+        pending = getattr(coordinator, "_pending_setart", None)
+        if pending is None:
+            pending = {}
+            coordinator._pending_setart = pending
+        pending[actor_id] = {
+            "pick_id": pick_id,
+            "url_or_file_id": url_or_file_id,
+            "telegram_file_id": tg_file_id,
+            "telegram_file_unique_id": tg_unique_id,
+        }
+        rows = [
+            [
+                InlineKeyboardButton(
+                    text=f"{ch.name} ({ch.universe_id})",
+                    callback_data=f"adm:setartp:{pick_id}:{ch.character_id}",
+                )
+            ]
+            for ch in matches[:10]
+        ]
+        rows.append([InlineKeyboardButton(text="✖ Cancel", callback_data=f"adm:setartc:{pick_id}")])
+        await send_message_safe(
+            coordinator.bot,
+            chat_id=message.chat.id,
+            text=f"🔎 Multiple characters matched <b>{esc_html(char_query)}</b>. Choose the target:",
+            reply_markup=InlineKeyboardMarkup(inline_keyboard=rows),
+        )
+        return
+
+    ch = matches[0]
+    if not access.can_access_universe(ch.universe_id):
+        await _reply(coordinator, message.chat.id, "⛔ Universe scope denied.")
+        return
     res = await replace_character_artwork(
         coordinator,
         ch,
-        actor_id=str(message.from_user.id),
-        url_or_file_id=args[1].strip() if len(args) >= 2 else "",
+        actor_id=actor_id,
+        url_or_file_id=url_or_file_id,
         telegram_file_id=tg_file_id,
         telegram_file_unique_id=tg_unique_id,
     )
     if res.ok:
-        coordinator.record_admin_audit(str(message.from_user.id), "char_art_set", target_type="character", target_id=ch.character_id)
+        coordinator.record_admin_audit(actor_id, "char_art_set", target_type="character", target_id=ch.character_id)
     await _reply(coordinator, message.chat.id, res.message)
 
 
@@ -684,6 +754,99 @@ async def cmd_quick_mediafailed(message: Message, coordinator: ArenaTelegramCoor
 
     doc = render_media_failures_doc(coordinator, access, universe_id=uid_scope, page=0)
     await send_rich_message_safe(coordinator.bot, chat_id=message.chat.id, document=doc)
+
+
+async def cmd_quick_mediaaudit(message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> None:
+    from app.telegram.media_maintenance import audit_media_consistency
+
+    if not await _private_gate(message, coordinator, "mediaaudit"):
+        return
+    if not access.is_owner:
+        await _reply(coordinator, message.chat.id, "⛔ Owner-only command.")
+        return
+    args = split_command_args(message.text)
+    uid_scope = args[0].strip().lower() if args else None
+    a = audit_media_consistency(coordinator, universe_id=uid_scope)
+    await _reply(
+        coordinator,
+        message.chat.id,
+        f"🔍 <b>Media Audit ({esc_html(a['universe_id'])})</b>\n"
+        f"Total: {a['total_characters']} | Ready: {a['Ready']} | Missing: {a['Missing']} | "
+        f"Failed: {a['Failed']} | Outdated: {a['Outdated']}\n"
+        f"Active Posts: {a['tracked_active_posts']} | Duplicates: {a['duplicate_post_count']} | "
+        f"Pending Deletions: {a['pending_deletions']} | Inconsistent Cache: {len(a['inconsistent_cache'])}",
+    )
+
+
+async def cmd_quick_mediaclean(message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> None:
+    from app.telegram.media_maintenance import execute_duplicate_cleanup, preview_duplicate_cleanup
+
+    if not await _private_gate(message, coordinator, "mediaclean"):
+        return
+    if not access.is_owner:
+        await _reply(coordinator, message.chat.id, "⛔ Owner-only command.")
+        return
+    args = split_command_args(message.text)
+    confirm = any(a.lower() == "confirm" for a in args)
+    uid_scope = next((a.lower() for a in args if a.lower() != "confirm"), None)
+    if not confirm:
+        prev = preview_duplicate_cleanup(coordinator, universe_id=uid_scope)
+        confirm_cmd = f"/mediaclean {uid_scope} confirm" if uid_scope else "/mediaclean confirm"
+        await _reply(
+            coordinator,
+            message.chat.id,
+            f"👀 <b>Duplicate Cleanup Preview ({esc_html(uid_scope or 'all')})</b>\n"
+            f"Tracked duplicate active posts: <b>{prev['duplicate_active']}</b>\n"
+            f"Tracked superseded/pending posts: <b>{prev['superseded']}</b>\n"
+            f"Total deletable posts: <b>{len(prev['to_delete'])}</b>\n\n"
+            f"Run <code>{esc_html(confirm_cmd)}</code> to execute.",
+        )
+        return
+    res = await execute_duplicate_cleanup(coordinator, universe_id=uid_scope, actor_id=str(message.from_user.id))
+    await _reply(
+        coordinator,
+        message.chat.id,
+        f"🧹 Duplicate cleanup complete: <b>{res['deleted']}</b> deleted, <b>{res['failed']}</b> failed.",
+    )
+
+
+async def cmd_quick_mediarebuild(message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> None:
+    from app.telegram.media_maintenance import (
+        cancel_channel_rebuild,
+        resume_channel_rebuild,
+        rollback_channel_rebuild,
+        start_channel_rebuild,
+    )
+
+    if not await _private_gate(message, coordinator, "mediarebuild"):
+        return
+    if not access.is_owner:
+        await _reply(coordinator, message.chat.id, "⛔ Owner-only command.")
+        return
+    args = split_command_args(message.text)
+    if not args:
+        await _reply(
+            coordinator,
+            message.chat.id,
+            "❌ Usage: <code>/mediarebuild &lt;channel_id|resume|cancel|rollback&gt;</code>",
+        )
+        return
+    sub = args[0].strip().lower()
+    actor_id = str(message.from_user.id)
+    if sub == "cancel":
+        ok = cancel_channel_rebuild(coordinator)
+        await _reply(coordinator, message.chat.id, "⏹ Rebuild cancelled." if ok else "No running rebuild to cancel.")
+        return
+    if sub == "resume":
+        _ok, msg = await resume_channel_rebuild(coordinator, actor_id=actor_id)
+        await _reply(coordinator, message.chat.id, msg)
+        return
+    if sub == "rollback":
+        _ok, msg = rollback_channel_rebuild(coordinator, actor_id=actor_id)
+        await _reply(coordinator, message.chat.id, msg)
+        return
+    _ok, msg = await start_channel_rebuild(coordinator, target_channel_id=args[0].strip(), actor_id=actor_id)
+    await _reply(coordinator, message.chat.id, msg)
 
 
 async def cmd_quick_mediastatus(message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> None:

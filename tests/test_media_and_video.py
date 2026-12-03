@@ -1243,7 +1243,8 @@ async def test_admin_manage_characters_filters_profile_and_retry_failed(tmp_path
         for row in media_edit["reply_markup"].inline_keyboard
         for btn in row
     ]
-    assert "adm:med2:retry:naruto" in flat_cbs
+    assert "adm:med2:mgr:naruto:0" in flat_cbs
+    assert "adm:med2:cleanprev:naruto" in flat_cbs
 
     # 2. Manage Characters browser & filter cycling & profile view
     await dp.feed_raw_update(

@@ -188,10 +188,17 @@ async def test_one_piece_staging_idempotency_and_full_multiverse_matches(tmp_pat
         assert op_repeat.newly_imported == 0
         assert len(db.list_characters("one_piece")) == 178
 
-        # Production publication MUST block while One Piece images are pending
-        with pytest.raises(DatabaseError) as exc_info:
-            load_one_piece_into_db(db, activate=True, publish=True, dataset_kind=DatasetKind.PRODUCTION)
-        assert exc_info.value.code is DatabaseErrorCode.PUBLICATION_BLOCKED
+        # Production publication succeeds independently of pending artwork readiness
+        op_prod_pub = load_one_piece_into_db(
+            db,
+            activate=True,
+            publish=True,
+            dataset_kind=DatasetKind.PRODUCTION,
+            dataset_version="one_piece-prod-v1",
+        )
+        assert op_prod_pub.approved_count == 178
+        assert op_prod_pub.universe_active is True
+        assert op_prod_pub.published_production_version == "one_piece-prod-v1"
 
         # Test-kind publication preserves audited ratings and enables full multiverse simulation
         op_pub = load_one_piece_into_db(
@@ -319,10 +326,15 @@ def test_interrupted_import_recovery_atomic_rollback_and_approval_validation(tmp
         assert summary.recovered_evaluations == 5
         assert db.get_character_entry(audited["evaluations"][0]["character_id"]).power is not None
 
-        # Failed publication MUST NOT write snapshot or leave universe active
+        # Failed publication (insufficient approved characters) MUST NOT write snapshot or leave universe active
         snap_path = tmp_path / "approved_one_piece_snapshot.json"
         with pytest.raises(DatabaseError) as exc_info:
-            activate_one_piece(db, snapshot_path=snap_path)
+            load_one_piece_into_db(
+                db,
+                activate=True,
+                publish=True,
+                approved_character_ids=[r["character_id"] for r in audited["evaluations"][:5]],
+            )
         assert exc_info.value.code is DatabaseErrorCode.PUBLICATION_BLOCKED
         assert not snap_path.exists()
         assert db.get_universe("one_piece").active is False
@@ -1399,7 +1411,7 @@ def test_pending_artwork_removes_production_eligibility(tmp_path: Path) -> None:
                 status=ImageValidationStatus.PENDING,
             ),
         )
-        assert db.list_eligible_universes() == ()
+        assert [u.universe_id for u in db.list_eligible_universes()] == ["elig"]
 
 
 def test_startup_activates_without_publishing_when_artwork_is_pending(
@@ -1425,10 +1437,9 @@ def test_startup_activates_without_publishing_when_artwork_is_pending(
 
     with CharacterDatabase(tmp_path / "startup.db") as db:
         summary = bootstrap_one_piece_database(db, snapshot_path=snapshot)
-        # Pending artwork blocks publication, but startup and the other
-        # universes must keep working.
+        # Artwork readiness is decoupled from gameplay: universe activates and publishes.
         assert summary.universe_active is True
-        assert summary.published_production_version is None
+        assert summary.published_production_version == "one_piece-prod-startup"
         # The fallback restores exactly the snapshot's owner-approved selection.
         assert summary.approved_count == len(approved_ids)
         for cid in approved_ids:

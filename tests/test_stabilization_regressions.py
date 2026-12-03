@@ -210,8 +210,8 @@ async def test_setart_url_file_id_and_reply_photo_resets_review_and_invalidates_
     updated = db.get_character_entry("op_zoro")
     assert updated.image.url_or_ref == "AgACAgIAA_new_zoro"
     assert updated.image.checksum == ""
-    assert updated.image.status is ImageValidationStatus.PENDING
-    assert updated.artwork["publication_cleared"] is False
+    assert updated.image.status is ImageValidationStatus.VERIFIED
+    assert updated.artwork["owner_approved"] is True
     # Other character's cache remains untouched
     assert coord.media_resolver.resolve_media_ref(nami) == "nami_tg_id"
 
@@ -224,11 +224,318 @@ async def test_setart_url_file_id_and_reply_photo_resets_review_and_invalidates_
     await cmd_quick_setart(msg, coord, access)
     updated2 = db.get_character_entry("op_zoro")
     assert updated2.image.url_or_ref == "reply_zoro_photo_id"
-    assert updated2.image.status is ImageValidationStatus.PENDING
+    assert updated2.image.status is ImageValidationStatus.VERIFIED
 
     # 4) Verify numbered character selection still renders without error
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:chview:op_zoro"), coord)
     assert bot.callback_answers[-1].get("text", "") != "Something went wrong."
+
+    await coord.shutdown()
+    store.close()
+    db.close()
+
+
+@pytest.mark.asyncio
+async def test_colon_character_ids_obito_naruto_and_rich_fallback(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Colon-separated IDs (dattebayo:1303, dattebayo:1344) must work in chview, ch2sec, and fallback."""
+    from app.telegram.rich_messages import RichDocument, RichExpandableQuote
+    from app.telegram.safe_api import edit_rich_message_safe
+
+    db, store, bot, coord = _setup_env(tmp_path, admin_ids=())
+    db.add_character(
+        character_id="dattebayo:1303",
+        universe_id="naruto",
+        name="Obito Uchiha",
+        aliases=("Obito", "Tobi"),
+        canonical_version="Fourth Shinobi World War",
+        rarity="Legendary",
+        power=5,
+        fit={r: 5 for r in SCORING_ROLES},
+        status=EvaluationStatus.APPROVED,
+    )
+    owner = _make_user(1001, "Owner")
+    priv = _make_chat(1001, "private")
+
+    await handle_admin_callback(_make_query(bot, owner, priv, "adm:chview:dattebayo:1303"), coord)
+    assert bot.callback_answers[-1].get("text", "") != "Something went wrong."
+    assert any("1303" in str(m) for m in bot.edited_messages + bot.edited_rich_messages)
+
+    await handle_admin_callback(_make_query(bot, owner, priv, "adm:ch2sec:dattebayo:1303:art"), coord)
+    assert "art" in coord.get_expanded_char_sections("1001")
+
+    # Verify fallback when native Rich Message fails
+    doc = RichDocument(title="Fallback Test", blocks=(RichExpandableQuote(text="Details", label="Bio"),))
+
+    def _boom(self):  # type: ignore[no-untyped-def]
+        raise ValueError("simulated 3.34 schema mismatch")
+
+    monkeypatch.setattr(RichDocument, "to_aiogram_input_rich_message", _boom)
+    ok = await edit_rich_message_safe(bot, chat_id="1001", message_id=10, document=doc, allow_fallback=True)
+    assert ok is True
+
+    await coord.shutdown()
+    store.close()
+    db.close()
+
+
+@pytest.mark.asyncio
+async def test_artwork_decoupled_from_gameplay_and_one_piece_publishable(tmp_path: Path) -> None:
+    """Artwork failures or replacements must never hide an active universe from /arena."""
+    from app.scoring import DatasetKind
+
+    db, store, bot, coord = _setup_env(tmp_path, admin_ids=())
+    for i in range(14):
+        db.add_character(
+            character_id=f"naruto_p{i}",
+            universe_id="naruto",
+            name=f"Ninja {i}",
+            aliases=(),
+            canonical_version="Shippuden",
+            rarity="Rare" if i % 2 else "Epic",
+            power=3,
+            fit={r: 3 for r in SCORING_ROLES},
+            status=EvaluationStatus.APPROVED,
+            image=ImageMetadata(
+                url_or_ref="https://cdn.example.com/ok.png",
+                status=ImageValidationStatus.FAILED if i == 0 else ImageValidationStatus.VERIFIED,
+            ),
+        )
+    db.publish_dataset(
+        universe_id="naruto",
+        dataset_version="naruto-prod-1",
+        kind=DatasetKind.PRODUCTION,
+        character_ids=[f"naruto_p{i}" for i in range(14)],
+    )
+    eligible = [u.universe_id for u in db.list_eligible_universes(kind=DatasetKind.PRODUCTION)]
+    assert "naruto" in eligible
+
+    # Deactivating universe still hides it
+    db.set_universe_active("naruto", False)
+    assert "naruto" not in [u.universe_id for u in db.list_eligible_universes(kind=DatasetKind.PRODUCTION)]
+
+    await coord.shutdown()
+    store.close()
+    db.close()
+
+
+@pytest.mark.asyncio
+async def test_setart_partial_name_ambiguous_picker_rollback_and_restart_survival(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """/setart supports partial names, disambiguation picker, failed-upload rollback, and restart survival."""
+    from app.telegram.media import MediaDownloadError, reconcile_owner_artwork_replacements
+
+    db, store, bot, coord = _setup_env(tmp_path, admin_ids=())
+    coord.config = BotConfig(
+        bot_token="123:test",
+        owner_id=1001,
+        dataset_kind="seed",
+        media_channel_id=-100999888,
+    )
+    obito = db.add_character(
+        character_id="dattebayo:1303",
+        universe_id="naruto",
+        name="Obito Uchiha",
+        aliases=("Tobi",),
+        canonical_version="War",
+        rarity="Legendary",
+        power=5,
+        fit={r: 5 for r in SCORING_ROLES},
+        status=EvaluationStatus.APPROVED,
+        image=ImageMetadata(url_or_ref="https://cdn.example.com/old_obito.png", status=ImageValidationStatus.VERIFIED),
+    )
+    db.add_character(
+        character_id="dattebayo:1304",
+        universe_id="naruto",
+        name="Itachi Uchiha",
+        aliases=(),
+        canonical_version="Akatsuki",
+        rarity="Legendary",
+        power=5,
+        fit={r: 5 for r in SCORING_ROLES},
+        status=EvaluationStatus.APPROVED,
+    )
+    owner = _make_user(1001, "Owner")
+    priv = _make_chat(1001, "private")
+    access = resolve_effective_access(store, coord.config, 1001)
+
+    # 1) Reply to photo with unambiguous partial name: /setart Obito
+    msg = _make_msg(owner, priv, "/setart Obito")
+    reply = MagicMock()
+    reply.photo = [MagicMock(file_id="obito_photo_file_id_1", file_unique_id="ob_u1")]
+    reply.document = None
+    msg.reply_to_message = reply
+    await cmd_quick_setart(msg, coord, access)
+    assert db.get_character_entry("dattebayo:1303").image.url_or_ref == "obito_photo_file_id_1"
+    assert db.get_character_entry("dattebayo:1303").image.status is ImageValidationStatus.VERIFIED
+
+    # 2) Failed URL replacement preserves previous working artwork
+    monkeypatch.setattr(
+        coord.media_resolver._pipeline,
+        "download_and_prepare",
+        AsyncMock(side_effect=MediaDownloadError("HTTP 404 Not Found")),
+    )
+    await cmd_quick_setart(_make_msg(owner, priv, "/setart Obito https://cdn.example.com/broken.png"), coord, access)
+    assert db.get_character_entry("dattebayo:1303").image.url_or_ref == "obito_photo_file_id_1"
+    assert "preserved" in bot.sent_messages[-1]["text"].lower()
+
+    # 3) Ambiguous partial name shows selection picker and callback completes replacement
+    msg_amb = _make_msg(owner, priv, "/setart Uchiha")
+    msg_amb.reply_to_message = reply
+    await cmd_quick_setart(msg_amb, coord, access)
+    assert "Multiple characters matched" in bot.sent_messages[-1]["text"]
+    kb = bot.sent_messages[-1]["reply_markup"].inline_keyboard
+    itachi_cb = next(
+        btn.callback_data
+        for row in kb
+        for btn in row
+        if "Itachi" in btn.text
+    )
+    await handle_admin_callback(_make_query(bot, owner, priv, itachi_cb), coord)
+    assert db.get_character_entry("dattebayo:1304").image.url_or_ref == "obito_photo_file_id_1"
+
+    # 4) Restart reconciliation restores owner replacement if DB entry reverted to older URL
+    db.update_image_metadata("dattebayo:1303", ImageMetadata(url_or_ref="https://older-dataset.example.com/obito.png"))
+    reconciled = reconcile_owner_artwork_replacements(db, store, coord.media_resolver)
+    assert reconciled >= 1
+    assert db.get_character_entry("dattebayo:1303").image.url_or_ref == "obito_photo_file_id_1"
+
+    await coord.shutdown()
+    store.close()
+    db.close()
+
+
+@pytest.mark.asyncio
+async def test_media_maintenance_audit_cleanup_retry_recoverable_and_rebuild(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Test audit, duplicate preview/cleanup, recoverable-only retry, reverify, and channel rebuild."""
+    from app.telegram.media_maintenance import (
+        audit_media_consistency,
+        cancel_channel_rebuild,
+        execute_duplicate_cleanup,
+        preview_duplicate_cleanup,
+        repair_cache_inconsistencies,
+        retry_recoverable_failures,
+        reverify_character_artwork,
+        rollback_channel_rebuild,
+        start_channel_rebuild,
+    )
+
+    db, store, bot, coord = _setup_env(tmp_path, admin_ids=())
+    coord.config = BotConfig(
+        bot_token="123:test",
+        owner_id=1001,
+        dataset_kind="seed",
+        media_channel_id=-100999888,
+    )
+    c1 = db.add_character(
+        character_id="op_perm",
+        universe_id="one_piece",
+        name="Perm Fail",
+        aliases=(),
+        canonical_version="Wano",
+        rarity="Rare",
+        power=3,
+        fit={r: 3 for r in SCORING_ROLES},
+        status=EvaluationStatus.APPROVED,
+        image=ImageMetadata(url_or_ref="https://cdn.example.com/404.png", checksum="abc123"),
+    )
+    c2 = db.add_character(
+        character_id="op_trans",
+        universe_id="one_piece",
+        name="Transient Fail",
+        aliases=(),
+        canonical_version="Wano",
+        rarity="Rare",
+        power=3,
+        fit={r: 3 for r in SCORING_ROLES},
+        status=EvaluationStatus.APPROVED,
+        image=ImageMetadata(url_or_ref="https://cdn.example.com/ok.png"),
+    )
+    store.upsert_media_asset(
+        media_key="op_perm:abc123",
+        character_id="op_perm",
+        universe_id="one_piece",
+        source_url="https://cdn.example.com/404.png",
+        telegram_file_id="",
+        upload_status="failed",
+        last_error="HTTP 404 Not Found",
+    )
+    store.upsert_media_asset(
+        media_key="op_trans:https://cdn.example.com/ok.png",
+        character_id="op_trans",
+        universe_id="one_piece",
+        source_url="https://cdn.example.com/ok.png",
+        telegram_file_id="",
+        upload_status="failed",
+        last_error="HTTP 503 Service Unavailable",
+    )
+    store.record_media_channel_post(
+        character_id="op_trans",
+        universe_id="one_piece",
+        media_key="k1",
+        channel_id="-100999888",
+        message_id=101,
+        status="active",
+    )
+    store.record_media_channel_post(
+        character_id="op_trans",
+        universe_id="one_piece",
+        media_key="k2",
+        channel_id="-100999888",
+        message_id=102,
+        status="active",
+    )
+
+    audit = audit_media_consistency(coord, universe_id="one_piece")
+    assert audit["Failed"] == 2
+    assert audit["duplicate_post_count"] == 1
+
+    prev = preview_duplicate_cleanup(coord, universe_id="one_piece")
+    assert prev["duplicate_active"] == 1
+
+    deleted_msgs: list[int] = []
+    async def _del_msg(**kwargs):  # type: ignore[no-untyped-def]
+        deleted_msgs.append(int(kwargs["message_id"]))
+        return True
+    bot.delete_message = _del_msg  # type: ignore[attr-defined]
+    clean_res = await execute_duplicate_cleanup(coord, universe_id="one_piece", actor_id="1001")
+    assert clean_res["deleted"] == 1
+    assert deleted_msgs == [101]
+
+    # Retry recoverable skips HTTP 404 permanent failure and retries HTTP 503
+    monkeypatch.setattr(
+        MediaPipeline,
+        "download_and_prepare",
+        AsyncMock(return_value=(b"jpgbytes", "new_sha")),
+    )
+    async def _send_photo(**kwargs):  # type: ignore[no-untyped-def]
+        return MagicMock(message_id=205, photo=[MagicMock(file_id="fid_205", file_unique_id="u205")])
+    bot.send_photo = _send_photo  # type: ignore[method-assign]
+    retry_res = await retry_recoverable_failures(coord, universe_id="one_piece", actor_id="1001")
+    assert retry_res["skipped_permanent"] == 1
+    assert retry_res["retried"] == 1
+    assert retry_res["succeeded"] == 1
+
+    # Reverify detects checksum mismatch without blindly mutating checksum
+    ok_rev, msg_rev = await reverify_character_artwork(coord, "op_perm", actor_id="1001")
+    assert ok_rev is False
+    assert "Checksum mismatch" in msg_rev
+    assert db.get_character_entry("op_perm").image.checksum == "abc123"
+
+    # Repair cache + fresh channel rebuild + rollback
+    repair_res = repair_cache_inconsistencies(coord, universe_id="one_piece", actor_id="1001")
+    assert "repaired" in repair_res
+    bot.get_chat = AsyncMock(return_value=MagicMock(id=-100777666))  # type: ignore[attr-defined]
+    ok_rb, _msg_rb = await start_channel_rebuild(coord, target_channel_id="-100777666", actor_id="1001")
+    assert ok_rb is True
+    assert cancel_channel_rebuild(coord) is False  # already completed
+    ok_back, _msg_back = rollback_channel_rebuild(coord, actor_id="1001")
+    assert ok_back is True
+    assert store.get_setting("active_media_channel_id") == "-100999888"
 
     await coord.shutdown()
     store.close()

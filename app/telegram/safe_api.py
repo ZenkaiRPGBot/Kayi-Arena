@@ -368,9 +368,9 @@ async def send_rich_message_safe(
     from app.telegram.rich_messages import supports_native_rich_messages
 
     screen_name = screen or str(getattr(document, "title", "") or "unknown")[:60]
-    outer_markup = document.render_outer_reply_markup()
     if prefer_native and (supports_native_rich_messages() or hasattr(bot, "send_rich_message")):
         try:
+            outer_markup = document.render_outer_reply_markup()
             rich_payload = document.to_aiogram_input_rich_message()
             send_fn = getattr(bot, "send_rich_message", None)
             if callable(send_fn):
@@ -456,11 +456,11 @@ async def edit_rich_message_safe(
     from app.telegram.rich_messages import supports_native_rich_messages
 
     screen_name = screen or str(getattr(document, "title", "") or "unknown")[:60]
-    outer_markup = document.render_outer_reply_markup()
     if prefer_native and (
         supports_native_rich_messages() or hasattr(bot, "send_rich_message")
     ):
         try:
+            outer_markup = document.render_outer_reply_markup()
             rich_payload = document.to_aiogram_input_rich_message()
             await _call_with_retry(
                 lambda: bot.edit_message_text(
@@ -502,7 +502,7 @@ async def edit_rich_message_safe(
         raise RuntimeError(f"Native editMessageText(rich_message) unavailable for screen={screen_name}")
 
     text, markup, _media = document.render_conventional()
-    return await edit_message_text_safe(
+    edited = await edit_message_text_safe(
         bot,
         chat_id=chat_id,
         message_id=message_id,
@@ -510,3 +510,16 @@ async def edit_rich_message_safe(
         reply_markup=markup,
         disable_web_page_preview=disable_web_page_preview,
     )
+    if edited:
+        return True
+    sent = await send_message_safe(
+        bot,
+        chat_id=chat_id,
+        text=text,
+        reply_markup=markup,
+        disable_web_page_preview=disable_web_page_preview,
+    )
+    obs = _rich_send_observer.get()
+    if obs is not None and sent is not None and hasattr(sent, "message_id"):
+        obs(chat_id, int(sent.message_id))
+    return sent is not None

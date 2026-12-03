@@ -516,7 +516,7 @@ def render_char_profile_v2(
         )
     if desc_revs and (access.has("descriptions.edit", universe_id=ch.universe_id) or access.has("characters.edit", universe_id=ch.universe_id)):
         desc_btns.append(
-            (RichButton("↩️ Restore Previous", callback_data=f"adm:ch2:restore:{ch.character_id}:{desc_revs[0]['revision_id']}"),)
+            (RichButton("↩️ Restore Previous", callback_data=f"adm:ch2:rev:{desc_revs[0]['revision_id']}"),)
         )
     sections.append(
         RichCollapsibleSection(
@@ -550,7 +550,7 @@ def render_char_profile_v2(
         )
         if art_revs:
             art_btns.append(
-                (RichButton("↩️ Restore Artwork", callback_data=f"adm:ch2:restore:{ch.character_id}:{art_revs[0]['revision_id']}"),)
+                (RichButton("↩️ Restore Artwork", callback_data=f"adm:ch2:rev:{art_revs[0]['revision_id']}"),)
             )
     sections.append(
         RichCollapsibleSection(
@@ -748,13 +748,17 @@ async def handle_chars_input(
                     coordinator.store.record_character_revision(
                         cid, revision_kind="description", payload=prev, actor_id=uid
                     )
+                publish_now = access.is_owner
                 coordinator.store.save_character_description_state(
                     cid,
                     draft_text=text,
-                    published_text=prev["published_text"] if prev else "",
-                    approved=bool(prev["approved"]) if prev else False,
+                    published_text=text if publish_now else (prev["published_text"] if prev else ""),
+                    approved=True if publish_now else (bool(prev["approved"]) if prev else False),
                     updated_by=uid,
+                    published_at=ch.updated_at if publish_now else None,
                 )
+            if access.is_owner:
+                coordinator.apply_published_description(cid, text, approved=True)
             coordinator.clear_admin_input_state(uid)
             coordinator.record_admin_audit(uid, "character_description_draft_saved", target_type="character", target_id=cid)
             doc = render_char_profile_v2(coordinator, uid, cid, access)
@@ -898,7 +902,8 @@ async def handle_chars_callback(
         return True
 
     if action == "ch2sec" and len(args) >= 2:
-        cid, sec = args[0], args[1]
+        sec = args[-1]
+        cid = ":".join(args[:-1])
         ch = coordinator.db.get_character_entry(cid)
         if not access.has("characters.view", universe_id=ch.universe_id):
             await answer_callback_safe(query, "⛔ Permission denied.", show_alert=True)
@@ -910,7 +915,22 @@ async def handle_chars_callback(
         return True
 
     if action == "ch2" and len(args) >= 2:
-        sub, cid = args[0], args[1]
+        sub = args[0]
+        if sub == "rev":
+            rev_id = args[1]
+            rev = coordinator.store.get_character_revision(rev_id) if coordinator.store else None
+            if rev is None:
+                await answer_callback_safe(query, "Revision not found.", show_alert=True)
+                return True
+            cid = str(rev["character_id"])
+            sub = "restore"
+            args = [sub, cid, rev_id]
+        elif sub == "restore" and len(args) >= 3:
+            rev_id = args[-1]
+            cid = ":".join(args[1:-1])
+            args = [sub, cid, rev_id]
+        else:
+            cid = ":".join(args[1:])
         ch = coordinator.db.get_character_entry(cid)
         if sub in {"name", "aliases", "ver", "power", "fits"}:
             if not access.has("characters.edit", universe_id=ch.universe_id):
@@ -997,11 +1017,18 @@ async def handle_chars_callback(
                 if payload.get("approved") and payload.get("published_text"):
                     coordinator.apply_published_description(cid, str(payload["published_text"]), approved=True)
             elif kind == "artwork":
+                from app.telegram.media import _persist_owner_artwork_override
+
                 if not access.has("media.edit", universe_id=ch.universe_id):
                     await answer_callback_safe(query, "⛔ Permission denied.", show_alert=True)
                     return True
-                coordinator.db.update_image_metadata(cid, ImageMetadata.from_dict(payload))
+                coordinator.media_resolver.invalidate_character_cache(ch)
+                restored_img = ImageMetadata.from_dict(payload)
+                coordinator.db.update_image_metadata(cid, restored_img)
                 coordinator.invalidate_character_cache(cid)
+                _persist_owner_artwork_override(
+                    coordinator.store, cid, restored_img.url_or_ref
+                )
             coordinator.record_admin_audit(actor_id, f"character_{kind}_restored", target_type="character", target_id=cid)
             doc = render_char_profile_v2(coordinator, actor_id, cid, access)
             await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)

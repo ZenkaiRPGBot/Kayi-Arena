@@ -273,6 +273,7 @@ class MongoMatchStore:
             self._db["media_assets"].create_index([("character_id", 1)])
             self._db["media_assets"].create_index([("universe_id", 1), ("upload_status", 1)])
             self._db["admin_audit_log"].create_index([("created_at", -1)])
+            self._db["media_upload_locks"].create_index([("lock_key", 1)], unique=True)
         except Exception as exc:
             logger.debug("Index creation skipped or deferred: %s", exc)
 
@@ -920,6 +921,149 @@ class MongoMatchStore:
         ]
         failed.sort(key=lambda d: (str(d.get("universe_id", "")), str(d.get("character_id", ""))))
         return failed[:limit]
+
+    def list_media_assets(
+        self, universe_id: str | None = None, *, limit: int = 5000
+    ) -> list[dict[str, Any]]:
+        query: dict[str, Any] = {"universe_id": universe_id} if universe_id else {}
+        docs = sorted(
+            self._db["media_assets"].find(query),
+            key=lambda d: (str(d.get("updated_at", "")), str(d.get("media_key", ""))),
+            reverse=True,
+        )
+        return [{k: v for k, v in d.items() if k != "_id"} for d in docs[:limit]]
+
+    def record_media_channel_post(
+        self,
+        *,
+        character_id: str,
+        universe_id: str,
+        media_key: str,
+        channel_id: str,
+        message_id: int,
+        telegram_file_id: str = "",
+        status: str = "active",
+    ) -> None:
+        now = _utc_now()
+        cid_str = str(channel_id)
+        mid_int = int(message_id)
+        self._db["media_channel_posts"].update_one(
+            {"channel_id": cid_str, "message_id": mid_int},
+            {
+                "$set": {
+                    "character_id": character_id,
+                    "universe_id": universe_id,
+                    "media_key": media_key,
+                    "channel_id": cid_str,
+                    "message_id": mid_int,
+                    "telegram_file_id": telegram_file_id,
+                    "status": status,
+                    "updated_at": now,
+                },
+                "$setOnInsert": {
+                    "superseded_reason": "",
+                    "last_delete_error": "",
+                    "delete_attempts": 0,
+                    "created_at": now,
+                },
+            },
+            upsert=True,
+        )
+
+    def list_media_channel_posts(
+        self,
+        universe_id: str | None = None,
+        *,
+        character_id: str | None = None,
+        status: str | None = None,
+        limit: int = 5000,
+    ) -> list[dict[str, Any]]:
+        query: dict[str, Any] = {}
+        if universe_id:
+            query["universe_id"] = universe_id
+        if character_id:
+            query["character_id"] = character_id
+        if status:
+            query["status"] = status
+        docs = sorted(
+            self._db["media_channel_posts"].find(query),
+            key=lambda d: str(d.get("updated_at", "")),
+            reverse=True,
+        )
+        return [{k: v for k, v in d.items() if k != "_id"} for d in docs[:limit]]
+
+    def mark_channel_post_superseded(
+        self,
+        *,
+        character_id: str,
+        keep_message_id: int | None = None,
+        channel_id: str | None = None,
+        reason: str = "replaced",
+    ) -> list[dict[str, Any]]:
+        now = _utc_now()
+        query: dict[str, Any] = {"character_id": character_id, "status": "active"}
+        if keep_message_id is not None:
+            query["message_id"] = {"$ne": int(keep_message_id)}
+        if channel_id is not None:
+            query["channel_id"] = str(channel_id)
+        matches = [{k: v for k, v in d.items() if k != "_id"} for d in self._db["media_channel_posts"].find(query)]
+        if matches:
+            self._db["media_channel_posts"].update_many(
+                query,
+                {"$set": {"status": "superseded", "superseded_reason": reason, "updated_at": now}},
+            )
+        return matches
+
+    def mark_channel_post_deleted(self, channel_id: str, message_id: int) -> None:
+        now = _utc_now()
+        self._db["media_channel_posts"].update_one(
+            {"channel_id": str(channel_id), "message_id": int(message_id)},
+            {"$set": {"status": "deleted", "last_delete_error": "", "updated_at": now}},
+        )
+
+    def record_channel_post_delete_failure(
+        self, channel_id: str, message_id: int, error: str
+    ) -> None:
+        now = _utc_now()
+        self._db["media_channel_posts"].update_one(
+            {"channel_id": str(channel_id), "message_id": int(message_id)},
+            {
+                "$set": {"status": "pending_deletion", "last_delete_error": error[:300], "updated_at": now},
+                "$inc": {"delete_attempts": 1},
+            },
+        )
+
+    def acquire_media_upload_lock(
+        self, lock_key: str, owner_id: str, *, ttl_seconds: float = 60.0
+    ) -> bool:
+        import time as _time
+        from pymongo.errors import DuplicateKeyError
+
+        now_ts = _time.time()
+        expires_at = now_ts + max(5.0, ttl_seconds)
+        now_iso = _utc_now()
+        try:
+            self._db["media_upload_locks"].update_one(
+                {
+                    "lock_key": lock_key,
+                    "$or": [{"expires_at": {"$lte": now_ts}}, {"owner_id": owner_id}],
+                },
+                {
+                    "$set": {
+                        "lock_key": lock_key,
+                        "owner_id": owner_id,
+                        "expires_at": expires_at,
+                        "updated_at": now_iso,
+                    }
+                },
+                upsert=True,
+            )
+            return True
+        except DuplicateKeyError:
+            return False
+
+    def release_media_upload_lock(self, lock_key: str, owner_id: str) -> None:
+        self._db["media_upload_locks"].delete_one({"lock_key": lock_key, "owner_id": owner_id})
 
     # ------------------------------------------------------------------
     # Admin Audit, Settings & Known Chats

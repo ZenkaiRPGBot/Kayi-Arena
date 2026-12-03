@@ -426,6 +426,8 @@ def load_one_piece_into_db(
                 manifest_usage = (
                     str(art.get("usage_rights_status") or "").strip().lower()
                 )
+                if stored_art.get("owner_replaced"):
+                    return None
                 if (
                     manifest_usage in DENIED_USAGE_STATUSES
                     and stored_usage not in DENIED_USAGE_STATUSES
@@ -599,22 +601,6 @@ def load_one_piece_into_db(
                             "provide a new dataset_version to publish updated selection."
                         )
                     should_publish = True
-                elif dataset_kind is DatasetKind.PRODUCTION:
-                    # The immutable version is reused below without republishing,
-                    # so verify the live catalogue still passes the image gate.
-                    blocked = [
-                        cid
-                        for cid in target_ids
-                        if view.get_character_entry(cid).image.status
-                        is not ImageValidationStatus.VERIFIED
-                    ]
-                    if blocked:
-                        raise DatabaseError(
-                            DatabaseErrorCode.PUBLICATION_BLOCKED,
-                            "Production publication blocked: "
-                            f"{blocked[0]!r} image is "
-                            f"{view.get_character_entry(blocked[0]).image.status.value}",
-                        )
             if should_publish:
                 view.publish_dataset(
                     universe_id=ONE_PIECE_UNIVERSE_ID,

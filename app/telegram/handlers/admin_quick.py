@@ -382,6 +382,9 @@ QUICK_COMMAND_HANDLERS: dict[str, QuickHandler] = {
     "retrymedia": partial(ops.cmd_quick_media_sync, retry=True),
     "mediastatus": ops.cmd_quick_mediastatus,
     "mediafailed": ops.cmd_quick_mediafailed,
+    "mediaaudit": ops.cmd_quick_mediaaudit,
+    "mediaclean": ops.cmd_quick_mediaclean,
+    "mediarebuild": ops.cmd_quick_mediarebuild,
     "refreshart": ops.cmd_quick_refreshart,
     # Matches & Groups
     "activegames": ops.cmd_quick_activegames,
