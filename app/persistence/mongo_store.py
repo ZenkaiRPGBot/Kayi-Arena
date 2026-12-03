@@ -1583,3 +1583,93 @@ class MongoMatchStore:
             {k: v for k, v in d.items() if k != "_id"}
             for d in self._db["broadcast_history"].find({}).sort("created_at", -1).limit(max(1, int(limit)))
         ]
+
+    # ------------------------------------------------------------------
+    # Owner-Controlled Admin Group Allowlist
+    # ------------------------------------------------------------------
+
+    def is_admin_group_allowed(self, chat_id: str | int) -> bool:
+        return self._db["admin_allowed_groups"].find_one({"_id": str(chat_id)}) is not None
+
+    def get_admin_allowed_group(self, chat_id: str | int) -> dict[str, str] | None:
+        cid = str(chat_id)
+        doc = self._db["admin_allowed_groups"].find_one({"_id": cid})
+        if doc is None:
+            return None
+        title = str(doc.get("title") or "")
+        if not title:
+            kc = self._db["known_chats"].find_one({"_id": cid})
+            if kc:
+                title = str(kc.get("title") or "")
+        return {
+            "chat_id": cid,
+            "title": title,
+            "added_by": str(doc.get("added_by", "")),
+            "created_at": str(doc.get("created_at", "")),
+            "updated_at": str(doc.get("updated_at", "")),
+        }
+
+    def list_admin_allowed_groups(self) -> list[dict[str, str]]:
+        known_titles = {
+            str(d.get("chat_id") or d["_id"]): str(d.get("title") or "")
+            for d in self._db["known_chats"].find({})
+            if d.get("title")
+        }
+        docs = sorted(
+            self._db["admin_allowed_groups"].find({}),
+            key=lambda d: (str(d.get("created_at", "")), str(d.get("chat_id") or d["_id"])),
+        )
+        out: list[dict[str, str]] = []
+        for d in docs:
+            cid = str(d.get("chat_id") or d["_id"])
+            title = str(d.get("title") or "") or known_titles.get(cid, "")
+            out.append(
+                {
+                    "chat_id": cid,
+                    "title": title,
+                    "added_by": str(d.get("added_by", "")),
+                    "created_at": str(d.get("created_at", "")),
+                    "updated_at": str(d.get("updated_at", "")),
+                }
+            )
+        return out
+
+    def allow_admin_group(
+        self, chat_id: str | int, *, title: str = "", added_by: str
+    ) -> bool:
+        cid = str(chat_id)
+        now = _utc_now()
+        clean_title = str(title or "").strip()[:120]
+        existing = self._db["admin_allowed_groups"].find_one({"_id": cid})
+        if existing is not None:
+            if clean_title and clean_title != str(existing.get("title") or ""):
+                self._db["admin_allowed_groups"].replace_one(
+                    {"_id": cid},
+                    {
+                        "_id": cid,
+                        "chat_id": cid,
+                        "title": clean_title,
+                        "added_by": str(existing.get("added_by", added_by)),
+                        "created_at": str(existing.get("created_at", now)),
+                        "updated_at": now,
+                    },
+                    upsert=True,
+                )
+            return False
+        self._db["admin_allowed_groups"].replace_one(
+            {"_id": cid},
+            {
+                "_id": cid,
+                "chat_id": cid,
+                "title": clean_title,
+                "added_by": str(added_by),
+                "created_at": now,
+                "updated_at": now,
+            },
+            upsert=True,
+        )
+        return True
+
+    def deny_admin_group(self, chat_id: str | int) -> bool:
+        res = self._db["admin_allowed_groups"].delete_one({"_id": str(chat_id)})
+        return int(getattr(res, "deleted_count", 0)) > 0

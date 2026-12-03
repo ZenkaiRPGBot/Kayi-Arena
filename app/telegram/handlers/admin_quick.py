@@ -12,6 +12,7 @@ from aiogram.types import CallbackQuery, Message
 from app.telegram.constants import STYLE_DANGER, STYLE_PRIMARY, STYLE_SUCCESS
 from app.telegram.handlers import admin_quick_mod_staff as mod_staff
 from app.telegram.handlers import admin_quick_ops as ops
+from app.telegram.handlers import admin_groups
 from app.telegram.handlers import owner_stats
 from app.telegram.handlers.admin_quick_core import (
     get_quick_confirmation,
@@ -377,6 +378,9 @@ QUICK_COMMAND_HANDLERS: dict[str, QuickHandler] = {
     "restrictgroup": partial(ops.cmd_quick_toggle_group, restrict=True),
     "unrestrictgroup": partial(ops.cmd_quick_toggle_group, restrict=False),
     "leavegroup": ops.cmd_quick_leavegroup,
+    "allowadmin": admin_groups.cmd_allowadmin,
+    "denyadmin": admin_groups.cmd_denyadmin,
+    "admingroups": admin_groups.cmd_admingroups,
     # Communication
     "broadcast": ops.cmd_quick_broadcast,
     "broadcaststatus": ops.cmd_quick_broadcaststatus,

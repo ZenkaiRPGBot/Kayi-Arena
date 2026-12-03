@@ -140,12 +140,13 @@ def render_analytics_screen(
     access: EffectiveAccess,
     *,
     window: str = "all",
+    include_audit: bool = True,
 ) -> RichDocument:
     snap = compute_analytics_snapshot(coordinator, access, window=window)
     window_label = dict(ANALYTICS_WINDOWS).get(window, "All Time")
 
     recent_audit: list[str] = []
-    if coordinator.store and access.has("overview.audit.view"):
+    if include_audit and coordinator.store and access.has("overview.audit.view"):
         for row in coordinator.store.list_admin_audit_log(limit=5):
             recent_audit.append(f"• {row.get('action')} ({row.get('target_type')}:{row.get('target_id')})")
 
@@ -274,7 +275,12 @@ async def handle_analytics_callback(
 
     if sub == "win":
         win = args[1] if len(args) > 1 and args[1] in dict(ANALYTICS_WINDOWS) else "all"
-        doc = render_analytics_screen(coordinator, access, window=win)
+        doc = render_analytics_screen(
+            coordinator,
+            access,
+            window=win,
+            include_audit=(query.message.chat.type == "private"),
+        )
         await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
         await answer_callback_safe(query)
         return True

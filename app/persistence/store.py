@@ -42,7 +42,7 @@ from app.persistence.models import (
     timeout_policy_to_dict,
 )
 
-SCHEMA_VERSION = 10
+SCHEMA_VERSION = 11
 
 _MIGRATIONS: dict[int, tuple[str, ...]] = {
     1: (
@@ -362,6 +362,17 @@ _MIGRATIONS: dict[int, tuple[str, ...]] = {
             updated_by TEXT NOT NULL,
             updated_at TEXT NOT NULL,
             reason TEXT NOT NULL DEFAULT ''
+        )
+        """,
+    ),
+    11: (
+        """
+        CREATE TABLE IF NOT EXISTS admin_allowed_groups (
+            chat_id TEXT PRIMARY KEY,
+            title TEXT NOT NULL DEFAULT '',
+            added_by TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
         )
         """,
     ),
@@ -2372,3 +2383,90 @@ class SqliteMatchStore:
             "SELECT * FROM broadcast_history ORDER BY created_at DESC LIMIT ?", (limit,)
         ).fetchall()
         return [dict(r) for r in rows]
+
+    # ------------------------------------------------------------------
+    # Owner-Controlled Admin Group Allowlist
+    # ------------------------------------------------------------------
+
+    def is_admin_group_allowed(self, chat_id: str | int) -> bool:
+        row = self._conn.execute(
+            "SELECT 1 FROM admin_allowed_groups WHERE chat_id = ?",
+            (str(chat_id),),
+        ).fetchone()
+        return row is not None
+
+    def get_admin_allowed_group(self, chat_id: str | int) -> dict[str, str] | None:
+        row = self._conn.execute(
+            """
+            SELECT a.chat_id,
+                   COALESCE(NULLIF(a.title, ''), k.title, '') AS title,
+                   a.added_by, a.created_at, a.updated_at
+            FROM admin_allowed_groups a
+            LEFT JOIN known_chats k ON k.chat_id = a.chat_id
+            WHERE a.chat_id = ?
+            """,
+            (str(chat_id),),
+        ).fetchone()
+        return dict(row) if row is not None else None
+
+    def list_admin_allowed_groups(self) -> list[dict[str, str]]:
+        rows = self._conn.execute(
+            """
+            SELECT a.chat_id,
+                   COALESCE(NULLIF(a.title, ''), k.title, '') AS title,
+                   a.added_by, a.created_at, a.updated_at
+            FROM admin_allowed_groups a
+            LEFT JOIN known_chats k ON k.chat_id = a.chat_id
+            ORDER BY a.created_at ASC, a.chat_id ASC
+            """
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def allow_admin_group(
+        self, chat_id: str | int, *, title: str = "", added_by: str
+    ) -> bool:
+        """Add chat_id to the admin allowlist. Returns True if newly added, False if already allowed."""
+        cid = str(chat_id)
+        now = _utc_iso()
+        clean_title = str(title or "").strip()[:120]
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            existing = self._conn.execute(
+                "SELECT title FROM admin_allowed_groups WHERE chat_id = ?",
+                (cid,),
+            ).fetchone()
+            if existing is not None:
+                if clean_title and clean_title != str(existing["title"] or ""):
+                    self._conn.execute(
+                        "UPDATE admin_allowed_groups SET title = ?, updated_at = ? WHERE chat_id = ?",
+                        (clean_title, now, cid),
+                    )
+                self._conn.execute("COMMIT")
+                return False
+            self._conn.execute(
+                """
+                INSERT INTO admin_allowed_groups (chat_id, title, added_by, created_at, updated_at)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (cid, clean_title, str(added_by), now, now),
+            )
+            self._conn.execute("COMMIT")
+            return True
+        except Exception:
+            self._conn.execute("ROLLBACK")
+            raise
+
+    def deny_admin_group(self, chat_id: str | int) -> bool:
+        """Remove chat_id from the admin allowlist. Returns True if removed, False if not present."""
+        cid = str(chat_id)
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            cur = self._conn.execute(
+                "DELETE FROM admin_allowed_groups WHERE chat_id = ?",
+                (cid,),
+            )
+            self._conn.execute("COMMIT")
+            return cur.rowcount > 0
+        except Exception:
+            self._conn.execute("ROLLBACK")
+            raise

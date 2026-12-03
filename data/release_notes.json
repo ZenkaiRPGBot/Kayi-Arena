@@ -102,6 +102,17 @@
         "Added owner-only direct commands (/setwins, /setlosses, /setdraws, /addwins, /addlosses, /adddraws, /setstats, /resetstats, /restorestats) with reply, ID, and username targeting.",
         "Stored administrative statistics adjustments separately from genuine match history so subsequent matches update normally and competitive integrity remains isolated."
       ]
+    },
+    {
+      "release_id": "2026.12.03-owner-admin-groups",
+      "date": "2026-12-03",
+      "build": "",
+      "title": "Owner-Controlled Admin Group Access",
+      "notes": [
+        "Added owner-only /allowadmin, /denyadmin, and /admingroups commands (in-group and remote chat_id targeting) to authorize specific groups for /admin.",
+        "Added Admin Group Access management under System -> Access Control in Admin UI 2.0 with confirmation on removal.",
+        "Enforced per-user dashboard ownership, group session invalidation on revocation, RBAC preservation, and private-chat protection for audit/backup views."
+      ]
     }
   ]
 }

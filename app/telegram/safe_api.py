@@ -9,7 +9,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from typing import Any
+from contextvars import ContextVar, Token
+from typing import Any, Callable
 
 from aiogram import Bot
 from aiogram.enums import ParseMode
@@ -338,6 +339,19 @@ async def edit_card_message_safe(
     return ok, False
 
 
+_rich_send_observer: ContextVar[Callable[[int | str, int], None] | None] = ContextVar(
+    "_rich_send_observer", default=None
+)
+
+
+def set_rich_send_observer(cb: Callable[[int | str, int], None] | None) -> Token[Any]:
+    return _rich_send_observer.set(cb)
+
+
+def reset_rich_send_observer(token: Token[Any]) -> None:
+    _rich_send_observer.reset(token)
+
+
 async def send_rich_message_safe(
     bot: Bot,
     *,
@@ -364,7 +378,7 @@ async def send_rich_message_safe(
                     if reply_to_message_id is not None
                     else None
                 )
-                return await _call_with_retry(
+                sent = await _call_with_retry(
                     lambda: send_fn(
                         chat_id=chat_id,
                         rich_message=rich_payload,
@@ -372,6 +386,10 @@ async def send_rich_message_safe(
                         reply_parameters=reply_params,
                     )
                 )
+                obs = _rich_send_observer.get()
+                if obs is not None and sent is not None and hasattr(sent, "message_id"):
+                    obs(chat_id, int(sent.message_id))
+                return sent
             logger.warning("Native sendRichMessage fallback [screen=%s op=send]: bot has no send_rich_message", screen_name)
         except TelegramForbiddenError:
             logger.info("Cannot send rich message to chat %s (bot removed or blocked)", chat_id)
@@ -397,6 +415,7 @@ async def send_rich_message_safe(
 
     text, markup, media_blocks = document.render_conventional()
     photo_blocks = [m for m in media_blocks if m.kind == "photo" and m.ref]
+    sent: Message | None
     if photo_blocks:
         sent, _ = await send_photo_or_text_safe(
             bot,
@@ -406,15 +425,19 @@ async def send_rich_message_safe(
             reply_markup=markup,
             reply_to_message_id=reply_to_message_id,
         )
-        return sent
-    return await send_message_safe(
-        bot,
-        chat_id=chat_id,
-        text=text,
-        reply_markup=markup,
-        reply_to_message_id=reply_to_message_id,
-        disable_web_page_preview=disable_web_page_preview,
-    )
+    else:
+        sent = await send_message_safe(
+            bot,
+            chat_id=chat_id,
+            text=text,
+            reply_markup=markup,
+            reply_to_message_id=reply_to_message_id,
+            disable_web_page_preview=disable_web_page_preview,
+        )
+    obs = _rich_send_observer.get()
+    if obs is not None and sent is not None and hasattr(sent, "message_id"):
+        obs(chat_id, int(sent.message_id))
+    return sent
 
 
 async def edit_rich_message_safe(

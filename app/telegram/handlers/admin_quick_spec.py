@@ -119,6 +119,9 @@ QUICK_COMMAND_SPECS: tuple[QuickCommandSpec, ...] = (
     QuickCommandSpec("restrictgroup", "matches_groups", "/restrictgroup <chat_id>", "Restrict bot usage in a group.", None, permission="community.groups.edit"),
     QuickCommandSpec("unrestrictgroup", "matches_groups", "/unrestrictgroup <chat_id>", "Lift group restrictions.", None, permission="community.groups.edit"),
     QuickCommandSpec("leavegroup", "matches_groups", "/leavegroup <chat_id>", "Make the bot leave a group (requires confirmation).", None, permission="community.groups.edit"),
+    QuickCommandSpec("allowadmin", "matches_groups", "/allowadmin [chat_id]", "Owner-only: allow /admin in the current group or specified chat ID.", None, owner_only=True, allow_in_group=True),
+    QuickCommandSpec("denyadmin", "matches_groups", "/denyadmin [chat_id]", "Owner-only: revoke /admin access in the current group or specified chat ID.", None, owner_only=True, allow_in_group=True),
+    QuickCommandSpec("admingroups", "matches_groups", "/admingroups", "Owner-only: list all groups explicitly authorized for /admin.", None, owner_only=True, allow_in_group=True),
     # Communication & Support
     QuickCommandSpec("broadcast", "communication", "/broadcast <audience> | <message>", "Send broadcast to players/groups/all (requires confirmation).", None, permission="community.broadcast"),
     QuickCommandSpec("broadcaststatus", "communication", "/broadcaststatus", "View latest broadcast delivery status.", None, permission="community.broadcast"),

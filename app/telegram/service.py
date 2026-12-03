@@ -233,6 +233,10 @@ class ArenaTelegramCoordinator:
         self._broadcast_compose: set[str] = set()
         self._broadcast_drafts: dict[str, str] = {}
         self._admin_input_state: dict[str, tuple[str, str]] = {}
+        self._admin_input_chats: dict[str, str] = {}
+        self._admin_last_chats: dict[str, str] = {}
+        self._admin_dashboard_owners: dict[tuple[str, int], str] = {}
+        self._allowed_admin_groups_mem: dict[str, dict[str, str]] = {}
         self._admin_active_tab: dict[str, str] = {}
         self._admin_preview_role: dict[str, str] = {}
         self._admin_role_expanded_cats: dict[str, set[str]] = {}
@@ -295,14 +299,115 @@ class ArenaTelegramCoordinator:
         self._broadcast_compose.discard(admin_id)
         self._broadcast_drafts.pop(admin_id, None)
 
-    def set_admin_input_state(self, admin_id: str, mode: str, target_id: str = "") -> None:
+    def set_admin_last_chat(self, admin_id: str, chat_id: str | int) -> None:
+        self._admin_last_chats[str(admin_id)] = str(chat_id)
+
+    def set_admin_input_state(
+        self,
+        admin_id: str,
+        mode: str,
+        target_id: str = "",
+        *,
+        chat_id: str | int | None = None,
+    ) -> None:
         self._admin_input_state[admin_id] = (mode, target_id)
+        origin = str(chat_id) if chat_id is not None else self._admin_last_chats.get(admin_id)
+        if origin is not None:
+            self._admin_input_chats[admin_id] = origin
+        else:
+            self._admin_input_chats.pop(admin_id, None)
+
+    def get_admin_input_chat(self, admin_id: str) -> str | None:
+        return self._admin_input_chats.get(admin_id)
 
     def get_admin_input_state(self, admin_id: str) -> tuple[str, str] | None:
         return self._admin_input_state.get(admin_id)
 
     def clear_admin_input_state(self, admin_id: str) -> None:
         self._admin_input_state.pop(admin_id, None)
+        self._admin_input_chats.pop(admin_id, None)
+
+    def register_admin_dashboard_owner(
+        self, chat_id: str | int, message_id: int, user_id: str | int
+    ) -> None:
+        self._admin_dashboard_owners[(str(chat_id), int(message_id))] = str(user_id)
+        if len(self._admin_dashboard_owners) > 512:
+            oldest = next(iter(self._admin_dashboard_owners))
+            self._admin_dashboard_owners.pop(oldest, None)
+
+    def get_admin_dashboard_owner(
+        self, chat_id: str | int, message_id: int
+    ) -> str | None:
+        return self._admin_dashboard_owners.get((str(chat_id), int(message_id)))
+
+    def invalidate_group_admin_sessions(self, chat_id: str | int) -> None:
+        cid = str(chat_id)
+        stale_keys = [k for k in self._admin_dashboard_owners if k[0] == cid]
+        for k in stale_keys:
+            self._admin_dashboard_owners.pop(k, None)
+        stale_admins = [aid for aid, c in self._admin_input_chats.items() if c == cid]
+        for aid in stale_admins:
+            self.clear_admin_input_state(aid)
+
+    def is_admin_group_allowed(self, chat_id: str | int) -> bool:
+        cid = str(chat_id)
+        if self.store is not None and hasattr(self.store, "is_admin_group_allowed"):
+            return bool(self.store.is_admin_group_allowed(cid))
+        return cid in self._allowed_admin_groups_mem
+
+    def list_admin_allowed_groups(self) -> list[dict[str, str]]:
+        if self.store is not None and hasattr(self.store, "list_admin_allowed_groups"):
+            groups = self.store.list_admin_allowed_groups()
+        else:
+            groups = list(self._allowed_admin_groups_mem.values())
+        for g in groups:
+            if not g.get("title"):
+                g["title"] = self._chat_titles.get(str(g["chat_id"]), "")
+        return groups
+
+    def allow_admin_group(
+        self, chat_id: str | int, *, title: str = "", actor_id: str | int
+    ) -> bool:
+        cid = str(chat_id)
+        resolved_title = str(title or "").strip() or self._chat_titles.get(cid, "")
+        if self.store is not None and hasattr(self.store, "allow_admin_group"):
+            added = bool(
+                self.store.allow_admin_group(cid, title=resolved_title, added_by=str(actor_id))
+            )
+        else:
+            added = cid not in self._allowed_admin_groups_mem
+            if added or (resolved_title and not self._allowed_admin_groups_mem[cid].get("title")):
+                self._allowed_admin_groups_mem[cid] = {
+                    "chat_id": cid,
+                    "title": resolved_title,
+                    "added_by": str(actor_id),
+                }
+        if added:
+            self.record_admin_audit(
+                actor_id,
+                "admin_group_allowed",
+                target_type="group",
+                target_id=cid,
+                details={"title": resolved_title},
+            )
+        return added
+
+    def deny_admin_group(self, chat_id: str | int, *, actor_id: str | int) -> bool:
+        cid = str(chat_id)
+        if self.store is not None and hasattr(self.store, "deny_admin_group"):
+            removed = bool(self.store.deny_admin_group(cid))
+        else:
+            removed = self._allowed_admin_groups_mem.pop(cid, None) is not None
+        self.invalidate_group_admin_sessions(cid)
+        if removed:
+            self.record_admin_audit(
+                actor_id,
+                "admin_group_denied",
+                target_type="group",
+                target_id=cid,
+                details={},
+            )
+        return removed
 
     def get_admin_tab(self, admin_id: str) -> str:
         tab = self._admin_active_tab.get(admin_id, "overview")

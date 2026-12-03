@@ -55,13 +55,19 @@ from app.telegram.safe_api import (
     answer_callback_safe,
     edit_message_text_safe,
     edit_rich_message_safe,
+    reset_rich_send_observer,
     send_message_safe,
     send_photo_or_text_safe,
     send_rich_message_safe,
+    set_rich_send_observer,
 )
 from app.telegram.service import ArenaTelegramCoordinator
 from app.telegram.texts import clamp_text, esc
 from app.telegram.handlers.admin_access import handle_access_callback, handle_access_input
+from app.telegram.handlers.admin_groups import (
+    handle_admin_groups_callback,
+    handle_admin_groups_input,
+)
 from app.telegram.handlers.admin_bulk import (
     handle_bulk_callback,
     handle_bulk_input,
@@ -123,15 +129,25 @@ def _btn(
     return InlineKeyboardButton(**kwargs)
 
 
-def _is_authorized_private(
+def _is_authorized_admin_chat(
     user: User | None, chat: Chat | None, coordinator: ArenaTelegramCoordinator
 ) -> tuple[bool, str, EffectiveAccess]:
     access = coordinator.get_effective_access(user.id if user is not None else None)
     if not access.is_active:
         return False, access.denial_reason or "⛔ Unauthorized. This action is restricted to bot staff.", access
-    if chat is None or chat.type != "private":
-        return False, "🔒 Admin operations are restricted to private chats.", access
-    return True, "", access
+    if chat is None:
+        return False, "🔒 Admin operations are restricted to authorized chats.", access
+    if chat.type == "private":
+        return True, "", access
+    if chat.type in {"group", "supergroup"} and coordinator.is_admin_group_allowed(chat.id):
+        return True, "", access
+    return False, "🔒 Admin operations are restricted to private chats and owner-authorized groups.", access
+
+
+def _is_authorized_private(
+    user: User | None, chat: Chat | None, coordinator: ArenaTelegramCoordinator
+) -> tuple[bool, str, EffectiveAccess]:
+    return _is_authorized_admin_chat(user, chat, coordinator)
 
 
 def _format_uptime(seconds: float) -> str:
@@ -364,11 +380,14 @@ def _render_dashboard_doc(
                 RichCollapsibleSection(
                     summary="Access Control",
                     expanded=False,
-                    blocks=(RichParagraph("Owner-only custom roles and staff assignments."),),
+                    blocks=(RichParagraph("Owner-only custom roles, staff assignments, and group access."),),
                     embedded_buttons=(
                         (
                             RichButton("🛡️ Roles & Permissions", callback_data="adm:roles"),
                             RichButton("👥 Staff", callback_data="adm:staff"),
+                        ),
+                        (
+                            RichButton("🌐 Admin Group Access", callback_data="adm:agrp"),
                         ),
                     ),
                 )
@@ -595,7 +614,7 @@ def _resolve_action_universe(
 
 
 async def cmd_admin(message: Message, coordinator: ArenaTelegramCoordinator) -> None:
-    ok, err, access = _is_authorized_private(message.from_user, message.chat, coordinator)
+    ok, err, access = _is_authorized_admin_chat(message.from_user, message.chat, coordinator)
     if not ok:
         if message.from_user is not None and not access.is_active:
             coordinator.record_admin_audit(
@@ -610,9 +629,13 @@ async def cmd_admin(message: Message, coordinator: ArenaTelegramCoordinator) -> 
     assert message.from_user is not None
     tab = coordinator.get_admin_tab(str(message.from_user.id))
     doc = _render_dashboard_doc(coordinator, tab=tab, user_id=message.from_user.id)
-    await send_rich_message_safe(
+    sent = await send_rich_message_safe(
         coordinator.bot, chat_id=message.chat.id, document=doc
     )
+    if sent is not None:
+        coordinator.register_admin_dashboard_owner(
+            message.chat.id, sent.message_id, message.from_user.id
+        )
 
 
 async def handle_admin_input(
@@ -621,15 +644,35 @@ async def handle_admin_input(
     if message.from_user is None:
         return
     uid = str(message.from_user.id)
-    access = coordinator.get_effective_access(message.from_user.id)
-    if not access.is_active:
+    obs_tok = set_rich_send_observer(
+        lambda cid, mid: coordinator.register_admin_dashboard_owner(cid, mid, uid)
+    )
+    try:
+        await _handle_admin_input_inner(message, coordinator)
+    finally:
+        reset_rich_send_observer(obs_tok)
+
+
+async def _handle_admin_input_inner(
+    message: Message, coordinator: ArenaTelegramCoordinator
+) -> None:
+    assert message.from_user is not None
+    uid = str(message.from_user.id)
+    ok, _err, access = _is_authorized_admin_chat(message.from_user, message.chat, coordinator)
+    if not ok:
         coordinator.clear_admin_input_state(uid)
         coordinator.clear_broadcast_state(uid)
         return
-    if message.chat.type != "private":
-        return
 
     pending = coordinator.get_admin_input_state(uid)
+    origin_chat = coordinator.get_admin_input_chat(uid)
+    if pending is not None and (
+        (origin_chat is not None and origin_chat != str(message.chat.id))
+        or (origin_chat is None and message.chat.type != "private")
+    ):
+        pending = None
+    if message.chat.type != "private" and pending is None and not coordinator.is_awaiting_broadcast(uid):
+        return
     if pending is not None:
         mode, target_id = pending
         if message.text and message.text.strip().startswith("/"):
@@ -637,6 +680,11 @@ async def handle_admin_input(
 
         if mode in {"role_name", "role_emoji", "role_desc", "staff_add_id"}:
             handled = await handle_access_input(message, coordinator, mode, target_id)
+            if handled:
+                return
+
+        if mode == "agrp_add":
+            handled = await handle_admin_groups_input(message, coordinator, access, mode, target_id)
             if handled:
                 return
 
@@ -883,7 +931,7 @@ async def handle_admin_callback(
     query: CallbackQuery, coordinator: ArenaTelegramCoordinator
 ) -> None:
     msg = query.message
-    ok, err, access = _is_authorized_private(
+    ok, err, access = _is_authorized_admin_chat(
         query.from_user, msg.chat if msg else None, coordinator
     )
     if not ok:
@@ -905,11 +953,67 @@ async def handle_admin_callback(
     actor_id = str(query.from_user.id)
     chat_id = str(msg.chat.id)
     msg_id = msg.message_id
+    if msg.chat.type != "private":
+        dash_owner = coordinator.get_admin_dashboard_owner(chat_id, msg_id)
+        if dash_owner is None:
+            await answer_callback_safe(
+                query,
+                "🔒 This admin dashboard session is no longer active. Run /admin again.",
+                show_alert=True,
+            )
+            return
+        if dash_owner != actor_id:
+            await answer_callback_safe(
+                query,
+                "⛔ Only the staff member who opened this dashboard can interact with it.",
+                show_alert=True,
+            )
+            return
+
     parts = (query.data or "").split(":")
     action = parts[1] if len(parts) > 1 else "dash"
     args = parts[2:]
 
+    if msg.chat.type != "private" and (
+        action == "backup"
+        or (
+            action == "sys"
+            and args
+            and args[0] in {"audit", "auditflt", "auditexp", "mkbak", "rest", "cfg", "set"}
+        )
+    ):
+        await answer_callback_safe(
+            query,
+            "🔒 Private audit records, backups, and system settings are restricted to private chat.",
+            show_alert=True,
+        )
+        return
+
+    coordinator.set_admin_last_chat(actor_id, chat_id)
+    obs_tok = set_rich_send_observer(
+        lambda cid, mid: coordinator.register_admin_dashboard_owner(cid, mid, actor_id)
+    )
+    try:
+        await _handle_admin_callback_inner(query, coordinator, access, actor_id, chat_id, msg_id, msg, action, args)
+    finally:
+        reset_rich_send_observer(obs_tok)
+
+
+async def _handle_admin_callback_inner(
+    query: CallbackQuery,
+    coordinator: ArenaTelegramCoordinator,
+    access: EffectiveAccess,
+    actor_id: str,
+    chat_id: str,
+    msg_id: int,
+    msg: Message,
+    action: str,
+    args: list[str],
+) -> None:
     if await handle_access_callback(query, coordinator, action, args):
+        return
+
+    if await handle_admin_groups_callback(query, coordinator, access, action, args):
         return
 
     if await handle_chars_callback(query, coordinator, access, action, args):
@@ -987,7 +1091,12 @@ async def handle_admin_callback(
             return
 
     if action == "stats":
-        doc = render_analytics_screen(coordinator, access, window="all")
+        doc = render_analytics_screen(
+            coordinator,
+            access,
+            window="all",
+            include_audit=(msg.chat.type == "private"),
+        )
         await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
         await answer_callback_safe(query)
         return
@@ -1995,7 +2104,6 @@ def build_admin_router() -> Router:
     register_quick_commands(r)
     r.message.register(
         handle_admin_input,
-        F.chat.type == "private",
         (F.text & ~F.text.startswith("/")) | F.photo | F.video,
     )
     r.callback_query.register(handle_admin_callback, F.data.startswith("adm:"))
