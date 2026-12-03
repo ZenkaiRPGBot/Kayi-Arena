@@ -131,6 +131,7 @@ class CharacterDatabase:
         self._conn.execute("PRAGMA foreign_keys = ON")
         self._manifest_cache: dict[str, DatasetManifest] = {}
         self._dataset_record_cache: dict[str, dict[str, DatasetRecord]] = {}
+        self._pub_images_verified_cache: dict[str, tuple[int, bool]] = {}
         self._init_schema()
 
     def __enter__(self) -> CharacterDatabase:
@@ -1087,6 +1088,10 @@ class CharacterDatabase:
         snapshot whose artwork has since become pending). Production selection
         must follow the live image gate, not just the existence of a version.
         """
+        changes = self._conn.total_changes
+        cached = self._pub_images_verified_cache.get(dataset_version)
+        if cached is not None and cached[0] == changes:
+            return cached[1]
         rows = self._conn.execute(
             """
             SELECT r.character_id AS character_id, c.image_json AS image_json
@@ -1097,6 +1102,7 @@ class CharacterDatabase:
             (dataset_version,),
         ).fetchall()
         if not rows:
+            self._pub_images_verified_cache[dataset_version] = (changes, False)
             return False
         # Every manifest member must have a live catalogue row; a missing record
         # row would otherwise let the image scan pass vacuously.
@@ -1111,23 +1117,30 @@ class CharacterDatabase:
             TypeError,
             ValueError,
         ):
+            self._pub_images_verified_cache[dataset_version] = (changes, False)
             return False
         stored_ids = {row["character_id"] for row in rows}
         if stored_ids != manifest_ids:
+            self._pub_images_verified_cache[dataset_version] = (changes, False)
             return False
         for row in rows:
             if row["image_json"] is None:
                 # The published character no longer exists in the catalogue.
+                self._pub_images_verified_cache[dataset_version] = (changes, False)
                 return False
             try:
                 stored = json.loads(row["image_json"] or "{}")
             except (TypeError, ValueError):
+                self._pub_images_verified_cache[dataset_version] = (changes, False)
                 return False
             if not isinstance(stored, dict):
+                self._pub_images_verified_cache[dataset_version] = (changes, False)
                 return False
             status = str(stored.get("status") or "")
             if status != ImageValidationStatus.VERIFIED.value:
+                self._pub_images_verified_cache[dataset_version] = (changes, False)
                 return False
+        self._pub_images_verified_cache[dataset_version] = (changes, True)
         return True
 
     def published_images_verified(self, dataset_version: str) -> bool:

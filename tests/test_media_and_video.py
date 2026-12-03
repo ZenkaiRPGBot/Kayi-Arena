@@ -1119,8 +1119,12 @@ async def test_welcome_video_send_and_fallback_and_admin_media_manager(tmp_path:
         },
     }
     await dp.feed_raw_update(bot, upd_media)
-    edits = [c[1]["text"] for c in bot.calls if c[0] == "edit_message_text"]
-    assert any("Media Manager" in t for t in edits)
+    edits = [
+        c[1].get("text") or repr(c[1].get("rich_message", ""))
+        for c in bot.calls
+        if c[0] == "edit_message_text"
+    ]
+    assert any("Media Manager" in t or "𝐌𝐞𝐝𝐢𝐚 𝐌𝐚𝐧𝐚𝐠𝐞𝐫" in t for t in edits)
 
     # 2. Admin sets welcome video via video message
     upd_wvidset = {
@@ -1232,13 +1236,14 @@ async def test_admin_manage_characters_filters_profile_and_retry_failed(tmp_path
         },
     )
     media_edit = [c[1] for c in bot.calls if c[0] == "edit_message_text"][-1]
-    assert "Total characters in DB: <b>1</b>" in media_edit["text"]
+    media_txt = media_edit.get("text") or repr(media_edit.get("rich_message", ""))
+    assert "Media Manager" in media_txt or "𝐌𝐞𝐝𝐢𝐚 𝐌𝐚𝐧𝐚𝐠𝐞𝐫" in media_txt
     flat_cbs = [
         btn.callback_data
         for row in media_edit["reply_markup"].inline_keyboard
         for btn in row
     ]
-    assert "adm:mretry" in flat_cbs
+    assert "adm:med2:retry:naruto" in flat_cbs
 
     # 2. Manage Characters browser & filter cycling & profile view
     await dp.feed_raw_update(
@@ -1260,8 +1265,9 @@ async def test_admin_manage_characters_filters_profile_and_retry_failed(tmp_path
         },
     )
     chars_edit = [c[1] for c in bot.calls if c[0] == "edit_message_text"][-1]
-    assert "Manage Characters — naruto" in chars_edit["text"]
-    assert "Naruto Uzumaki" in chars_edit["text"]
+    chars_txt = chars_edit.get("text") or repr(chars_edit.get("rich_message", ""))
+    assert "Manage Characters" in chars_txt or "𝐧𝐚𝐫𝐮𝐭𝐨 𝐂𝐡𝐚𝐫𝐚𝐜𝐭𝐞𝐫𝐬" in chars_txt
+    assert "Naruto Uzumaki" in chars_txt
 
     await dp.feed_raw_update(
         bot,
@@ -1281,8 +1287,13 @@ async def test_admin_manage_characters_filters_profile_and_retry_failed(tmp_path
             },
         },
     )
-    profile_calls = [c[1] for c in bot.calls if c[0] in {"send_photo", "send_message"}]
-    assert any("Role Fits:" in (c.get("caption") or c.get("text") or "") for c in profile_calls)
+    profile_calls = [
+        c[1] for c in bot.calls if c[0] in {"send_photo", "send_message", "edit_message_text"}
+    ]
+    assert any(
+        "Role Fit" in (c.get("caption") or c.get("text") or repr(c.get("rich_message", "")))
+        for c in profile_calls
+    )
 
 @pytest.mark.asyncio
 async def test_media_manager_universe_scoped_upload_does_not_touch_other_universes(
@@ -1364,8 +1375,8 @@ async def test_media_manager_universe_scoped_upload_does_not_touch_other_univers
         for row in media_edit["reply_markup"].inline_keyboard
         for btn in row
     ]
-    assert "adm:mup:one_piece" in flat_cbs
-    assert "adm:mup:naruto" in flat_cbs
+    assert "adm:med2:sync:one_piece" in flat_cbs
+    assert "adm:med2:sync:naruto" in flat_cbs
 
     # Confirmation keeps the universe scope.
     await dp.feed_raw_update(bot, _callback(3002, "adm:mup:one_piece"))

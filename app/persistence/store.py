@@ -42,7 +42,7 @@ from app.persistence.models import (
     timeout_policy_to_dict,
 )
 
-SCHEMA_VERSION = 12
+SCHEMA_VERSION = 13
 
 _MIGRATIONS: dict[int, tuple[str, ...]] = {
     1: (
@@ -380,7 +380,7 @@ _MIGRATIONS: dict[int, tuple[str, ...]] = {
     12: (
         "ALTER TABLE media_assets ADD COLUMN source_checksum TEXT NOT NULL DEFAULT ''",
     ),
-    11: (
+    13: (
         "ALTER TABLE media_assets ADD COLUMN last_error TEXT NOT NULL DEFAULT ''",
     ),
 }

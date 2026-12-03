@@ -200,6 +200,7 @@ async def send_video_or_text_safe(
     caption: str,
     reply_markup: InlineKeyboardMarkup | None = None,
     supports_streaming: bool = True,
+    reply_to_message_id: int | None = None,
 ) -> tuple[Message | None, bool]:
     """Send a video (preserving audio) with automatic fallback to plain text on failure."""
     if video:

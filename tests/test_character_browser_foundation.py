@@ -321,7 +321,7 @@ def test_artwork_inspection_lru_cache_invalidation_and_timeout() -> None:
 
     entry = svc.get_internal_character_for_media("naruto_base", universe_id="naruto")
     assert entry is not None
-    resolver.record_telegram_file_id(entry, "tg_file_123")
+    resolver.record_telegram_file_id(entry, "tg_file_123", source_checksum=entry.image.checksum)
     assert resolver.resolve_media_ref(entry) == "tg_file_123"
 
     resolver.invalidate_character_cache(entry)

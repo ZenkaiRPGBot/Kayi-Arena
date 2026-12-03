@@ -806,8 +806,26 @@ async def _handle_admin_input_inner(
                         payload=entry.image.to_dict(),
                         actor_id=uid,
                     )
+                new_img = ImageMetadata(
+                    url_or_ref=new_file_id,
+                    status=ImageValidationStatus.PENDING,
+                    source_ref=entry.image.source_ref,
+                )
+                updated_entry = coordinator.db.update_image_metadata(
+                    entry.character_id,
+                    new_img,
+                    artwork={
+                        **dict(entry.artwork),
+                        "identity_verification_status": "unreviewed",
+                        "incarnation_verification_status": "unreviewed",
+                        "technical_validation_status": "pending",
+                        "usage_rights_cleared": False,
+                        "publication_status": "pending",
+                        "publication_cleared": False,
+                    },
+                )
                 coordinator.media_resolver.record_telegram_file_id(
-                    entry, new_file_id, source_checksum=""
+                    updated_entry, new_file_id, source_checksum=""
                 )
                 if coordinator.store:
                     cache_key = coordinator.media_resolver._cache_key(

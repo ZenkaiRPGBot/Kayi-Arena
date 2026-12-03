@@ -390,7 +390,8 @@ async def test_deleted_message_recovery_generation_invalidation_and_dataset_pinn
 def test_schema_migration_backup_rollback_corrupt_state_and_media_cache(tmp_path: Path) -> None:
     db_path = tmp_path / "state.sqlite3"
     store = SqliteMatchStore(db_path)
-    assert store.current_schema_version() == 5
+    from app.persistence.store import SCHEMA_VERSION
+    assert store.current_schema_version() == SCHEMA_VERSION
     columns = {
         str(row["name"])
         for row in store._conn.execute("PRAGMA table_info(media_assets)").fetchall()
@@ -457,9 +458,9 @@ def test_schema_upgrade_preserves_uploaded_asset_without_inventing_checksum(
         attribution="",
         last_error="",
     )
-    # Simulate a v9 database: media_assets has no source_checksum column.
+    # Simulate a pre-v12 database: media_assets has no source_checksum column.
     store._conn.execute("ALTER TABLE media_assets DROP COLUMN source_checksum")
-    store._conn.execute("DELETE FROM schema_migrations WHERE version = 10")
+    store._conn.execute("DELETE FROM schema_migrations WHERE version = 12")
     store._conn.commit()
     store.close()
 
