@@ -473,6 +473,30 @@ def _cached_file_id_for_entry(
     return store.get_media_cache(cache_key)
 
 
+def categorize_media_error(last_error: str) -> tuple[str, str]:
+    """Classify a stored media upload error into `(category, recommended_action)`."""
+    low = (last_error or "").strip().lower()
+    if not low:
+        return "Unknown Error", "Retry upload or inspect character artwork URL."
+    if "429" in low or "retry_after" in low or "flood" in low or "rate limit" in low:
+        return "Rate Limited", "Retry after cooldown; automatic backoff retries are enabled."
+    if any(k in low for k in ("timed out", "timeout", "connecterror", "remoteprotocolerror", "http download error", "http 500", "http 502", "http 503", "http 504")):
+        return "Transient Network / Server", "Retry failed character; transient retries are automatic."
+    if "403" in low:
+        return "Access Denied (HTTP 403)", "Verify source URL accessibility or replace via /setart / Replace Image."
+    if "404" in low or "410" in low:
+        return "Not Found (HTTP 404/410)", "Source URL is dead; replace artwork URL via /setart."
+    if "checksum" in low:
+        return "Checksum Mismatch", "Source bytes changed; re-verify artwork bytes and update manifest checksum."
+    if any(k in low for k in ("unexpected content-type", "invalid image payload", "unsupported content-encoding", "empty media")):
+        return "Invalid Media Payload", "Source URL did not return a valid image; replace artwork via /setart."
+    if any(k in low for k in ("unsafemediaurlerror", "blocked", "missing source url")):
+        return "Blocked / Missing URL", "Provide a valid public HTTPS image URL via /setart."
+    if "channel inaccessible" in low:
+        return "Media Channel Error", "Check MEDIA_CHANNEL_ID and bot admin permissions in the media channel."
+    return "Other Error", "Inspect recorded error and retry or replace artwork via /setart."
+
+
 class MediaPipeline:
     """SSRF-safe image downloader, 960x540 standardizer, and Telegram media channel uploader."""
 
@@ -573,20 +597,36 @@ class MediaPipeline:
             final_bytes = b""
             for _ in range(_MAX_REDIRECTS + 1):
                 await _pin_target(current_url, addresses)
-                status, content_type, payload, location = await _stream_once(
-                    current_url, _DEFAULT_HEADERS
-                )
-                if status == 403:
-                    retry_headers = dict(_FALLBACK_HEADERS)
-                    host = (urlparse(current_url).hostname or "").lower()
-                    if "wikia.nocookie.net" in host or "fandom.com" in host:
-                        if "/onepiece/" in current_url.lower() or "onepiece.fandom" in host:
-                            retry_headers["Referer"] = "https://onepiece.fandom.com/"
-                        else:
-                            retry_headers["Referer"] = "https://naruto.fandom.com/"
-                    status, content_type, payload, location = await _stream_once(
-                        current_url, retry_headers
-                    )
+                status = 0
+                content_type = ""
+                payload = b""
+                location = ""
+                for transient_attempt in range(3):
+                    try:
+                        status, content_type, payload, location = await _stream_once(
+                            current_url, _DEFAULT_HEADERS
+                        )
+                        if status == 403:
+                            retry_headers = dict(_FALLBACK_HEADERS)
+                            retry_headers.setdefault("Accept-Encoding", "identity")
+                            host = (urlparse(current_url).hostname or "").lower()
+                            if "wikia.nocookie.net" in host or "fandom.com" in host:
+                                if "/onepiece/" in current_url.lower() or "onepiece.fandom" in host:
+                                    retry_headers["Referer"] = "https://onepiece.fandom.com/"
+                                else:
+                                    retry_headers["Referer"] = "https://naruto.fandom.com/"
+                            status, content_type, payload, location = await _stream_once(
+                                current_url, retry_headers
+                            )
+                    except (httpx.TimeoutException, httpx.TransportError):
+                        if transient_attempt < 2:
+                            await asyncio.sleep(0.4 * (transient_attempt + 1))
+                            continue
+                        raise
+                    if status in {429, 502, 503, 504} and transient_attempt < 2:
+                        await asyncio.sleep(0.5 * (transient_attempt + 1))
+                        continue
+                    break
                 if status in {301, 302, 303, 307, 308}:
                     if not location:
                         raise MediaDownloadError("Redirect missing Location header.")

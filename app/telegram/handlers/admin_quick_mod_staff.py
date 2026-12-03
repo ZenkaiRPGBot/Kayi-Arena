@@ -43,6 +43,19 @@ def _is_group(message: Message) -> bool:
     return getattr(message.chat, "type", "private") in {"group", "supergroup"}
 
 
+async def _private_or_allowed_group_gate(
+    message: Message, coordinator: ArenaTelegramCoordinator, cmd: str
+) -> bool:
+    if _is_group(message) and not coordinator.is_admin_group_allowed(message.chat.id):
+        await _reply_compact(
+            coordinator,
+            message.chat.id,
+            f"🔒 Use <code>/{esc_html(cmd)}</code> in private chat or an owner-authorized admin group.",
+        )
+        return False
+    return True
+
+
 def _find_role_by_token(store: Any, token: str) -> RoleRecord | None:
     if store is None or not hasattr(store, "list_admin_roles"):
         return None
@@ -368,8 +381,7 @@ async def cmd_quick_id(
 async def cmd_quick_note(
     message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
 ) -> None:
-    if _is_group(message):
-        await _reply_compact(coordinator, message.chat.id, "🔒 Private staff notes can only be managed in private chat.")
+    if not await _private_or_allowed_group_gate(message, coordinator, "note"):
         return
     if not access.has("community.users.edit"):
         await _reply_compact(coordinator, message.chat.id, "⛔ Permission denied (<code>community.users.edit</code>).")
@@ -397,8 +409,7 @@ async def cmd_quick_note(
 async def cmd_quick_notes(
     message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
 ) -> None:
-    if _is_group(message):
-        await _reply_compact(coordinator, message.chat.id, "🔒 Private staff notes can only be viewed in private chat.")
+    if not await _private_or_allowed_group_gate(message, coordinator, "notes"):
         return
     if not access.has("community.users.view"):
         await _reply_compact(coordinator, message.chat.id, "⛔ Permission denied (<code>community.users.view</code>).")
@@ -410,18 +421,21 @@ async def cmd_quick_notes(
         return
     mod = coordinator.store.get_user_moderation(target.user_id) if coordinator.store else {}
     note = (mod.get("staff_note") or "").strip() or "No private staff notes."
-    await _reply_compact(
-        coordinator,
-        message.chat.id,
-        f"📝 <b>Staff Note</b> — {target.html_identity(coordinator)}\n\n{esc_html(note)}",
-    )
+    payload = f"📝 <b>Staff Note</b> — {target.html_identity(coordinator)}\n\n{esc_html(note)}"
+    if _is_group(message):
+        sent = await send_message_safe(coordinator.bot, chat_id=message.from_user.id, text=payload)
+        if sent is not None:
+            await _reply_compact(coordinator, message.chat.id, "📝 Private staff note sent to your private chat.")
+        else:
+            await _reply_compact(coordinator, message.chat.id, "⚠️ Could not deliver private staff note to your private chat.")
+    else:
+        await _reply_compact(coordinator, message.chat.id, payload)
 
 
 async def cmd_quick_notify(
     message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
 ) -> None:
-    if _is_group(message):
-        await _reply_compact(coordinator, message.chat.id, "🔒 Use <code>/notify</code> in private chat.")
+    if not await _private_or_allowed_group_gate(message, coordinator, "notify"):
         return
     if not access.has("community.users.edit"):
         await _reply_compact(coordinator, message.chat.id, "⛔ Permission denied (<code>community.users.edit</code>).")
@@ -638,8 +652,7 @@ async def cmd_quick_suspend_or_restore_staff(
 async def cmd_quick_staff_list(
     message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
 ) -> None:
-    if _is_group(message):
-        await _reply_compact(coordinator, message.chat.id, "🔒 Use <code>/staff</code> in private chat.")
+    if not await _private_or_allowed_group_gate(message, coordinator, "staff"):
         return
     if not access.is_owner:
         await _reply_compact(coordinator, message.chat.id, "⛔ Only the protected bot owner can inspect staff.")
@@ -660,8 +673,7 @@ async def cmd_quick_staff_list(
 async def cmd_quick_roles_list(
     message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
 ) -> None:
-    if _is_group(message):
-        await _reply_compact(coordinator, message.chat.id, "🔒 Use <code>/roles</code> in private chat.")
+    if not await _private_or_allowed_group_gate(message, coordinator, "roles"):
         return
     if not access.is_owner:
         await _reply_compact(coordinator, message.chat.id, "⛔ Owner-only command.")
@@ -676,8 +688,7 @@ async def cmd_quick_roles_list(
 async def cmd_quick_permissions_list(
     message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
 ) -> None:
-    if _is_group(message):
-        await _reply_compact(coordinator, message.chat.id, "🔒 Use <code>/permissions</code> in private chat.")
+    if not await _private_or_allowed_group_gate(message, coordinator, "permissions"):
         return
     if not access.is_owner:
         await _reply_compact(coordinator, message.chat.id, "⛔ Owner-only command.")
@@ -697,8 +708,7 @@ async def cmd_quick_permissions_list(
 async def cmd_quick_roleinfo(
     message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
 ) -> None:
-    if _is_group(message):
-        await _reply_compact(coordinator, message.chat.id, "🔒 Use <code>/roleinfo</code> in private chat.")
+    if not await _private_or_allowed_group_gate(message, coordinator, "roleinfo"):
         return
     if not access.is_owner:
         await _reply_compact(coordinator, message.chat.id, "⛔ Owner-only command.")
@@ -726,8 +736,7 @@ async def cmd_quick_roleinfo(
 async def cmd_quick_createrole(
     message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
 ) -> None:
-    if _is_group(message):
-        await _reply_compact(coordinator, message.chat.id, "🔒 Use <code>/createrole</code> in private chat.")
+    if not await _private_or_allowed_group_gate(message, coordinator, "createrole"):
         return
     if not access.is_owner:
         await _reply_compact(coordinator, message.chat.id, "⛔ Owner-only command.")
@@ -763,8 +772,7 @@ async def cmd_quick_createrole(
 async def cmd_quick_renamerole(
     message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
 ) -> None:
-    if _is_group(message):
-        await _reply_compact(coordinator, message.chat.id, "🔒 Use <code>/renamerole</code> in private chat.")
+    if not await _private_or_allowed_group_gate(message, coordinator, "renamerole"):
         return
     if not access.is_owner:
         await _reply_compact(coordinator, message.chat.id, "⛔ Owner-only command.")
@@ -787,8 +795,7 @@ async def cmd_quick_renamerole(
 async def cmd_quick_grant_or_revoke(
     message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess, *, grant: bool
 ) -> None:
-    if _is_group(message):
-        await _reply_compact(coordinator, message.chat.id, "🔒 Role permissions can only be changed in private chat.")
+    if not await _private_or_allowed_group_gate(message, coordinator, "grant" if grant else "revoke"):
         return
     if not access.is_owner:
         await _reply_compact(coordinator, message.chat.id, "⛔ Owner-only command.")

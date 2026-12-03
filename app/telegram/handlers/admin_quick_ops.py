@@ -38,11 +38,11 @@ def _is_group(message: Message) -> bool:
 
 
 async def _private_gate(message: Message, coordinator: ArenaTelegramCoordinator, cmd: str) -> bool:
-    if _is_group(message):
+    if _is_group(message) and not coordinator.is_admin_group_allowed(message.chat.id):
         await send_message_safe(
             coordinator.bot,
             chat_id=message.chat.id,
-            text=f"🔒 Use <code>/{esc_html(cmd)}</code> in private chat.",
+            text=f"🔒 Use <code>/{esc_html(cmd)}</code> in private chat or an owner-authorized admin group.",
         )
         return False
     return True
@@ -560,7 +560,7 @@ async def cmd_quick_importchars(message: Message, coordinator: ArenaTelegramCoor
     if not access.has("characters.import"):
         await _reply(coordinator, message.chat.id, "⛔ Permission denied (<code>characters.import</code>).")
         return
-    coordinator.set_admin_input_state(str(message.from_user.id), "bulk_import", "")
+    coordinator.set_admin_input_state(str(message.from_user.id), "bulk_import", "", chat_id=message.chat.id)
     await _reply(coordinator, message.chat.id, "📥 Send a JSON or CSV character file now to preview and import.")
 
 
@@ -615,6 +615,7 @@ async def cmd_quick_media_sync(
     else:
         targets = [u.universe_id for u in coordinator.db.list_universes(active_only=False) if access.can_access_universe(u.universe_id)]
     uploaded = skipped = failed = 0
+    error_counts: dict[str, int] = {}
     for uid in targets:
         job = await _run_universe_media_sync(
             coordinator, universe_id=uid, mode=("retry" if retry else "sync"), actor_id=str(message.from_user.id)
@@ -622,16 +623,37 @@ async def cmd_quick_media_sync(
         uploaded += int(job.get("uploaded", 0))
         skipped += int(job.get("skipped", 0))
         failed += int(job.get("failed", 0))
+        for cat, cnt in dict(job.get("error_counts") or {}).items():
+            error_counts[cat] = error_counts.get(cat, 0) + int(cnt)
     scope_label = targets[0] if len(targets) == 1 else f"{len(targets)} universes"
-    await _reply(
-        coordinator,
-        message.chat.id,
-        (
-            f"🖼️ <b>Media {'Retry' if retry else 'Sync'}</b> (<code>{esc_html(scope_label)}</code>)\n"
-            f"• Status: <b>completed</b>\n"
-            f"• Uploaded: <b>{uploaded}</b> · Skipped: <b>{skipped}</b> · Failed: <b>{failed}</b>"
-        ),
-    )
+    lines = [
+        f"🖼️ <b>Media {'Retry' if retry else 'Sync'}</b> (<code>{esc_html(scope_label)}</code>)",
+        "• Status: <b>completed</b>",
+        f"• Uploaded: <b>{uploaded}</b> · Skipped: <b>{skipped}</b> · Failed: <b>{failed}</b>",
+    ]
+    if error_counts:
+        summary = ", ".join(f"{cat}: {cnt}" for cat, cnt in sorted(error_counts.items(), key=lambda kv: (-kv[1], kv[0])))
+        lines.append(f"• Failure Reasons: {esc_html(summary)}")
+        lines.append(f"• Inspect details: <code>/mediafailed {esc_html(targets[0] if len(targets) == 1 else '')}</code>".strip())
+    await _reply(coordinator, message.chat.id, "\n".join(lines))
+
+
+async def cmd_quick_mediafailed(message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> None:
+    if not await _private_gate(message, coordinator, "mediafailed"):
+        return
+    if not access.has("media.view"):
+        await _reply(coordinator, message.chat.id, "⛔ Permission denied (<code>media.view</code>).")
+        return
+    args = split_command_args(message.text)
+    uid_scope = args[0].strip().lower() if args else None
+    if uid_scope and not access.can_access_universe(uid_scope):
+        await _reply(coordinator, message.chat.id, "⛔ Universe scope denied.")
+        return
+    from app.telegram.handlers.admin_media_matches import render_media_failures_doc
+    from app.telegram.safe_api import send_rich_message_safe
+
+    doc = render_media_failures_doc(coordinator, access, universe_id=uid_scope, page=0)
+    await send_rich_message_safe(coordinator.bot, chat_id=message.chat.id, document=doc)
 
 
 async def cmd_quick_mediastatus(message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> None:
@@ -1004,15 +1026,19 @@ async def cmd_quick_ticket(message: Message, coordinator: ArenaTelegramCoordinat
         await _reply(coordinator, message.chat.id, "❌ Ticket not found.")
         return
     ident = format_user_identity(t["user_id"], coordinator=coordinator, show_id=True)
-    await _reply(
-        coordinator,
-        message.chat.id,
-        (
-            f"🎫 <b>{esc_html(t['ticket_id'])}</b> — {esc_html(t['subject'])}\n"
-            f"• Requester: {ident}\n"
-            f"• Status: <b>{esc_html(t['status'])}</b> · Messages: {len(t.get('messages', []))}"
-        ),
+    summary = (
+        f"🎫 <b>{esc_html(t['ticket_id'])}</b> — {esc_html(t['subject'])}\n"
+        f"• Requester: {ident}\n"
+        f"• Status: <b>{esc_html(t['status'])}</b> · Messages: {len(t.get('messages', []))}"
     )
+    if _is_group(message):
+        sent = await send_message_safe(coordinator.bot, chat_id=message.from_user.id, text=summary)
+        if sent is not None:
+            await _reply(coordinator, message.chat.id, "🎫 Ticket summary sent to your private chat.")
+        else:
+            await _reply(coordinator, message.chat.id, "⚠️ Could not deliver ticket summary to your private chat.")
+    else:
+        await _reply(coordinator, message.chat.id, summary)
 
 
 async def cmd_quick_replyticket(message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> None:
@@ -1225,13 +1251,23 @@ async def cmd_quick_backup(message: Message, coordinator: ArenaTelegramCoordinat
         return
     if coordinator.store is None:
         return
-    bak_path = coordinator.store.create_sqlite_backup("backups")
+    bak_path = Path("backups") / f"kayi_arena_state_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}.sqlite3"
+    coordinator.store.backup_to(bak_path)
     coordinator.record_admin_audit(str(message.from_user.id), "database_backup", target_type="database", target_id=bak_path.name)
-    await coordinator.bot.send_document(
-        chat_id=message.chat.id,
-        document=BufferedInputFile(bak_path.read_bytes(), filename=bak_path.name),
-        caption=f"💾 Backup created: {bak_path.name}",
-    )
+    dest_chat_id = message.from_user.id if _is_group(message) else message.chat.id
+    try:
+        sent = await coordinator.bot.send_document(
+            chat_id=dest_chat_id,
+            document=BufferedInputFile(bak_path.read_bytes(), filename=bak_path.name),
+            caption=f"💾 Backup created: {bak_path.name}",
+        )
+    except Exception:
+        sent = None
+    if _is_group(message):
+        if sent is not None:
+            await _reply(coordinator, message.chat.id, "💾 Database backup sent to your private chat.")
+        else:
+            await _reply(coordinator, message.chat.id, "⚠️ Could not deliver backup to your private chat.")
 
 
 async def cmd_quick_backupstatus(message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> None:
@@ -1323,4 +1359,11 @@ async def cmd_quick_audit(message: Message, coordinator: ArenaTelegramCoordinato
         lines.append(
             f"• <code>{esc_html(_to_ist(str(r.get('created_at', ''))))}</code> {actor_ident} → <code>{esc_html(r.get('action'))}</code>"
         )
-    await _reply(coordinator, message.chat.id, "\n".join(lines))
+    if _is_group(message):
+        sent = await send_message_safe(coordinator.bot, chat_id=message.from_user.id, text="\n".join(lines))
+        if sent is not None:
+            await _reply(coordinator, message.chat.id, "📜 Audit log sent to your private chat.")
+        else:
+            await _reply(coordinator, message.chat.id, "⚠️ Could not deliver audit log to your private chat.")
+    else:
+        await _reply(coordinator, message.chat.id, "\n".join(lines))

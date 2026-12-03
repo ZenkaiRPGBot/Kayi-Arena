@@ -134,6 +134,17 @@
         "Hardened One Piece artwork sync, media upload failure handling, and admin/media review safeguards without changing audited character evaluations.",
         "Preserved artwork publication gates; usage-rights clearance remains unresolved and publication-ready count remains unchanged."
       ]
+    },
+    {
+      "release_id": "2026.12.03-media-diagnostics-and-group-cmds",
+      "date": "2026-12-03",
+      "build": "",
+      "title": "Media Failure Diagnostics & Authorized Group Commands",
+      "notes": [
+        "Added /mediafailed [universe], Media Manager View Failures button, grouped failure diagnostics, corrective actions, and per-character retry.",
+        "Added grouped failure reason summaries to /syncmedia and /retrymedia completion messages and bounded retries for transient HTTP 429/5xx/network errors.",
+        "Enabled all administrative quick commands in owner-authorized admin groups via centralized chat policy while delivering confidential outputs (backups, audit logs, staff notes) privately to DM."
+      ]
     }
   ]
 }

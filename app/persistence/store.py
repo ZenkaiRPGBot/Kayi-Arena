@@ -1345,6 +1345,28 @@ class SqliteMatchStore:
             "failed": counts.get("failed", 0),
         }
 
+    def list_failed_media_assets(
+        self, universe_id: str | None = None, *, limit: int = 200
+    ) -> list[dict[str, Any]]:
+        where = "WHERE universe_id = ?" if universe_id else ""
+        params: list[Any] = [universe_id] if universe_id else []
+        rows = self._conn.execute(
+            f"SELECT * FROM media_assets {where} ORDER BY updated_at DESC, media_key ASC",
+            tuple(params),
+        ).fetchall()
+        latest_by_char: dict[str, dict[str, Any]] = {}
+        for r in rows:
+            cid = str(r["character_id"])
+            if cid not in latest_by_char:
+                latest_by_char[cid] = dict(r)
+        failed = [
+            d
+            for d in latest_by_char.values()
+            if str(d.get("upload_status") or "") == "failed"
+        ]
+        failed.sort(key=lambda d: (str(d.get("universe_id", "")), str(d.get("character_id", ""))))
+        return failed[:limit]
+
     # ------------------------------------------------------------------
     # Admin Audit Log, Settings, Known Chats, Diagnostics & Stats (v2)
     # ------------------------------------------------------------------

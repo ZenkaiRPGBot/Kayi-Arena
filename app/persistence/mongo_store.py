@@ -899,6 +899,28 @@ class MongoMatchStore:
             "failed": counts.get("failed", 0),
         }
 
+    def list_failed_media_assets(
+        self, universe_id: str | None = None, *, limit: int = 200
+    ) -> list[dict[str, Any]]:
+        query: dict[str, Any] = {"universe_id": universe_id} if universe_id else {}
+        docs = sorted(
+            self._db["media_assets"].find(query),
+            key=lambda d: (str(d.get("updated_at", "")), str(d.get("media_key", ""))),
+            reverse=True,
+        )
+        latest_by_char: dict[str, dict[str, Any]] = {}
+        for d in docs:
+            cid = str(d.get("character_id", ""))
+            if cid not in latest_by_char:
+                latest_by_char[cid] = {k: v for k, v in d.items() if k != "_id"}
+        failed = [
+            d
+            for d in latest_by_char.values()
+            if str(d.get("upload_status") or "") == "failed"
+        ]
+        failed.sort(key=lambda d: (str(d.get("universe_id", "")), str(d.get("character_id", ""))))
+        return failed[:limit]
+
     # ------------------------------------------------------------------
     # Admin Audit, Settings & Known Chats
     # ------------------------------------------------------------------

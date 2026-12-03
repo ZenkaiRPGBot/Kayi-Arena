@@ -109,6 +109,7 @@ QUICK_COMMAND_SPECS: tuple[QuickCommandSpec, ...] = (
     QuickCommandSpec("syncmedia", "bulk_media", "/syncmedia [universe]", "Sync uncached artwork to Telegram media cache.", None, permission="media.sync"),
     QuickCommandSpec("retrymedia", "bulk_media", "/retrymedia [universe]", "Retry failed/missing artwork uploads.", None, permission="media.sync"),
     QuickCommandSpec("mediastatus", "bulk_media", "/mediastatus [universe]", "Inspect artwork cache and sync job status.", None, permission="media.view"),
+    QuickCommandSpec("mediafailed", "bulk_media", "/mediafailed [universe]", "Inspect failed media uploads with grouped reasons and per-character retry.", None, permission="media.view"),
     QuickCommandSpec("refreshart", "bulk_media", "/refreshart <char_id>", "Force re-upload a character's artwork.", None, permission="media.edit"),
     # Matches & Groups
     QuickCommandSpec("activegames", "matches_groups", "/activegames [page]", "List active matches.", None, permission="matches.view"),
@@ -253,7 +254,7 @@ def render_admin_help_doc(
         sections.append(RichParagraph("No administrative commands are enabled for your current role."))
     return RichDocument(
         title="📖 Admin Quick Commands",
-        subtitle=f"{total_cmds} authorized command(s) · Native Rich Help",
+        subtitle=f"{total_cmds} authorized command(s) · Private & Authorized Groups",
         blocks=tuple(sections),
         footer_buttons=((RichButton("✖ Close", callback_data="adm:close", style=STYLE_DANGER),),),
     )
@@ -272,7 +273,7 @@ def render_admin_help_detail_doc(access: EffectiveAccess, command_name: str) -> 
     rows: list[tuple[str, str]] = [
         ("Syntax", spec.syntax),
         ("Category", CATEGORY_TITLES.get(spec.category, spec.category)),
-        ("Group Reply", "Allowed" if spec.allow_in_group else "Private chat only"),
+        ("Group Access", "Allowed in all authorized chats" if spec.allow_in_group else "Private chat & authorized admin groups"),
         ("Permission", "Owner only" if spec.owner_only else (spec.permission or "Any authorized staff")),
     ]
     if spec.reply_example:

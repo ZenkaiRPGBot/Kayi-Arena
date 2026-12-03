@@ -39,8 +39,10 @@ from app.telegram.safe_api import (
     answer_callback_safe,
     edit_message_text_safe,
     edit_rich_message_safe,
+    reset_rich_send_observer,
     send_message_safe,
     send_rich_message_safe,
+    set_rich_send_observer,
 )
 from app.telegram.service import ArenaTelegramCoordinator
 
@@ -61,12 +63,23 @@ def _wrap_quick(cmd_name: str, fn: QuickHandler):
             return
         spec = QUICK_SPEC_BY_CMD.get(cmd_name)
         in_group = getattr(message.chat, "type", "private") in {"group", "supergroup"}
-        if in_group and spec is not None and not spec.allow_in_group:
+        group_allowed = bool(in_group and coordinator.is_admin_group_allowed(message.chat.id))
+        if in_group and not group_allowed and spec is not None and not spec.allow_in_group:
             await send_message_safe(
                 coordinator.bot,
                 chat_id=message.chat.id,
-                text=f"🔒 Use <code>/{cmd_name}</code> in private chat.",
+                text=f"🔒 Use <code>/{cmd_name}</code> in private chat or an owner-authorized admin group.",
             )
+            return
+        if in_group:
+            uid = str(message.from_user.id)
+            obs_tok = set_rich_send_observer(
+                lambda cid, mid: coordinator.register_admin_dashboard_owner(cid, mid, uid)
+            )
+            try:
+                await fn(message, coordinator, access)
+            finally:
+                reset_rich_send_observer(obs_tok)
             return
         await fn(message, coordinator, access)
 
@@ -212,8 +225,8 @@ async def handle_richtest_callback(
 async def cmd_adminhelp(
     message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
 ) -> None:
-    if getattr(message.chat, "type", "private") in {"group", "supergroup"}:
-        await send_message_safe(coordinator.bot, chat_id=message.chat.id, text="🔒 Use <code>/adminhelp</code> in private chat.")
+    if getattr(message.chat, "type", "private") in {"group", "supergroup"} and not coordinator.is_admin_group_allowed(message.chat.id):
+        await send_message_safe(coordinator.bot, chat_id=message.chat.id, text="🔒 Use <code>/adminhelp</code> in private chat or an owner-authorized admin group.")
         return
     args = split_command_args(message.text)
     if args:
@@ -368,6 +381,7 @@ QUICK_COMMAND_HANDLERS: dict[str, QuickHandler] = {
     "syncmedia": partial(ops.cmd_quick_media_sync, retry=False),
     "retrymedia": partial(ops.cmd_quick_media_sync, retry=True),
     "mediastatus": ops.cmd_quick_mediastatus,
+    "mediafailed": ops.cmd_quick_mediafailed,
     "refreshart": ops.cmd_quick_refreshart,
     # Matches & Groups
     "activegames": ops.cmd_quick_activegames,

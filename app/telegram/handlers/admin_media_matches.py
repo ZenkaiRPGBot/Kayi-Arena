@@ -10,7 +10,7 @@ from aiogram.types import CallbackQuery, Message
 
 from app.database import ImageValidationStatus
 from app.telegram.constants import STYLE_DANGER, STYLE_PRIMARY, STYLE_SUCCESS
-from app.telegram.media import MediaPipeline
+from app.telegram.media import MediaPipeline, categorize_media_error
 from app.telegram.permissions import EffectiveAccess
 from app.telegram.rich_messages import (
     RichButton,
@@ -70,13 +70,24 @@ def render_media_manager_v2(
     for u in universes:
         chars = coordinator.db.list_characters(u.universe_id)
         verified = sum(1 for c in chars if c.image.status is ImageValidationStatus.VERIFIED)
-        rows.append((u.name, f"{len(chars)} chars · {verified} verified"))
+        ustats = coordinator.store.get_media_stats(u.universe_id) if coordinator.store else {}
+        failed_cnt = int(ustats.get("failed", 0))
+        rows.append((u.name, f"{len(chars)} chars · {verified} verified · {failed_cnt} failed"))
         if access.has("media.sync", universe_id=u.universe_id) or access.has("media.edit", universe_id=u.universe_id):
             buttons.append(
                 (
                     RichButton(f"🔄 Sync {u.name}", callback_data=f"adm:med2:sync:{u.universe_id}", style=STYLE_PRIMARY),
                     RichButton(f"♻️ Retry {u.name}", callback_data=f"adm:med2:retry:{u.universe_id}"),
+                )
+            )
+            buttons.append(
+                (
                     RichButton(f"🔍 Review {u.name}", callback_data=f"adm:med2:attr:{u.universe_id}"),
+                    RichButton(
+                        f"⚠️ View Failures ({failed_cnt})",
+                        callback_data=f"adm:med2:fail:{u.universe_id}:0",
+                        style=STYLE_DANGER if failed_cnt else None,
+                    ),
                 )
             )
 
@@ -108,6 +119,117 @@ def render_media_manager_v2(
         ),
         top_buttons=tuple(buttons),
         footer_buttons=((RichButton("« Back to Admin", callback_data="adm:dash", style=STYLE_PRIMARY),),),
+    )
+
+
+def render_media_failures_doc(
+    coordinator: ArenaTelegramCoordinator,
+    access: EffectiveAccess,
+    *,
+    universe_id: str | None = None,
+    page: int = 0,
+    page_size: int = 5,
+) -> RichDocument:
+    """Render paginated media failure diagnostics grouped by category with per-character retry buttons."""
+    uid_scope = universe_id if universe_id and universe_id != "all" else None
+    raw_rows = (
+        coordinator.store.list_failed_media_assets(universe_id=uid_scope, limit=1000)
+        if coordinator.store and hasattr(coordinator.store, "list_failed_media_assets")
+        else []
+    )
+    rows = [r for r in raw_rows if access.can_access_universe(str(r.get("universe_id", "")))]
+    scope_label = uid_scope or "all"
+
+    if not rows:
+        return RichDocument(
+            title="⚠️ Media Failure Diagnostics",
+            subtitle=f"Scope: {scope_label} · 0 failed uploads",
+            blocks=(RichParagraph("✅ No failed media uploads recorded for this scope."),),
+            footer_buttons=((RichButton("« Back to Media", callback_data="adm:media", style=STYLE_PRIMARY),),),
+        )
+
+    cat_counts: dict[str, int] = {}
+    enriched: list[dict[str, str]] = []
+    for r in rows:
+        cid = str(r.get("character_id", ""))
+        err = str(r.get("last_error") or "Unknown error")
+        cat, action = categorize_media_error(err)
+        cat_counts[cat] = cat_counts.get(cat, 0) + 1
+        name = cid
+        try:
+            entry = coordinator.db.get_character_entry(cid)
+            if entry is not None:
+                name = entry.name
+        except Exception:
+            pass
+        enriched.append(
+            {
+                "character_id": cid,
+                "name": name,
+                "universe_id": str(r.get("universe_id", "")),
+                "last_error": err,
+                "category": cat,
+                "action": action,
+            }
+        )
+
+    total = len(enriched)
+    total_pages = max(1, (total + page_size - 1) // page_size)
+    safe_page = max(0, min(int(page), total_pages - 1))
+    start = safe_page * page_size
+    chunk = enriched[start : start + page_size]
+
+    cat_rows = tuple(
+        (cat, str(cnt))
+        for cat, cnt in sorted(cat_counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    )
+    detail_lines: list[str] = []
+    retry_buttons: list[tuple[RichButton, ...]] = []
+    cur_row: list[RichButton] = []
+    for item in chunk:
+        detail_lines.append(
+            f"• {item['name']} ({item['character_id']})\n"
+            f"  Category: {item['category']}\n"
+            f"  Error: {item['last_error']}\n"
+            f"  Action: {item['action']}"
+        )
+        if access.has("media.edit", universe_id=item["universe_id"]) or access.has(
+            "media.sync", universe_id=item["universe_id"]
+        ):
+            cur_row.append(
+                RichButton(
+                    f"♻️ Retry {item['name'][:14]}",
+                    callback_data=f"adm:med2:retry1:{item['character_id']}:{scope_label}:{safe_page}",
+                    style=STYLE_PRIMARY,
+                )
+            )
+            if len(cur_row) == 2:
+                retry_buttons.append(tuple(cur_row))
+                cur_row = []
+    if cur_row:
+        retry_buttons.append(tuple(cur_row))
+
+    nav_row: list[RichButton] = []
+    if safe_page > 0:
+        nav_row.append(
+            RichButton("« Prev", callback_data=f"adm:med2:fail:{scope_label}:{safe_page - 1}", style=STYLE_PRIMARY)
+        )
+    if safe_page + 1 < total_pages:
+        nav_row.append(
+            RichButton("Next »", callback_data=f"adm:med2:fail:{scope_label}:{safe_page + 1}", style=STYLE_PRIMARY)
+        )
+    if nav_row:
+        retry_buttons.append(tuple(nav_row))
+
+    return RichDocument(
+        title="⚠️ Media Failure Diagnostics",
+        subtitle=f"Scope: {scope_label} · {total} failed · Page {safe_page + 1}/{total_pages}",
+        blocks=(
+            RichTable(headers=("Category", "Count"), rows=cat_rows),
+            RichParagraph("\n\n".join(detail_lines), bold_label="Failed Characters"),
+        ),
+        top_buttons=tuple(retry_buttons),
+        footer_buttons=((RichButton("« Back to Media", callback_data="adm:media", style=STYLE_PRIMARY),),),
     )
 
 
@@ -283,11 +405,13 @@ async def _run_universe_media_sync(
         uploaded = int(job.get("uploaded", 0))
         skipped = int(job.get("skipped", 0))
         failed = int(job.get("failed", 0))
+        error_counts: dict[str, int] = dict(job.get("error_counts") or {})
     else:
         processed = set()
         uploaded = 0
         skipped = 0
         failed = 0
+        error_counts = {}
 
     job = {
         "universe_id": universe_id,
@@ -297,6 +421,7 @@ async def _run_universe_media_sync(
         "uploaded": uploaded,
         "skipped": skipped,
         "failed": failed,
+        "error_counts": error_counts,
     }
     _save_media_job(coordinator, job)
 
@@ -316,7 +441,7 @@ async def _run_universe_media_sync(
         elif not ch.image.url_or_ref.strip():
             skipped += 1
         elif pipeline and coordinator.config.media_channel_id:
-            fid = await pipeline.upload_character_media(
+            fid, err_reason = await pipeline.upload_character_media_detailed(
                 coordinator.bot,
                 ch,
                 channel_id=coordinator.config.media_channel_id,
@@ -327,6 +452,8 @@ async def _run_universe_media_sync(
                 uploaded += 1
             else:
                 failed += 1
+                cat, _ = categorize_media_error(err_reason or "")
+                error_counts[cat] = error_counts.get(cat, 0) + 1
         else:
             skipped += 1
         processed.add(ch.character_id)
@@ -336,6 +463,7 @@ async def _run_universe_media_sync(
                 "uploaded": uploaded,
                 "skipped": skipped,
                 "failed": failed,
+                "error_counts": error_counts,
             }
         )
         _save_media_job(coordinator, job)
@@ -437,6 +565,57 @@ async def handle_media_match_callback(
             await answer_callback_safe(
                 query, f"{sub.title()}: {res['uploaded']} uploaded, {res['skipped']} skipped."
             )
+            return True
+
+        if sub == "fail" and len(args) >= 2:
+            univ_arg = args[1]
+            page = int(args[2]) if len(args) >= 3 and args[2].isdigit() else 0
+            uid_scope = None if univ_arg == "all" else univ_arg
+            if uid_scope is not None and not access.has("media.view", universe_id=uid_scope):
+                await answer_callback_safe(query, "⛔ Permission denied (media.view).", show_alert=True)
+                return True
+            if uid_scope is None and not access.has("media.view"):
+                await answer_callback_safe(query, "⛔ Permission denied (media.view).", show_alert=True)
+                return True
+            doc = render_media_failures_doc(coordinator, access, universe_id=uid_scope, page=page)
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(query)
+            return True
+
+        if sub == "retry1" and len(args) >= 2:
+            cid = args[1]
+            univ_arg = args[2] if len(args) >= 3 else "all"
+            page = int(args[3]) if len(args) >= 4 and args[3].isdigit() else 0
+            try:
+                entry = coordinator.db.get_character_entry(cid)
+            except Exception:
+                await answer_callback_safe(query, "❌ Character not found.", show_alert=True)
+                return True
+            if not (access.has("media.edit", universe_id=entry.universe_id) or access.has("media.sync", universe_id=entry.universe_id)):
+                await answer_callback_safe(query, "⛔ Permission denied.", show_alert=True)
+                return True
+            if not coordinator.config.media_channel_id:
+                await answer_callback_safe(query, "⚠️ MEDIA_CHANNEL_ID is not configured.", show_alert=True)
+                return True
+            pipeline = MediaPipeline(coordinator.store) if coordinator.store else None
+            if pipeline is None:
+                await answer_callback_safe(query, "⚠️ Persistent store unavailable.", show_alert=True)
+                return True
+            fid, err_reason = await pipeline.upload_character_media_detailed(
+                coordinator.bot,
+                entry,
+                channel_id=coordinator.config.media_channel_id,
+                bot_username=coordinator.config.bot_username,
+                force=True,
+                entry_loader=coordinator.db.get_character_entry,
+            )
+            uid_scope = None if univ_arg == "all" else univ_arg
+            doc = render_media_failures_doc(coordinator, access, universe_id=uid_scope, page=page)
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            if fid:
+                await answer_callback_safe(query, f"✅ Retried {entry.name}: uploaded.")
+            else:
+                await answer_callback_safe(query, f"❌ {entry.name}: {(err_reason or 'failed')[:120]}", show_alert=True)
             return True
 
         if sub == "attr" and len(args) >= 2:
