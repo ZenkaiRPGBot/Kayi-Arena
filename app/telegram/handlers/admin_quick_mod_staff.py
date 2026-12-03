@@ -323,22 +323,19 @@ async def cmd_quick_userinfo(
     if err or target is None:
         await _reply_compact(coordinator, message.chat.id, err or "❌ Invalid target.")
         return
+    from app.telegram.handlers.owner_stats import format_stats_summary_line, get_displayed_and_genuine_stats
+
     mod = coordinator.store.get_user_moderation(target.user_id) if coordinator.store else {}
     rtype, reason = get_active_user_restriction(coordinator, target.user_id)
     warns = len(mod.get("warnings", []))
-    stats = (
-        coordinator.store.get_player_stats(target.user_id)
-        if coordinator.store and hasattr(coordinator.store, "get_player_stats")
-        else None
-    )
+    stats, _genuine = get_displayed_and_genuine_stats(coordinator, target.user_id)
     lines = [
         f"👤 <b>User Info</b> — {target.html_identity(coordinator)}",
         f"• Username: {esc_html('@' + target.username) if target.username else '—'}",
         f"• Warnings: <b>{warns}</b>",
         f"• Restriction: <code>{esc_html(rtype)}</code>" + (f" ({esc_html(reason)})" if reason else ""),
+        f"• Record: <b>{esc_html(format_stats_summary_line(stats))}</b>",
     ]
-    if stats is not None:
-        lines.append(f"• Record: <b>{stats.wins}W / {stats.losses}L / {stats.draws}D</b>")
     await _reply_compact(coordinator, message.chat.id, "\n".join(lines))
 
 

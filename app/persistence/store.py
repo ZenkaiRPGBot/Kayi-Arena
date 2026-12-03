@@ -30,7 +30,9 @@ from app.persistence.models import (
     HistoricalMatchRecord,
     PersistenceConflictError,
     PersistenceError,
+    PlayerStatAdjustment,
     PlayerStatsSummary,
+    apply_stat_adjustment,
     display_state_from_dict,
     display_state_to_dict,
     outcome_from_dict,
@@ -40,7 +42,7 @@ from app.persistence.models import (
     timeout_policy_to_dict,
 )
 
-SCHEMA_VERSION = 9
+SCHEMA_VERSION = 10
 
 _MIGRATIONS: dict[int, tuple[str, ...]] = {
     1: (
@@ -347,6 +349,19 @@ _MIGRATIONS: dict[int, tuple[str, ...]] = {
             sent_count INTEGER NOT NULL DEFAULT 0,
             failed_count INTEGER NOT NULL DEFAULT 0,
             created_at TEXT NOT NULL
+        )
+        """,
+    ),
+    10: (
+        """
+        CREATE TABLE IF NOT EXISTS player_stat_adjustments (
+            player_id TEXT PRIMARY KEY,
+            delta_wins INTEGER NOT NULL DEFAULT 0,
+            delta_losses INTEGER NOT NULL DEFAULT 0,
+            delta_draws INTEGER NOT NULL DEFAULT 0,
+            updated_by TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            reason TEXT NOT NULL DEFAULT ''
         )
         """,
     ),
@@ -979,13 +994,14 @@ class SqliteMatchStore:
         ).fetchall()
         return [self._row_to_history(r) for r in rows], total
 
-    def compute_player_statistics(
+    def compute_genuine_player_statistics(
         self,
         player_id: str,
         *,
         game_mode: str = "ranked",
         universe_id: str | None = None,
     ) -> PlayerStatsSummary:
+        """Compute unmodified lifetime statistics strictly from match_history."""
         statuses = tuple(s.value for s in COUNTED_HISTORY_STATUSES)
         placeholders = ",".join("?" for _ in statuses)
         where = (
@@ -1001,6 +1017,117 @@ class SqliteMatchStore:
             tuple(params),
         ).fetchall()
         return summarize_player_records([self._row_to_history(r) for r in rows], player_id)
+
+    def get_player_stat_adjustment(self, player_id: str) -> PlayerStatAdjustment | None:
+        row = self._conn.execute(
+            "SELECT * FROM player_stat_adjustments WHERE player_id = ?",
+            (str(player_id),),
+        ).fetchone()
+        if row is None:
+            return None
+        return PlayerStatAdjustment(
+            player_id=str(row["player_id"]),
+            delta_wins=int(row["delta_wins"]),
+            delta_losses=int(row["delta_losses"]),
+            delta_draws=int(row["delta_draws"]),
+            updated_by=str(row["updated_by"]),
+            updated_at=str(row["updated_at"]),
+            reason=str(row["reason"] or ""),
+        )
+
+    def compute_player_statistics(
+        self,
+        player_id: str,
+        *,
+        game_mode: str = "ranked",
+        universe_id: str | None = None,
+        include_admin_adjustments: bool = True,
+    ) -> PlayerStatsSummary:
+        genuine = self.compute_genuine_player_statistics(
+            player_id, game_mode=game_mode, universe_id=universe_id
+        )
+        if include_admin_adjustments and game_mode == "ranked" and universe_id in (None, "", "all"):
+            adj = self.get_player_stat_adjustment(player_id)
+            return apply_stat_adjustment(genuine, adj)
+        return genuine
+
+    def apply_player_stats_mutation(
+        self,
+        player_id: str,
+        *,
+        mode: str,
+        wins: int | None = None,
+        losses: int | None = None,
+        draws: int | None = None,
+        updated_by: str,
+        reason: str = "",
+    ) -> tuple[PlayerStatsSummary, PlayerStatsSummary, PlayerStatAdjustment | None]:
+        """Atomically apply an owner-only statistics adjustment without altering match_history."""
+        pid = str(player_id)
+        now = _utc_iso()
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            genuine = self.compute_genuine_player_statistics(pid, game_mode="ranked", universe_id=None)
+            cur_adj = self.get_player_stat_adjustment(pid)
+            prev_stats = apply_stat_adjustment(genuine, cur_adj)
+
+            if mode == "restore":
+                self._conn.execute(
+                    "DELETE FROM player_stat_adjustments WHERE player_id = ?",
+                    (pid,),
+                )
+                self._conn.execute("COMMIT")
+                return prev_stats, genuine, None
+
+            if mode == "reset":
+                new_w, new_l, new_d = 0, 0, 0
+            elif mode == "set":
+                new_w = prev_stats.victories if wins is None else int(wins)
+                new_l = prev_stats.defeats if losses is None else int(losses)
+                new_d = prev_stats.draws if draws is None else int(draws)
+            elif mode == "add":
+                new_w = prev_stats.victories + (0 if wins is None else int(wins))
+                new_l = prev_stats.defeats + (0 if losses is None else int(losses))
+                new_d = prev_stats.draws + (0 if draws is None else int(draws))
+            else:
+                raise ValueError(f"Unsupported stats mutation mode: {mode}")
+
+            if new_w < 0 or new_l < 0 or new_d < 0:
+                raise ValueError("Resulting victories, defeats, and draws must be non-negative integers.")
+
+            dw = new_w - int(genuine.victories)
+            dl = new_l - int(genuine.defeats)
+            dd = new_d - int(genuine.draws)
+            self._conn.execute(
+                """
+                INSERT INTO player_stat_adjustments
+                    (player_id, delta_wins, delta_losses, delta_draws, updated_by, updated_at, reason)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(player_id) DO UPDATE SET
+                    delta_wins = excluded.delta_wins,
+                    delta_losses = excluded.delta_losses,
+                    delta_draws = excluded.delta_draws,
+                    updated_by = excluded.updated_by,
+                    updated_at = excluded.updated_at,
+                    reason = excluded.reason
+                """,
+                (pid, dw, dl, dd, str(updated_by), now, str(reason)),
+            )
+            self._conn.execute("COMMIT")
+        except Exception:
+            self._conn.execute("ROLLBACK")
+            raise
+
+        new_adj = PlayerStatAdjustment(
+            player_id=pid,
+            delta_wins=dw,
+            delta_losses=dl,
+            delta_draws=dd,
+            updated_by=str(updated_by),
+            updated_at=now,
+            reason=str(reason),
+        )
+        return prev_stats, apply_stat_adjustment(genuine, new_adj), new_adj
 
     def list_player_history_universes(self, player_id: str) -> list[str]:
         statuses = tuple(s.value for s in COUNTED_HISTORY_STATUSES)

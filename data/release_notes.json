@@ -91,6 +91,17 @@
         "Added identity/incarnation, technical-validation, usage-rights, publication, and Telegram-caching fields; artwork remains pending unless separately cleared.",
         "Idempotent SQLite and MongoDB artwork attachment preserves manually updated artwork and Naruto data."
       ]
+    },
+    {
+      "release_id": "2026.12.03-owner-player-stats",
+      "date": "2026-12-03",
+      "build": "",
+      "title": "Owner-Only Player Statistics Management",
+      "notes": [
+        "Added owner-only Player Statistics management in Admin UI 2.0 (Edit Victories/Defeats/Draws/All, Reset, and Restore Original with confirmations).",
+        "Added owner-only direct commands (/setwins, /setlosses, /setdraws, /addwins, /addlosses, /adddraws, /setstats, /resetstats, /restorestats) with reply, ID, and username targeting.",
+        "Stored administrative statistics adjustments separately from genuine match history so subsequent matches update normally and competitive integrity remains isolated."
+      ]
     }
   ]
 }

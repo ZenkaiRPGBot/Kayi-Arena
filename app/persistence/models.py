@@ -292,6 +292,45 @@ class PlayerStatsSummary:
     best_streak: int = 0
     avg_team_score: int | None = None
     highest_team_score: int | None = None
+    is_customized: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class PlayerStatAdjustment:
+    """Owner-only administrative adjustment applied on top of genuine lifetime stats."""
+
+    player_id: str
+    delta_wins: int = 0
+    delta_losses: int = 0
+    delta_draws: int = 0
+    updated_by: str = ""
+    updated_at: str = ""
+    reason: str = ""
+
+
+def apply_stat_adjustment(
+    genuine: PlayerStatsSummary, adjustment: PlayerStatAdjustment | None
+) -> PlayerStatsSummary:
+    """Apply an administrative adjustment to genuine lifetime stats without mutating history."""
+    if adjustment is None:
+        return genuine
+    victories = max(0, int(genuine.victories) + int(adjustment.delta_wins))
+    defeats = max(0, int(genuine.defeats) + int(adjustment.delta_losses))
+    draws = max(0, int(genuine.draws) + int(adjustment.delta_draws))
+    battles_played = victories + defeats + draws
+    win_rate = (100.0 * victories / battles_played) if battles_played > 0 else None
+    return PlayerStatsSummary(
+        battles_played=battles_played,
+        victories=victories,
+        defeats=defeats,
+        draws=draws,
+        win_rate_pct=win_rate,
+        current_streak=0 if battles_played == 0 else genuine.current_streak,
+        best_streak=0 if battles_played == 0 else genuine.best_streak,
+        avg_team_score=None if battles_played == 0 else genuine.avg_team_score,
+        highest_team_score=None if battles_played == 0 else genuine.highest_team_score,
+        is_customized=True,
+    )
 
 
 def summarize_player_records(

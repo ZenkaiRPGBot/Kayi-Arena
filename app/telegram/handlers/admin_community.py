@@ -116,9 +116,15 @@ def render_users_directory(
 def _render_user_detail(
     coordinator: ArenaTelegramCoordinator, user_id: str, access: EffectiveAccess
 ) -> RichDocument:
+    from app.telegram.handlers.owner_stats import (
+        format_stats_summary_line,
+        get_displayed_and_genuine_stats,
+        is_strict_owner,
+    )
+
     mod = coordinator.store.get_user_moderation(user_id) if coordinator.store else {}
     rtype, reason = get_active_user_restriction(coordinator, user_id)
-    stats = coordinator.store.get_player_stats(user_id) if coordinator.store and hasattr(coordinator.store, "get_player_stats") else None
+    stats, _genuine = get_displayed_and_genuine_stats(coordinator, user_id)
     hist = coordinator.store.list_match_history(player_id=user_id, limit=5) if coordinator.store else []
     warnings = mod.get("warnings", [])
     uname = resolve_user_display_name(user_id, coordinator=coordinator)
@@ -128,9 +134,8 @@ def _render_user_detail(
         ("Matches", _esc_id(str(len(hist)) + ("+" if len(hist) == 5 else ""))),
         ("Warnings", _esc_id(str(len(warnings)))),
         ("Restriction", _esc_id(f"{rtype}" + (f" ({reason})" if reason else ""))),
+        ("Record", _esc_id(format_stats_summary_line(stats))),
     ]
-    if stats is not None:
-        rows.append(("Record", _esc_id(f"{stats.wins}W / {stats.losses}L / {stats.draws}D")))
 
     buttons: list[tuple[RichButton, ...]] = []
     if access.has("community.users.edit"):
@@ -146,6 +151,10 @@ def _render_user_detail(
                 RichButton("⛔ Bot Ban", callback_data=f"adm:comm:urest:{user_id}:bot_access:0", style=STYLE_DANGER),
                 RichButton("✅ Clear", callback_data=f"adm:comm:urest:{user_id}:none:0", style=STYLE_SUCCESS),
             )
+        )
+    if is_strict_owner(coordinator, access.user_id):
+        buttons.append(
+            (RichButton("📊 Edit Statistics", callback_data=f"adm:comm:ustats:{user_id}", style=STYLE_PRIMARY),)
         )
     return RichDocument(
         title=f"👤 {uname}",
@@ -376,6 +385,79 @@ async def handle_community_input(
             await send_rich_message_safe(coordinator.bot, chat_id=message.chat.id, document=doc)
         return True
 
+    if sub.startswith("ustats_") and target_id:
+        from app.telegram.handlers.owner_stats import (
+            apply_owner_stats_mutation,
+            is_strict_owner,
+            parse_non_negative_int,
+            parse_signed_int,
+            render_user_stats_screen,
+        )
+
+        if not is_strict_owner(coordinator, uid):
+            coordinator.clear_admin_input_state(uid)
+            await send_message_safe(coordinator.bot, chat_id=message.chat.id, text="⛔ Owner-only feature.")
+            return True
+
+        field = sub[len("ustats_") :]
+        if field in {"wins", "losses", "draws"}:
+            is_signed = text.startswith("+") or text.startswith("-")
+            val = parse_signed_int(text) if is_signed else parse_non_negative_int(text)
+            if val is None:
+                await send_message_safe(
+                    coordinator.bot,
+                    chat_id=message.chat.id,
+                    text="⚠️ Please send a valid non-negative integer (e.g. <code>25</code>) or signed adjustment (e.g. <code>+5</code> or <code>-3</code>).",
+                )
+                return True
+            try:
+                apply_owner_stats_mutation(
+                    coordinator,
+                    actor_id=uid,
+                    target_id=target_id,
+                    mode="add" if is_signed else "set",
+                    reason=f"ui_edit_{field}",
+                    **{field: val},
+                )
+            except ValueError as exc:
+                await send_message_safe(coordinator.bot, chat_id=message.chat.id, text=f"⚠️ {esc(str(exc))}")
+                return True
+        elif field == "all":
+            parts = text.split()
+            if len(parts) != 3:
+                await send_message_safe(
+                    coordinator.bot,
+                    chat_id=message.chat.id,
+                    text="⚠️ Send exactly three non-negative integers: <code>&lt;wins&gt; &lt;losses&gt; &lt;draws&gt;</code> (e.g. <code>20 5 2</code>).",
+                )
+                return True
+            vals = [parse_non_negative_int(p) for p in parts]
+            if any(v is None for v in vals):
+                await send_message_safe(
+                    coordinator.bot,
+                    chat_id=message.chat.id,
+                    text="⚠️ Wins, losses, and draws must all be non-negative integers.",
+                )
+                return True
+            apply_owner_stats_mutation(
+                coordinator,
+                actor_id=uid,
+                target_id=target_id,
+                mode="set",
+                wins=vals[0],
+                losses=vals[1],
+                draws=vals[2],
+                reason="ui_edit_all",
+            )
+        else:
+            coordinator.clear_admin_input_state(uid)
+            return False
+
+        coordinator.clear_admin_input_state(uid)
+        doc = render_user_stats_screen(coordinator, target_id)
+        await send_rich_message_safe(coordinator.bot, chat_id=message.chat.id, document=doc)
+        return True
+
     return False
 
 
@@ -421,6 +503,74 @@ async def handle_community_callback(
         await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
         await answer_callback_safe(query)
         return True
+
+    if sub in {"ustats", "ustats_edit", "ustats_reset", "ustats_resetc", "ustats_rest", "ustats_restc"} and len(args) >= 2:
+        from app.telegram.handlers.owner_stats import (
+            apply_owner_stats_mutation,
+            is_strict_owner,
+            render_user_stats_confirm,
+            render_user_stats_screen,
+        )
+
+        if not is_strict_owner(coordinator, actor_id):
+            await answer_callback_safe(query, "⛔ Owner-only feature.", show_alert=True)
+            return True
+        target_uid = args[1]
+
+        if sub == "ustats":
+            pending = coordinator.get_admin_input_state(actor_id)
+            if pending is not None and pending[0].startswith("comm_ustats_"):
+                coordinator.clear_admin_input_state(actor_id)
+            doc = render_user_stats_screen(coordinator, target_uid)
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(query)
+            return True
+
+        if sub == "ustats_edit" and len(args) >= 3:
+            field = args[2]
+            if field not in {"wins", "losses", "draws", "all"}:
+                await answer_callback_safe(query, "Invalid field.", show_alert=True)
+                return True
+            coordinator.set_admin_input_state(actor_id, f"comm_ustats_{field}", target_uid)
+            prompts = {
+                "wins": "Send the new non-negative integer for <b>Victories</b> (or <code>+N</code> / <code>-N</code> to adjust):",
+                "losses": "Send the new non-negative integer for <b>Defeats</b> (or <code>+N</code> / <code>-N</code> to adjust):",
+                "draws": "Send the new non-negative integer for <b>Draws</b> (or <code>+N</code> / <code>-N</code> to adjust):",
+                "all": "Send three non-negative integers: <code>&lt;wins&gt; &lt;losses&gt; &lt;draws&gt;</code> (e.g. <code>20 5 2</code>):",
+            }
+            await send_message_safe(coordinator.bot, chat_id=chat_id, text=prompts[field])
+            await answer_callback_safe(query)
+            return True
+
+        if sub == "ustats_reset":
+            coordinator.clear_admin_input_state(actor_id)
+            doc = render_user_stats_confirm(coordinator, target_uid, confirm_mode="reset")
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(query)
+            return True
+
+        if sub == "ustats_resetc":
+            coordinator.clear_admin_input_state(actor_id)
+            apply_owner_stats_mutation(coordinator, actor_id=actor_id, target_id=target_uid, mode="reset", reason="ui_reset")
+            doc = render_user_stats_screen(coordinator, target_uid)
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(query, "Statistics reset to 0.")
+            return True
+
+        if sub == "ustats_rest":
+            coordinator.clear_admin_input_state(actor_id)
+            doc = render_user_stats_confirm(coordinator, target_uid, confirm_mode="restore")
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(query)
+            return True
+
+        if sub == "ustats_restc":
+            coordinator.clear_admin_input_state(actor_id)
+            apply_owner_stats_mutation(coordinator, actor_id=actor_id, target_id=target_uid, mode="restore", reason="ui_restore")
+            doc = render_user_stats_screen(coordinator, target_uid)
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(query, "Original statistics restored.")
+            return True
 
     if sub in {"uwarn", "unote"} and len(args) >= 2:
         if not access.has("community.users.edit"):

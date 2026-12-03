@@ -12,6 +12,7 @@ from aiogram.types import CallbackQuery, Message
 from app.telegram.constants import STYLE_DANGER, STYLE_PRIMARY, STYLE_SUCCESS
 from app.telegram.handlers import admin_quick_mod_staff as mod_staff
 from app.telegram.handlers import admin_quick_ops as ops
+from app.telegram.handlers import owner_stats
 from app.telegram.handlers.admin_quick_core import (
     get_quick_confirmation,
     pop_quick_confirmation,
@@ -317,6 +318,16 @@ QUICK_COMMAND_HANDLERS: dict[str, QuickHandler] = {
     "note": mod_staff.cmd_quick_note,
     "notes": mod_staff.cmd_quick_notes,
     "notify": mod_staff.cmd_quick_notify,
+    # Owner-Only Player Statistics
+    "setwins": owner_stats.cmd_owner_setwins,
+    "setlosses": owner_stats.cmd_owner_setlosses,
+    "setdraws": owner_stats.cmd_owner_setdraws,
+    "addwins": owner_stats.cmd_owner_addwins,
+    "addlosses": owner_stats.cmd_owner_addlosses,
+    "adddraws": owner_stats.cmd_owner_adddraws,
+    "setstats": owner_stats.cmd_owner_setstats,
+    "resetstats": owner_stats.cmd_owner_resetstats,
+    "restorestats": owner_stats.cmd_owner_restorestats,
     # Staff & Roles
     "promote": partial(mod_staff.cmd_quick_promote_or_setrole, cmd_name="promote"),
     "demote": mod_staff.cmd_quick_demote,

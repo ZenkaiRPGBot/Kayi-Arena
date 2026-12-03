@@ -32,7 +32,9 @@ from app.persistence.models import (
     HistoricalMatchRecord,
     PersistenceConflictError,
     PersistenceError,
+    PlayerStatAdjustment,
     PlayerStatsSummary,
+    apply_stat_adjustment,
     display_state_from_dict,
     display_state_to_dict,
     outcome_from_dict,
@@ -642,13 +644,14 @@ class MongoMatchStore:
         total = len(docs)
         return [_doc_to_history(d) for d in docs[offset : offset + limit]], total
 
-    def compute_player_statistics(
+    def compute_genuine_player_statistics(
         self,
         player_id: str,
         *,
         game_mode: str = "ranked",
         universe_id: str | None = None,
     ) -> PlayerStatsSummary:
+        """Compute unmodified lifetime statistics strictly from match_history."""
         statuses = [s.value for s in COUNTED_HISTORY_STATUSES]
         query: dict[str, Any] = {
             "$or": [{"player_1_id": player_id}, {"player_2_id": player_id}],
@@ -659,6 +662,102 @@ class MongoMatchStore:
             query["universe_id"] = universe_id
         docs = list(self._db["match_history"].find(query))
         return summarize_player_records([_doc_to_history(d) for d in docs], player_id)
+
+    def get_player_stat_adjustment(self, player_id: str) -> PlayerStatAdjustment | None:
+        doc = self._db["player_stat_adjustments"].find_one({"_id": str(player_id)})
+        if doc is None:
+            return None
+        return PlayerStatAdjustment(
+            player_id=str(doc.get("player_id") or doc["_id"]),
+            delta_wins=int(doc.get("delta_wins", 0)),
+            delta_losses=int(doc.get("delta_losses", 0)),
+            delta_draws=int(doc.get("delta_draws", 0)),
+            updated_by=str(doc.get("updated_by", "")),
+            updated_at=str(doc.get("updated_at", "")),
+            reason=str(doc.get("reason") or ""),
+        )
+
+    def compute_player_statistics(
+        self,
+        player_id: str,
+        *,
+        game_mode: str = "ranked",
+        universe_id: str | None = None,
+        include_admin_adjustments: bool = True,
+    ) -> PlayerStatsSummary:
+        genuine = self.compute_genuine_player_statistics(
+            player_id, game_mode=game_mode, universe_id=universe_id
+        )
+        if include_admin_adjustments and game_mode == "ranked" and universe_id in (None, "", "all"):
+            adj = self.get_player_stat_adjustment(player_id)
+            return apply_stat_adjustment(genuine, adj)
+        return genuine
+
+    def apply_player_stats_mutation(
+        self,
+        player_id: str,
+        *,
+        mode: str,
+        wins: int | None = None,
+        losses: int | None = None,
+        draws: int | None = None,
+        updated_by: str,
+        reason: str = "",
+    ) -> tuple[PlayerStatsSummary, PlayerStatsSummary, PlayerStatAdjustment | None]:
+        """Apply an owner-only statistics adjustment without altering match_history."""
+        pid = str(player_id)
+        now = _utc_now()
+        genuine = self.compute_genuine_player_statistics(pid, game_mode="ranked", universe_id=None)
+        cur_adj = self.get_player_stat_adjustment(pid)
+        prev_stats = apply_stat_adjustment(genuine, cur_adj)
+
+        if mode == "restore":
+            self._db["player_stat_adjustments"].delete_one({"_id": pid})
+            return prev_stats, genuine, None
+
+        if mode == "reset":
+            new_w, new_l, new_d = 0, 0, 0
+        elif mode == "set":
+            new_w = prev_stats.victories if wins is None else int(wins)
+            new_l = prev_stats.defeats if losses is None else int(losses)
+            new_d = prev_stats.draws if draws is None else int(draws)
+        elif mode == "add":
+            new_w = prev_stats.victories + (0 if wins is None else int(wins))
+            new_l = prev_stats.defeats + (0 if losses is None else int(losses))
+            new_d = prev_stats.draws + (0 if draws is None else int(draws))
+        else:
+            raise ValueError(f"Unsupported stats mutation mode: {mode}")
+
+        if new_w < 0 or new_l < 0 or new_d < 0:
+            raise ValueError("Resulting victories, defeats, and draws must be non-negative integers.")
+
+        dw = new_w - int(genuine.victories)
+        dl = new_l - int(genuine.defeats)
+        dd = new_d - int(genuine.draws)
+        self._db["player_stat_adjustments"].replace_one(
+            {"_id": pid},
+            {
+                "_id": pid,
+                "player_id": pid,
+                "delta_wins": dw,
+                "delta_losses": dl,
+                "delta_draws": dd,
+                "updated_by": str(updated_by),
+                "updated_at": now,
+                "reason": str(reason),
+            },
+            upsert=True,
+        )
+        new_adj = PlayerStatAdjustment(
+            player_id=pid,
+            delta_wins=dw,
+            delta_losses=dl,
+            delta_draws=dd,
+            updated_by=str(updated_by),
+            updated_at=now,
+            reason=str(reason),
+        )
+        return prev_stats, apply_stat_adjustment(genuine, new_adj), new_adj
 
     def list_player_history_universes(self, player_id: str) -> list[str]:
         statuses = [s.value for s in COUNTED_HISTORY_STATUSES]

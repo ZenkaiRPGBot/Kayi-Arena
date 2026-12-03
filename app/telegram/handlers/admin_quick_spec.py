@@ -60,6 +60,16 @@ QUICK_COMMAND_SPECS: tuple[QuickCommandSpec, ...] = (
     QuickCommandSpec("note", "moderation", "/note <target> <text>", "Save a private staff moderation note on a user.", "/note Watch for alt accounts", permission="community.users.edit"),
     QuickCommandSpec("notes", "moderation", "/notes <target>", "View private staff moderation notes for a user.", "/notes", permission="community.users.view"),
     QuickCommandSpec("notify", "moderation", "/notify <target> <message>", "Send an administrative notice to a user via DM.", "/notify Please check your match", permission="community.users.edit"),
+    # Owner-Only Player Statistics
+    QuickCommandSpec("setwins", "moderation", "/setwins <user> <amount>", "Owner-only: set displayed victories to a non-negative integer.", "/setwins 25", owner_only=True, allow_in_group=True),
+    QuickCommandSpec("setlosses", "moderation", "/setlosses <user> <amount>", "Owner-only: set displayed defeats to a non-negative integer.", "/setlosses 10", owner_only=True, allow_in_group=True),
+    QuickCommandSpec("setdraws", "moderation", "/setdraws <user> <amount>", "Owner-only: set displayed draws to a non-negative integer.", "/setdraws 3", owner_only=True, allow_in_group=True),
+    QuickCommandSpec("addwins", "moderation", "/addwins <user> <amount>", "Owner-only: add or subtract victories (signed integer).", "/addwins -2", owner_only=True, allow_in_group=True),
+    QuickCommandSpec("addlosses", "moderation", "/addlosses <user> <amount>", "Owner-only: add or subtract defeats (signed integer).", "/addlosses 5", owner_only=True, allow_in_group=True),
+    QuickCommandSpec("adddraws", "moderation", "/adddraws <user> <amount>", "Owner-only: add or subtract draws (signed integer).", "/adddraws -1", owner_only=True, allow_in_group=True),
+    QuickCommandSpec("setstats", "moderation", "/setstats <user> <wins> <losses> <draws>", "Owner-only: set victories, defeats, and draws together.", "/setstats 20 5 2", owner_only=True, allow_in_group=True),
+    QuickCommandSpec("resetstats", "moderation", "/resetstats <user>", "Owner-only: reset displayed statistics to 0W/0L/0D.", "/resetstats", owner_only=True, allow_in_group=True),
+    QuickCommandSpec("restorestats", "moderation", "/restorestats <user>", "Owner-only: remove adjustments and restore genuine lifetime stats.", "/restorestats", owner_only=True, allow_in_group=True),
     # Staff & Roles
     QuickCommandSpec("promote", "staff", "/promote <target> <role>", "Assign a staff role to a user (owner DM confirm if replied in group).", "/promote Moderator", owner_only=True, allow_in_group=True),
     QuickCommandSpec("demote", "staff", "/demote <target>", "Remove a staff member's administrative access.", "/demote", owner_only=True, allow_in_group=True),
