@@ -47,12 +47,19 @@ def test_create_match_store_defaults_to_sqlite(tmp_path: Path) -> None:
 def test_mongo_image_gate_withholds_publication_for_malformed_image_data() -> None:
     fake_db = _FakeMongoDatabase()
     fake_db["characters"].insert_one(
-        {"_id": "c1", "image": ["not", "a", "mapping"]}
+        {"_id": "c1", "image": {"status": "verified"}}
     )
     mdb = MongoCharacterDatabase(database=fake_db)
-    mdb.load_manifest = lambda _version: SimpleNamespace(  # type: ignore[method-assign]
+    mdb.load_manifest = lambda _version, **_kwargs: SimpleNamespace(  # type: ignore[method-assign]
         records=[SimpleNamespace(character_id="c1")]
     )
+    # Control: a valid, verified image keeps the publication eligible.
+    assert mdb.published_images_verified("v1") is True
+
+    fake_db["characters"].update_one(
+        {"_id": "c1"}, {"$set": {"image": ["not", "a", "mapping"]}}
+    )
+    # The malformed image, not an unrelated fixture field, blocks it.
     assert mdb.published_images_verified("v1") is False
 
 

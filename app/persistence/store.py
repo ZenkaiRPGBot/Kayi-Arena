@@ -188,6 +188,7 @@ _MIGRATIONS: dict[int, tuple[str, ...]] = {
             verification_status TEXT NOT NULL,
             upload_status TEXT NOT NULL,
             attribution TEXT NOT NULL,
+            last_error TEXT NOT NULL DEFAULT '',
             last_validated_at TEXT NOT NULL,
             updated_at TEXT NOT NULL
         )
@@ -379,6 +380,9 @@ _MIGRATIONS: dict[int, tuple[str, ...]] = {
     12: (
         "ALTER TABLE media_assets ADD COLUMN source_checksum TEXT NOT NULL DEFAULT ''",
     ),
+    11: (
+        "ALTER TABLE media_assets ADD COLUMN last_error TEXT NOT NULL DEFAULT ''",
+    ),
 }
 
 
@@ -424,7 +428,13 @@ class SqliteMatchStore:
             self._conn.execute("BEGIN IMMEDIATE")
             try:
                 for stmt in _MIGRATIONS[version]:
-                    self._conn.execute(stmt)
+                    try:
+                        self._conn.execute(stmt)
+                    except sqlite3.OperationalError as exc:
+                        # Fresh databases may already include columns added by
+                        # later ALTER migrations in the base schema.
+                        if "duplicate column name" not in str(exc).lower():
+                            raise
                 self._conn.execute(
                     "INSERT INTO schema_migrations (version, applied_at) VALUES (?, ?)",
                     (version, _utc_iso()),
@@ -1270,8 +1280,8 @@ class SqliteMatchStore:
                     channel_message_id, bot_username, image_hash,
                     source_checksum,
                     verification_status, upload_status, attribution,
-                    last_validated_at, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    last_error, last_validated_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(media_key) DO UPDATE SET
                     source_url = excluded.source_url,
                     telegram_file_id = excluded.telegram_file_id,
@@ -1284,6 +1294,7 @@ class SqliteMatchStore:
                     verification_status = excluded.verification_status,
                     upload_status = excluded.upload_status,
                     attribution = excluded.attribution,
+                    last_error = excluded.last_error,
                     last_validated_at = excluded.last_validated_at,
                     updated_at = excluded.updated_at
                 """,
@@ -1302,6 +1313,7 @@ class SqliteMatchStore:
                     verification_status,
                     upload_status,
                     attribution,
+                    last_error,
                     now,
                     now,
                 ),

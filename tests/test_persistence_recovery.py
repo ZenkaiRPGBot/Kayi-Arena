@@ -438,6 +438,41 @@ def test_schema_migration_backup_rollback_corrupt_state_and_media_cache(tmp_path
     store.close()
 
 
+def test_schema_upgrade_preserves_uploaded_asset_without_inventing_checksum(
+    tmp_path: Path,
+) -> None:
+    db_path = tmp_path / "pre_checksum.sqlite3"
+    store = SqliteMatchStore(db_path)
+    store.upsert_media_asset(
+        media_key="naruto_c00:https://example.com/n.jpg",
+        character_id="naruto_c00",
+        universe_id="naruto",
+        source_url="https://example.com/n.jpg",
+        telegram_file_id="tg_existing",
+        channel_id="-1001",
+        channel_message_id=77,
+        bot_username="KayiArenaBot",
+        verification_status="pending",
+        upload_status="uploaded",
+        attribution="",
+        last_error="",
+    )
+    # Simulate a v9 database: media_assets has no source_checksum column.
+    store._conn.execute("ALTER TABLE media_assets DROP COLUMN source_checksum")
+    store._conn.execute("DELETE FROM schema_migrations WHERE version = 10")
+    store._conn.commit()
+    store.close()
+
+    upgraded = SqliteMatchStore(db_path)
+    asset = upgraded.get_media_asset_by_character("naruto_c00")
+    assert asset is not None
+    assert asset["telegram_file_id"] == "tg_existing"
+    assert asset["channel_message_id"] == 77
+    # An upgrade must never invent a reviewed checksum for legacy bytes.
+    assert asset["source_checksum"] == ""
+    upgraded.close()
+
+
 @pytest.mark.asyncio
 async def test_crash_after_persistence_and_missing_dataset_fails_safely(tmp_path: Path) -> None:
     char_db_path = tmp_path / "chars.sqlite3"

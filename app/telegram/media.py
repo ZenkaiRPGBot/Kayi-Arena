@@ -733,6 +733,7 @@ class MediaPipeline:
                 channel_id=channel_id,
                 bot_username=bot_username,
                 reason=err_msg,
+                entry_loader=entry_loader,
             )
             if status == "unavailable":
                 err_msg += UNRECORDED_FAILURE_SUFFIX
@@ -762,6 +763,7 @@ class MediaPipeline:
                     channel_id=channel_id,
                     bot_username=bot_username,
                     reason=err_msg,
+                    entry_loader=entry_loader,
                 )
                 if status == "unavailable":
                     err_msg += UNRECORDED_FAILURE_SUFFIX
@@ -863,6 +865,7 @@ class MediaPipeline:
                         bot_username=bot_username,
                         reason=reason,
                         channel_message_id=int(msg.message_id),
+                        entry_loader=entry_loader,
                     )
                 else:
                     status = self._record_sync_failure(
@@ -871,6 +874,7 @@ class MediaPipeline:
                         channel_id=channel_id,
                         bot_username=bot_username,
                         reason=reason,
+                        entry_loader=entry_loader,
                     )
                 if status != "failed":
                     reason += UNRECORDED_FAILURE_SUFFIX
@@ -901,38 +905,20 @@ class MediaPipeline:
                 # The catalogue replaced this revision while send_photo waited;
                 # this is a superseded attempt, not a retryable failure.
                 return None, "artwork changed during upload"
-            current_asset = (
-                self._store.get_media_asset_by_character(entry.character_id)
-                if self._store is not None
-                else None
+            # Route this through the shared failure recorder: a store write can
+            # fail without aborting the batch, a matching working upload is
+            # retained, and an unrecorded write is reported as such.
+            status = self._record_sync_failure(
+                entry,
+                raw_ref,
+                channel_id=channel_id,
+                bot_username=bot_username,
+                reason=last_err,
+                entry_loader=entry_loader,
             )
-            preserve_working_upload = bool(
-                current_asset
-                and current_asset.get("upload_status") == "uploaded"
-                and current_asset.get("telegram_file_id")
-                and str(current_asset.get("source_url") or "").strip() == raw_ref
-                and str(current_asset.get("media_key") or "") == cache_key
-                and CharacterMediaResolver._asset_matches_reviewed_checksum(
-                    entry, current_asset
-                )
-            )
-            if self._store is not None and not preserve_working_upload:
-                self._store.upsert_media_asset(
-                    media_key=cache_key,
-                    character_id=entry.character_id,
-                    universe_id=entry.universe_id,
-                    source_url=raw_ref,
-                    telegram_file_id="",
-                    channel_id=str(channel_id),
-                    bot_username=bot_username,
-                    image_hash=digest,
-                    source_checksum=entry.image.checksum or "",
-                    verification_status=entry.image.status.value,
-                    upload_status="failed",
-                    attribution=entry.image.source_ref,
-                    last_error=last_err,
-                )
-            elif preserve_working_upload:
+            if status == "unavailable":
+                last_err += UNRECORDED_FAILURE_SUFFIX
+            elif status in {"preserved", "superseded"}:
                 logger.warning(
                     "Keeping existing upload for %s after send failure: %s",
                     entry.character_id,
@@ -946,28 +932,15 @@ class MediaPipeline:
         new_msg_id = int(msg.message_id)
         old_msg_id = (
             existing_asset.get("channel_message_id")
-            if existing_asset and existing_asset.get("upload_status") == "uploaded"
+            if existing_asset
             else None
         )
         old_ch_id = existing_asset.get("channel_id") if existing_asset else None
-        if self._store is not None:
-            self._store.upsert_media_asset(
-                media_key=cache_key,
-                character_id=entry.character_id,
-                universe_id=entry.universe_id,
-                source_url=raw_ref,
-                telegram_file_id=file_id,
-                telegram_file_unique_id=file_unique_id,
-                channel_id=str(channel_id),
-                channel_message_id=new_msg_id,
-                bot_username=bot_username,
-                image_hash=digest,
-                source_checksum=entry.image.checksum or "",
-                verification_status=entry.image.status.value,
-                upload_status="uploaded",
-                attribution=entry.image.source_ref,
-                last_error="",
-            )
+        # Delete a retained or duplicate message before replacing the row. If
+        # deletion fails, keep the current upload id so the working upload is
+        # never lost; record the old id for a later cleanup attempt.
+        message_id_to_store = new_msg_id
+        pending_delete_msg_id: int | None = None
         if (
             old_msg_id is not None
             and int(old_msg_id) != new_msg_id
@@ -978,11 +951,33 @@ class MediaPipeline:
                 await bot.delete_message(chat_id=channel_id, message_id=int(old_msg_id))
                 self._last_deleted_duplicate = True
             except Exception as exc:
+                pending_delete_msg_id = int(old_msg_id)
                 logger.debug(
                     "Could not delete duplicate media message %s: %s",
                     old_msg_id,
                     type(exc).__name__,
                 )
+        last_error = ""
+        if pending_delete_msg_id is not None:
+            last_error = f"pending_delete_channel_message_id:{pending_delete_msg_id}"
+        if self._store is not None:
+            self._store.upsert_media_asset(
+                media_key=cache_key,
+                character_id=entry.character_id,
+                universe_id=entry.universe_id,
+                source_url=raw_ref,
+                telegram_file_id=file_id,
+                telegram_file_unique_id=file_unique_id,
+                channel_id=str(channel_id),
+                channel_message_id=message_id_to_store,
+                bot_username=bot_username,
+                image_hash=digest,
+                source_checksum=entry.image.checksum or "",
+                verification_status=entry.image.status.value,
+                upload_status="uploaded",
+                attribution=entry.image.source_ref,
+                last_error=last_error,
+            )
         return file_id, None
 
     async def upload_character_media(
@@ -1007,6 +1002,53 @@ class MediaPipeline:
         )
         return file_id
 
+    async def _cleanup_pending_delete(
+        self,
+        bot: Bot,
+        asset: dict[str, Any] | None,
+        channel_id: int | str,
+    ) -> None:
+        if not asset or self._store is None or not hasattr(bot, "delete_message"):
+            return
+        last_error = str(asset.get("last_error") or "")
+        marker = "pending_delete_channel_message_id:"
+        if not last_error.startswith(marker):
+            return
+        raw_id = last_error[len(marker):].strip()
+        if not raw_id.isdigit():
+            return
+        msg_id = int(raw_id)
+        asset_channel = str(asset.get("channel_id") or channel_id)
+        try:
+            await bot.delete_message(chat_id=asset_channel, message_id=msg_id)
+        except Exception:
+            return
+        # Clear the marker but keep the working upload intact.
+        try:
+            self._store.upsert_media_asset(
+                media_key=str(asset.get("media_key") or ""),
+                character_id=str(asset.get("character_id") or ""),
+                universe_id=str(asset.get("universe_id") or ""),
+                source_url=str(asset.get("source_url") or ""),
+                telegram_file_id=str(asset.get("telegram_file_id") or ""),
+                telegram_file_unique_id=str(asset.get("telegram_file_unique_id") or ""),
+                channel_id=asset_channel,
+                channel_message_id=asset.get("channel_message_id"),
+                bot_username=str(asset.get("bot_username") or ""),
+                image_hash=str(asset.get("image_hash") or ""),
+                source_checksum=str(asset.get("source_checksum") or ""),
+                verification_status=str(asset.get("verification_status") or "verified"),
+                upload_status=str(asset.get("upload_status") or "uploaded"),
+                attribution=str(asset.get("attribution") or ""),
+                last_error="",
+            )
+        except Exception:
+            logger.debug(
+                "Could not clear pending-delete marker for %s",
+                asset.get("character_id"),
+                exc_info=True,
+            )
+
     def _record_sync_failure(
         self,
         entry: CharacterEntry,
@@ -1016,8 +1058,13 @@ class MediaPipeline:
         bot_username: str,
         reason: str,
         channel_message_id: int | None = None,
+        entry_loader: Callable[[str], CharacterEntry | None] | None = None,
     ) -> str:
         """Persist a failed attempt so a scoped Retry Failed can select it.
+
+        The catalogue is the authority for whether the failed artwork or a
+        stored upload is current. When ``entry_loader`` is available it is
+        consulted; an attempt for a superseded revision is not recorded.
 
         Returns ``"failed"`` when a retryable failure row was written,
         ``"preserved"`` when a matching working upload was kept,
@@ -1026,16 +1073,35 @@ class MediaPipeline:
         """
         if self._store is None or not raw_ref:
             return "unavailable"
+        authoritative = entry
+        catalogue_unknown = entry_loader is None
+        if entry_loader is not None:
+            try:
+                loaded = entry_loader(entry.character_id)
+            except Exception:
+                loaded = None
+            if loaded is not None:
+                authoritative = loaded
+                catalogue_unknown = False
+            else:
+                catalogue_unknown = True
         try:
             existing = self._store.get_media_asset_by_character(entry.character_id)
-            cache_key = CharacterMediaResolver._cache_key(entry, raw_ref)
+            current_ref = authoritative.image.url_or_ref.strip() or raw_ref
+            if not catalogue_unknown and current_ref != raw_ref:
+                # The catalogue moved to a different candidate while this
+                # attempt was in flight; the failure describes stale artwork.
+                return "superseded"
+            cache_key = CharacterMediaResolver._cache_key(authoritative, current_ref)
             if (
                 existing
                 and existing.get("upload_status") == "uploaded"
                 and existing.get("telegram_file_id")
-                and str(existing.get("source_url") or "").strip() == raw_ref
+                and str(existing.get("source_url") or "").strip() == current_ref
                 and str(existing.get("media_key") or "") == cache_key
-                and CharacterMediaResolver._asset_matches_reviewed_checksum(entry, existing)
+                and CharacterMediaResolver._asset_matches_reviewed_checksum(
+                    authoritative, existing
+                )
             ):
                 # Never replace a working upload for this exact artwork with a
                 # blank failed record; the failure is still visible in the sync
@@ -1046,39 +1112,80 @@ class MediaPipeline:
                     reason,
                 )
                 return "preserved"
+            if channel_message_id is None and existing:
+                # A retained message id from an earlier failed upload must
+                # survive this write so a later successful retry can delete it.
+                # Only inherit when the message belongs to the same channel;
+                # otherwise cleanup could target an unrelated message id.
+                existing_ch = str(existing.get("channel_id") or "")
+                if not existing_ch or existing_ch == str(channel_id):
+                    channel_message_id = existing.get("channel_message_id")
             existing_checksum = str((existing or {}).get("source_checksum") or "")
             if (
-                existing
+                catalogue_unknown
+                and existing
                 and existing.get("upload_status") == "uploaded"
                 and existing.get("telegram_file_id")
                 and existing_checksum
-                and existing_checksum != (entry.image.checksum or "")
+                and existing_checksum != (authoritative.image.checksum or "")
             ):
-                # A different, checksum-identified working upload is stored for
-                # this character. Keep it: writing a failed row here would hide
-                # the working artwork from the resolver until another upload
-                # succeeds.
+                # Without a readable catalogue revision we cannot prove the
+                # stored upload is stale. Keep it rather than hiding a working
+                # artwork behind a failed row.
                 logger.warning(
-                    "Keeping different artwork upload for %s after sync failure: %s",
+                    "Keeping unverified artwork upload for %s after sync failure: %s",
                     entry.character_id,
                     reason,
                 )
                 return "superseded"
             self._store.upsert_media_asset(
                 media_key=cache_key,
-                character_id=entry.character_id,
-                universe_id=entry.universe_id,
-                source_url=raw_ref,
+                character_id=authoritative.character_id,
+                universe_id=authoritative.universe_id,
+                source_url=current_ref,
                 telegram_file_id="",
                 channel_id=str(channel_id),
                 channel_message_id=channel_message_id,
                 bot_username=bot_username,
-                source_checksum=entry.image.checksum or "",
-                verification_status=entry.image.status.value,
+                source_checksum=authoritative.image.checksum or "",
+                verification_status=authoritative.image.status.value,
                 upload_status="failed",
-                attribution=entry.image.source_ref,
+                attribution=authoritative.image.source_ref,
                 last_error=reason,
             )
+            if not catalogue_unknown:
+                # A known-current failure must be the visible character asset,
+                # not hidden behind a stale uploaded row for different artwork.
+                conn = getattr(self._store, "_conn", None)
+                if conn is not None:
+                    try:
+                        conn.execute(
+                            "DELETE FROM media_assets WHERE character_id = ? AND media_key != ?",
+                            (authoritative.character_id, cache_key),
+                        )
+                        conn.commit()
+                    except Exception:
+                        logger.debug(
+                            "Could not demote stale media rows for %s",
+                            authoritative.character_id,
+                            exc_info=True,
+                        )
+                else:
+                    db = getattr(self._store, "_db", None)
+                    if db is not None and hasattr(db, "__getitem__"):
+                        try:
+                            db["media_assets"].delete_many(
+                                {
+                                    "character_id": authoritative.character_id,
+                                    "media_key": {"$ne": cache_key},
+                                }
+                            )
+                        except Exception:
+                            logger.debug(
+                                "Could not demote stale media rows for %s",
+                                authoritative.character_id,
+                                exc_info=True,
+                            )
             return "failed"
         except Exception as exc:
             logger.warning(
@@ -1188,6 +1295,7 @@ class MediaPipeline:
                     if _cached_file_id_for_entry(
                         self._store, entry, cache_key, raw_ref
                     ):
+                        await self._cleanup_pending_delete(bot, existing_asset, channel_id)
                         result.skipped += 1
                         continue
 
@@ -1249,13 +1357,17 @@ class MediaPipeline:
                         # The existing upload is still valid; nothing to retry.
                         result.skipped += 1
                         continue
+                    current_checksum = (
+                        str(current_asset.get("source_checksum") or "")
+                        if current_asset
+                        else ""
+                    )
                     superseded_upload = bool(
                         current_asset
                         and current_asset.get("upload_status") == "uploaded"
                         and current_asset.get("telegram_file_id")
-                        and str(current_asset.get("source_checksum") or "")
-                        and str(current_asset.get("source_checksum") or "")
-                        != (entry.image.checksum or "")
+                        and current_checksum
+                        and current_checksum != (entry.image.checksum or "")
                     )
                     if superseded_upload:
                         # The failure was not recorded because a different
@@ -1549,6 +1661,17 @@ class CharacterMediaResolver:
             self._mem_put(cache_key, telegram_file_id)
         if self._store is None:
             return
+        if reviewed_checksum and not stored_checksum:
+            # An unknown-origin file id (match card, admin upload) must not
+            # replace the row that already records the reviewed bytes: doing so
+            # would erase its checksum and make every later render re-upload.
+            existing = self._store.get_media_asset_by_character(entry.character_id)
+            if (
+                existing
+                and str(existing.get("source_checksum") or "").strip()
+                == reviewed_checksum
+            ):
+                return
         self._store.upsert_media_asset(
             media_key=cache_key,
             character_id=entry.character_id,

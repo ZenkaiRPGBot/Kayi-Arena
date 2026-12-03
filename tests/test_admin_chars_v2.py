@@ -8,7 +8,7 @@ from unittest.mock import MagicMock
 import pytest
 from aiogram.types import Document
 
-from app.database import EvaluationStatus, SpeciesKind
+from app.database import EvaluationStatus, ImageValidationStatus, SpeciesKind
 from app.matches import MatchManager
 from app.persistence.store import SCHEMA_VERSION, SqliteMatchStore
 from app.scoring import SCORING_ROLES
@@ -151,6 +151,15 @@ async def test_character_profile_edits_description_publish_artwork_eval_and_wiza
     await handle_admin_input(doc_msg, coord)
     assert store.get_media_asset_by_character("op_zoro")["telegram_file_id"] == "doc_file_zoro_123"
     assert len(store.list_character_revisions("op_zoro", revision_kind="artwork")) >= 1
+    # The replacement photo was never hashed against the reviewed artwork, so
+    # the image must go back to review instead of reusing the old approvals.
+    replaced = db.get_character_entry("op_zoro")
+    assert replaced.image.url_or_ref == "doc_file_zoro_123"
+    assert replaced.image.status is ImageValidationStatus.PENDING
+    assert replaced.artwork["identity_verification_status"] == "unreviewed"
+    assert replaced.artwork["incarnation_verification_status"] == "unreviewed"
+    assert replaced.artwork["usage_rights_cleared"] is False
+    assert replaced.artwork["publication_cleared"] is False
 
     # Power & all 7 Role Fits editing with auto-rarity calculation
     await handle_admin_callback(_make_query(bot, owner, priv, "adm:ch2:power:op_zoro"), coord)

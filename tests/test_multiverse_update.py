@@ -399,6 +399,17 @@ def test_one_piece_artwork_metadata_import_and_checksum_preservation(tmp_path: P
     assert all(e["identity_verification_status"] == "verified" for e in manifest["entries"])
     assert all(e["checksum"] for e in manifest["entries"])
     assert all(e["usage_permission_cleared"] is False for e in manifest["entries"])
+    audited_ids = {
+        e["character_id"]
+        for e in json.loads(ONE_PIECE_DATASET_PATH.read_text(encoding="utf-8"))[
+            "evaluations"
+        ]
+    }
+    manifest_ids = [e["character_id"] for e in manifest["entries"]]
+    # The artwork manifest covers every audited character exactly once, even if
+    # a summary counter drifts.
+    assert len(manifest_ids) == len(set(manifest_ids)) == 178
+    assert set(manifest_ids) == audited_ids
     by_id = {e["character_id"]: e for e in manifest["entries"]}
     # Manga panels were replaced by reviewed anime artwork.
     for cid in ("one_piece_wyper", "one_piece_hannyabal"):

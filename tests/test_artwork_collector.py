@@ -77,7 +77,11 @@ def collector_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
         "_batch_metadata_map",
         lambda: ({CID: TITLE}, {}),
     )
-    monkeypatch.setattr(collector, "_verify_image_accessible", lambda url: (True, 200, "image/webp"))
+    monkeypatch.setattr(
+        collector,
+        "_verify_image_accessible",
+        lambda url, timeout=10.0: (True, 200, "image/webp"),
+    )
     monkeypatch.setattr(
         collector,
         "_probe_image_bytes",
@@ -483,17 +487,50 @@ def test_first_checksum_is_recorded_as_a_baseline_not_a_change(
     assert entry["checksum_review_required"] is True
 
 
-def test_decoded_get_is_valid_even_when_head_fails(
+def test_legacy_sha256_field_is_used_for_the_checksum_recheck(
     collector_env: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    _write_manifest(collector_env, _previous_entry())
+    previous = _previous_entry(checksum="")
+    previous.pop("checksum")
+    previous["sha256"] = "aaaa"
+    _write_manifest(collector_env, previous)
     monkeypatch.setattr(
-        collector, "_verify_image_accessible", lambda url: (False, None, "")
+        collector,
+        "_probe_image_bytes",
+        lambda url, timeout=30.0: ("aaaa", 800, 1200, "image/png", 200),
     )
     collector.collect_one_piece_artwork(offline=False)
 
     entry = json.loads(collector_env.read_text(encoding="utf-8"))["entries"][0]
+    assert entry["checksum"] == "aaaa"
+    assert entry["checksum_recheck_status"] == "confirmed"
+    assert not entry.get("checksum_review_required")
+    assert not entry.get("checksum_changed_since_review")
+
+
+def test_decoded_get_is_valid_even_when_head_fails(
+    collector_env: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Start from a failed verdict so a retained status cannot satisfy this test.
+    _write_manifest(
+        collector_env,
+        _previous_entry(
+            technical_validation_status="inaccessible_url",
+            width=111,
+            height=222,
+        ),
+    )
+    monkeypatch.setattr(
+        collector,
+        "_verify_image_accessible",
+        lambda url, timeout=10.0: (False, 503, ""),
+    )
+    collector.collect_one_piece_artwork(offline=False)
+
+    entry = json.loads(collector_env.read_text(encoding="utf-8"))["entries"][0]
+    # The decoded GET supplied both the verdict and the dimensions.
     assert entry["technical_validation_status"] == "technically_valid_candidate"
+    assert (entry["width"], entry["height"]) == (800, 1200)
 
 
 def test_correctly_matched_incarnation_is_not_downgraded(collector_env: Path) -> None:
@@ -858,11 +895,32 @@ def test_failed_decode_preserves_review_but_blocks_publication(
     assert entry["technical_validation_status"] == "technically_valid_candidate"
 
 
-def test_manifest_is_written_atomically(collector_env: Path) -> None:
+def test_manifest_is_written_atomically(
+    collector_env: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     _write_manifest(collector_env, _previous_entry())
-    collector.collect_one_piece_artwork(offline=True)
-    assert collector_env.exists()
-    assert not collector_env.with_name(collector_env.name + ".tmp").exists()
+    before = collector_env.read_bytes()
+    real_replace = collector.os.replace
+    replaced: list[tuple[Path, Path]] = []
+
+    def _replace(src: str, dst: str) -> None:
+        replaced.append((Path(src), Path(dst)))
+        if Path(dst) == collector.CONTACT_SHEET_OUT:
+            raise OSError("sheet locked")
+        real_replace(src, dst)
+
+    monkeypatch.setattr(collector.os, "replace", _replace)
+    with pytest.raises(OSError, match="sheet locked"):
+        collector.collect_one_piece_artwork(offline=True)
+
+    # Publishing used uniquely named staged files for both artifacts.
+    assert replaced
+    assert replaced[0][1] == collector_env
+    assert replaced[0][0].name.startswith(collector_env.name + ".")
+    assert replaced[0][0].suffix == ".tmp"
+    # A failed sheet replacement rolls the manifest back to its prior bytes.
+    assert collector_env.read_bytes() == before
+    assert not list(collector_env.parent.glob(collector_env.name + ".*.tmp"))
 
 
 def test_baseline_probe_cannot_lift_a_checksum_hold(

@@ -612,6 +612,11 @@ def _resolve_action_universe(
     if action in {"mterm", "mtermc"}:
         match = coordinator.manager.get_match(args[0])
         return match.universe_id if match is not None else None
+    if action == "mupc":
+        # args is ``<mode>[:<universe_id>]``; the scope must be covered by the
+        # permission check, not only by the batch selection below.
+        scope = ":".join(args[1:])
+        return scope or None
     return None
 
 
@@ -1827,6 +1832,28 @@ async def _handle_admin_callback_inner(
             universes = [u for u in universes if u.universe_id == scope_id]
             if not universes:
                 await answer_callback_safe(query, "Unknown universe.", show_alert=True)
+                return
+        else:
+            # The global callback must not widen a selected-scope account to
+            # every universe; keep only the universes it may sync.
+            universes = [
+                u
+                for u in universes
+                if access.has(req_perm, universe_id=u.universe_id)
+            ]
+            if not universes:
+                coordinator.record_admin_audit(
+                    actor_id,
+                    "permission_denied",
+                    target_type="callback",
+                    target_id="mupc",
+                    details={"required": req_perm, "universe_id": None},
+                )
+                await answer_callback_safe(
+                    query,
+                    f"⛔ Permission denied ({req_perm}).",
+                    show_alert=True,
+                )
                 return
         await answer_callback_safe(query, "Starting batch image upload...")
         await edit_message_text_safe(

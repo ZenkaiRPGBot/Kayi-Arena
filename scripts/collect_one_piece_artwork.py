@@ -104,6 +104,7 @@ PRESERVED_REVIEW_FIELDS = (
     "verification_notes",
     "replacement_reason",
     "replacement_verified_on",
+    "reviewed_image_path",
     "replaced_candidate_image_url",
     "usage_rights_status",
     "usage_permission_cleared",
@@ -648,6 +649,10 @@ def collect_one_piece_artwork(*, offline: bool = False) -> dict[str, Any]:
         wiki_title = title_by_cid.get(cid, name)
         page = page_results.get(wiki_title, {})
         previous = previous_entries.get(cid)
+        if previous and not previous.get("checksum") and previous.get("sha256"):
+            # Normalize the supported legacy digest field so a later recheck
+            # compares against the reviewed bytes and offline reruns keep it.
+            previous = {**previous, "checksum": previous["sha256"]}
         override = MANUAL_IMAGE_OVERRIDES.get(cid)
         incarnation = incarnation_by_cid.get(cid) or DEFAULT_INCARNATION
         orig = page.get("original") or {}
@@ -668,7 +673,12 @@ def collect_one_piece_artwork(*, offline: bool = False) -> dict[str, Any]:
             if retained_url and not _is_allowed_image_url(retained_url):
                 # Keep the prior record as a diagnostic, but never render an
                 # off-CDN URL retained from an older manifest.
-                kept["rejected_candidate_image_url"] = retained_url
+                # Record the withdrawn URL independently of the reconciliation
+                # marker so a previously rejected candidate is never forgotten
+                # by the loader.
+                kept["withdrawn_candidate_image_url"] = retained_url
+                if not kept.get("rejected_candidate_image_url"):
+                    kept["rejected_candidate_image_url"] = retained_url
                 kept["candidate_image_url"] = ""
                 # The contact sheet now renders "No Image"; the record must not
                 # keep claiming a technically valid candidate.
@@ -831,6 +841,9 @@ def collect_one_piece_artwork(*, offline: bool = False) -> dict[str, Any]:
             retained_url = str(kept.get("candidate_image_url") or "")
             if retained_url and not _is_allowed_image_url(retained_url):
                 # Never render an off-CDN URL retained from an older manifest.
+                # Keep the withdrawn URL separately so an earlier rejection
+                # marker cannot hide it from the loader.
+                kept["withdrawn_candidate_image_url"] = retained_url
                 if not kept.get("rejected_candidate_image_url"):
                     kept["rejected_candidate_image_url"] = retained_url
                 kept["candidate_image_url"] = ""
@@ -922,6 +935,12 @@ def collect_one_piece_artwork(*, offline: bool = False) -> dict[str, Any]:
                 # this run observed another rejected URL (stored separately as
                 # rejected_observation_url).
                 entry["rejected_candidate_image_url"] = prior_rejected
+            prior_withdrawn = str(previous.get("withdrawn_candidate_image_url") or "")
+            if prior_withdrawn and not entry.get("withdrawn_candidate_image_url"):
+                # A withdrawn off-CDN URL must remain visible to the loader even
+                # if a later collector run rebuilds this entry around a
+                # replacement candidate.
+                entry["withdrawn_candidate_image_url"] = prior_withdrawn
         if previous and previous.get("candidate_image_url") == img_url:
             prior_digest = str(previous.get("checksum") or "")
             observed_digest = digest_checks.get(cid)
@@ -1370,7 +1389,7 @@ def _contact_sheet_html(manifest: dict[str, Any]) -> str:
 </head>
 <body>
   <h1>One Piece Artwork Contact Sheet ({manifest["total_characters"]} Characters)</h1>
-  <p>Technically Valid Candidates: {manifest["technically_valid_candidates"]} · Identity Verified: {manifest.get("identity_verified", 0)} · Replaced After Review: {manifest.get("artwork_replaced", 0)} · Missing/Incompatible: {manifest["missing_or_incompatible"]} · Usage Rights Cleared: {manifest.get("usage_rights_cleared", 0)} · Publication Ready: {manifest.get("publication_ready", 0)} (Public accessibility does not imply reuse clearance)</p>
+  <p>Technically Valid Candidates: {manifest["technically_valid_candidates"]} · Identity Verified: {manifest.get("identity_verified", 0)} · Candidates Replaced: {manifest.get("artwork_replaced", 0)} · Missing/Incompatible: {manifest["missing_or_incompatible"]} · Usage Rights Cleared: {manifest.get("usage_rights_cleared", 0)} · Publication Ready: {manifest.get("publication_ready", 0)} (Public accessibility does not imply reuse clearance)</p>
   <div class="grid">{''.join(cards)}</div>
 </body>
 </html>"""

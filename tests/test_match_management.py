@@ -177,11 +177,14 @@ async def test_acceptance_rechecks_artwork_gate_and_starts_the_match_clock_after
         return True
 
     db.published_images_verified = _slow_gate  # type: ignore[method-assign]
+    before_gate = clock.now
     accepted = await mgr.accept_challenge(
         challenge_id=created.challenge.challenge_id, player_id="bob"
     )
     assert accepted.accepted and accepted.match is not None
-    # The gate consumed three seconds; the first turn still gets its full time.
+    # The gate consumed three seconds; the first turn starts after it and still
+    # gets its full time.
+    assert accepted.match.turn_started_at == before_gate + 3.0
     assert accepted.match.turn_started_at == clock.now
     assert (
         accepted.match.turn_deadline_at - accepted.match.turn_started_at

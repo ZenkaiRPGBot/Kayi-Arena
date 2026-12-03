@@ -124,6 +124,16 @@
         "Added Admin Group Access management under System -> Access Control in Admin UI 2.0 with confirmation on removal.",
         "Enforced per-user dashboard ownership, group session invalidation on revocation, RBAC preservation, and private-chat protection for audit/backup views."
       ]
+    },
+    {
+      "release_id": "2026.12.03-one-piece-artwork-review-hardening",
+      "date": "2026-12-03",
+      "build": "",
+      "title": "One Piece Artwork Review Hardening",
+      "notes": [
+        "Hardened One Piece artwork sync, media upload failure handling, and admin/media review safeguards without changing audited character evaluations.",
+        "Preserved artwork publication gates; usage-rights clearance remains unresolved and publication-ready count remains unchanged."
+      ]
     }
   ]
 }

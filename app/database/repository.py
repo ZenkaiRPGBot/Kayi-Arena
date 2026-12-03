@@ -1008,9 +1008,16 @@ class CharacterDatabase:
 
         return manifest, health_report
 
-    def load_manifest(self, dataset_version: str) -> DatasetManifest:
-        """Module 3 DatasetReader contract: load & verify content hash on every read."""
-        cached = self._manifest_cache.get(dataset_version)
+    def load_manifest(
+        self, dataset_version: str, *, verify_payload: bool = False
+    ) -> DatasetManifest:
+        """Module 3 DatasetReader contract: load & verify content hash on every read.
+
+        ``verify_payload`` bypasses the in-memory cache so an integrity check
+        cannot be satisfied by a manifest cached before the stored payload was
+        replaced with corrupt data.
+        """
+        cached = None if verify_payload else self._manifest_cache.get(dataset_version)
         if cached is not None:
             hash_row = self._conn.execute(
                 "SELECT content_hash FROM published_datasets WHERE dataset_version = ?",
@@ -1094,7 +1101,7 @@ class CharacterDatabase:
         # Every manifest member must have a live catalogue row; a missing record
         # row would otherwise let the image scan pass vacuously.
         try:
-            manifest = self.load_manifest(dataset_version)
+            manifest = self.load_manifest(dataset_version, verify_payload=True)
             manifest_ids = {r.character_id for r in manifest.records}
         except (
             DatabaseError,
@@ -1132,7 +1139,13 @@ class CharacterDatabase:
         *,
         kind: DatasetKind = DatasetKind.PRODUCTION,
     ) -> tuple[Universe, ...]:
-        """Return active universes that have at least one published dataset of ``kind``."""
+        """Return active universes with a published dataset of ``kind``.
+
+        Non-production datasets only need a publication to exist. Production
+        eligibility additionally requires every character in the latest
+        production publication to still have a verified image, so an artwork
+        regression hides the universe from selection.
+        """
         eligible: list[Universe] = []
         for universe in self.list_universes(active_only=True):
             version = self.get_latest_published_version(universe.universe_id, kind=kind)

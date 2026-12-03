@@ -201,6 +201,9 @@ def _attach_artwork_metadata(
             "source_attribution": art.get("source_attribution", ""),
             "candidate_image_url": art.get("candidate_image_url") or "",
             "rejected_candidate_image_url": art.get("rejected_candidate_image_url", ""),
+            "withdrawn_candidate_image_url": art.get(
+                "withdrawn_candidate_image_url", ""
+            ),
             "checksum": checksum,
             "checksum_changed_since_review": bool(
                 art.get("checksum_changed_since_review")
@@ -334,10 +337,13 @@ def load_one_piece_into_db(
                 if stored.url_or_ref and stored.url_or_ref in replaced_urls:
                     return "image"
                 rejected = str(art.get("rejected_candidate_image_url") or "")
-                if rejected and stored.url_or_ref == rejected:
+                withdrawn = str(art.get("withdrawn_candidate_image_url") or "")
+                if stored.url_or_ref and stored.url_or_ref in {rejected, withdrawn}:
                     # The collector no longer treats this stored URL as
                     # renderable artwork. It is collector-owned, not an
                     # operator selection, so its review must be invalidated.
+                    # ``withdrawn`` records a retained URL even when an earlier
+                    # rejection marker is still present.
                     return "image"
                 if not stored.url_or_ref:
                     # A later manifest candidate may be adopted only when the
@@ -509,7 +515,16 @@ def load_one_piece_into_db(
                 applied_marker = str(
                     (current.artwork or {}).get("checksum_change_applied") or ""
                 )
-                if applied_marker:
+                manifest_digest = str(art.get("checksum") or art.get("sha256") or "")
+                manifest_url = str(enriched["image"].get("url_or_ref") or "")
+                if (
+                    applied_marker
+                    and str(current.image.url_or_ref or "") == manifest_url
+                    and applied_marker == manifest_digest
+                ):
+                    # Keep the one-time marker only for the same candidate and
+                    # the same reviewed bytes. A replacement URL or a new digest
+                    # must not inherit an applied-change marker.
                     artwork_payload["checksum_change_applied"] = applied_marker
                 if kind == "metadata":
                     # Only descriptive fields changed: keep the operator's image

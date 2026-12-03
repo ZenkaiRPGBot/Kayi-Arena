@@ -826,8 +826,16 @@ class MongoCharacterDatabase:
         self._dataset_record_cache[dver] = {rec.character_id: rec for rec in manifest.records}
         return manifest, health_report
 
-    def load_manifest(self, dataset_version: str) -> DatasetManifest:
-        cached = self._manifest_cache.get(dataset_version)
+    def load_manifest(
+        self, dataset_version: str, *, verify_payload: bool = False
+    ) -> DatasetManifest:
+        """Load and verify a manifest.
+
+        ``verify_payload`` bypasses the in-memory cache so an integrity check
+        cannot be satisfied by a manifest cached before the stored payload was
+        replaced with corrupt data.
+        """
+        cached = None if verify_payload else self._manifest_cache.get(dataset_version)
         if cached is not None:
             doc = self._db["published_datasets"].find_one({"_id": dataset_version})
             if doc is not None and doc.get("content_hash") == cached.content_hash:
@@ -882,7 +890,7 @@ class MongoCharacterDatabase:
 
     def _published_images_verified(self, dataset_version: str) -> bool:
         """Whether every character in a publication still has a verified image."""
-        manifest = self.load_manifest(dataset_version)
+        manifest = self.load_manifest(dataset_version, verify_payload=True)
         ids = [rec.character_id for rec in manifest.records]
         if not ids:
             logger.warning(
@@ -945,20 +953,29 @@ class MongoCharacterDatabase:
     ) -> tuple[Universe, ...]:
         eligible: list[Universe] = []
         for universe in self.list_universes(active_only=True):
-            version = self.get_latest_published_version(universe.universe_id, kind=kind)
-            if version is None:
-                continue
             if kind is DatasetKind.PRODUCTION:
+                # Version selection and image verification share one guard: a
+                # publication with a malformed seq raises ValueError here and
+                # must not hide every other universe from selection. Database
+                # connectivity errors are not caught and still propagate.
                 try:
-                    verified = self._published_images_verified(version)
+                    version = self.get_latest_published_version(
+                        universe.universe_id, kind=kind
+                    )
+                    if version is None or not self._published_images_verified(version):
+                        continue
                 except (DatasetValidationError, ValueError, KeyError, TypeError) as exc:
-                    # A corrupt/invalid publication (including malformed stored
-                    # JSON) must not hide every other universe from selection.
                     logger.warning(
-                        "Production eligibility withheld for %s: %s", version, exc
+                        "Production eligibility withheld for %s: %s",
+                        universe.universe_id,
+                        exc,
                     )
                     continue
-                if not verified:
+            else:
+                version = self.get_latest_published_version(
+                    universe.universe_id, kind=kind
+                )
+                if version is None:
                     continue
             eligible.append(universe)
         return tuple(eligible)
