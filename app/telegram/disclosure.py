@@ -186,6 +186,51 @@ def compute_role_and_margin_stats(
 DEFAULT_PUBLIC_INFO_PATH = Path(__file__).resolve().parents[2] / "data" / "audit" / "public_character_info_candidates.json"
 
 
+def character_id_aliases(character_id: str) -> tuple[str, ...]:
+    """Return canonical and `:`/`_` separator-normalized aliases for a character ID."""
+    cid = str(character_id or "").strip()
+    if not cid:
+        return ()
+    aliases = [cid]
+    if ":" in cid:
+        alt = cid.replace(":", "_")
+        if alt not in aliases:
+            aliases.append(alt)
+    if "_" in cid:
+        alt = cid.replace("_", ":", 1)
+        if alt not in aliases:
+            aliases.append(alt)
+    return tuple(aliases)
+
+
+class PublicInfoMap(dict[str, PublicCharacterInfo]):
+    """Dictionary of PublicCharacterInfo supporting `:`/`_` ID alias lookups without inflating len()."""
+
+    def _resolve_key(self, key: object) -> str | None:
+        if super().__contains__(key):
+            return key  # type: ignore[return-value]
+        if isinstance(key, str):
+            for alias in character_id_aliases(key):
+                if super().__contains__(alias):
+                    return alias
+        return None
+
+    def __contains__(self, key: object) -> bool:
+        return self._resolve_key(key) is not None
+
+    def __getitem__(self, key: str) -> PublicCharacterInfo:
+        resolved = self._resolve_key(key)
+        if resolved is None:
+            raise KeyError(key)
+        return super().__getitem__(resolved)
+
+    def get(self, key: str, default: PublicCharacterInfo | None = None) -> PublicCharacterInfo | None:  # type: ignore[override]
+        resolved = self._resolve_key(key)
+        if resolved is None:
+            return default
+        return super().__getitem__(resolved)
+
+
 def load_public_character_info_map(
     path: Path | None = None,
 ) -> dict[str, PublicCharacterInfo]:
@@ -203,7 +248,7 @@ def load_public_character_info_map(
     except Exception:
         return {}
 
-    result: dict[str, PublicCharacterInfo] = {}
+    result = PublicInfoMap()
     for key in ("naruto_candidates", "one_piece_candidates"):
         rows = payload.get(key)
         if not isinstance(rows, list):
@@ -214,7 +259,7 @@ def load_public_character_info_map(
             cid = str(row.get("character_id") or "").strip()
             if not cid:
                 continue
-            result[cid] = PublicCharacterInfo(
+            info = PublicCharacterInfo(
                 character_id=cid,
                 draft_description=str(row.get("draft_description") or ""),
                 overview=str(row.get("overview") or ""),
@@ -224,4 +269,5 @@ def load_public_character_info_map(
                 canonical_version_label=str(row.get("canonical_version_label") or ""),
                 approved=bool(row.get("approved", False)),
             )
+            result[cid] = info
     return result

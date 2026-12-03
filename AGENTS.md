@@ -21,3 +21,10 @@ For every future development assignment in this repository, follow this exact se
 - **Never** commit or include `.env`, bot tokens, `MONGODB_URI`, `WEBHOOK_SECRET`, SQLite database files (`*.sqlite3`), or database dumps in Git commits or external review scopes.
 - Keep `MONGODB_URI`, `BOT_TOKEN`, `OWNER_ID`, `ADMIN_IDS`, `MEDIA_CHANNEL_ID`, and `WEBHOOK_SECRET` as `sync: false` in `render.yaml`.
 - Preserve SSRF protection in `app/telegram/media.py` (`validate_media_url`), admin-only private-chat checks in `app/telegram/handlers/admin.py`, and `X-Telegram-Bot-Api-Secret-Token` enforcement in `app/telegram/web.py`.
+
+## Stabilization & Media Integrity Rules
+
+- **Character Descriptions:** Preserve `:`/`_` separator normalization in `load_public_character_info_map` and `apply_published_description`; never overwrite non-empty descriptions with empty strings.
+- **Media Channel Isolation:** Never upload to `MEDIA_CHANNEL_ID` during normal gameplay, drafting, or archive browsing (`allow_channel_upload=False`); reuse cached `telegram_file_id`s and preserve per-`cache_key` upload locks and checksum verification.
+- **Artwork Replacement:** Keep `/setart` and Admin UI artwork replacement unified through `replace_character_artwork`, resetting checksum and review/publication state and invalidating only the target character's cache.
+- **Rich Message Schemas:** Validate `aiogram.types` Rich Block constructor fields against the installed `aiogram` version rather than guessing nested block shapes.

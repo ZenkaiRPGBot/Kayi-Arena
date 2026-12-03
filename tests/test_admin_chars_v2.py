@@ -213,3 +213,52 @@ async def test_character_profile_edits_description_publish_artwork_eval_and_wiza
     await coord.shutdown()
     store.close()
     db.close()
+
+
+@pytest.mark.asyncio
+async def test_chview_numbered_selection_with_file_id_media(tmp_path: Path) -> None:
+    """Clicking a numbered character button in Admin Browser must render profile without ValidationError."""
+    from app.database import ImageMetadata
+    from app.telegram.rich_messages import RichDocument, RichExpandableQuote
+
+    db, store, bot, coord = _setup_env(tmp_path, admin_ids=())
+    db.add_character(
+        character_id="op_luffy",
+        universe_id="one_piece",
+        name="Monkey D. Luffy",
+        aliases=("Luffy",),
+        canonical_version="Wano",
+        rarity="Legendary",
+        power=5,
+        fit={r: 5 for r in SCORING_ROLES},
+        status=EvaluationStatus.APPROVED,
+        image=ImageMetadata(url_or_ref="AgACAgIAAxkBAAIB_file_id", status=ImageValidationStatus.VERIFIED),
+    )
+    owner = _make_user(1001, "Owner")
+    priv = _make_chat(1001, "private")
+
+    sent_photos: list[dict] = []
+    orig_send_photo = bot.send_photo
+
+    async def _capture_photo(**kwargs):
+        sent_photos.append(kwargs)
+        return await orig_send_photo(**kwargs)
+
+    bot.send_photo = _capture_photo  # type: ignore[method-assign]
+
+    await handle_admin_callback(_make_query(bot, owner, priv, "adm:chview:op_luffy"), coord)
+    assert bot.callback_answers[-1].get("text", "") != "Something went wrong."
+    assert any(
+        "Wano" in str(m)
+        for m in bot.sent_messages + bot.edited_messages + bot.sent_rich_messages + bot.edited_rich_messages + sent_photos
+    )
+
+    # Also verify direct RichDocument -> aiogram blocks conversion for expandable quote
+    doc = RichDocument(title="Test", blocks=(RichExpandableQuote(text="Lore text", label="Bio"),))
+    blocks = doc.to_aiogram_typed_blocks()
+    assert len(blocks) >= 1
+    assert any(getattr(b, "text", None) == "Lore text" for b in blocks)
+
+    await coord.shutdown()
+    store.close()
+    db.close()

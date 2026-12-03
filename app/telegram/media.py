@@ -502,6 +502,7 @@ class MediaPipeline:
 
     def __init__(self, store: SqliteMatchStore | Any | None = None) -> None:
         self._store = store
+        self._upload_locks: dict[str, asyncio.Lock] = {}
 
     async def download_and_prepare(
         self,
@@ -703,6 +704,35 @@ class MediaPipeline:
         if not raw_ref:
             return None, "missing source URL"
         cache_key = CharacterMediaResolver._cache_key(entry, raw_ref)
+        lock = self._upload_locks.setdefault(cache_key, asyncio.Lock())
+        async with lock:
+            return await self._upload_character_media_detailed_locked(
+                bot,
+                entry,
+                raw_ref=raw_ref,
+                cache_key=cache_key,
+                channel_id=channel_id,
+                bot_username=bot_username,
+                force=force,
+                client=client,
+                resolve_dns=resolve_dns,
+                entry_loader=entry_loader,
+            )
+
+    async def _upload_character_media_detailed_locked(
+        self,
+        bot: Bot,
+        entry: CharacterEntry,
+        *,
+        raw_ref: str,
+        cache_key: str,
+        channel_id: int | str,
+        bot_username: str = "",
+        force: bool = False,
+        client: httpx.AsyncClient | None = None,
+        resolve_dns: bool = True,
+        entry_loader: Callable[[str], CharacterEntry | None] | None = None,
+    ) -> tuple[str | None, str | None]:
         existing_asset = (
             self._store.get_media_asset_by_character(entry.character_id)
             if self._store is not None
@@ -1582,6 +1612,7 @@ class CharacterMediaResolver:
                     channel_id=channel_id,
                     bot_username=bot_username,
                     resolve_dns=resolve_dns,
+                    allow_channel_upload=False,
                 )
 
         try:
@@ -1615,6 +1646,7 @@ class CharacterMediaResolver:
         channel_id: int | str = 0,
         bot_username: str = "",
         resolve_dns: bool = True,
+        allow_channel_upload: bool = False,
     ) -> str | BufferedInputFile | None:
         """Resolve a character card photo with fallback order:
         1. Cached Telegram file_id
@@ -1643,7 +1675,7 @@ class CharacterMediaResolver:
         if not raw_ref.startswith(("http://", "https://")):
             return raw_ref if ":" not in raw_ref else None
 
-        if channel_id:
+        if channel_id and allow_channel_upload:
             uploaded_id = await self._pipeline.upload_character_media(
                 bot,
                 entry,
@@ -1741,3 +1773,170 @@ class CharacterMediaResolver:
         if not expected:
             return True
         return str(asset.get("source_checksum") or "").strip() == expected
+
+
+@dataclass(frozen=True, slots=True)
+class ArtworkReplacementResult:
+    ok: bool
+    message: str
+    updated_entry: CharacterEntry | None = None
+    uploaded_file_id: str | None = None
+
+
+def _reset_artwork_review_fields(existing_artwork: Mapping[str, Any]) -> dict[str, Any]:
+    return {
+        **dict(existing_artwork),
+        "identity_verification_status": "unreviewed",
+        "incarnation_verification_status": "unreviewed",
+        "technical_validation_status": "pending",
+        "usage_rights_cleared": False,
+        "publication_status": "pending",
+        "publication_cleared": False,
+    }
+
+
+async def replace_character_artwork(
+    coordinator: Any,
+    entry: CharacterEntry,
+    *,
+    actor_id: str,
+    url_or_file_id: str = "",
+    telegram_file_id: str = "",
+    telegram_file_unique_id: str = "",
+) -> ArtworkReplacementResult:
+    """Shared artwork replacement flow for Admin UI and `/setart`.
+
+    Validates URLs, resets checksum and artwork review/publication state,
+    invalidates only this character's old cache, and caches/uploads the new ref.
+    """
+    from html import escape as _esc_html
+    from app.database import ImageMetadata, ImageValidationStatus
+
+    ref = (telegram_file_id or url_or_file_id).strip()
+    if not ref:
+        return ArtworkReplacementResult(ok=False, message="❌ Missing artwork URL or Telegram file_id.")
+
+    is_url = ref.startswith(("http://", "https://"))
+    if not telegram_file_id and not is_url:
+        if ":" in ref or any(ch.isspace() for ch in ref):
+            return ArtworkReplacementResult(
+                ok=False,
+                message="⚠️ Rejected invalid image URL or Telegram file_id.",
+            )
+        telegram_file_id = ref
+
+    if telegram_file_id:
+        if coordinator.store:
+            coordinator.store.record_character_revision(
+                entry.character_id,
+                revision_kind="artwork",
+                payload=entry.image.to_dict(),
+                actor_id=actor_id,
+            )
+        coordinator.media_resolver.invalidate_character_cache(entry)
+        coordinator.invalidate_character_cache(entry.character_id)
+        new_img = ImageMetadata(
+            url_or_ref=telegram_file_id,
+            status=ImageValidationStatus.PENDING,
+            source_ref=entry.image.source_ref,
+            checksum="",
+        )
+        updated_entry = coordinator.db.update_image_metadata(
+            entry.character_id,
+            new_img,
+            artwork=_reset_artwork_review_fields(entry.artwork),
+        )
+        coordinator.media_resolver.record_telegram_file_id(
+            updated_entry, telegram_file_id, source_checksum=""
+        )
+        if coordinator.store:
+            cache_key = coordinator.media_resolver._cache_key(updated_entry, telegram_file_id)
+            coordinator.store.upsert_media_asset(
+                media_key=cache_key,
+                character_id=entry.character_id,
+                universe_id=entry.universe_id,
+                source_url=telegram_file_id,
+                telegram_file_id=telegram_file_id,
+                telegram_file_unique_id=telegram_file_unique_id,
+                channel_id=str(coordinator.config.media_channel_id or ""),
+                bot_username=coordinator.config.bot_username,
+                source_checksum="",
+                verification_status=updated_entry.image.status.value,
+                upload_status="uploaded",
+                attribution=updated_entry.image.source_ref,
+                last_error="",
+            )
+            coordinator.store.record_admin_action(
+                actor_id=actor_id,
+                action="replace_character_image_photo",
+                target_type="character",
+                target_id=entry.character_id,
+                details={"file_id_prefix": telegram_file_id[:16]},
+            )
+        return ArtworkReplacementResult(
+            ok=True,
+            message=f"✅ Cached new Telegram artwork for <b>{_esc_html(entry.name)}</b> (review reset to pending).",
+            updated_entry=updated_entry,
+            uploaded_file_id=telegram_file_id,
+        )
+
+    try:
+        safe_url = validate_media_url(ref, resolve_dns=False)
+    except UnsafeMediaURLError as exc:
+        return ArtworkReplacementResult(
+            ok=False,
+            message=f"⚠️ Rejected unsafe URL: {_esc_html(str(exc))}",
+        )
+
+    if coordinator.store:
+        coordinator.store.record_character_revision(
+            entry.character_id,
+            revision_kind="artwork",
+            payload=entry.image.to_dict(),
+            actor_id=actor_id,
+        )
+    coordinator.media_resolver.invalidate_character_cache(entry)
+    coordinator.invalidate_character_cache(entry.character_id)
+    new_img = ImageMetadata(
+        url_or_ref=safe_url,
+        source_ref=entry.image.source_ref,
+        status=ImageValidationStatus.PENDING,
+        checksum="",
+    )
+    updated_entry = coordinator.db.update_image_metadata(
+        entry.character_id,
+        new_img,
+        artwork=_reset_artwork_review_fields(entry.artwork),
+    )
+
+    uploaded_id: str | None = None
+    upload_err: str | None = None
+    if coordinator.config.media_channel_id:
+        uploaded_id, upload_err = await coordinator.media_resolver._pipeline.upload_character_media_detailed(
+            coordinator.bot,
+            updated_entry,
+            channel_id=coordinator.config.media_channel_id,
+            bot_username=coordinator.config.bot_username,
+            force=True,
+            entry_loader=coordinator.db.get_character_entry,
+        )
+    if coordinator.store:
+        coordinator.store.record_admin_action(
+            actor_id=actor_id,
+            action="replace_character_image_url",
+            target_type="character",
+            target_id=entry.character_id,
+            details={"uploaded_to_channel": bool(uploaded_id), "error": upload_err or ""},
+        )
+    if uploaded_id:
+        status_note = "Uploaded & cached to media channel."
+    elif upload_err:
+        status_note = f"URL saved, but media channel upload failed: {_esc_html(upload_err)}"
+    else:
+        status_note = "URL saved (media channel not configured)."
+    return ArtworkReplacementResult(
+        ok=True,
+        message=f"✅ Updated image for <b>{_esc_html(entry.name)}</b>.\n{status_note}",
+        updated_entry=updated_entry,
+        uploaded_file_id=uploaded_id,
+    )

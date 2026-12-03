@@ -264,14 +264,32 @@ async def cmd_quick_publishdesc(message: Message, coordinator: ArenaTelegramCoor
 
 
 async def cmd_quick_setart(message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> None:
+    from app.telegram.media import replace_character_artwork
+
     if not await _private_gate(message, coordinator, "setart"):
         return
     if not access.has("media.edit"):
         await _reply(coordinator, message.chat.id, "⛔ Permission denied (<code>media.edit</code>).")
         return
-    args = split_command_args(message.text)
-    if len(args) < 2:
-        await _reply(coordinator, message.chat.id, "❌ Usage: <code>/setart &lt;char_id&gt; &lt;url|file_id&gt;</code>")
+    raw_text = message.text or getattr(message, "caption", None) or ""
+    args = split_command_args(raw_text)
+    reply_msg = getattr(message, "reply_to_message", None)
+    media_source = reply_msg or message
+    photo_list = getattr(media_source, "photo", None)
+    doc_obj = getattr(media_source, "document", None)
+    has_media = bool(
+        photo_list
+        or (
+            doc_obj is not None
+            and str(getattr(doc_obj, "mime_type", "") or "").startswith("image/")
+        )
+    )
+    if not args or (len(args) < 2 and not has_media):
+        await _reply(
+            coordinator,
+            message.chat.id,
+            "❌ Usage: <code>/setart &lt;char_id&gt; &lt;url|file_id&gt;</code> or reply to a photo/image document with <code>/setart &lt;char_id&gt;</code>",
+        )
         return
     ch = _find_character(coordinator, args[0])
     if ch is None:
@@ -280,14 +298,26 @@ async def cmd_quick_setart(message: Message, coordinator: ArenaTelegramCoordinat
     if not access.can_access_universe(ch.universe_id):
         await _reply(coordinator, message.chat.id, "⛔ Universe scope denied.")
         return
-    ref = args[1].strip()
-    coordinator.db.update_character_identity(
-        ch.character_id,
-        image=replace(ch.image, url_or_ref=ref, status=ImageValidationStatus.VERIFIED),
+    tg_file_id = ""
+    tg_unique_id = ""
+    if has_media and len(args) < 2:
+        if photo_list:
+            tg_file_id = str(photo_list[-1].file_id)
+            tg_unique_id = str(getattr(photo_list[-1], "file_unique_id", "") or "")
+        elif doc_obj is not None:
+            tg_file_id = str(doc_obj.file_id)
+            tg_unique_id = str(getattr(doc_obj, "file_unique_id", "") or "")
+    res = await replace_character_artwork(
+        coordinator,
+        ch,
+        actor_id=str(message.from_user.id),
+        url_or_file_id=args[1].strip() if len(args) >= 2 else "",
+        telegram_file_id=tg_file_id,
+        telegram_file_unique_id=tg_unique_id,
     )
-    coordinator.invalidate_character_cache(ch.character_id)
-    coordinator.record_admin_audit(str(message.from_user.id), "char_art_set", target_type="character", target_id=ch.character_id)
-    await _reply(coordinator, message.chat.id, f"🖼️ Updated artwork for <b>{esc_html(ch.name)}</b> (<code>{esc_html(ch.character_id)}</code>).")
+    if res.ok:
+        coordinator.record_admin_audit(str(message.from_user.id), "char_art_set", target_type="character", target_id=ch.character_id)
+    await _reply(coordinator, message.chat.id, res.message)
 
 
 async def cmd_quick_setpower(message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> None:

@@ -488,22 +488,20 @@ class RichDocument:
                 rows.extend([[cell_cls(text=str(c), align="left", valign="top") for c in r] for r in blk.rows])
                 blocks_out.append(_aiogram_types.InputRichBlockTable(cells=rows, is_compact=True))
             elif isinstance(blk, RichExpandableQuote):
-                blocks_out.append(
-                    _aiogram_types.InputRichBlockExpandableBlockQuotation(
-                        blocks=[_aiogram_types.InputRichBlockParagraph(text=blk.text)]
-                    )
-                )
+                quote_kwargs: dict[str, Any] = {"text": blk.text}
+                if blk.label:
+                    quote_kwargs["credit"] = blk.label
+                blocks_out.append(_aiogram_types.InputRichBlockExpandableBlockQuotation(**quote_kwargs))
             elif isinstance(blk, RichCollapsibleSection):
                 inner: list[Any] = []
                 for sub in blk.blocks:
                     if isinstance(sub, RichParagraph):
                         inner.append(_aiogram_types.InputRichBlockParagraph(text=sub.text))
                     elif isinstance(sub, RichExpandableQuote):
-                        inner.append(
-                            _aiogram_types.InputRichBlockExpandableBlockQuotation(
-                                blocks=[_aiogram_types.InputRichBlockParagraph(text=sub.text)]
-                            )
-                        )
+                        sub_quote_kwargs: dict[str, Any] = {"text": sub.text}
+                        if sub.label:
+                            sub_quote_kwargs["credit"] = sub.label
+                        inner.append(_aiogram_types.InputRichBlockExpandableBlockQuotation(**sub_quote_kwargs))
                     elif isinstance(sub, RichTable):
                         cell_cls = _aiogram_types.RichBlockTableCell
                         rows = [[cell_cls(text=h, align="left", valign="top", is_header=True) for h in sub.headers]]

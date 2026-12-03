@@ -782,6 +782,8 @@ async def _handle_admin_input_inner(
             return
 
         if mode == "replace_image" and target_id:
+            from app.telegram.media import replace_character_artwork
+
             entry = coordinator.db.get_character_entry(target_id)
             if not access.has("media.edit", universe_id=entry.universe_id):
                 coordinator.clear_admin_input_state(uid)
@@ -799,121 +801,41 @@ async def _handle_admin_input_inner(
                     assert message.document is not None
                     new_file_id = str(message.document.file_id)
                     new_unique_id = str(getattr(message.document, "file_unique_id", "") or "")
-                if coordinator.store:
-                    coordinator.store.record_character_revision(
-                        entry.character_id,
-                        revision_kind="artwork",
-                        payload=entry.image.to_dict(),
-                        actor_id=uid,
-                    )
-                new_img = ImageMetadata(
-                    url_or_ref=new_file_id,
-                    status=ImageValidationStatus.PENDING,
-                    source_ref=entry.image.source_ref,
+                res = await replace_character_artwork(
+                    coordinator,
+                    entry,
+                    actor_id=uid,
+                    telegram_file_id=new_file_id,
+                    telegram_file_unique_id=new_unique_id,
                 )
-                updated_entry = coordinator.db.update_image_metadata(
-                    entry.character_id,
-                    new_img,
-                    artwork={
-                        **dict(entry.artwork),
-                        "identity_verification_status": "unreviewed",
-                        "incarnation_verification_status": "unreviewed",
-                        "technical_validation_status": "pending",
-                        "usage_rights_cleared": False,
-                        "publication_status": "pending",
-                        "publication_cleared": False,
-                    },
-                )
-                coordinator.media_resolver.record_telegram_file_id(
-                    updated_entry, new_file_id, source_checksum=""
-                )
-                if coordinator.store:
-                    cache_key = coordinator.media_resolver._cache_key(
-                        entry, entry.image.url_or_ref.strip() or new_file_id
-                    )
-                    coordinator.store.upsert_media_asset(
-                        media_key=cache_key,
-                        character_id=entry.character_id,
-                        universe_id=entry.universe_id,
-                        source_url=entry.image.url_or_ref,
-                        telegram_file_id=new_file_id,
-                        telegram_file_unique_id=new_unique_id,
-                        channel_id=str(coordinator.config.media_channel_id or ""),
-                        bot_username=coordinator.config.bot_username,
-                        source_checksum="",
-                        verification_status=entry.image.status.value,
-                        upload_status="uploaded",
-                        attribution=entry.image.source_ref,
-                    )
-                    coordinator.store.record_admin_action(
-                        actor_id=uid,
-                        action="replace_character_image_photo",
-                        target_type="character",
-                        target_id=entry.character_id,
-                        details={"file_id_prefix": new_file_id[:16]},
-                    )
                 coordinator.clear_admin_input_state(uid)
                 await send_message_safe(
                     coordinator.bot,
                     chat_id=message.chat.id,
-                    text=f"✅ Cached new Telegram photo for <b>{esc(entry.name)}</b>.",
+                    text=res.message,
                     reply_markup=_back_kb(),
                 )
                 return
 
             if message.text:
-                raw_url = message.text.strip()
-                try:
-                    safe_url = validate_media_url(raw_url, resolve_dns=False)
-                except UnsafeMediaURLError as exc:
+                res = await replace_character_artwork(
+                    coordinator,
+                    entry,
+                    actor_id=uid,
+                    url_or_file_id=message.text.strip(),
+                )
+                if not res.ok:
                     await send_message_safe(
                         coordinator.bot,
                         chat_id=message.chat.id,
-                        text=f"⚠️ Rejected unsafe URL: {esc(str(exc))}",
+                        text=res.message,
                     )
                     return
-                if coordinator.store:
-                    coordinator.store.record_character_revision(
-                        entry.character_id,
-                        revision_kind="artwork",
-                        payload=entry.image.to_dict(),
-                        actor_id=uid,
-                    )
-                new_img = ImageMetadata(
-                    url_or_ref=safe_url,
-                    source_ref=entry.image.source_ref,
-                    status=ImageValidationStatus.PENDING,
-                )
-                updated_entry = coordinator.db.update_image_metadata(entry.character_id, new_img)
-                coordinator.invalidate_character_cache(entry.character_id)
-                uploaded_id: str | None = None
-                if coordinator.config.media_channel_id:
-                    pipeline = MediaPipeline(coordinator.store)
-                    uploaded_id = await pipeline.upload_character_media(
-                        coordinator.bot,
-                        updated_entry,
-                        channel_id=coordinator.config.media_channel_id,
-                        bot_username=coordinator.config.bot_username,
-                        force=True,
-                    )
                 coordinator.clear_admin_input_state(uid)
-                if coordinator.store:
-                    coordinator.store.record_admin_action(
-                        actor_id=uid,
-                        action="replace_character_image_url",
-                        target_type="character",
-                        target_id=entry.character_id,
-                        details={"uploaded_to_channel": bool(uploaded_id)},
-                    )
-                status_note = (
-                    "Uploaded & cached to media channel."
-                    if uploaded_id
-                    else "URL saved (will upload on next sync or reveal)."
-                )
                 await send_message_safe(
                     coordinator.bot,
                     chat_id=message.chat.id,
-                    text=f"✅ Updated image for <b>{esc(entry.name)}</b>.\n{status_note}",
+                    text=res.message,
                     reply_markup=_back_kb(),
                 )
                 return

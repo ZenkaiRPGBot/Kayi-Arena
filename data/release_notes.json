@@ -145,6 +145,18 @@
         "Added grouped failure reason summaries to /syncmedia and /retrymedia completion messages and bounded retries for transient HTTP 429/5xx/network errors.",
         "Enabled all administrative quick commands in owner-authorized admin groups via centralized chat policy while delivering confidential outputs (backups, audit logs, staff notes) privately to DM."
       ]
+    },
+    {
+      "release_id": "2026.12.03-stabilization-and-admin-ui",
+      "date": "2026-12-03",
+      "build": "",
+      "title": "Critical Stabilization & Admin UI Completion",
+      "notes": [
+        "Recovered all 236 approved Naruto character descriptions by normalizing dattebayo ID separators and preventing empty overwrites across restarts.",
+        "Stopped unexpected MEDIA_CHANNEL_ID uploads during gameplay/drafting/browser cache misses and added per-key upload locks to prevent concurrent duplicate uploads.",
+        "Fixed /setart (URL, file_id, and photo/image-document reply) via a shared artwork replacement flow that resets review state and invalidates only the target character cache.",
+        "Fixed numbered character selection buttons in Admin UI 2.0 by correcting InputRichBlockExpandableBlockQuotation fields for aiogram 3.34.0."
+      ]
     }
   ]
 }

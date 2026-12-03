@@ -191,16 +191,19 @@ class ArenaTelegramCoordinator:
         self.manager = manager
         self.stats_provider: ProfileStatsProvider = stats_provider or UnavailableStatsProvider()
         self.store = store
+        from app.telegram.disclosure import PublicInfoMap
+
         self.public_info_map: dict[str, PublicCharacterInfo] = (
-            dict(public_info_map) if public_info_map is not None else load_public_character_info_map()
+            PublicInfoMap(public_info_map) if public_info_map is not None else load_public_character_info_map()
         )
         if store is not None:
             try:
                 for row in store.list_character_description_states():
-                    if row.get("approved") and row.get("published_text"):
+                    published_text = str(row.get("published_text") or "").strip()
+                    if row.get("approved") and published_text:
                         self.apply_published_description(
                             str(row["character_id"]),
-                            str(row["published_text"]),
+                            published_text,
                             approved=True,
                         )
             except Exception:
@@ -488,12 +491,22 @@ class ArenaTelegramCoordinator:
     def apply_published_description(
         self, character_id: str, text: str, *, approved: bool = True
     ) -> None:
-        existing = self.public_info_map.get(character_id)
+        from app.telegram.disclosure import character_id_aliases
+
+        clean_text = str(text or "").strip()
+        aliases = character_id_aliases(character_id) or (character_id,)
+        existing = next(
+            (self.public_info_map[k] for k in aliases if k in self.public_info_map),
+            None,
+        )
+        if not clean_text:
+            # Never overwrite an existing non-empty description with an empty string.
+            return
         if existing is not None:
-            self.public_info_map[character_id] = PublicCharacterInfo(
+            updated = PublicCharacterInfo(
                 character_id=character_id,
-                draft_description=text,
-                overview=existing.overview or text,
+                draft_description=clean_text,
+                overview=existing.overview or clean_text,
                 abilities=existing.abilities,
                 affiliation=existing.affiliation,
                 breakdown_context=existing.breakdown_context,
@@ -501,12 +514,14 @@ class ArenaTelegramCoordinator:
                 approved=approved,
             )
         else:
-            self.public_info_map[character_id] = PublicCharacterInfo(
+            updated = PublicCharacterInfo(
                 character_id=character_id,
-                draft_description=text,
-                overview=text,
+                draft_description=clean_text,
+                overview=clean_text,
                 approved=approved,
             )
+        for alias in aliases:
+            self.public_info_map[alias] = updated
 
     def get_char_browser_filter(self, admin_id: str, universe_id: str) -> dict[str, str]:
         flt = self._char_browser_filters.get(admin_id)
@@ -808,6 +823,7 @@ class ArenaTelegramCoordinator:
             rec,
             channel_id=self.config.media_channel_id,
             bot_username=self.config.bot_username,
+            allow_channel_upload=False,
         )
 
     def match_chat_id(self, match: ManagedMatch) -> str | None:
