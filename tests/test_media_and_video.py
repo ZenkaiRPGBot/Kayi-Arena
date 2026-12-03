@@ -50,6 +50,7 @@ class FakeMediaBot:
         self._msg_seq = 100
         self.fail_video = fail_video
         self.fail_preflight = fail_preflight
+        self.fail_delete = False
 
     def _next_id(self) -> int:
         self._msg_seq += 1
@@ -96,6 +97,8 @@ class FakeMediaBot:
 
     async def delete_message(self, chat_id: int | str, message_id: int) -> bool:
         self.calls.append(("delete_message", {"chat_id": chat_id, "message_id": message_id}))
+        if self.fail_delete:
+            raise RuntimeError("telegram delete failed")
         return True
 
 
@@ -358,6 +361,41 @@ async def test_unrecorded_download_failure_is_not_a_retryable_failure(
     assert store.get_media_asset_by_character(entry.character_id) is None
 
 
+def test_sync_failure_keeps_a_different_working_upload(tmp_path: Path) -> None:
+    _, store, _, _, _, entry = _setup_env(tmp_path)
+    other_url = "https://cdn.example.org/other.webp"
+    other_checksum = hashlib.sha256(b"other").hexdigest()
+    store.upsert_media_asset(
+        media_key=f"{entry.character_id}:{other_checksum}",
+        character_id=entry.character_id,
+        universe_id=entry.universe_id,
+        source_url=other_url,
+        telegram_file_id="tg_other",
+        channel_id="-100999888",
+        bot_username="KayiArenaBot",
+        source_checksum=other_checksum,
+        verification_status="verified",
+        upload_status="uploaded",
+        attribution="",
+        last_error="",
+    )
+
+    status = MediaPipeline(store)._record_sync_failure(
+        entry,
+        "https://cdn.example.org/current.webp",
+        channel_id=-100999888,
+        bot_username="KayiArenaBot",
+        reason="download failed",
+    )
+
+    # The different working upload must stay visible to the resolver.
+    assert status == "superseded"
+    asset = store.get_media_asset_by_character(entry.character_id)
+    assert asset is not None
+    assert asset["telegram_file_id"] == "tg_other"
+    assert asset["upload_status"] == "uploaded"
+
+
 @pytest.mark.asyncio
 async def test_unconfirmed_post_send_revision_removes_the_message(
     tmp_path: Path,
@@ -391,10 +429,56 @@ async def test_unconfirmed_post_send_revision_removes_the_message(
 
     assert file_id is None
     assert err is not None and "unconfirmed" in err
-    # The unconfirmed message is removed so a rerun cannot duplicate it.
+    # The unconfirmed message is removed so a rerun cannot duplicate it, and a
+    # retryable failure row is recorded so Retry Failed can find the character.
     deletes = [c for c in bot.calls if c[0] == "delete_message"]
     assert len(deletes) == 1
-    assert store.get_media_asset_by_character(entry.character_id) is None
+    asset = store.get_media_asset_by_character(entry.character_id)
+    assert asset is not None
+    assert asset["upload_status"] == "failed"
+
+
+@pytest.mark.asyncio
+async def test_unconfirmed_upload_keeps_the_message_id_when_deletion_fails(
+    tmp_path: Path,
+) -> None:
+    _, store, _, _, bot, entry = _setup_env(tmp_path)
+    bot.fail_delete = True
+    loads = {"count": 0}
+
+    def _loader(_cid: str) -> Any:
+        loads["count"] += 1
+        if loads["count"] <= 2:
+            return entry
+        raise RuntimeError("catalogue offline")
+
+    png_bytes = _make_png_bytes(300, 300)
+
+    def _handler(_request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, content=png_bytes, headers={"content-type": "image/png"})
+
+    pipeline = MediaPipeline(store)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(_handler)) as client:
+        file_id, err = await pipeline.upload_character_media_detailed(
+            bot,
+            entry,
+            channel_id=-100999888,
+            bot_username="KayiArenaBot",
+            client=client,
+            resolve_dns=False,
+            entry_loader=_loader,
+            force=True,
+        )
+
+    assert file_id is None
+    assert err is not None and "retained" in err
+    # The orphaned message is recorded for cleanup without marking the artwork
+    # uploaded.
+    asset = store.get_media_asset_by_character(entry.character_id)
+    assert asset is not None
+    assert asset["upload_status"] == "failed"
+    assert asset["channel_message_id"] is not None
+    assert asset["telegram_file_id"] == ""
 
 
 @pytest.mark.asyncio

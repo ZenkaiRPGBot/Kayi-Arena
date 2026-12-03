@@ -136,6 +136,60 @@ async def test_draft_commands_direct_open_random_and_global_active_lock() -> Non
 
 
 @pytest.mark.asyncio
+async def test_acceptance_rechecks_artwork_gate_and_starts_the_match_clock_after_it() -> None:
+    from app.database import ImageMetadata, ImageValidationStatus
+
+    db = _setup_db_with_two_universes()
+    clock = _FakeClock()
+    mgr = MatchManager(db, clock=clock, draw_source=SeededDrawSource(seed=7))
+    created = await mgr.create_challenge(
+        challenger_id="alice", chat_id="chat-1", universe_id="naruto"
+    )
+    assert created.accepted and created.challenge is not None
+
+    entry = db.get_character_entry("naruto_char_00")
+    db.update_image_metadata(
+        "naruto_char_00",
+        ImageMetadata(
+            url_or_ref=entry.image.url_or_ref,
+            checksum=entry.image.checksum,
+            status=ImageValidationStatus.PENDING,
+        ),
+    )
+    blocked = await mgr.accept_challenge(
+        challenge_id=created.challenge.challenge_id, player_id="bob"
+    )
+    # The universe was offered earlier; a later artwork regression blocks it.
+    assert not blocked.accepted
+    assert blocked.error_code is MatchManagementErrorCode.UNIVERSE_NOT_ELIGIBLE
+
+    db.update_image_metadata(
+        "naruto_char_00",
+        ImageMetadata(
+            url_or_ref=entry.image.url_or_ref,
+            checksum=entry.image.checksum,
+            status=ImageValidationStatus.VERIFIED,
+        ),
+    )
+
+    def _slow_gate(_version: str) -> bool:
+        clock.advance(3.0)
+        return True
+
+    db.published_images_verified = _slow_gate  # type: ignore[method-assign]
+    accepted = await mgr.accept_challenge(
+        challenge_id=created.challenge.challenge_id, player_id="bob"
+    )
+    assert accepted.accepted and accepted.match is not None
+    # The gate consumed three seconds; the first turn still gets its full time.
+    assert accepted.match.turn_started_at == clock.now
+    assert (
+        accepted.match.turn_deadline_at - accepted.match.turn_started_at
+        == mgr.timeout_policy.turn_timeout_seconds
+    )
+
+
+@pytest.mark.asyncio
 async def test_end_to_end_complete_draft_friendly_vs_ranked_and_pinned_dataset() -> None:
     db = _setup_db_with_two_universes()
 

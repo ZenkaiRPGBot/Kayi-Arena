@@ -833,24 +833,53 @@ class MediaPipeline:
                     reload_failed = True
             if reload_failed:
                 # Both reads failed: the uploaded bytes may already be stale.
-                # Remove the unconfirmed message so a later Upload Missing
-                # cannot create a duplicate channel upload.
+                # Remove the unconfirmed message so a later upload cannot create
+                # a duplicate channel upload.
+                removed = False
                 if hasattr(bot, "delete_message"):
                     try:
                         await bot.delete_message(
                             chat_id=channel_id, message_id=int(msg.message_id)
                         )
+                        removed = True
                     except Exception as exc:
-                        logger.debug(
+                        logger.warning(
                             "Could not delete unconfirmed upload for %s: %s",
                             entry.character_id,
                             type(exc).__name__,
                         )
-                logger.warning(
-                    "Could not confirm %s after upload; removed the message",
-                    entry.character_id,
+                reason = (
+                    "artwork revision unconfirmed; uploaded message removed"
+                    if removed
+                    else "artwork revision unconfirmed; uploaded message retained"
                 )
-                return None, "artwork revision unconfirmed; uploaded message removed"
+                if not removed:
+                    # Keep the orphaned message id on the failure record so a
+                    # later job can clean it up; never mark it uploaded.
+                    status = self._record_sync_failure(
+                        entry,
+                        raw_ref,
+                        channel_id=channel_id,
+                        bot_username=bot_username,
+                        reason=reason,
+                        channel_message_id=int(msg.message_id),
+                    )
+                else:
+                    status = self._record_sync_failure(
+                        entry,
+                        raw_ref,
+                        channel_id=channel_id,
+                        bot_username=bot_username,
+                        reason=reason,
+                    )
+                if status != "failed":
+                    reason += UNRECORDED_FAILURE_SUFFIX
+                logger.warning(
+                    "Could not confirm %s after upload: %s",
+                    entry.character_id,
+                    reason,
+                )
+                return None, reason
             elif _artwork_revision_changed(entry, latest):
                 # The artwork was replaced while Telegram was uploading. Remove
                 # the superseded channel message and do not record its asset.
@@ -986,6 +1015,7 @@ class MediaPipeline:
         channel_id: int | str,
         bot_username: str,
         reason: str,
+        channel_message_id: int | None = None,
     ) -> str:
         """Persist a failed attempt so a scoped Retry Failed can select it.
 
@@ -1016,6 +1046,24 @@ class MediaPipeline:
                     reason,
                 )
                 return "preserved"
+            existing_checksum = str((existing or {}).get("source_checksum") or "")
+            if (
+                existing
+                and existing.get("upload_status") == "uploaded"
+                and existing.get("telegram_file_id")
+                and existing_checksum
+                and existing_checksum != (entry.image.checksum or "")
+            ):
+                # A different, checksum-identified working upload is stored for
+                # this character. Keep it: writing a failed row here would hide
+                # the working artwork from the resolver until another upload
+                # succeeds.
+                logger.warning(
+                    "Keeping different artwork upload for %s after sync failure: %s",
+                    entry.character_id,
+                    reason,
+                )
+                return "superseded"
             self._store.upsert_media_asset(
                 media_key=cache_key,
                 character_id=entry.character_id,
@@ -1023,6 +1071,7 @@ class MediaPipeline:
                 source_url=raw_ref,
                 telegram_file_id="",
                 channel_id=str(channel_id),
+                channel_message_id=channel_message_id,
                 bot_username=bot_username,
                 source_checksum=entry.image.checksum or "",
                 verification_status=entry.image.status.value,
@@ -1032,10 +1081,11 @@ class MediaPipeline:
             )
             return "failed"
         except Exception as exc:
-            logger.debug(
-                "Could not record media sync failure for %s: %s",
+            logger.warning(
+                "Could not record media sync failure for %s: %s: %s",
                 entry.character_id,
                 type(exc).__name__,
+                exc,
             )
             return "unavailable"
 
@@ -1197,6 +1247,19 @@ class MediaPipeline:
                     )
                     if preserved_upload:
                         # The existing upload is still valid; nothing to retry.
+                        result.skipped += 1
+                        continue
+                    superseded_upload = bool(
+                        current_asset
+                        and current_asset.get("upload_status") == "uploaded"
+                        and current_asset.get("telegram_file_id")
+                        and str(current_asset.get("source_checksum") or "")
+                        and str(current_asset.get("source_checksum") or "")
+                        != (entry.image.checksum or "")
+                    )
+                    if superseded_upload:
+                        # The failure was not recorded because a different
+                        # working artwork was kept for this character.
                         result.skipped += 1
                         continue
                     result.failed += 1
@@ -1468,10 +1531,11 @@ class CharacterMediaResolver:
     ) -> None:
         """Cache a Telegram file id for the entry's artwork.
 
-        ``source_checksum`` describes the bytes behind the file id. Omit it when
-        the caller resolved verified artwork; pass ``""`` for a file id that was
-        never hashed against the reviewed artwork (for example an admin photo
-        replacement).
+        ``source_checksum`` describes the bytes behind the file id. It defaults
+        to unknown: a file id taken from a match message or an admin upload was
+        never hashed against the reviewed artwork, so it must not be accepted as
+        verified artwork. Pass the reviewed checksum explicitly only when the
+        exact bytes were verified.
         """
         if entry is None or not telegram_file_id:
             return
@@ -1479,9 +1543,7 @@ class CharacterMediaResolver:
         if not raw_ref:
             return
         reviewed_checksum = entry.image.checksum or ""
-        stored_checksum = (
-            reviewed_checksum if source_checksum is None else source_checksum
-        )
+        stored_checksum = source_checksum or ""
         cache_key = self._cache_key(entry, raw_ref)
         if stored_checksum == reviewed_checksum:
             self._mem_put(cache_key, telegram_file_id)

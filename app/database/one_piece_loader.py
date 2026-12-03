@@ -135,6 +135,35 @@ def _artwork_is_cleared(art: Mapping[str, Any]) -> bool:
     )
 
 
+def _matching_digest_satisfies_baseline_flag(
+    stored: ImageMetadata,
+    stored_art: Mapping[str, Any],
+    art: Mapping[str, Any],
+) -> bool:
+    """Whether a matching stored digest proves the flagged bytes were reviewed.
+
+    A collector can record the unreviewed-baseline flag for bytes an operator
+    already verified. The stored digest matching the manifest digest is the
+    proof; the flag then only records that the collector did not re-review the
+    bytes this run. Every other clearance input must still agree once the flag
+    is set aside.
+    """
+    manifest_checksum = str(art.get("checksum") or art.get("sha256") or "")
+    baseline_cleared = _artwork_is_cleared(
+        {**art, "checksum_review_required": False}
+    )
+    return bool(
+        baseline_cleared
+        and stored.status is ImageValidationStatus.VERIFIED
+        and stored.checksum
+        and manifest_checksum
+        and stored.checksum == manifest_checksum
+        and _artwork_is_cleared(
+            {**stored_art, "checksum_review_required": False}
+        )
+    )
+
+
 def _attach_artwork_metadata(
     rows: list[dict[str, Any]],
     artwork_by_cid: dict[str, dict[str, Any]],
@@ -407,6 +436,9 @@ def load_one_piece_into_db(
                     and not art.get("checksum_changed_since_review")
                     and not stored_art.get("checksum_changed_since_review")
                     and art.get("checksum_recheck_status") != "bytes_changed"
+                    and not _matching_digest_satisfies_baseline_flag(
+                        stored, stored_art, art
+                    )
                 ):
                     # A legacy import (or a manual verification) marked this
                     # image verified without the approvals the current rule
@@ -417,22 +449,9 @@ def load_one_piece_into_db(
                     # Usage rights or the clearance flag changed the effective
                     # verified state. A matching stored digest still satisfies an
                     # unreviewed-baseline flag; every other change revokes.
-                    manifest_checksum = str(
-                        art.get("checksum") or art.get("sha256") or ""
-                    )
-                    only_checksum_flag_changed = bool(
-                        stored.status is ImageValidationStatus.VERIFIED
-                        and stored.checksum
-                        and manifest_checksum
-                        and stored.checksum == manifest_checksum
-                        and art.get("checksum_review_required")
-                        and not stored_art.get("checksum_review_required")
-                        and _artwork_is_cleared(
-                            {**art, "checksum_review_required": False}
-                        )
-                        == _artwork_is_cleared(stored_art)
-                    )
-                    if not only_checksum_flag_changed:
+                    if not _matching_digest_satisfies_baseline_flag(
+                        stored, stored_art, art
+                    ):
                         return "image"
                 if (
                     stored.status is ImageValidationStatus.VERIFIED
@@ -610,6 +629,17 @@ def load_one_piece_into_db(
     )
 
 
+def _is_artwork_publication_block(exc: DatabaseError) -> bool:
+    """Whether a publication failure is the artwork verification gate.
+
+    Both SQLite and MongoDB report the image gate as
+    ``Production publication blocked: <id> image is <status>``. Every other
+    publication failure (pool size, duplicate selection, wrong universe,
+    evaluation status) is an operator action, not pending artwork.
+    """
+    return "image is" in str(exc)
+
+
 def bootstrap_one_piece_database(
     db: Any,
     *,
@@ -642,6 +672,11 @@ def bootstrap_one_piece_database(
                 )
             except DatabaseError as exc:
                 if exc.code is not DatabaseErrorCode.PUBLICATION_BLOCKED:
+                    raise
+                if not _is_artwork_publication_block(exc):
+                    # An undersized selection or another publication problem is
+                    # an operator decision, not pending artwork. Surface it
+                    # instead of activating a selection the publisher rejected.
                     raise
                 # One pending image (e.g. artwork awaiting rights clearance)
                 # must not stop startup for every universe. The transaction

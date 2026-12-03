@@ -142,6 +142,28 @@ def test_missing_previously_reviewed_character_aborts_before_write(
     assert collector_env.read_text(encoding="utf-8") == before
 
 
+def test_duplicate_audited_character_id_aborts_before_write(
+    collector_env: Path,
+) -> None:
+    before = json.dumps(
+        {
+            "universe_id": "one_piece",
+            "total_characters": 1,
+            "entries": [_previous_entry()],
+        }
+    )
+    collector_env.write_text(before, encoding="utf-8")
+    dataset_path = collector.DATASET_PATH
+    dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
+    dataset["evaluations"].append(dict(dataset["evaluations"][0]))
+    dataset_path.write_text(json.dumps(dataset), encoding="utf-8")
+
+    with pytest.raises(RuntimeError, match="repeats character ids"):
+        collector.collect_one_piece_artwork(offline=False)
+
+    assert collector_env.read_text(encoding="utf-8") == before
+
+
 @pytest.mark.skipif(os.name == "nt", reason="POSIX file modes")
 def test_replacing_the_manifest_preserves_its_file_mode(
     collector_env: Path, monkeypatch: pytest.MonkeyPatch
@@ -886,6 +908,7 @@ def test_legacy_usage_clearance_is_preserved_and_counted(
             usage_rights_cleared=True,
             usage_rights_status="owner_cleared",
             publication_cleared=True,
+            checksum="a" * 64,
         ),
     )
     collector.collect_one_piece_artwork(offline=True)
@@ -895,6 +918,27 @@ def test_legacy_usage_clearance_is_preserved_and_counted(
     assert entry["usage_rights_cleared"] is True
     assert manifest["usage_rights_cleared"] == 1
     assert manifest["publication_ready"] == 1
+
+
+def test_publication_readiness_requires_a_recorded_digest(
+    collector_env: Path,
+) -> None:
+    _write_manifest(
+        collector_env,
+        _previous_entry(
+            usage_permission_cleared=True,
+            usage_rights_cleared=True,
+            usage_rights_status="owner_cleared",
+            publication_cleared=True,
+            checksum="",
+        ),
+    )
+    collector.collect_one_piece_artwork(offline=True)
+
+    manifest = json.loads(collector_env.read_text(encoding="utf-8"))
+    assert manifest["publication_ready"] == 0
+    # The review decisions are preserved so the operator can add the digest.
+    assert manifest["entries"][0]["identity_verification_status"] == "verified"
 
 
 def test_offline_override_keeps_reviewed_decoded_dimensions(

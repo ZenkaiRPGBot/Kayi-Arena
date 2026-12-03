@@ -564,19 +564,29 @@ class MatchManager:
                 # The universe was offered earlier; its current images must still
                 # pass the same gate before a named-universe match is pinned.
                 image_gate = getattr(self.db, "published_images_verified", None)
-                if image_gate is not None and not image_gate(dver):
-                    return ChallengeOperationResult(
-                        accepted=False,
-                        error_code=MatchManagementErrorCode.UNIVERSE_NOT_ELIGIBLE,
-                        message="Universe artwork is no longer verified",
-                        challenge=chl,
-                    )
+                if image_gate is not None:
+                    if isinstance(self.db, MongoCharacterDatabase):
+                        # A synchronous Atlas query would stall every other
+                        # callback and timer on the event loop.
+                        images_verified = await asyncio.to_thread(image_gate, dver)
+                    else:
+                        images_verified = image_gate(dver)
+                    if not images_verified:
+                        return ChallengeOperationResult(
+                            accepted=False,
+                            error_code=MatchManagementErrorCode.UNIVERSE_NOT_ELIGIBLE,
+                            message="Universe artwork is no longer verified",
+                            challenge=chl,
+                        )
 
             catalog, rarity_weights, pinned_version = self.db.export_draft_catalog(dver)
             if self._store is not None and hasattr(self._store, "list_disabled_gameplay_character_ids"):
                 disabled_ids = self._store.list_disabled_gameplay_character_ids()
                 if disabled_ids:
                     catalog = [c for c in catalog if c.character_id not in disabled_ids]
+            # The image gate may have waited on the catalogue; start the match
+            # clock after it completes so the first player keeps the full turn.
+            now = self.clock()
             match_id = f"match-{uuid.uuid4().hex[:12]}"
             players = (chl.challenger_id, player_id)
             draft_res = start_draft(

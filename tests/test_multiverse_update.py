@@ -1055,6 +1055,19 @@ def test_adding_an_unreviewed_baseline_flag_keeps_a_matching_verified_image(
         # The matching digest proves the flagged bytes are the reviewed bytes.
         assert after.image.status is ImageValidationStatus.VERIFIED
 
+        # The flag is now stored on both sides; an unchanged reload must not
+        # revoke the verified image either.
+        load_one_piece_into_db(
+            db,
+            artwork_manifest_path=manifest_path,
+            activate=False,
+            publish=False,
+        )
+        assert (
+            db.get_character_entry("one_piece_monkey_d_luffy").image.status
+            is ImageValidationStatus.VERIFIED
+        )
+
 
 def test_byte_change_flag_blocks_clearance_until_reviewed() -> None:
     from app.database.one_piece_loader import _artwork_is_cleared
@@ -1411,6 +1424,41 @@ def test_startup_activates_without_publishing_when_artwork_is_pending(
             assert db.get_character_entry(cid).status is EvaluationStatus.APPROVED
         db.create_universe("naruto", "Naruto", active=True)
         assert db.get_universe("naruto").active is True
+
+
+def test_startup_surfaces_an_undersized_snapshot_instead_of_activating(
+    tmp_path: Path,
+) -> None:
+    audited = json.loads(
+        (REPO_ROOT / "data" / "audit" / "one_piece_audited_candidate_dataset.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    approved_ids = [audited["evaluations"][0]["character_id"]]
+    snapshot = tmp_path / "undersized_one_piece_snapshot.json"
+    snapshot.write_text(
+        json.dumps(
+            {
+                "universe_id": "one_piece",
+                "approved_character_ids": approved_ids,
+                "dataset_version": "one_piece-prod-undersized",
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    with CharacterDatabase(tmp_path / "undersized.db") as db:
+        with pytest.raises(DatabaseError) as exc_info:
+            bootstrap_one_piece_database(db, snapshot_path=snapshot)
+        # Only pending artwork falls back to activation; an undersized selection
+        # is an operator decision and must not be silently activated.
+        assert exc_info.value.code is DatabaseErrorCode.PUBLICATION_BLOCKED
+        assert "Need at least" in str(exc_info.value)
+        # Startup must not activate an undersized owner selection.
+        assert all(
+            u.universe_id != "one_piece"
+            for u in db.list_universes(active_only=False)
+        ) or db.get_universe("one_piece").active is False
 
 
 def test_one_piece_mongo_replica_set_transaction_if_configured() -> None:

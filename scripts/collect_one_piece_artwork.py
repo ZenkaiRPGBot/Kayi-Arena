@@ -18,6 +18,7 @@ import html
 import io
 import json
 import os
+import re
 import stat
 import string
 import tempfile
@@ -26,6 +27,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
@@ -490,11 +492,21 @@ def collect_one_piece_artwork(*, offline: bool = False) -> dict[str, Any]:
         )
     title_by_cid, incarnation_by_cid = _batch_metadata_map()
     previous_entries = _previous_review_entries(manifest_before)
+    audited_ids = [str(r.get("character_id") or "") for r in rows]
+    duplicates = sorted(
+        cid for cid, count in Counter(audited_ids).items() if cid and count > 1
+    )
+    if duplicates:
+        # Duplicate rows would be written twice and rejected by the next run's
+        # manifest check, so refuse before touching the reviewed artifacts.
+        raise RuntimeError(
+            "Audited dataset repeats character ids "
+            f"({', '.join(duplicates[:5])}{'...' if len(duplicates) > 5 else ''}); "
+            "refusing to replace the reviewed artwork artifacts."
+        )
     if previous_entries:
-        audited_ids = {
-            str(r.get("character_id") or "") for r in rows if r.get("character_id")
-        }
-        missing = sorted(set(previous_entries) - audited_ids)
+        audited_id_set = {cid for cid in audited_ids if cid}
+        missing = sorted(set(previous_entries) - audited_id_set)
         if missing:
             # A partial/truncated audit must not silently drop reviewed
             # characters from the manifest and contact sheet.
@@ -1050,6 +1062,11 @@ def collect_one_piece_artwork(*, offline: bool = False) -> dict[str, Any]:
         in {"verified", "correctly_matched"}
         and e.get("unrelated_characters_absent") is not False
         and e.get("candidate_image_url")
+        # Readiness requires the digest that identifies the reviewed bytes; a
+        # legacy entry without one cannot be shown as publication-ready.
+        and re.fullmatch(
+            r"[0-9a-f]{64}", str(e.get("checksum") or e.get("sha256") or "")
+        )
         and str(e.get("usage_rights_status") or "").strip().lower()
         not in {UNRESOLVED_USAGE, "unresolved", "unknown", ""}
         and str(e.get("usage_rights_status") or "").strip().lower()
@@ -1336,8 +1353,8 @@ def _contact_sheet_html(manifest: dict[str, Any]) -> str:
     p {{ margin:0 0 16px; color:#93a1b8; font-size:13px; }}
     .grid {{ display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:12px; }}
     .card {{ background:#121722; border:1px solid #283247; border-radius:10px; overflow:hidden; }}
-    .thumb {{ height:180px; background:#181f2e; display:grid; place-items:center; overflow:hidden; }}
-    .thumb img {{ width:100%; height:100%; object-fit:cover; }}
+    .thumb {{ height:180px; background:#181f2e; display:grid; grid-template-rows:minmax(0,1fr) auto; place-items:center; overflow:hidden; }}
+    .thumb img {{ width:100%; height:100%; min-height:0; object-fit:cover; }}
     .missing {{ color:#93a1b8; font-size:12px; }}
     .preview {{ font-size:9px; color:#93a1b8; padding:2px 6px; background:#0b0e14; text-align:center; }}
     .meta {{ padding:10px; }}

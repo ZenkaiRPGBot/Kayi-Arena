@@ -56,6 +56,11 @@ def test_mongo_image_gate_withholds_publication_for_malformed_image_data() -> No
     assert mdb.published_images_verified("v1") is False
 
 
+def test_mongo_public_image_gate_treats_unknown_publication_as_ineligible() -> None:
+    mdb = MongoCharacterDatabase(database=_FakeMongoDatabase())
+    assert mdb.published_images_verified("missing-version") is False
+
+
 def test_mongo_character_database_naruto_bootstrap_and_dataset_pinning() -> None:
     fake_db = _FakeMongoDatabase()
     mdb = MongoCharacterDatabase(database=fake_db)

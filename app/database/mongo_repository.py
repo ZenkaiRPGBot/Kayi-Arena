@@ -927,8 +927,16 @@ class MongoCharacterDatabase:
         return True
 
     def published_images_verified(self, dataset_version: str) -> bool:
-        """Public gate: every character's current image is still verified."""
-        return self._published_images_verified(dataset_version)
+        """Public gate: every character's current image is still verified.
+
+        A missing or corrupt publication is ineligible, matching SQLite. Only
+        publication validation errors are converted; database connectivity
+        errors propagate so callers can tell an outage from ineligibility.
+        """
+        try:
+            return self._published_images_verified(dataset_version)
+        except (DatasetValidationError, ValueError, KeyError, TypeError):
+            return False
 
     def list_eligible_universes(
         self,
