@@ -276,7 +276,10 @@ async def test_transient_retry_on_429_and_timeout(tmp_path: Path) -> None:
 
 
 @pytest.mark.asyncio
-async def test_centralized_group_command_policy_and_confidential_dm(tmp_path: Path) -> None:
+async def test_centralized_group_command_policy_and_confidential_dm(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
     _db, store, bot, dp, coord = _setup(tmp_path)
 
     # 1. Unauthorized group blocks /mediastatus, /mediafailed, /backup, /audit
