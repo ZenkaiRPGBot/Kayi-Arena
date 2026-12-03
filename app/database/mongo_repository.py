@@ -18,6 +18,7 @@ from app.database.models import (
     EvidenceItem,
     ImageMetadata,
     ImageValidationStatus,
+    MAX_UNIVERSE_ID_BYTES,
     RARITY_SET,
     RARITY_TIERS,
     SpeciesKind,
@@ -152,6 +153,11 @@ class MongoCharacterDatabase:
             raise DatabaseError(
                 DatabaseErrorCode.INVALID_UNIVERSE_CONFIG,
                 "universe_id and name must be non-empty strings",
+            )
+        if len(uid.encode("utf-8")) > MAX_UNIVERSE_ID_BYTES:
+            raise DatabaseError(
+                DatabaseErrorCode.INVALID_UNIVERSE_CONFIG,
+                f"universe_id must be at most {MAX_UNIVERSE_ID_BYTES} bytes",
             )
         if type(min_pool_size) is not int or min_pool_size < MIN_POOL_SIZE:
             raise DatabaseError(
@@ -551,13 +557,17 @@ class MongoCharacterDatabase:
         character_id: str,
         image: ImageMetadata,
         *,
+        artwork: Mapping[str, Any] | None = None,
         now: str | None = None,
     ) -> CharacterEntry:
         self.get_character_entry(character_id)
         ts = now or _utc_now()
+        update: dict[str, Any] = {"image": image.to_dict(), "updated_at": ts}
+        if artwork is not None:
+            update["artwork"] = dict(artwork)
         self._db["characters"].update_one(
             {"_id": character_id},
-            {"$set": {"image": image.to_dict(), "updated_at": ts}},
+            {"$set": update},
         )
         return self.get_character_entry(character_id)
 
@@ -870,6 +880,56 @@ class MongoCharacterDatabase:
         docs.sort(key=lambda d: float(d.get("seq", 0.0)), reverse=True)
         return str(docs[0]["dataset_version"])
 
+    def _published_images_verified(self, dataset_version: str) -> bool:
+        """Whether every character in a publication still has a verified image."""
+        manifest = self.load_manifest(dataset_version)
+        ids = [rec.character_id for rec in manifest.records]
+        if not ids:
+            logger.warning(
+                "Production eligibility withheld for %s: published manifest has no records",
+                dataset_version,
+            )
+            return False
+        seen = 0
+        cursor = self._db["characters"].find(
+            {"_id": {"$in": ids}},
+            projection={"image.status": 1},
+        )
+        for doc in cursor:
+            seen += 1
+            image = doc.get("image")
+            if not isinstance(image, Mapping):
+                # Malformed image data must withhold publication, not escape
+                # the per-universe validation and hide every other universe.
+                logger.warning(
+                    "Production eligibility withheld for %s: character %s image is malformed",
+                    dataset_version,
+                    doc.get("_id"),
+                )
+                return False
+            status = str(image.get("status") or "")
+            if status != ImageValidationStatus.VERIFIED.value:
+                logger.warning(
+                    "Production eligibility withheld for %s: character %s image is %s",
+                    dataset_version,
+                    doc.get("_id"),
+                    status or "missing",
+                )
+                return False
+        if seen != len(ids):
+            logger.warning(
+                "Production eligibility withheld for %s: %d of %d characters still exist",
+                dataset_version,
+                seen,
+                len(ids),
+            )
+            return False
+        return True
+
+    def published_images_verified(self, dataset_version: str) -> bool:
+        """Public gate: every character's current image is still verified."""
+        return self._published_images_verified(dataset_version)
+
     def list_eligible_universes(
         self,
         *,
@@ -877,8 +937,22 @@ class MongoCharacterDatabase:
     ) -> tuple[Universe, ...]:
         eligible: list[Universe] = []
         for universe in self.list_universes(active_only=True):
-            if self.get_latest_published_version(universe.universe_id, kind=kind) is not None:
-                eligible.append(universe)
+            version = self.get_latest_published_version(universe.universe_id, kind=kind)
+            if version is None:
+                continue
+            if kind is DatasetKind.PRODUCTION:
+                try:
+                    verified = self._published_images_verified(version)
+                except (DatasetValidationError, ValueError, KeyError, TypeError) as exc:
+                    # A corrupt/invalid publication (including malformed stored
+                    # JSON) must not hide every other universe from selection.
+                    logger.warning(
+                        "Production eligibility withheld for %s: %s", version, exc
+                    )
+                    continue
+                if not verified:
+                    continue
+            eligible.append(universe)
         return tuple(eligible)
 
     def get_health_report(self, dataset_version: str) -> dict[str, Any]:

@@ -24,6 +24,8 @@ from aiogram.types import (
 
 from app.database import (
     ALL_HELD_NARUTO_NAMES,
+    DatabaseError,
+    DatabaseErrorCode,
     EvaluationStatus,
     HELD_NARUTO_NAMES,
     ImageMetadata,
@@ -799,7 +801,9 @@ async def _handle_admin_input_inner(
                         payload=entry.image.to_dict(),
                         actor_id=uid,
                     )
-                coordinator.media_resolver.record_telegram_file_id(entry, new_file_id)
+                coordinator.media_resolver.record_telegram_file_id(
+                    entry, new_file_id, source_checksum=""
+                )
                 if coordinator.store:
                     cache_key = coordinator.media_resolver._cache_key(
                         entry, entry.image.url_or_ref.strip() or new_file_id
@@ -813,6 +817,7 @@ async def _handle_admin_input_inner(
                         telegram_file_unique_id=new_unique_id,
                         channel_id=str(coordinator.config.media_channel_id or ""),
                         bot_username=coordinator.config.bot_username,
+                        source_checksum="",
                         verification_status=entry.image.status.value,
                         upload_status="uploaded",
                         attribution=entry.image.source_ref,
@@ -1748,16 +1753,41 @@ async def _handle_admin_callback_inner(
             )
             await answer_callback_safe(query)
             return
+        scope_id = ":".join(args)
+        scope_name = "all universes"
+        if scope_id:
+            scope_universe = next(
+                (
+                    u
+                    for u in coordinator.db.list_universes(active_only=False)
+                    if u.universe_id == scope_id
+                ),
+                None,
+            )
+            if scope_universe is None:
+                await answer_callback_safe(query, "Unknown universe.", show_alert=True)
+                return
+            scope_name = scope_universe.name
         mode_code = "1" if action == "msync" else ("2" if action == "mretry" else "0")
         verb = (
             "Force-sync all"
             if action == "msync"
             else ("Retry failed" if action == "mretry" else "Upload missing")
         )
+        confirm_data = f"adm:mupc:{mode_code}" + (f":{scope_id}" if scope_id else "")
+        if len(confirm_data.encode("utf-8")) > 64:
+            # Telegram rejects callback_data over 64 bytes, which would make the
+            # confirmation keyboard unusable for this universe.
+            await answer_callback_safe(
+                query,
+                "This universe ID is too long for a scoped conversion. Use the global action.",
+                show_alert=True,
+            )
+            return
         kb = InlineKeyboardMarkup(
             inline_keyboard=[
                 [
-                    _btn(f"✅ Confirm {verb}", f"adm:mupc:{mode_code}", style=STYLE_SUCCESS),
+                    _btn(f"✅ Confirm {verb}", confirm_data, style=STYLE_SUCCESS),
                     _btn("Cancel", "adm:media"),
                 ]
             ]
@@ -1766,7 +1796,10 @@ async def _handle_admin_callback_inner(
             coordinator.bot,
             chat_id=chat_id,
             message_id=msg_id,
-            text=f"🖼️ <b>{verb} character images</b> to channel <code>{coordinator.config.media_channel_id}</code>?",
+            text=(
+                f"🖼️ <b>{verb} character images</b> for <b>{esc(scope_name)}</b> "
+                f"to channel <code>{coordinator.config.media_channel_id}</code>?"
+            ),
             reply_markup=kb,
         )
         await answer_callback_safe(query)
@@ -1777,8 +1810,24 @@ async def _handle_admin_callback_inner(
             await answer_callback_safe(query, "MEDIA_CHANNEL_ID not configured.", show_alert=True)
             return
         mode_code = args[0] if args else "0"
+        scope_id = ":".join(args[1:])
         force = mode_code == "1"
         only_failed = mode_code == "2"
+        if coordinator.store is None:
+            # Without a store nothing is cached and failures are not remembered,
+            # so every retry would re-upload characters that already succeeded.
+            await answer_callback_safe(
+                query,
+                "Media sync needs the state store to track cached uploads and failures.",
+                show_alert=True,
+            )
+            return
+        universes = coordinator.db.list_universes(active_only=False)
+        if scope_id:
+            universes = [u for u in universes if u.universe_id == scope_id]
+            if not universes:
+                await answer_callback_safe(query, "Unknown universe.", show_alert=True)
+                return
         await answer_callback_safe(query, "Starting batch image upload...")
         await edit_message_text_safe(
             coordinator.bot,
@@ -1786,12 +1835,23 @@ async def _handle_admin_callback_inner(
             message_id=msg_id,
             text="⏳ <b>Syncing character images to media channel...</b>\nPlease wait.",
         )
-        universes = coordinator.db.list_universes(active_only=False)
+        # Read the characters after the progress message so any artwork update
+        # saved in the meantime is included in this batch.
         entries = [
             c
             for u in universes
             for c in coordinator.db.list_characters(universe_id=u.universe_id)
         ]
+        def _load_entry(cid: str) -> Any | None:
+            try:
+                return coordinator.db.get_character_entry(cid)
+            except DatabaseError as exc:
+                if exc.code is DatabaseErrorCode.CHARACTER_NOT_FOUND:
+                    # The character disappeared after the batch list was read;
+                    # a missing character is a superseded upload, not a retry.
+                    return None
+                raise
+
         pipeline = MediaPipeline(coordinator.store)
         res = await pipeline.sync_universe_media(
             coordinator.bot,
@@ -1801,28 +1861,60 @@ async def _handle_admin_callback_inner(
             force=force,
             only_failed=only_failed,
             delay_seconds=0.05,
+            entry_loader=_load_entry,
+        )
+        preflight_failed = bool(getattr(res, "preflight_failed", False))
+        # "missing source URL" is fixed by adding artwork, not by retrying an
+        # upload, so it is excluded from the retryable count. A preflight
+        # failure attempted no character at all.
+        retryable_failed = (
+            0 if preflight_failed else max(0, res.failed - res.error_counts.get("missing source URL", 0))
         )
         if coordinator.store:
             coordinator.store.record_admin_action(
                 actor_id=actor_id,
                 action="media_sync",
                 target_type="media",
-                target_id="all",
+                target_id=scope_id or "all",
                 details={
+                    "universe_id": scope_id or "all",
+                    "scope": "universe" if scope_id else "global",
+                    "selected": res.total,
+                    "scanned": 0 if preflight_failed else res.total,
                     "uploaded": res.uploaded,
                     "skipped": res.skipped,
                     "failed": res.failed,
+                    "retryable_failed": retryable_failed,
+                    "preflight_failed": preflight_failed,
                     "error_counts": res.error_counts,
                 },
             )
         lines = [
-            "✅ <b>Media Sync Complete</b>",
+            "⚠️ <b>Media Sync Failed</b>" if preflight_failed else "✅ <b>Media Sync Complete</b>",
             "",
-            f"Total scanned: <b>{res.total}</b>",
+            (
+                f"Selected: <b>{res.total}</b>"
+                if preflight_failed
+                else f"Total scanned: <b>{res.total}</b>"
+            ),
             f"Uploaded: <b>{res.uploaded}</b>",
             f"Skipped (cached): <b>{res.skipped}</b>",
             f"Failed: <b>{res.failed}</b>",
         ]
+        if res.artwork_changed:
+            lines.append(
+                f"Artwork changed during sync: <b>{res.artwork_changed}</b> "
+                "(run Upload Missing again)"
+            )
+        if res.unrecorded:
+            lines.append(
+                f"Unrecorded failures: <b>{res.unrecorded}</b> "
+                "(run Upload Missing again; Retry Failed cannot see them)"
+            )
+        if preflight_failed:
+            lines.append(
+                "The media channel could not be accessed, so no character was uploaded."
+            )
         if res.deleted_duplicates:
             lines.append(f"Duplicates removed: <b>{res.deleted_duplicates}</b>")
         if res.error_counts:
@@ -1831,8 +1923,33 @@ async def _handle_admin_callback_inner(
             for err_msg, cnt in sorted(res.error_counts.items(), key=lambda x: -x[1])[:5]:
                 lines.append(f"• <code>{esc(err_msg)}</code> ({cnt})")
         kb_rows = []
-        if res.failed > 0:
-            kb_rows.append([_btn(f"🔁 Retry Failed ({res.failed})", "adm:mretry", style=STYLE_PRIMARY)])
+        missing_action = res.artwork_changed + res.unrecorded
+        if missing_action:
+            kb_rows.append(
+                [
+                    _btn(
+                        f"⬆️ Upload Missing ({missing_action})",
+                        "adm:mup" + (f":{scope_id}" if scope_id else ""),
+                        style=STYLE_PRIMARY,
+                    )
+                ]
+            )
+        if retryable_failed > 0 or preflight_failed:
+            repeat_action, repeat_label = {
+                "0": ("adm:mup", "⬆️ Upload Missing"),
+                "1": ("adm:msync", "🔄 Sync Images"),
+                "2": ("adm:mretry", "🔁 Retry Failed"),
+            }.get(mode_code, ("adm:mup", "⬆️ Upload Missing"))
+            if preflight_failed:
+                # No per-character failure was recorded, so only_failed retry
+                # would skip everything. Repeat the same confirmed operation and
+                # scope rather than widening it to all missing images.
+                retry_data = repeat_action + (f":{scope_id}" if scope_id else "")
+                retry_label = f"{repeat_label}"
+            else:
+                retry_data = "adm:mretry" + (f":{scope_id}" if scope_id else "")
+                retry_label = f"🔁 Retry Failed ({retryable_failed})"
+            kb_rows.append([_btn(retry_label, retry_data, style=STYLE_PRIMARY)])
         kb_rows.append([_btn("« Back to Media", "adm:media")])
         await edit_message_text_safe(
             coordinator.bot,

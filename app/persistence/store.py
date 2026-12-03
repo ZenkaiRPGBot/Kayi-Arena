@@ -42,7 +42,7 @@ from app.persistence.models import (
     timeout_policy_to_dict,
 )
 
-SCHEMA_VERSION = 11
+SCHEMA_VERSION = 12
 
 _MIGRATIONS: dict[int, tuple[str, ...]] = {
     1: (
@@ -375,6 +375,9 @@ _MIGRATIONS: dict[int, tuple[str, ...]] = {
             updated_at TEXT NOT NULL
         )
         """,
+    ),
+    12: (
+        "ALTER TABLE media_assets ADD COLUMN source_checksum TEXT NOT NULL DEFAULT ''",
     ),
 }
 
@@ -1250,6 +1253,7 @@ class SqliteMatchStore:
         channel_message_id: int | None = None,
         bot_username: str = "",
         image_hash: str = "",
+        source_checksum: str = "",
         verification_status: str = "pending",
         upload_status: str = "uploaded",
         attribution: str = "",
@@ -1264,9 +1268,10 @@ class SqliteMatchStore:
                     media_key, character_id, universe_id, source_url,
                     telegram_file_id, telegram_file_unique_id, channel_id,
                     channel_message_id, bot_username, image_hash,
+                    source_checksum,
                     verification_status, upload_status, attribution,
                     last_validated_at, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(media_key) DO UPDATE SET
                     source_url = excluded.source_url,
                     telegram_file_id = excluded.telegram_file_id,
@@ -1275,6 +1280,7 @@ class SqliteMatchStore:
                     channel_message_id = excluded.channel_message_id,
                     bot_username = excluded.bot_username,
                     image_hash = excluded.image_hash,
+                    source_checksum = excluded.source_checksum,
                     verification_status = excluded.verification_status,
                     upload_status = excluded.upload_status,
                     attribution = excluded.attribution,
@@ -1292,6 +1298,7 @@ class SqliteMatchStore:
                     channel_message_id,
                     bot_username,
                     image_hash,
+                    source_checksum,
                     verification_status,
                     upload_status,
                     attribution,

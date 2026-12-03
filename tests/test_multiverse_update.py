@@ -379,7 +379,12 @@ def test_interrupted_import_recovery_atomic_rollback_and_approval_validation(tmp
 
 def test_one_piece_artwork_metadata_import_and_checksum_preservation(tmp_path: Path) -> None:
     import hashlib
-    from app.database import ImageValidationStatus, ONE_PIECE_DATASET_PATH, ONE_PIECE_DATASET_SHA256
+    from app.database import (
+        ImageMetadata,
+        ImageValidationStatus,
+        ONE_PIECE_DATASET_PATH,
+        ONE_PIECE_DATASET_SHA256,
+    )
 
     raw_sha = hashlib.sha256(ONE_PIECE_DATASET_PATH.read_bytes()).hexdigest()
     assert raw_sha == ONE_PIECE_DATASET_SHA256
@@ -388,7 +393,18 @@ def test_one_piece_artwork_metadata_import_and_checksum_preservation(tmp_path: P
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert manifest["total_characters"] == 178
     assert manifest["usage_rights_cleared"] == 0
+    assert manifest["identity_verified"] == 178
+    assert manifest["artwork_replaced"] == 2
     assert all(e["canonical_incarnation"] != "resolved" for e in manifest["entries"])
+    assert all(e["identity_verification_status"] == "verified" for e in manifest["entries"])
+    assert all(e["checksum"] for e in manifest["entries"])
+    assert all(e["usage_permission_cleared"] is False for e in manifest["entries"])
+    by_id = {e["character_id"]: e for e in manifest["entries"]}
+    # Manga panels were replaced by reviewed anime artwork.
+    for cid in ("one_piece_wyper", "one_piece_hannyabal"):
+        assert "Anime_Pre_Timeskip_Infobox" in by_id[cid]["candidate_image_url"]
+        assert by_id[cid]["replaced_candidate_image_url"] != by_id[cid]["candidate_image_url"]
+        assert by_id[cid]["replacement_reason"]
 
     with CharacterDatabase(tmp_path / "artwork.db") as db:
         summary = load_one_piece_into_db(db, activate=False, publish=False)
@@ -396,6 +412,1005 @@ def test_one_piece_artwork_metadata_import_and_checksum_preservation(tmp_path: P
         sample = db.get_character_entry("one_piece_monkey_d_luffy")
         assert sample.image.url_or_ref.startswith("http")
         assert sample.image.status is ImageValidationStatus.PENDING
+        assert sample.artwork["identity_verification_status"] == "verified"
+        assert sample.artwork["telegram_caching_status"] == "not_cached"
+        assert sample.artwork["identity_verified"] is True
+        assert sample.artwork["technically_valid"] is True
+        wyper = db.get_character_entry("one_piece_wyper")
+        assert "Anime_Pre_Timeskip_Infobox" in wyper.image.url_or_ref
+
+        # Audited evaluations are byte-for-byte the same values after import.
+        audited = json.loads(
+            (REPO_ROOT / "data" / "audit" / "one_piece_audited_candidate_dataset.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        assert len(audited["evaluations"]) == 178
+        for row in audited["evaluations"]:
+            entry = db.get_character_entry(row["character_id"])
+            assert entry.power == row["power"]
+            assert dict(entry.fit) == row["fit"]
+            assert entry.rarity == row["rarity"]
+            assert entry.name == row["name"]
+
+        # Repeated startup never overwrites already-staged artwork metadata.
+        first_artwork = dict(sample.artwork)
+        first_image = sample.image
+        repeat = load_one_piece_into_db(db, activate=False, publish=False)
+        assert repeat.newly_imported == 0
+        sample_again = db.get_character_entry("one_piece_monkey_d_luffy")
+        assert dict(sample_again.artwork) == first_artwork
+        assert sample_again.image == first_image
+
+        # A database staged before the reviewed replacement still holds the old
+        # manga candidate; reloading reconciles it to the reviewed anime artwork.
+        old_url = by_id["one_piece_wyper"]["replaced_candidate_image_url"]
+        db.update_image_metadata(
+            "one_piece_wyper",
+            ImageMetadata(
+                url_or_ref=old_url,
+                status=ImageValidationStatus.PENDING,
+            ),
+            artwork={"candidate_image_url": old_url},
+        )
+        load_one_piece_into_db(db, activate=False, publish=False)
+        reconciled = db.get_character_entry("one_piece_wyper")
+        assert "Anime_Pre_Timeskip_Infobox" in reconciled.image.url_or_ref
+        assert reconciled.artwork["candidate_image_url"] == reconciled.image.url_or_ref
+
+        # An operator-set URL is not the replaced candidate and is left alone.
+        custom_url = "https://cdn.example.org/custom-wyper.png"
+        db.update_image_metadata(
+            "one_piece_wyper",
+            ImageMetadata(url_or_ref=custom_url, status=ImageValidationStatus.PENDING),
+            artwork={"candidate_image_url": custom_url},
+        )
+        load_one_piece_into_db(db, activate=False, publish=False)
+        assert db.get_character_entry("one_piece_wyper").image.url_or_ref == custom_url
+
+
+
+def test_bytes_changed_candidate_resets_verified_image(tmp_path: Path) -> None:
+    from app.database import ImageMetadata, ImageValidationStatus
+
+    manifest = json.loads(
+        (REPO_ROOT / "docs" / "ONE_PIECE_ARTWORK_MANIFEST.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    wyper_entry = next(
+        e for e in manifest["entries"] if e["character_id"] == "one_piece_wyper"
+    )
+    wyper_entry["checksum_recheck_status"] = "bytes_changed"
+    wyper_entry["checksum"] = "b" * 64
+    manifest_path = tmp_path / "manifest.json"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with CharacterDatabase(tmp_path / "changed.db") as db:
+        load_one_piece_into_db(db, activate=False, publish=False)
+        staged = db.get_character_entry("one_piece_wyper")
+        # Simulate a previously verified image whose URL now serves new bytes.
+        db.update_image_metadata(
+            "one_piece_wyper",
+            ImageMetadata(
+                url_or_ref=staged.image.url_or_ref,
+                checksum="",
+                status=ImageValidationStatus.VERIFIED,
+            ),
+            artwork=dict(staged.artwork),
+        )
+        load_one_piece_into_db(
+            db,
+            artwork_manifest_path=manifest_path,
+            activate=False,
+            publish=False,
+        )
+        after = db.get_character_entry("one_piece_wyper")
+        assert after.image.status is ImageValidationStatus.PENDING
+        assert after.image.checksum == "b" * 64
+
+
+def test_operator_verification_without_checksum_is_preserved(tmp_path: Path) -> None:
+    from app.database import ImageMetadata, ImageValidationStatus
+
+    with CharacterDatabase(tmp_path / "operator.db") as db:
+        load_one_piece_into_db(db, activate=False, publish=False)
+        staged = db.get_character_entry("one_piece_monkey_d_luffy")
+        # An operator verified the image manually and no digest was recorded.
+        db.update_image_metadata(
+            "one_piece_monkey_d_luffy",
+            ImageMetadata(
+                url_or_ref=staged.image.url_or_ref,
+                checksum="",
+                status=ImageValidationStatus.VERIFIED,
+            ),
+            artwork=dict(staged.artwork),
+        )
+        load_one_piece_into_db(db, activate=False, publish=False)
+        after = db.get_character_entry("one_piece_monkey_d_luffy")
+        # The new manifest digest is not evidence that the bytes changed.
+        assert after.image.status is ImageValidationStatus.VERIFIED
+
+
+def test_first_manifest_candidate_is_adopted_after_empty_staging(
+    tmp_path: Path,
+) -> None:
+    manifest = json.loads(
+        (REPO_ROOT / "docs" / "ONE_PIECE_ARTWORK_MANIFEST.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    luffy = next(
+        e for e in manifest["entries"] if e["character_id"] == "one_piece_monkey_d_luffy"
+    )
+    candidate = luffy["candidate_image_url"]
+    # The initial manifest had no candidate and no rejected URL.
+    luffy["candidate_image_url"] = ""
+    luffy.pop("rejected_candidate_image_url", None)
+    manifest_path = tmp_path / "empty-candidate-manifest.json"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with CharacterDatabase(tmp_path / "empty-candidate.db") as db:
+        load_one_piece_into_db(
+            db,
+            artwork_manifest_path=manifest_path,
+            activate=False,
+            publish=False,
+        )
+        staged = db.get_character_entry("one_piece_monkey_d_luffy")
+        assert staged.image.url_or_ref == ""
+
+        # A later manifest adds the character's first candidate; the empty
+        # image came from staging, not an operator clear, so it is adopted.
+        luffy["candidate_image_url"] = candidate
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        load_one_piece_into_db(
+            db,
+            artwork_manifest_path=manifest_path,
+            activate=False,
+            publish=False,
+        )
+        adopted = db.get_character_entry("one_piece_monkey_d_luffy")
+        assert adopted.image.url_or_ref == candidate
+
+
+def test_identity_status_change_resets_stored_verified_image(tmp_path: Path) -> None:
+    from app.database import ImageMetadata, ImageValidationStatus
+
+    manifest = json.loads(
+        (REPO_ROOT / "docs" / "ONE_PIECE_ARTWORK_MANIFEST.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    luffy = next(
+        e for e in manifest["entries"] if e["character_id"] == "one_piece_monkey_d_luffy"
+    )
+    luffy["identity_verification_status"] = "unreviewed"
+    manifest_path = tmp_path / "identity-manifest.json"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with CharacterDatabase(tmp_path / "identity.db") as db:
+        load_one_piece_into_db(db, activate=False, publish=False)
+        staged = db.get_character_entry("one_piece_monkey_d_luffy")
+        cleared_art = dict(staged.artwork)
+        cleared_art["publication_cleared"] = True
+        cleared_art["usage_permission_cleared"] = True
+        cleared_art["usage_rights_cleared"] = True
+        cleared_art["usage_rights_status"] = "owner_cleared"
+        # Simulate effective clearance that was valid before the identity change.
+        db.update_image_metadata(
+            "one_piece_monkey_d_luffy",
+            ImageMetadata(
+                url_or_ref=staged.image.url_or_ref,
+                checksum=staged.image.checksum,
+                status=ImageValidationStatus.VERIFIED,
+            ),
+            artwork=cleared_art,
+        )
+        load_one_piece_into_db(
+            db,
+            artwork_manifest_path=manifest_path,
+            activate=False,
+            publish=False,
+        )
+        after = db.get_character_entry("one_piece_monkey_d_luffy")
+        assert after.image.status is ImageValidationStatus.PENDING
+        assert after.artwork["identity_verification_status"] == "unreviewed"
+
+
+def test_identity_downgrade_resets_verified_image_with_unresolved_usage(
+    tmp_path: Path,
+) -> None:
+    from app.database import ImageMetadata, ImageValidationStatus
+
+    manifest = json.loads(
+        (REPO_ROOT / "docs" / "ONE_PIECE_ARTWORK_MANIFEST.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    luffy = next(
+        e for e in manifest["entries"] if e["character_id"] == "one_piece_monkey_d_luffy"
+    )
+    luffy["identity_verification_status"] = "unreviewed"
+    luffy["publication_cleared"] = True
+    manifest_path = tmp_path / "downgrade-manifest.json"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with CharacterDatabase(tmp_path / "downgrade.db") as db:
+        load_one_piece_into_db(db, activate=False, publish=False)
+        staged = db.get_character_entry("one_piece_monkey_d_luffy")
+        art = dict(staged.artwork)
+        # Verified manually while usage rights remain unresolved: aggregate
+        # clearance is false on both sides, so only the identity change differs.
+        from app.database.one_piece_loader import _artwork_is_cleared
+
+        assert _artwork_is_cleared(art) is False
+        db.update_image_metadata(
+            "one_piece_monkey_d_luffy",
+            ImageMetadata(
+                url_or_ref=staged.image.url_or_ref,
+                checksum=staged.image.checksum,
+                status=ImageValidationStatus.VERIFIED,
+            ),
+            artwork=art,
+        )
+        load_one_piece_into_db(
+            db,
+            artwork_manifest_path=manifest_path,
+            activate=False,
+            publish=False,
+        )
+        after = db.get_character_entry("one_piece_monkey_d_luffy")
+        assert after.image.status is ImageValidationStatus.PENDING
+
+
+def test_descriptive_review_fields_are_backfilled_without_resetting_status(
+    tmp_path: Path,
+) -> None:
+    from app.database import ImageMetadata, ImageValidationStatus
+
+    cid = "one_piece_buggy"
+    with CharacterDatabase(tmp_path / "backfill.db") as db:
+        load_one_piece_into_db(db, activate=False, publish=False)
+        staged = db.get_character_entry(cid)
+        assert staged.artwork["verification_notes"].strip()
+        stale_art = dict(staged.artwork)
+        stale_art.pop("verification_notes", None)
+        db.update_image_metadata(
+            cid,
+            ImageMetadata(
+                url_or_ref=staged.image.url_or_ref,
+                source_ref="operator-source",
+                mime_type="image/webp",
+                width=123,
+                height=456,
+                checksum=staged.image.checksum,
+                status=ImageValidationStatus.VERIFIED,
+            ),
+            artwork=stale_art,
+        )
+        load_one_piece_into_db(db, activate=False, publish=False)
+        after = db.get_character_entry(cid)
+        assert after.artwork["verification_notes"] == staged.artwork["verification_notes"]
+        assert after.image.status is ImageValidationStatus.VERIFIED
+        # A descriptive-only backfill must not overwrite operator image fields.
+        assert after.image.source_ref == "operator-source"
+        assert after.image.mime_type == "image/webp"
+        assert after.image.width == 123 and after.image.height == 456
+
+
+def test_publication_block_is_carried_to_stored_artwork(tmp_path: Path) -> None:
+    from app.database import ImageMetadata, ImageValidationStatus
+
+    manifest = json.loads(
+        (REPO_ROOT / "docs" / "ONE_PIECE_ARTWORK_MANIFEST.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    wyper_entry = next(
+        e for e in manifest["entries"] if e["character_id"] == "one_piece_wyper"
+    )
+    wyper_entry["publication_blocked_reason"] = "checksum_unavailable"
+    manifest_path = tmp_path / "blocked-manifest.json"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with CharacterDatabase(tmp_path / "blocked.db") as db:
+        load_one_piece_into_db(db, activate=False, publish=False)
+        staged = db.get_character_entry("one_piece_wyper")
+        db.update_image_metadata(
+            "one_piece_wyper",
+            ImageMetadata(
+                url_or_ref=staged.image.url_or_ref,
+                checksum=staged.image.checksum,
+                status=ImageValidationStatus.VERIFIED,
+            ),
+            artwork=dict(staged.artwork),
+        )
+        load_one_piece_into_db(
+            db,
+            artwork_manifest_path=manifest_path,
+            activate=False,
+            publish=False,
+        )
+        after = db.get_character_entry("one_piece_wyper")
+        assert after.artwork["publication_blocked_reason"] == "checksum_unavailable"
+        assert after.image.status is ImageValidationStatus.PENDING
+
+
+def test_incarnation_downgrade_resets_verified_image_with_unresolved_usage(
+    tmp_path: Path,
+) -> None:
+    from app.database import ImageMetadata, ImageValidationStatus
+
+    manifest = json.loads(
+        (REPO_ROOT / "docs" / "ONE_PIECE_ARTWORK_MANIFEST.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    luffy = next(
+        e for e in manifest["entries"] if e["character_id"] == "one_piece_monkey_d_luffy"
+    )
+    luffy["incarnation_verification_status"] = "unreviewed"
+    luffy["publication_cleared"] = True
+    manifest_path = tmp_path / "incarnation-manifest.json"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with CharacterDatabase(tmp_path / "incarnation.db") as db:
+        load_one_piece_into_db(db, activate=False, publish=False)
+        staged = db.get_character_entry("one_piece_monkey_d_luffy")
+        art = dict(staged.artwork)
+        art["publication_cleared"] = True
+        from app.database.one_piece_loader import _artwork_is_cleared
+
+        assert _artwork_is_cleared(art) is False
+        db.update_image_metadata(
+            "one_piece_monkey_d_luffy",
+            ImageMetadata(
+                url_or_ref=staged.image.url_or_ref,
+                checksum=staged.image.checksum,
+                status=ImageValidationStatus.VERIFIED,
+            ),
+            artwork=art,
+        )
+        load_one_piece_into_db(
+            db,
+            artwork_manifest_path=manifest_path,
+            activate=False,
+            publish=False,
+        )
+        after = db.get_character_entry("one_piece_monkey_d_luffy")
+        assert _artwork_is_cleared(after.artwork) is False
+        assert after.image.status is ImageValidationStatus.PENDING
+
+
+def test_denied_usage_rights_resets_verified_image(tmp_path: Path) -> None:
+    from app.database import ImageMetadata, ImageValidationStatus
+
+    manifest = json.loads(
+        (REPO_ROOT / "docs" / "ONE_PIECE_ARTWORK_MANIFEST.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    luffy = next(
+        e for e in manifest["entries"] if e["character_id"] == "one_piece_monkey_d_luffy"
+    )
+    luffy["usage_rights_status"] = "denied"
+    manifest_path = tmp_path / "denied-manifest.json"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with CharacterDatabase(tmp_path / "denied.db") as db:
+        load_one_piece_into_db(db, activate=False, publish=False)
+        staged = db.get_character_entry("one_piece_monkey_d_luffy")
+        art = dict(staged.artwork)
+        # Manually verified while rights were merely unresolved; the publication
+        # flag stays at the manifest value so only the denial differs.
+        db.update_image_metadata(
+            "one_piece_monkey_d_luffy",
+            ImageMetadata(
+                url_or_ref=staged.image.url_or_ref,
+                checksum=staged.image.checksum,
+                status=ImageValidationStatus.VERIFIED,
+            ),
+            artwork=art,
+        )
+        load_one_piece_into_db(
+            db,
+            artwork_manifest_path=manifest_path,
+            activate=False,
+            publish=False,
+        )
+        after = db.get_character_entry("one_piece_monkey_d_luffy")
+        assert after.artwork["usage_rights_status"] == "denied"
+        assert after.image.status is ImageValidationStatus.PENDING
+
+
+def test_rejected_candidate_url_invalidates_stored_verified_image(
+    tmp_path: Path,
+) -> None:
+    from app.database import ImageMetadata, ImageValidationStatus
+
+    with CharacterDatabase(tmp_path / "rejected.db") as db:
+        load_one_piece_into_db(db, activate=False, publish=False)
+        staged = db.get_character_entry("one_piece_monkey_d_luffy")
+        stored_url = staged.image.url_or_ref
+        art = dict(staged.artwork)
+        art["publication_cleared"] = True
+        db.update_image_metadata(
+            "one_piece_monkey_d_luffy",
+            ImageMetadata(
+                url_or_ref=stored_url,
+                checksum=staged.image.checksum,
+                status=ImageValidationStatus.VERIFIED,
+            ),
+            artwork=art,
+        )
+
+        manifest = json.loads(
+            (REPO_ROOT / "docs" / "ONE_PIECE_ARTWORK_MANIFEST.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        luffy = next(
+            e
+            for e in manifest["entries"]
+            if e["character_id"] == "one_piece_monkey_d_luffy"
+        )
+        # The collector no longer treats the stored host as renderable artwork.
+        luffy["candidate_image_url"] = ""
+        luffy["rejected_candidate_image_url"] = stored_url
+        luffy["technical_validation_status"] = "disallowed_image_host"
+        manifest_path = tmp_path / "rejected-manifest.json"
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+        load_one_piece_into_db(
+            db,
+            artwork_manifest_path=manifest_path,
+            activate=False,
+            publish=False,
+        )
+        after = db.get_character_entry("one_piece_monkey_d_luffy")
+        assert after.image.url_or_ref == ""
+        assert after.image.status is ImageValidationStatus.PENDING
+
+        # A later manifest candidate for the same rejection is adopted, even
+        # though the stored reference is empty.
+        replacement = (
+            "https://static.wikia.nocookie.net/onepiece/images/x/replacement.png"
+        )
+        luffy["candidate_image_url"] = replacement
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        load_one_piece_into_db(
+            db,
+            artwork_manifest_path=manifest_path,
+            activate=False,
+            publish=False,
+        )
+        adopted = db.get_character_entry("one_piece_monkey_d_luffy")
+        assert adopted.image.url_or_ref == replacement
+
+
+def test_visible_unrelated_characters_block_clearance() -> None:
+    from app.database.one_piece_loader import _artwork_is_cleared
+
+    manifest = json.loads(
+        (REPO_ROOT / "docs" / "ONE_PIECE_ARTWORK_MANIFEST.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    art = dict(
+        next(
+            e
+            for e in manifest["entries"]
+            if e["character_id"] == "one_piece_monkey_d_luffy"
+        )
+    )
+    art.update(
+        {
+            "publication_cleared": True,
+            "usage_permission_cleared": True,
+            "usage_rights_cleared": True,
+            "usage_rights_status": "owner_cleared",
+            "unrelated_characters_absent": True,
+        }
+    )
+    assert _artwork_is_cleared(art) is True
+    art["unrelated_characters_absent"] = False
+    assert _artwork_is_cleared(art) is False
+
+
+def test_byte_change_flag_is_persisted_and_not_reapplied(
+    tmp_path: Path,
+) -> None:
+    from app.database import ImageMetadata, ImageValidationStatus
+
+    manifest = json.loads(
+        (REPO_ROOT / "docs" / "ONE_PIECE_ARTWORK_MANIFEST.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    luffy = next(
+        e for e in manifest["entries"] if e["character_id"] == "one_piece_monkey_d_luffy"
+    )
+    luffy.update(
+        {
+            "publication_cleared": True,
+            "usage_permission_cleared": True,
+            "usage_rights_cleared": True,
+            "usage_rights_status": "owner_cleared",
+            "checksum_changed_since_review": True,
+        }
+    )
+    manifest_path = tmp_path / "byte-change-manifest.json"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with CharacterDatabase(tmp_path / "byte-change.db") as db:
+        load_one_piece_into_db(db, activate=False, publish=False)
+        staged = db.get_character_entry("one_piece_monkey_d_luffy")
+        # Start from an operator-verified image with no recorded digest so the
+        # durable flag alone is responsible for the revocation.
+        db.update_image_metadata(
+            "one_piece_monkey_d_luffy",
+            ImageMetadata(
+                url_or_ref=staged.image.url_or_ref,
+                checksum="",
+                status=ImageValidationStatus.VERIFIED,
+            ),
+            artwork=dict(staged.artwork),
+        )
+        assert (
+            db.get_character_entry("one_piece_monkey_d_luffy").image.status
+            is ImageValidationStatus.VERIFIED
+        )
+        load_one_piece_into_db(
+            db,
+            artwork_manifest_path=manifest_path,
+            activate=False,
+            publish=False,
+        )
+        flagged = db.get_character_entry("one_piece_monkey_d_luffy")
+        # The clearance input is stored, so it cannot diverge from the manifest.
+        assert flagged.artwork["checksum_changed_since_review"] is True
+        assert flagged.image.status is ImageValidationStatus.PENDING
+
+        # An operator verifies the new bytes; a later load must not revoke it.
+        db.update_image_metadata(
+            "one_piece_monkey_d_luffy",
+            ImageMetadata(
+                url_or_ref=flagged.image.url_or_ref,
+                checksum=flagged.image.checksum,
+                status=ImageValidationStatus.VERIFIED,
+            ),
+            artwork=dict(flagged.artwork),
+        )
+        load_one_piece_into_db(
+            db,
+            artwork_manifest_path=manifest_path,
+            activate=False,
+            publish=False,
+        )
+        after = db.get_character_entry("one_piece_monkey_d_luffy")
+        assert after.image.status is ImageValidationStatus.VERIFIED
+
+
+def test_adding_an_unreviewed_baseline_flag_keeps_a_matching_verified_image(
+    tmp_path: Path,
+) -> None:
+    from app.database import ImageMetadata, ImageValidationStatus
+
+    manifest = json.loads(
+        (REPO_ROOT / "docs" / "ONE_PIECE_ARTWORK_MANIFEST.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    luffy = next(
+        e for e in manifest["entries"] if e["character_id"] == "one_piece_monkey_d_luffy"
+    )
+    # A fully cleared reviewed entry without the baseline flag.
+    luffy.update(
+        {
+            "publication_cleared": True,
+            "usage_permission_cleared": True,
+            "usage_rights_cleared": True,
+            "usage_rights_status": "owner_cleared",
+            "technical_validation_status": "technically_valid_candidate",
+            "identity_verification_status": "verified",
+            "incarnation_verification_status": "verified",
+            "unrelated_characters_absent": True,
+        }
+    )
+    luffy.pop("publication_blocked_reason", None)
+    luffy.pop("checksum_review_required", None)
+    manifest_path = tmp_path / "cleared-manifest.json"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with CharacterDatabase(tmp_path / "cleared.db") as db:
+        load_one_piece_into_db(
+            db,
+            artwork_manifest_path=manifest_path,
+            activate=False,
+            publish=False,
+        )
+        staged = db.get_character_entry("one_piece_monkey_d_luffy")
+        assert staged.image.status is ImageValidationStatus.VERIFIED
+        db.update_image_metadata(
+            "one_piece_monkey_d_luffy",
+            ImageMetadata(
+                url_or_ref=staged.image.url_or_ref,
+                checksum=staged.image.checksum,
+                status=ImageValidationStatus.VERIFIED,
+            ),
+            artwork=dict(staged.artwork),
+        )
+
+        # A later collector run records a baseline flag for the same digest.
+        luffy["checksum_review_required"] = True
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        load_one_piece_into_db(
+            db,
+            artwork_manifest_path=manifest_path,
+            activate=False,
+            publish=False,
+        )
+        after = db.get_character_entry("one_piece_monkey_d_luffy")
+        # The matching digest proves the flagged bytes are the reviewed bytes.
+        assert after.image.status is ImageValidationStatus.VERIFIED
+
+
+def test_byte_change_flag_blocks_clearance_until_reviewed() -> None:
+    from app.database.one_piece_loader import _artwork_is_cleared
+
+    manifest = json.loads(
+        (REPO_ROOT / "docs" / "ONE_PIECE_ARTWORK_MANIFEST.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    art = dict(
+        next(
+            e
+            for e in manifest["entries"]
+            if e["character_id"] == "one_piece_monkey_d_luffy"
+        )
+    )
+    art.update(
+        {
+            "publication_cleared": True,
+            "usage_permission_cleared": True,
+            "usage_rights_cleared": True,
+            "usage_rights_status": "owner_cleared",
+        }
+    )
+    assert _artwork_is_cleared(art) is True
+    art["checksum_changed_since_review"] = True
+    assert _artwork_is_cleared(art) is False
+    art["checksum_changed_since_review"] = False
+    art["checksum_recheck_status"] = "bytes_changed"
+    assert _artwork_is_cleared(art) is False
+    art["checksum_recheck_status"] = ""
+    art["checksum_review_required"] = True
+    assert _artwork_is_cleared(art) is False
+
+
+def test_legacy_clearance_without_usage_approval_is_revoked(tmp_path: Path) -> None:
+    from app.database import ImageMetadata, ImageValidationStatus
+
+    with CharacterDatabase(tmp_path / "legacy-clearance.db") as db:
+        load_one_piece_into_db(db, activate=False, publish=False)
+        staged = db.get_character_entry("one_piece_monkey_d_luffy")
+        legacy_art = dict(staged.artwork)
+        # A legacy import claimed clearance without recording any usage
+        # approval; the current rule cannot mark this image verified.
+        legacy_art["publication_cleared"] = True
+        db.update_image_metadata(
+            "one_piece_monkey_d_luffy",
+            ImageMetadata(
+                url_or_ref=staged.image.url_or_ref,
+                checksum=staged.image.checksum,
+                status=ImageValidationStatus.VERIFIED,
+            ),
+            artwork=legacy_art,
+        )
+        load_one_piece_into_db(db, activate=False, publish=False)
+        after = db.get_character_entry("one_piece_monkey_d_luffy")
+        assert after.image.status is ImageValidationStatus.PENDING
+
+
+def test_newly_visible_unrelated_character_invalidates_verified_image(
+    tmp_path: Path,
+) -> None:
+    from app.database import ImageMetadata, ImageValidationStatus
+
+    manifest = json.loads(
+        (REPO_ROOT / "docs" / "ONE_PIECE_ARTWORK_MANIFEST.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    luffy = next(
+        e for e in manifest["entries"] if e["character_id"] == "one_piece_monkey_d_luffy"
+    )
+    assert luffy.get("unrelated_characters_absent") is not False
+    luffy["unrelated_characters_absent"] = False
+    manifest_path = tmp_path / "visible-characters-manifest.json"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with CharacterDatabase(tmp_path / "visible-characters.db") as db:
+        load_one_piece_into_db(db, activate=False, publish=False)
+        staged = db.get_character_entry("one_piece_monkey_d_luffy")
+        # Verified while usage rights were unresolved; the publication flag
+        # stays at the manifest value so only the visible character differs.
+        art = dict(staged.artwork)
+        db.update_image_metadata(
+            "one_piece_monkey_d_luffy",
+            ImageMetadata(
+                url_or_ref=staged.image.url_or_ref,
+                checksum=staged.image.checksum,
+                status=ImageValidationStatus.VERIFIED,
+            ),
+            artwork=art,
+        )
+        load_one_piece_into_db(
+            db,
+            artwork_manifest_path=manifest_path,
+            activate=False,
+            publish=False,
+        )
+        after = db.get_character_entry("one_piece_monkey_d_luffy")
+        assert after.image.status is ImageValidationStatus.PENDING
+        assert after.artwork["unrelated_characters_absent"] is False
+
+
+def test_baseline_checksum_revokes_a_verified_image_without_prior_digest(
+    tmp_path: Path,
+) -> None:
+    from app.database import ImageMetadata, ImageValidationStatus
+
+    manifest = json.loads(
+        (REPO_ROOT / "docs" / "ONE_PIECE_ARTWORK_MANIFEST.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    luffy = next(
+        e for e in manifest["entries"] if e["character_id"] == "one_piece_monkey_d_luffy"
+    )
+    # The collector recorded an unreviewed baseline digest for the current bytes.
+    luffy["checksum_review_required"] = True
+    manifest_path = tmp_path / "baseline-manifest.json"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with CharacterDatabase(tmp_path / "baseline.db") as db:
+        load_one_piece_into_db(db, activate=False, publish=False)
+        staged = db.get_character_entry("one_piece_monkey_d_luffy")
+        # Operator-verified image with no recorded checksum; the stored entry is
+        # not publication-cleared, so only the baseline flag differs.
+        db.update_image_metadata(
+            "one_piece_monkey_d_luffy",
+            ImageMetadata(
+                url_or_ref=staged.image.url_or_ref,
+                checksum="",
+                status=ImageValidationStatus.VERIFIED,
+            ),
+            artwork=dict(staged.artwork),
+        )
+        assert (
+            db.get_character_entry("one_piece_monkey_d_luffy").image.status
+            is ImageValidationStatus.VERIFIED
+        )
+        load_one_piece_into_db(
+            db,
+            artwork_manifest_path=manifest_path,
+            activate=False,
+            publish=False,
+        )
+        after = db.get_character_entry("one_piece_monkey_d_luffy")
+        assert after.image.status is ImageValidationStatus.PENDING
+        assert after.artwork["checksum_review_required"] is True
+
+
+def test_reviewed_baseline_checksum_keeps_a_matching_verified_image(
+    tmp_path: Path,
+) -> None:
+    from app.database import ImageMetadata, ImageValidationStatus
+
+    manifest = json.loads(
+        (REPO_ROOT / "docs" / "ONE_PIECE_ARTWORK_MANIFEST.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    luffy = next(
+        e for e in manifest["entries"] if e["character_id"] == "one_piece_monkey_d_luffy"
+    )
+    luffy["checksum_review_required"] = True
+    manifest_path = tmp_path / "matching-baseline-manifest.json"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with CharacterDatabase(tmp_path / "matching-baseline.db") as db:
+        load_one_piece_into_db(
+            db,
+            artwork_manifest_path=manifest_path,
+            activate=False,
+            publish=False,
+        )
+        staged = db.get_character_entry("one_piece_monkey_d_luffy")
+        # The operator confirmed exactly the manifest's reviewed bytes: the
+        # stored image carries the matching digest.
+        db.update_image_metadata(
+            "one_piece_monkey_d_luffy",
+            ImageMetadata(
+                url_or_ref=staged.image.url_or_ref,
+                checksum=staged.image.checksum,
+                status=ImageValidationStatus.VERIFIED,
+            ),
+            artwork=dict(staged.artwork),
+        )
+        load_one_piece_into_db(
+            db,
+            artwork_manifest_path=manifest_path,
+            activate=False,
+            publish=False,
+        )
+        after = db.get_character_entry("one_piece_monkey_d_luffy")
+        assert after.image.status is ImageValidationStatus.VERIFIED
+
+
+def test_bytes_changed_initial_import_marks_applied_revision(tmp_path: Path) -> None:
+    from app.database import ImageMetadata, ImageValidationStatus
+
+    manifest = json.loads(
+        (REPO_ROOT / "docs" / "ONE_PIECE_ARTWORK_MANIFEST.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    luffy = next(
+        e for e in manifest["entries"] if e["character_id"] == "one_piece_monkey_d_luffy"
+    )
+    digest = "c" * 64
+    luffy["checksum"] = digest
+    luffy["checksum_recheck_status"] = "bytes_changed"
+    manifest_path = tmp_path / "initial-bytes-changed-manifest.json"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with CharacterDatabase(tmp_path / "initial-bytes-changed.db") as db:
+        load_one_piece_into_db(
+            db,
+            artwork_manifest_path=manifest_path,
+            activate=False,
+            publish=False,
+        )
+        staged = db.get_character_entry("one_piece_monkey_d_luffy")
+        # The initial import consumes the observed revision.
+        assert staged.artwork["checksum_change_applied"] == digest
+        assert staged.image.status is ImageValidationStatus.PENDING
+        db.update_image_metadata(
+            "one_piece_monkey_d_luffy",
+            ImageMetadata(
+                url_or_ref=staged.image.url_or_ref,
+                checksum="",
+                status=ImageValidationStatus.VERIFIED,
+            ),
+            artwork=dict(staged.artwork),
+        )
+        load_one_piece_into_db(
+            db,
+            artwork_manifest_path=manifest_path,
+            activate=False,
+            publish=False,
+        )
+        after = db.get_character_entry("one_piece_monkey_d_luffy")
+        assert after.image.status is ImageValidationStatus.VERIFIED
+
+
+def test_current_candidate_is_not_treated_as_a_replaced_url(tmp_path: Path) -> None:
+    from app.database import ImageMetadata, ImageValidationStatus
+
+    manifest = json.loads(
+        (REPO_ROOT / "docs" / "ONE_PIECE_ARTWORK_MANIFEST.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    luffy = next(
+        e for e in manifest["entries"] if e["character_id"] == "one_piece_monkey_d_luffy"
+    )
+    # An A -> B -> A history still lists the current URL as a predecessor; that
+    # must not invalidate an otherwise valid review.
+    luffy["replaced_candidate_image_urls"] = [luffy["candidate_image_url"]]
+    manifest_path = tmp_path / "aba-manifest.json"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with CharacterDatabase(tmp_path / "aba.db") as db:
+        load_one_piece_into_db(db, activate=False, publish=False)
+        staged = db.get_character_entry("one_piece_monkey_d_luffy")
+        db.update_image_metadata(
+            "one_piece_monkey_d_luffy",
+            ImageMetadata(
+                url_or_ref=staged.image.url_or_ref,
+                checksum=staged.image.checksum,
+                status=ImageValidationStatus.VERIFIED,
+            ),
+            artwork=dict(staged.artwork),
+        )
+        load_one_piece_into_db(
+            db,
+            artwork_manifest_path=manifest_path,
+            activate=False,
+            publish=False,
+        )
+        after = db.get_character_entry("one_piece_monkey_d_luffy")
+        assert after.image.url_or_ref == staged.image.url_or_ref
+        assert after.image.status is ImageValidationStatus.VERIFIED
+
+
+def test_pending_artwork_removes_production_eligibility(tmp_path: Path) -> None:
+    from app.database import ImageMetadata, ImageValidationStatus
+    from app.scoring import SCORING_ROLES
+
+    with CharacterDatabase(tmp_path / "eligibility.db") as db:
+        db.create_universe("elig", "Eligibility", active=True)
+        for i in range(16):
+            cid = f"elig_c{i:02d}"
+            fit = {role: ((i + idx) % 5) + 1 for idx, role in enumerate(SCORING_ROLES)}
+            db.add_character(
+                character_id=cid,
+                universe_id="elig",
+                name=f"Character {i:02d}",
+                rarity="Common",
+                power=(i % 5) + 1,
+                fit=fit,
+                canonical_version="v1",
+                image=ImageMetadata(
+                    url_or_ref=f"https://example.com/{cid}.jpg",
+                    status=ImageValidationStatus.VERIFIED,
+                ),
+            )
+            db.submit_for_review(cid)
+            if i < 15:
+                db.approve_character(cid)
+        db.publish_dataset("elig", "elig-v1", kind=DatasetKind.PRODUCTION)
+        assert [u.universe_id for u in db.list_eligible_universes()] == ["elig"]
+
+        target = db.get_character_entry("elig_c00")
+        db.update_image_metadata(
+            "elig_c00",
+            ImageMetadata(
+                url_or_ref=target.image.url_or_ref,
+                checksum=target.image.checksum,
+                status=ImageValidationStatus.PENDING,
+            ),
+        )
+        assert db.list_eligible_universes() == ()
+
+
+def test_startup_activates_without_publishing_when_artwork_is_pending(
+    tmp_path: Path,
+) -> None:
+    audited = json.loads(
+        (REPO_ROOT / "data" / "audit" / "one_piece_audited_candidate_dataset.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    approved_ids = [row["character_id"] for row in audited["evaluations"][:14]]
+    snapshot = tmp_path / "approved_one_piece_snapshot.json"
+    snapshot.write_text(
+        json.dumps(
+            {
+                "universe_id": "one_piece",
+                "approved_character_ids": approved_ids,
+                "dataset_version": "one_piece-prod-startup",
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    with CharacterDatabase(tmp_path / "startup.db") as db:
+        summary = bootstrap_one_piece_database(db, snapshot_path=snapshot)
+        # Pending artwork blocks publication, but startup and the other
+        # universes must keep working.
+        assert summary.universe_active is True
+        assert summary.published_production_version is None
+        # The fallback restores exactly the snapshot's owner-approved selection.
+        assert summary.approved_count == len(approved_ids)
+        for cid in approved_ids:
+            assert db.get_character_entry(cid).status is EvaluationStatus.APPROVED
+        db.create_universe("naruto", "Naruto", active=True)
+        assert db.get_universe("naruto").active is True
 
 
 def test_one_piece_mongo_replica_set_transaction_if_configured() -> None:

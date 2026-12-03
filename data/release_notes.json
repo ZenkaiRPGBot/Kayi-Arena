@@ -84,12 +84,23 @@
     {
       "release_id": "2026.12.01-one-piece-artwork-integration",
       "date": "2026-12-01",
-      "build": "",
+      "build": "aa3abba",
       "title": "One Piece Artwork Integration",
       "notes": [
         "Separate One Piece artwork metadata for all 178 audited characters without touching power, role-fit, rarity, or checksum-protected evaluations.",
         "Added identity/incarnation, technical-validation, usage-rights, publication, and Telegram-caching fields; artwork remains pending unless separately cleared.",
         "Idempotent SQLite and MongoDB artwork attachment preserves manually updated artwork and Naruto data."
+      ]
+    },
+    {
+      "release_id": "2026.12.02-one-piece-artwork-verification",
+      "date": "2026-12-02",
+      "build": "",
+      "title": "One Piece Artwork Verification & Scoped Media Sync",
+      "notes": [
+        "Reviewed identity, incarnation, technical validity, and suitability for all 178 One Piece artwork candidates; two unsuitable manga panels (Wyper, Hannyabal) were replaced with anime artwork. Some remaining candidates still carry suitability blockers (for example, other characters visible) and stay publication-blocked.",
+        "Media Manager can upload One Piece artwork independently without re-uploading or force-syncing Naruto artwork.",
+        "Recorded checksums, review notes, and per-character verification status while usage rights remain unresolved."
       ]
     },
     {

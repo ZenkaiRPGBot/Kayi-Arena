@@ -325,7 +325,9 @@ def test_artwork_inspection_lru_cache_invalidation_and_timeout() -> None:
     assert resolver.resolve_media_ref(entry) == "tg_file_123"
 
     resolver.invalidate_character_cache(entry)
-    assert resolver.resolve_media_ref(entry) == "https://cdn.example.com/art.jpg"
+    # This entry carries a reviewed checksum, so the stale file id is gone and
+    # an unverified raw URL must not be returned as a substitute.
+    assert resolver.resolve_media_ref(entry) is None
 
     # Missing artwork returns truthful unavailable state
     yugao = svc.get_internal_character_for_media("yugao", universe_id="naruto")

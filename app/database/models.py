@@ -28,6 +28,10 @@ DEFAULT_RARITY_WEIGHTS: dict[str, float] = {
     "Legendary": 5.0,
 }
 
+# Telegram caps callback_data at 64 bytes. The longest media callback prefix is
+# "adm:mretry:" (11 bytes), leaving 53 for the universe id.
+MAX_UNIVERSE_ID_BYTES = 53
+
 
 def generate_dataset_version(universe_id: str, kind: DatasetKind) -> str:
     """Generate a collision-resistant immutable dataset version identifier."""

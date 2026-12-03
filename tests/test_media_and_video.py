@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from dataclasses import replace
 from datetime import datetime, timezone
 from io import BytesIO
@@ -11,8 +12,8 @@ from typing import Any
 
 import httpx
 import pytest
-from aiogram.exceptions import TelegramBadRequest
-from aiogram.methods import SendVideo
+from aiogram.exceptions import TelegramBadRequest, TelegramRetryAfter
+from aiogram.methods import SendPhoto, SendVideo
 from aiogram.types import BufferedInputFile
 from PIL import Image
 
@@ -29,6 +30,7 @@ from app.telegram.config import BotConfig
 from app.telegram.media import (
     CharacterMediaResolver,
     MediaPipeline,
+    MediaSyncResult,
     UnsafeMediaURLError,
     validate_media_url,
 )
@@ -42,15 +44,22 @@ def _make_png_bytes(width: int = 320, height: int = 480, color: tuple[int, int, 
 
 
 class FakeMediaBot:
-    def __init__(self, *, fail_video: bool = False) -> None:
+    def __init__(self, *, fail_video: bool = False, fail_preflight: bool = False) -> None:
         self.id = 999999
         self.calls: list[tuple[str, dict[str, Any]]] = []
         self._msg_seq = 100
         self.fail_video = fail_video
+        self.fail_preflight = fail_preflight
 
     def _next_id(self) -> int:
         self._msg_seq += 1
         return self._msg_seq
+
+    async def get_chat(self, chat_id: int | str) -> Any:
+        self.calls.append(("get_chat", {"chat_id": chat_id}))
+        if self.fail_preflight:
+            raise RuntimeError("channel inaccessible")
+        return SimpleNamespace(id=chat_id)
 
     async def send_message(self, chat_id: int | str, text: str, **kwargs: Any) -> Any:
         mid = self._next_id()
@@ -191,6 +200,203 @@ async def test_media_pipeline_standardizes_uploads_and_skips_cached(tmp_path: Pa
     assert len([c for c in bot.calls if c[0] == "send_photo"]) == 1
 
 
+def test_legacy_cache_row_without_source_checksum_is_not_served(
+    tmp_path: Path,
+) -> None:
+    _, store, _, _, _, entry = _setup_env(tmp_path)
+    reviewed = replace(
+        entry, image=replace(entry.image, checksum="a" * 64)
+    )
+    url = reviewed.image.url_or_ref
+    key = f"{reviewed.character_id}:{reviewed.image.checksum}"
+    # Rows written by the pre-checksum upload path carry no source checksum.
+    store.save_media_cache(key, "tg_legacy_media_cache", character_id=reviewed.character_id)
+    store.upsert_media_asset(
+        media_key=key,
+        character_id=reviewed.character_id,
+        universe_id=reviewed.universe_id,
+        source_url=url,
+        telegram_file_id="tg_legacy_asset",
+        channel_id="-100999888",
+        bot_username="KayiArenaBot",
+        verification_status=reviewed.image.status.value,
+        upload_status="uploaded",
+        attribution="",
+        last_error="",
+    )
+    assert CharacterMediaResolver(store).resolve_media_ref(reviewed) is None
+
+    # A row that records the reviewed checksum is served.
+    store.upsert_media_asset(
+        media_key=key,
+        character_id=reviewed.character_id,
+        universe_id=reviewed.universe_id,
+        source_url=url,
+        telegram_file_id="tg_reviewed_asset",
+        channel_id="-100999888",
+        bot_username="KayiArenaBot",
+        source_checksum=reviewed.image.checksum,
+        verification_status=reviewed.image.status.value,
+        upload_status="uploaded",
+        attribution="",
+        last_error="",
+    )
+    assert (
+        CharacterMediaResolver(store).resolve_media_ref(reviewed)
+        == "tg_reviewed_asset"
+    )
+
+
+def test_admin_photo_replacement_does_not_claim_the_reviewed_checksum(
+    tmp_path: Path,
+) -> None:
+    _, store, _, _, _, entry = _setup_env(tmp_path)
+    reviewed = replace(entry, image=replace(entry.image, checksum="a" * 64))
+    resolver = CharacterMediaResolver(store)
+    resolver.record_telegram_file_id(
+        reviewed, "tg_admin_replacement", source_checksum=""
+    )
+
+    asset = store.get_media_asset_by_character(reviewed.character_id)
+    assert asset is not None
+    assert asset["telegram_file_id"] == "tg_admin_replacement"
+    # The replacement bytes were never hashed against the reviewed artwork.
+    assert asset["source_checksum"] == ""
+    assert resolver.resolve_media_ref(reviewed) is None
+
+
+@pytest.mark.asyncio
+async def test_unrecorded_reload_failure_is_counted_separately(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _, store, _, _, bot, entry = _setup_env(tmp_path)
+    pipeline = MediaPipeline(store)
+
+    async def _no_sleep(_seconds: float) -> None:
+        return None
+
+    monkeypatch.setattr("app.telegram.media.asyncio.sleep", _no_sleep)
+    monkeypatch.setattr(
+        pipeline, "_record_sync_failure", lambda *args, **kwargs: "unavailable"
+    )
+
+    def _boom(_cid: str) -> None:
+        raise RuntimeError("catalogue offline")
+
+    res = await pipeline.sync_universe_media(
+        bot,
+        [entry],
+        channel_id=-100999888,
+        bot_username="KayiArenaBot",
+        entry_loader=_boom,
+        delay_seconds=0,
+    )
+
+    # Nothing was persisted, so Retry Failed cannot select this character;
+    # Upload Missing is the recovery action.
+    assert res.failed == 0
+    assert res.unrecorded == 1
+    assert res.artwork_changed == 0
+
+
+@pytest.mark.asyncio
+async def test_missing_character_is_reported_as_superseded(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _, store, _, _, bot, entry = _setup_env(tmp_path)
+    pipeline = MediaPipeline(store)
+
+    async def _no_sleep(_seconds: float) -> None:
+        return None
+
+    monkeypatch.setattr("app.telegram.media.asyncio.sleep", _no_sleep)
+
+    res = await pipeline.sync_universe_media(
+        bot,
+        [entry],
+        channel_id=-100999888,
+        bot_username="KayiArenaBot",
+        entry_loader=lambda _cid: None,
+        delay_seconds=0,
+    )
+
+    # A removed character cannot be retried by a later batch.
+    assert res.artwork_changed == 1
+    assert res.failed == 0
+    assert res.unrecorded == 0
+    assert store.get_media_asset_by_character(entry.character_id) is None
+
+
+@pytest.mark.asyncio
+async def test_unrecorded_download_failure_is_not_a_retryable_failure(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _, store, _, _, bot, entry = _setup_env(tmp_path)
+
+    def _handler(_request: httpx.Request) -> httpx.Response:
+        return httpx.Response(500, content=b"server error")
+
+    pipeline = MediaPipeline(store)
+    monkeypatch.setattr(
+        pipeline, "_record_sync_failure", lambda *args, **kwargs: "unavailable"
+    )
+    monkeypatch.setattr(
+        "app.telegram.media._build_media_http_client",
+        lambda: httpx.AsyncClient(transport=httpx.MockTransport(_handler)),
+    )
+
+    res = await pipeline.sync_universe_media(
+        bot,
+        [entry],
+        channel_id=-100999888,
+        bot_username="KayiArenaBot",
+        delay_seconds=0,
+    )
+
+    assert res.failed == 0
+    assert res.unrecorded == 1
+    assert store.get_media_asset_by_character(entry.character_id) is None
+
+
+@pytest.mark.asyncio
+async def test_unconfirmed_post_send_revision_removes_the_message(
+    tmp_path: Path,
+) -> None:
+    _, store, _, _, bot, entry = _setup_env(tmp_path)
+    loads = {"count": 0}
+
+    def _loader(_cid: str) -> Any:
+        loads["count"] += 1
+        if loads["count"] <= 2:
+            return entry
+        raise RuntimeError("catalogue offline")
+
+    png_bytes = _make_png_bytes(300, 300)
+
+    def _handler(_request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, content=png_bytes, headers={"content-type": "image/png"})
+
+    pipeline = MediaPipeline(store)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(_handler)) as client:
+        file_id, err = await pipeline.upload_character_media_detailed(
+            bot,
+            entry,
+            channel_id=-100999888,
+            bot_username="KayiArenaBot",
+            client=client,
+            resolve_dns=False,
+            entry_loader=_loader,
+            force=True,
+        )
+
+    assert file_id is None
+    assert err is not None and "unconfirmed" in err
+    # The unconfirmed message is removed so a rerun cannot duplicate it.
+    deletes = [c for c in bot.calls if c[0] == "delete_message"]
+    assert len(deletes) == 1
+    assert store.get_media_asset_by_character(entry.character_id) is None
+
+
 @pytest.mark.asyncio
 async def test_media_pipeline_handles_403_with_browser_headers_and_telegram_url_fallback(
     tmp_path: Path,
@@ -236,6 +442,328 @@ async def test_media_pipeline_handles_403_with_browser_headers_and_telegram_url_
 
 
 @pytest.mark.asyncio
+async def test_media_upload_rejects_bytes_that_do_not_match_reviewed_checksum(
+    tmp_path: Path,
+) -> None:
+    _, store, _, _, bot, entry = _setup_env(tmp_path)
+    png_bytes = _make_png_bytes(300, 300)
+    reviewed = replace(
+        entry, image=replace(entry.image, checksum="0" * 64)
+    )
+
+    def _handler(_request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, content=png_bytes, headers={"content-type": "image/png"})
+
+    pipeline = MediaPipeline(store)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(_handler)) as client:
+        file_id, err = await pipeline.upload_character_media_detailed(
+            bot,
+            reviewed,
+            channel_id=-100999888,
+            bot_username="KayiArenaBot",
+            client=client,
+            resolve_dns=False,
+        )
+
+    assert file_id is None
+    assert err is not None and "reviewed checksum" in err
+    assert not [c for c in bot.calls if c[0] == "send_photo"]
+    asset = store.get_media_asset_by_character(reviewed.character_id)
+    assert asset["upload_status"] == "failed"
+
+
+@pytest.mark.asyncio
+async def test_failed_forced_refresh_keeps_matching_cached_upload(tmp_path: Path) -> None:
+    _, store, _, _, bot, entry = _setup_env(tmp_path)
+    url = entry.image.url_or_ref
+    reviewed_checksum = "0" * 64
+    # The working upload is cached under the entry's current media key, so a
+    # failed refresh must not overwrite it with a blank failed row.
+    store.upsert_media_asset(
+        media_key=f"{entry.character_id}:{reviewed_checksum}",
+        character_id=entry.character_id,
+        universe_id=entry.universe_id,
+        source_url=url,
+        telegram_file_id="tg_existing",
+        channel_id="-100999888",
+        bot_username="KayiArenaBot",
+        verification_status=entry.image.status.value,
+        source_checksum=reviewed_checksum,
+        upload_status="uploaded",
+        attribution="",
+        last_error="",
+    )
+    reviewed = replace(
+        entry, image=replace(entry.image, checksum=reviewed_checksum)
+    )
+    png_bytes = _make_png_bytes(300, 300)
+
+    def _handler(_request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, content=png_bytes, headers={"content-type": "image/png"})
+
+    pipeline = MediaPipeline(store)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(_handler)) as client:
+        file_id, err = await pipeline.upload_character_media_detailed(
+            bot,
+            reviewed,
+            channel_id=-100999888,
+            bot_username="KayiArenaBot",
+            client=client,
+            resolve_dns=False,
+            force=True,
+        )
+
+    assert file_id is None
+    assert err is not None and "checksum" in err
+    assert not [c for c in bot.calls if c[0] == "send_photo"]
+    asset = store.get_media_asset_by_character(entry.character_id)
+    assert asset["upload_status"] == "uploaded"
+    assert asset["telegram_file_id"] == "tg_existing"
+
+
+@pytest.mark.asyncio
+async def test_media_upload_does_not_use_url_fallback_when_checksum_is_reviewed(
+    tmp_path: Path,
+) -> None:
+    _, store, _, _, bot, entry = _setup_env(tmp_path)
+    reviewed = replace(
+        entry, image=replace(entry.image, checksum=hashlib.sha256(b"x").hexdigest())
+    )
+
+    def _always_403(_request: httpx.Request) -> httpx.Response:
+        return httpx.Response(403, content=b"Forbidden")
+
+    pipeline = MediaPipeline(store)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(_always_403)) as client:
+        file_id, err = await pipeline.upload_character_media_detailed(
+            bot,
+            reviewed,
+            channel_id=-100999888,
+            bot_username="KayiArenaBot",
+            client=client,
+            resolve_dns=False,
+        )
+
+    assert file_id is None
+    assert err is not None and "HTTP 403" in err
+    # The unhashed Telegram URL fetch must not substitute for reviewed bytes.
+    assert not [c for c in bot.calls if c[0] == "send_photo"]
+
+
+@pytest.mark.asyncio
+async def test_reload_failure_keeps_an_existing_uploaded_asset(tmp_path: Path) -> None:
+    _, store, _, _, bot, entry = _setup_env(tmp_path)
+    url = entry.image.url_or_ref
+    store.upsert_media_asset(
+        media_key=f"{entry.character_id}:{url}",
+        character_id=entry.character_id,
+        universe_id=entry.universe_id,
+        source_url=url,
+        telegram_file_id="tg_existing",
+        channel_id="-100999888",
+        bot_username="KayiArenaBot",
+        verification_status=entry.image.status.value,
+        upload_status="uploaded",
+        attribution="",
+        last_error="",
+    )
+
+    def _boom(_cid: str) -> None:
+        raise RuntimeError("database unavailable")
+
+    png_bytes = _make_png_bytes(300, 300)
+
+    def _handler(_request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, content=png_bytes, headers={"content-type": "image/png"})
+
+    pipeline = MediaPipeline(store)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(_handler)) as client:
+        file_id, err = await pipeline.upload_character_media_detailed(
+            bot,
+            entry,
+            channel_id=-100999888,
+            bot_username="KayiArenaBot",
+            client=client,
+            resolve_dns=False,
+            entry_loader=_boom,
+            force=True,
+        )
+
+    assert file_id is None
+    assert err is not None and "reload failed" in err
+    assert not [c for c in bot.calls if c[0] == "send_photo"]
+    asset = store.get_media_asset_by_character(entry.character_id)
+    assert asset["upload_status"] == "uploaded"
+    assert asset["telegram_file_id"] == "tg_existing"
+
+
+@pytest.mark.asyncio
+async def test_presend_reload_failure_after_retry_after_aborts_upload(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _, store, _, _, bot, entry = _setup_env(tmp_path)
+    async def _no_sleep(_seconds: float) -> None:
+        return None
+
+    monkeypatch.setattr("app.telegram.media.asyncio.sleep", _no_sleep)
+
+    sends = {"count": 0}
+
+    async def _retry_once(chat_id: int | str, photo: Any, caption: str | None = None, **kwargs: Any) -> Any:
+        sends["count"] += 1
+        raise TelegramRetryAfter(
+            method=SendPhoto(chat_id=chat_id, photo="tg_file"),
+            message="Too Many Requests",
+            retry_after=1,
+        )
+
+    bot.send_photo = _retry_once
+    loads = {"count": 0}
+
+    def _loader(_cid: str) -> Any:
+        loads["count"] += 1
+        # First reload after download, then the pre-send check; the second
+        # pre-send check happens after the rate-limit wait.
+        if loads["count"] <= 2:
+            return entry
+        raise RuntimeError("catalogue offline")
+
+    png_bytes = _make_png_bytes(300, 300)
+
+    def _handler(_request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, content=png_bytes, headers={"content-type": "image/png"})
+
+    pipeline = MediaPipeline(store)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(_handler)) as client:
+        file_id, err = await pipeline.upload_character_media_detailed(
+            bot,
+            entry,
+            channel_id=-100999888,
+            bot_username="KayiArenaBot",
+            client=client,
+            resolve_dns=False,
+            entry_loader=_loader,
+            force=True,
+        )
+
+    assert file_id is None
+    assert err is not None and "reload failed" in err
+    # The second send was abandoned before it could upload a superseded image.
+    assert sends["count"] == 1
+    assert loads["count"] == 3
+    asset = store.get_media_asset_by_character(entry.character_id)
+    assert asset["upload_status"] == "failed"
+
+
+@pytest.mark.asyncio
+async def test_stale_artwork_download_failure_keeps_current_upload(
+    tmp_path: Path,
+) -> None:
+    _, store, _, _, bot, entry = _setup_env(tmp_path)
+    current_url = entry.image.url_or_ref
+    # The channel already holds the current artwork (B) uploaded.
+    store.upsert_media_asset(
+        media_key=f"{entry.character_id}:{current_url}",
+        character_id=entry.character_id,
+        universe_id=entry.universe_id,
+        source_url=current_url,
+        telegram_file_id="tg_current",
+        channel_id="-100999888",
+        bot_username="KayiArenaBot",
+        verification_status=entry.image.status.value,
+        upload_status="uploaded",
+        attribution="",
+        last_error="",
+    )
+    # This batch is processing a superseded revision (A) whose download fails.
+    stale = replace(
+        entry,
+        image=replace(
+            entry.image,
+            url_or_ref="https://cdn.example.org/naruto-stale.png",
+            checksum="",
+        ),
+    )
+
+    def _current(_cid: str) -> Any:
+        return entry
+
+    def _handler(_request: httpx.Request) -> httpx.Response:
+        return httpx.Response(403, content=b"", headers={"content-type": "text/html"})
+
+    pipeline = MediaPipeline(store)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(_handler)) as client:
+        file_id, err = await pipeline.upload_character_media_detailed(
+            bot,
+            stale,
+            channel_id=-100999888,
+            bot_username="KayiArenaBot",
+            client=client,
+            resolve_dns=False,
+            entry_loader=_current,
+            force=True,
+        )
+
+    assert file_id is None
+    assert err == "artwork changed during upload"
+    asset = store.get_media_asset_by_character(entry.character_id)
+    # The current uploaded artwork must not be displaced by a failed stale row.
+    assert asset["upload_status"] == "uploaded"
+    assert asset["telegram_file_id"] == "tg_current"
+    assert asset["source_url"] == current_url
+
+
+@pytest.mark.asyncio
+async def test_mismatched_stored_upload_does_not_block_failure_record(
+    tmp_path: Path,
+) -> None:
+    _, store, _, _, bot, entry = _setup_env(tmp_path)
+    old_url = "https://cdn.example.org/naruto-old.png"
+    store.upsert_media_asset(
+        media_key=f"{entry.character_id}:{old_url}",
+        character_id=entry.character_id,
+        universe_id=entry.universe_id,
+        source_url=old_url,
+        telegram_file_id="tg_old",
+        channel_id="-100999888",
+        bot_username="KayiArenaBot",
+        verification_status=entry.image.status.value,
+        upload_status="uploaded",
+        attribution="",
+        last_error="",
+    )
+
+    def _boom(_cid: str) -> Any:
+        raise RuntimeError("database unavailable")
+
+    png_bytes = _make_png_bytes(300, 300)
+
+    def _handler(_request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, content=png_bytes, headers={"content-type": "image/png"})
+
+    pipeline = MediaPipeline(store)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(_handler)) as client:
+        file_id, err = await pipeline.upload_character_media_detailed(
+            bot,
+            entry,
+            channel_id=-100999888,
+            bot_username="KayiArenaBot",
+            client=client,
+            resolve_dns=False,
+            entry_loader=_boom,
+            force=True,
+        )
+
+    assert file_id is None
+    assert err is not None and "reload failed" in err
+    asset = store.get_media_asset_by_character(entry.character_id)
+    # The stale upload for a different URL must not mask the retryable failure
+    # for the current artwork.
+    assert asset["upload_status"] == "failed"
+    assert asset["source_url"] == entry.image.url_or_ref
+
+
+@pytest.mark.asyncio
 async def test_media_sync_skips_existing_and_deletes_duplicate_channel_messages(
     tmp_path: Path,
 ) -> None:
@@ -271,7 +799,10 @@ async def test_media_sync_skips_existing_and_deletes_duplicate_channel_messages(
     assert res_skip.uploaded == 0
 
     # Changed checksum at unchanged URL -> triggers new upload (even with force=False) and deletes old channel message 101
-    updated_entry = replace(entry, image=replace(entry.image, checksum="new_checksum_v2"))
+    reviewed_checksum = hashlib.sha256(png_bytes).hexdigest()
+    updated_entry = replace(
+        entry, image=replace(entry.image, checksum=reviewed_checksum)
+    )
     async with httpx.AsyncClient(transport=httpx.MockTransport(_handler)) as client:
         changed_id, changed_err = await pipeline.upload_character_media_detailed(
             bot,
@@ -491,3 +1022,236 @@ async def test_admin_manage_characters_filters_profile_and_retry_failed(tmp_path
     )
     profile_calls = [c[1] for c in bot.calls if c[0] in {"send_photo", "send_message"}]
     assert any("Role Fits:" in (c.get("caption") or c.get("text") or "") for c in profile_calls)
+
+@pytest.mark.asyncio
+async def test_media_manager_universe_scoped_upload_does_not_touch_other_universes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    db, store, coordinator, dp, bot, naruto_entry = _setup_env(tmp_path)
+    db.create_universe("one_piece", "One Piece", active=True)
+    one_piece_entry = db.add_character(
+        character_id="one_piece_luffy",
+        universe_id="one_piece",
+        name="Monkey D. Luffy",
+        canonical_version="Manga canon",
+        rarity="Legendary",
+        power=5,
+        fit={role: 5 for role in SCORING_ROLES},
+        image=ImageMetadata(
+            url_or_ref="https://cdn.example.org/luffy.png",
+            status=ImageValidationStatus.PENDING,
+        ),
+    )
+    db.submit_for_review(one_piece_entry.character_id)
+
+    naruto_key = f"{naruto_entry.character_id}:{naruto_entry.image.url_or_ref}"
+    store.upsert_media_asset(
+        media_key=naruto_key,
+        character_id=naruto_entry.character_id,
+        universe_id="naruto",
+        source_url=naruto_entry.image.url_or_ref,
+        telegram_file_id="tg_cached_naruto",
+        channel_id="-100999888",
+        channel_message_id=41,
+        upload_status="uploaded",
+    )
+    one_piece_key = f"{one_piece_entry.character_id}:{one_piece_entry.image.url_or_ref}"
+    store.upsert_media_asset(
+        media_key=one_piece_key,
+        character_id=one_piece_entry.character_id,
+        universe_id="one_piece",
+        source_url=one_piece_entry.image.url_or_ref,
+        telegram_file_id="tg_cached_one_piece",
+        channel_id="-100999888",
+        channel_message_id=42,
+        upload_status="uploaded",
+    )
+    naruto_before = store.get_media_asset_by_character(naruto_entry.character_id)
+
+    captured: dict[str, list[str]] = {}
+    real_sync = MediaPipeline.sync_universe_media
+
+    async def spy_sync(self: MediaPipeline, sync_bot: Any, entries: Any, **kwargs: Any) -> MediaSyncResult:
+        captured["ids"] = [e.character_id for e in entries]
+        return await real_sync(self, sync_bot, entries, **kwargs)
+
+    monkeypatch.setattr(MediaPipeline, "sync_universe_media", spy_sync)
+    now = datetime.now(timezone.utc)
+
+    def _callback(update_id: int, data: str) -> dict[str, Any]:
+        return {
+            "update_id": update_id,
+            "callback_query": {
+                "id": f"cb_{update_id}",
+                "from": {"id": 1, "is_bot": False, "first_name": "Owner"},
+                "chat_instance": "ci1",
+                "data": data,
+                "message": {
+                    "message_id": 30,
+                    "date": int(now.timestamp()),
+                    "chat": {"id": 1, "type": "private"},
+                    "text": "Admin",
+                },
+            },
+        }
+
+    # The Media Manager exposes a per-universe upload scoped to One Piece.
+    await dp.feed_raw_update(bot, _callback(3001, "adm:media"))
+    media_edit = [c[1] for c in bot.calls if c[0] == "edit_message_text"][-1]
+    flat_cbs = [
+        btn.callback_data
+        for row in media_edit["reply_markup"].inline_keyboard
+        for btn in row
+    ]
+    assert "adm:mup:one_piece" in flat_cbs
+    assert "adm:mup:naruto" in flat_cbs
+
+    # Confirmation keeps the universe scope.
+    await dp.feed_raw_update(bot, _callback(3002, "adm:mup:one_piece"))
+    confirm_edit = [c[1] for c in bot.calls if c[0] == "edit_message_text"][-1]
+    confirm_cbs = [
+        btn.callback_data
+        for row in confirm_edit["reply_markup"].inline_keyboard
+        for btn in row
+    ]
+    assert "adm:mupc:0:one_piece" in confirm_cbs
+
+    # Only One Piece entries are handed to the media pipeline.
+    await dp.feed_raw_update(bot, _callback(3003, "adm:mupc:0:one_piece"))
+    assert captured["ids"] == ["one_piece_luffy"]
+    assert naruto_entry.character_id not in captured["ids"]
+    # The real sync ran: the cached One Piece asset was skipped, and the
+    # Naruto cache row is untouched by the scoped upload.
+    assert store.get_media_cache(one_piece_key) == "tg_cached_one_piece"
+    assert store.get_media_asset_by_character(naruto_entry.character_id) == naruto_before
+    result_edit = [c[1] for c in bot.calls if c[0] == "edit_message_text"][-1]
+    assert "Total scanned: <b>1</b>" in result_edit["text"]
+    assert "Skipped (cached): <b>1</b>" in result_edit["text"]
+
+
+@pytest.mark.asyncio
+async def test_preflight_failure_followup_keeps_confirmed_mode_and_scope(
+    tmp_path: Path,
+) -> None:
+    db, store, coordinator, dp, bot, entry = _setup_env(tmp_path)
+    # The real pipeline reports the channel preflight failure itself.
+    bot.fail_preflight = True
+    now = datetime.now(timezone.utc)
+
+    def _callback(update_id: int, data: str) -> dict[str, Any]:
+        return {
+            "update_id": update_id,
+            "callback_query": {
+                "id": f"cb_{update_id}",
+                "from": {"id": 1, "is_bot": False, "first_name": "Owner"},
+                "chat_instance": "ci1",
+                "data": data,
+                "message": {
+                    "message_id": 31,
+                    "date": int(now.timestamp()),
+                    "chat": {"id": 1, "type": "private"},
+                    "text": "Admin",
+                },
+            },
+        }
+
+    # A forced, universe-scoped sync that fails before upload must offer the
+    # same force-sync action and scope again, not a plain "Upload Missing".
+    await dp.feed_raw_update(bot, _callback(4001, "adm:mupc:1:naruto"))
+    result_edit = [c[1] for c in bot.calls if c[0] == "edit_message_text"][-1]
+    # No character was scanned, so the selection is reported separately.
+    assert "Selected: <b>1</b>" in result_edit["text"]
+    assert "Total scanned" not in result_edit["text"]
+    follow_cbs = [
+        btn.callback_data
+        for row in result_edit["reply_markup"].inline_keyboard
+        for btn in row
+    ]
+    assert "adm:msync:naruto" in follow_cbs
+    assert "adm:mup:naruto" not in follow_cbs
+
+    # The retry mode stays within the confirmed set as well.
+    await dp.feed_raw_update(bot, _callback(4002, "adm:mupc:2"))
+    retry_edit = [c[1] for c in bot.calls if c[0] == "edit_message_text"][-1]
+    retry_cbs = [
+        btn.callback_data
+        for row in retry_edit["reply_markup"].inline_keyboard
+        for btn in row
+    ]
+    assert "adm:mretry" in retry_cbs
+
+
+@pytest.mark.asyncio
+async def test_retry_failed_followup_keeps_universe_scope(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    db, store, coordinator, dp, bot, naruto_entry = _setup_env(tmp_path)
+    db.create_universe("one_piece", "One Piece", active=True)
+    one_piece_entry = db.add_character(
+        character_id="one_piece_luffy",
+        universe_id="one_piece",
+        name="Monkey D. Luffy",
+        canonical_version="Manga canon",
+        rarity="Legendary",
+        power=5,
+        fit={role: 5 for role in SCORING_ROLES},
+        image=ImageMetadata(
+            url_or_ref="https://cdn.example.org/luffy.png",
+            status=ImageValidationStatus.PENDING,
+        ),
+    )
+    db.submit_for_review(one_piece_entry.character_id)
+    for entry in (naruto_entry, one_piece_entry):
+        store.upsert_media_asset(
+            media_key=f"{entry.character_id}:{entry.image.url_or_ref}",
+            character_id=entry.character_id,
+            universe_id=entry.universe_id,
+            source_url=entry.image.url_or_ref,
+            telegram_file_id="",
+            channel_id="-100999888",
+            upload_status="failed",
+            last_error="boom",
+        )
+
+    captured: dict[str, Any] = {}
+
+    async def spy_sync(
+        self: MediaPipeline, sync_bot: Any, entries: Any, **kwargs: Any
+    ) -> MediaSyncResult:
+        captured["ids"] = [e.character_id for e in entries]
+        captured["only_failed"] = kwargs.get("only_failed")
+        result = MediaSyncResult(total=len(captured["ids"]), failed=1)
+        result.error_counts["boom"] = 1
+        return result
+
+    monkeypatch.setattr(MediaPipeline, "sync_universe_media", spy_sync)
+    now = datetime.now(timezone.utc)
+
+    def _callback(update_id: int, data: str) -> dict[str, Any]:
+        return {
+            "update_id": update_id,
+            "callback_query": {
+                "id": f"cb_{update_id}",
+                "from": {"id": 1, "is_bot": False, "first_name": "Owner"},
+                "chat_instance": "ci1",
+                "data": data,
+                "message": {
+                    "message_id": 32,
+                    "date": int(now.timestamp()),
+                    "chat": {"id": 1, "type": "private"},
+                    "text": "Admin",
+                },
+            },
+        }
+
+    await dp.feed_raw_update(bot, _callback(5001, "adm:mupc:2:one_piece"))
+    assert captured["only_failed"] is True
+    assert captured["ids"] == ["one_piece_luffy"]
+    retry_edit = [c[1] for c in bot.calls if c[0] == "edit_message_text"][-1]
+    retry_cbs = [
+        btn.callback_data
+        for row in retry_edit["reply_markup"].inline_keyboard
+        for btn in row
+    ]
+    assert "adm:mretry:one_piece" in retry_cbs
+    assert "adm:mretry" not in retry_cbs

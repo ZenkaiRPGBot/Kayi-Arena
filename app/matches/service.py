@@ -560,6 +560,17 @@ class MatchManager:
                     message="Universe no longer has an eligible published dataset",
                     challenge=chl,
                 )
+            if self.dataset_kind is DatasetKind.PRODUCTION:
+                # The universe was offered earlier; its current images must still
+                # pass the same gate before a named-universe match is pinned.
+                image_gate = getattr(self.db, "published_images_verified", None)
+                if image_gate is not None and not image_gate(dver):
+                    return ChallengeOperationResult(
+                        accepted=False,
+                        error_code=MatchManagementErrorCode.UNIVERSE_NOT_ELIGIBLE,
+                        message="Universe artwork is no longer verified",
+                        challenge=chl,
+                    )
 
             catalog, rarity_weights, pinned_version = self.db.export_draft_catalog(dver)
             if self._store is not None and hasattr(self._store, "list_disabled_gameplay_character_ids"):

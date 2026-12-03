@@ -114,6 +114,11 @@ def test_lifecycle_validation_and_publication_safeguards() -> None:
         db.create_universe("u_small", "Small", min_pool_size=13)
     assert e_min.value.code is DatabaseErrorCode.INVALID_UNIVERSE_CONFIG
 
+    # An id too long to fit Telegram callback_data is rejected up front.
+    with pytest.raises(DatabaseError) as e_long:
+        db.create_universe("u" * 54, "Too Long")
+    assert e_long.value.code is DatabaseErrorCode.INVALID_UNIVERSE_CONFIG
+
     # Invalid rarity rejected
     with pytest.raises(DatabaseError) as e_rar:
         db.add_character(

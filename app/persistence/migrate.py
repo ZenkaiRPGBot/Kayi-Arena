@@ -118,6 +118,7 @@ def migrate_sqlite_to_mongo(
             channel_message_id=r.get("channel_message_id"),
             bot_username=str(r.get("bot_username", "")),
             image_hash=str(r.get("image_hash", "")),
+            source_checksum=str(r.get("source_checksum", "")),
             verification_status=str(r.get("verification_status", "pending")),
             upload_status=str(r.get("upload_status", "uploaded")),
             attribution=str(r.get("attribution", "")),

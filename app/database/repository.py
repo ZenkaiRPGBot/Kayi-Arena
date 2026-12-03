@@ -21,6 +21,7 @@ from app.database.models import (
     EvidenceItem,
     ImageMetadata,
     ImageValidationStatus,
+    MAX_UNIVERSE_ID_BYTES,
     RARITY_SET,
     RARITY_TIERS,
     SpeciesKind,
@@ -276,6 +277,11 @@ class CharacterDatabase:
             raise DatabaseError(
                 DatabaseErrorCode.INVALID_UNIVERSE_CONFIG,
                 "universe_id and name must be non-empty strings",
+            )
+        if len(uid.encode("utf-8")) > MAX_UNIVERSE_ID_BYTES:
+            raise DatabaseError(
+                DatabaseErrorCode.INVALID_UNIVERSE_CONFIG,
+                f"universe_id must be at most {MAX_UNIVERSE_ID_BYTES} bytes",
             )
         if type(min_pool_size) is not int or min_pool_size < MIN_POOL_SIZE:
             raise DatabaseError(
@@ -715,15 +721,28 @@ class CharacterDatabase:
         character_id: str,
         image: ImageMetadata,
         *,
+        artwork: Mapping[str, Any] | None = None,
         now: str | None = None,
     ) -> CharacterEntry:
         self.get_character_entry(character_id)
         ts = now or _utc_now()
         with self.transaction():
-            self._conn.execute(
-                "UPDATE characters SET image_json = ?, updated_at = ? WHERE character_id = ?",
-                (json.dumps(image.to_dict(), sort_keys=True), ts, character_id),
-            )
+            if artwork is None:
+                self._conn.execute(
+                    "UPDATE characters SET image_json = ?, updated_at = ? WHERE character_id = ?",
+                    (json.dumps(image.to_dict(), sort_keys=True), ts, character_id),
+                )
+            else:
+                self._conn.execute(
+                    "UPDATE characters SET image_json = ?, artwork_json = ?, updated_at = ? "
+                    "WHERE character_id = ?",
+                    (
+                        json.dumps(image.to_dict(), sort_keys=True),
+                        json.dumps(dict(artwork), sort_keys=True, default=str),
+                        ts,
+                        character_id,
+                    ),
+                )
         return self.get_character_entry(character_id)
 
     @transactional_method
@@ -1053,6 +1072,61 @@ class CharacterDatabase:
         ).fetchone()
         return row["dataset_version"] if row is not None else None
 
+    def _published_images_verified(self, dataset_version: str) -> bool:
+        """Whether every character in a publication still has a verified image.
+
+        Published versions are immutable, but the live catalogue image can be
+        replaced or invalidated afterwards (for example when startup restores a
+        snapshot whose artwork has since become pending). Production selection
+        must follow the live image gate, not just the existence of a version.
+        """
+        rows = self._conn.execute(
+            """
+            SELECT r.character_id AS character_id, c.image_json AS image_json
+            FROM published_dataset_records r
+            LEFT JOIN characters c ON c.character_id = r.character_id
+            WHERE r.dataset_version = ?
+            """,
+            (dataset_version,),
+        ).fetchall()
+        if not rows:
+            return False
+        # Every manifest member must have a live catalogue row; a missing record
+        # row would otherwise let the image scan pass vacuously.
+        try:
+            manifest = self.load_manifest(dataset_version)
+            manifest_ids = {r.character_id for r in manifest.records}
+        except (
+            DatabaseError,
+            DatasetValidationError,
+            KeyError,
+            AttributeError,
+            TypeError,
+            ValueError,
+        ):
+            return False
+        stored_ids = {row["character_id"] for row in rows}
+        if stored_ids != manifest_ids:
+            return False
+        for row in rows:
+            if row["image_json"] is None:
+                # The published character no longer exists in the catalogue.
+                return False
+            try:
+                stored = json.loads(row["image_json"] or "{}")
+            except (TypeError, ValueError):
+                return False
+            if not isinstance(stored, dict):
+                return False
+            status = str(stored.get("status") or "")
+            if status != ImageValidationStatus.VERIFIED.value:
+                return False
+        return True
+
+    def published_images_verified(self, dataset_version: str) -> bool:
+        """Public gate: every character's current image is still verified."""
+        return self._published_images_verified(dataset_version)
+
     def list_eligible_universes(
         self,
         *,
@@ -1061,8 +1135,14 @@ class CharacterDatabase:
         """Return active universes that have at least one published dataset of ``kind``."""
         eligible: list[Universe] = []
         for universe in self.list_universes(active_only=True):
-            if self.get_latest_published_version(universe.universe_id, kind=kind) is not None:
-                eligible.append(universe)
+            version = self.get_latest_published_version(universe.universe_id, kind=kind)
+            if version is None:
+                continue
+            if kind is DatasetKind.PRODUCTION and not self._published_images_verified(
+                version
+            ):
+                continue
+            eligible.append(universe)
         return tuple(eligible)
 
     def get_health_report(self, dataset_version: str) -> dict[str, Any]:

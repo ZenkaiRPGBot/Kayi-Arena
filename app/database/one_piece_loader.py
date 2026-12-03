@@ -10,15 +10,18 @@ from __future__ import annotations
 
 import hashlib
 import json
-from collections.abc import Sequence
+import logging
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from app.database.errors import DatabaseError, DatabaseErrorCode
 from app.database.io import import_catalogue_batch, import_evaluation_batch
-from app.database.models import EvaluationStatus
+from app.database.models import EvaluationStatus, ImageMetadata, ImageValidationStatus
 from app.scoring import DatasetKind
+
+logger = logging.getLogger(__name__)
 
 ONE_PIECE_UNIVERSE_ID = "one_piece"
 ONE_PIECE_UNIVERSE_NAME = "One Piece"
@@ -94,6 +97,44 @@ def _load_artwork_lookup(artwork_manifest_path: Path | None) -> dict[str, dict[s
         return {}
 
 
+UNRESOLVED_USAGE = "unresolved_wiki_fair_use_pending_owner_clearance"
+# A negative rights decision must never be treated as clearance just because the
+# free-text status is non-empty.
+DENIED_USAGE_STATUSES = {
+    "denied",
+    "prohibited",
+    "rejected",
+    "not_permitted",
+    "no_permission",
+    "forbidden",
+}
+
+
+def _artwork_is_cleared(art: Mapping[str, Any]) -> bool:
+    """Whether the reviewed metadata can mark a stored image as verified."""
+    usage_rights_status = (
+        str(art.get("usage_rights_status") or "").strip().lower() or UNRESOLVED_USAGE
+    )
+    return bool(
+        art.get("publication_cleared")
+        and not art.get("publication_blocked_reason")
+        and not art.get("checksum_changed_since_review")
+        and not art.get("checksum_review_required")
+        and art.get("checksum_recheck_status") != "bytes_changed"
+        and (art.get("usage_permission_cleared") or art.get("usage_rights_cleared"))
+        and art.get("technical_validation_status") == "technically_valid_candidate"
+        and art.get("identity_verification_status") in {"verified", "correctly_matched"}
+        and art.get("incarnation_verification_status") in {"verified", "correctly_matched"}
+        and art.get("candidate_image_url")
+        and usage_rights_status
+        not in {UNRESOLVED_USAGE, "unresolved", "unknown", ""}
+        and usage_rights_status not in DENIED_USAGE_STATUSES
+        # Reviewed metadata that records other visible characters cannot be
+        # published, matching the collector's contact-sheet rule.
+        and art.get("unrelated_characters_absent") is not False
+    )
+
+
 def _attach_artwork_metadata(
     rows: list[dict[str, Any]],
     artwork_by_cid: dict[str, dict[str, Any]],
@@ -107,23 +148,13 @@ def _attach_artwork_metadata(
         if not art:
             enriched.append(row)
             continue
-        unresolved_usage = "unresolved_wiki_fair_use_pending_owner_clearance"
         usage_rights_status = (
-            str(art.get("usage_rights_status") or "").strip() or unresolved_usage
+            str(art.get("usage_rights_status") or "").strip() or UNRESOLVED_USAGE
         )
-        is_cleared = bool(
-            art.get("publication_cleared")
-            and art.get("technical_validation_status") == "technically_valid_candidate"
-            and art.get("identity_verification_status") in {"verified", "correctly_matched"}
-            and bool(art.get("candidate_image_url"))
-            and usage_rights_status not in {
-                unresolved_usage,
-                "unresolved",
-                "unknown",
-            }
-        )
+        is_cleared = _artwork_is_cleared(art)
         technically_valid = art.get("technical_validation_status") == "technically_valid_candidate"
         identity_verified = art.get("identity_verification_status") in {"verified", "correctly_matched"}
+        checksum = str(art.get("checksum") or art.get("sha256") or "")
         copy_row = dict(row)
         # Separate artwork metadata; audited evaluation values are never touched.
         copy_row["image"] = {
@@ -132,17 +163,29 @@ def _attach_artwork_metadata(
             "mime_type": art.get("mime_type", ""),
             "width": art.get("width"),
             "height": art.get("height"),
-            "checksum": art.get("checksum", art.get("sha256", "")),
+            "checksum": checksum,
             "status": "verified" if is_cleared else "pending",
         }
-        copy_row["artwork"] = {
+        artwork_payload = {
             "canonical_incarnation": art.get("canonical_incarnation", ""),
             "wiki_page_title": art.get("wiki_page_title", ""),
             "source_attribution": art.get("source_attribution", ""),
             "candidate_image_url": art.get("candidate_image_url") or "",
+            "rejected_candidate_image_url": art.get("rejected_candidate_image_url", ""),
+            "checksum": checksum,
+            "checksum_changed_since_review": bool(
+                art.get("checksum_changed_since_review")
+            ),
+            "checksum_review_required": bool(art.get("checksum_review_required")),
+            "checksum_recheck_status": str(art.get("checksum_recheck_status") or ""),
             "technical_validation_status": art.get("technical_validation_status", "unreviewed"),
             "technical_validation": art.get("technical_validation", {}),
             "identity_verification_status": art.get("identity_verification_status", "unreviewed"),
+            "identity_verification_method": art.get("identity_verification_method", ""),
+            "identity_verified_on": art.get("identity_verified_on", ""),
+            "incarnation_verification_status": art.get("incarnation_verification_status", "unreviewed"),
+            "verification_notes": art.get("verification_notes", ""),
+            "replacement_reason": art.get("replacement_reason", ""),
             "appropriate_visual_representation": art.get("appropriate_visual_representation"),
             "unrelated_characters_absent": art.get("unrelated_characters_absent"),
             "incorrect_transformations_absent": art.get("incorrect_transformations_absent"),
@@ -150,11 +193,19 @@ def _attach_artwork_metadata(
             "usage_rights_status": usage_rights_status,
             "usage_permission_cleared": bool(art.get("usage_permission_cleared") or art.get("usage_rights_cleared")),
             "publication_cleared": bool(art.get("publication_cleared")),
+            "publication_blocked_reason": str(art.get("publication_blocked_reason") or ""),
             "telegram_caching_status": art.get("telegram_caching_status", "not_cached"),
             "telegram_file_id_present": bool(art.get("telegram_file_id")),
             "technically_valid": technically_valid,
             "identity_verified": identity_verified,
         }
+        if art.get("checksum_changed_since_review") or art.get(
+            "checksum_recheck_status"
+        ) == "bytes_changed":
+            # The initial import consumes this revision too, so a later
+            # operator verification is not treated as stale on the next load.
+            artwork_payload["checksum_change_applied"] = checksum
+        copy_row["artwork"] = artwork_payload
         enriched.append(copy_row)
         continue
     return enriched
@@ -228,6 +279,249 @@ def load_one_piece_into_db(
             cat_res = import_catalogue_batch(view, cat_batch)
             newly_imported = cat_res.imported_count
 
+        # Reconcile auto-staged artwork that the reviewed manifest owns:
+        # - an image the manifest explicitly replaced, or
+        # - a candidate whose bytes changed at the same URL (the old review and
+        #   checksum no longer describe what the URL now serves).
+        # Operator-set artwork (any other URL) is left untouched.
+        if artwork_by_cid:
+            def _reconcile_kind(row: dict[str, Any]) -> str | None:
+                """Return "image"/"metadata" when the stored row is stale."""
+                art = artwork_by_cid.get(row["character_id"]) or {}
+                current = existing.get(row["character_id"])
+                if current is None:
+                    return None
+                stored = current.image
+                replaced_urls = {
+                    str(item)
+                    for item in (art.get("replaced_candidate_image_urls") or [])
+                    if item
+                }
+                if art.get("replaced_candidate_image_url"):
+                    replaced_urls.add(str(art["replaced_candidate_image_url"]))
+                # The current candidate is never a "replaced" predecessor, even
+                # if history still lists it (A -> B -> A).
+                replaced_urls.discard(str(art.get("candidate_image_url") or ""))
+                if stored.url_or_ref and stored.url_or_ref in replaced_urls:
+                    return "image"
+                rejected = str(art.get("rejected_candidate_image_url") or "")
+                if rejected and stored.url_or_ref == rejected:
+                    # The collector no longer treats this stored URL as
+                    # renderable artwork. It is collector-owned, not an
+                    # operator selection, so its review must be invalidated.
+                    return "image"
+                if not stored.url_or_ref:
+                    # A later manifest candidate may be adopted only when the
+                    # empty reference came from manifest staging (the stored
+                    # artwork also has no candidate) or from this manifest's
+                    # rejection; an operator-cleared reference stays untouched.
+                    stored_art_pre = dict(current.artwork or {})
+                    rejected = str(art.get("rejected_candidate_image_url") or "")
+                    candidate = str(art.get("candidate_image_url") or "")
+                    staged_empty = not str(
+                        stored_art_pre.get("candidate_image_url") or ""
+                    )
+                    if candidate and staged_empty:
+                        # The initial manifest had no candidate, so the empty
+                        # image was never an operator decision; adopt the first
+                        # candidate now that one exists.
+                        return "image"
+                    if (
+                        candidate
+                        and rejected
+                        and str(
+                            stored_art_pre.get("rejected_candidate_image_url") or ""
+                        )
+                        == rejected
+                    ):
+                        return "image"
+                    return None
+                if stored.url_or_ref != art.get("candidate_image_url"):
+                    # Operator-set URL: never overwrite it.
+                    return None
+                manifest_checksum = str(art.get("checksum") or art.get("sha256") or "")
+                if manifest_checksum and stored.checksum:
+                    if stored.checksum != manifest_checksum:
+                        # The same URL serves different bytes than the stored
+                        # review attests. A missing stored checksum is "unknown"
+                        # (e.g. an operator verified manually), not a mismatch.
+                        return "image"
+                elif (
+                    art.get("checksum_recheck_status") == "bytes_changed"
+                    or art.get("checksum_changed_since_review")
+                ) and not stored.checksum:
+                    # The collector explicitly observed new bytes. Apply each
+                    # observed revision once so an operator's later verification
+                    # is not invalidated again by the same stale event.
+                    marker = str(manifest_checksum or "")
+                    if str((current.artwork or {}).get("checksum_change_applied") or "") != marker:
+                        return "image"
+                stored_art = dict(current.artwork or {})
+                valid_review = {"verified", "correctly_matched"}
+                if stored_art.get("identity_verification_status") in valid_review and (
+                    art.get("identity_verification_status") not in valid_review
+                ):
+                    # A revoked identity review invalidates the stored image even
+                    # when unresolved usage rights already made it unpublishable.
+                    return "image"
+                if stored_art.get(
+                    "incarnation_verification_status"
+                ) in valid_review and (
+                    art.get("incarnation_verification_status") not in valid_review
+                ):
+                    # The selected incarnation review was revoked; the stored
+                    # image may depict a different incarnation.
+                    return "image"
+                if (
+                    stored_art.get("technical_validation_status")
+                    == "technically_valid_candidate"
+                    and art.get("technical_validation_status")
+                    != "technically_valid_candidate"
+                ):
+                    return "image"
+                if (
+                    stored_art.get("unrelated_characters_absent") is not False
+                    and art.get("unrelated_characters_absent") is False
+                ):
+                    # A newly recorded visible character invalidates the review.
+                    return "image"
+                stored_usage = (
+                    str(stored_art.get("usage_rights_status") or "").strip().lower()
+                )
+                manifest_usage = (
+                    str(art.get("usage_rights_status") or "").strip().lower()
+                )
+                if (
+                    manifest_usage in DENIED_USAGE_STATUSES
+                    and stored_usage not in DENIED_USAGE_STATUSES
+                ):
+                    # An explicit rights denial must revoke a manually verified
+                    # image even though unresolved rights already made both
+                    # aggregate clearance predicates false.
+                    return "image"
+                if (
+                    stored.status is ImageValidationStatus.VERIFIED
+                    and bool(stored_art.get("publication_cleared"))
+                    and not _artwork_is_cleared(stored_art)
+                    and not _artwork_is_cleared(art)
+                    and not art.get("checksum_changed_since_review")
+                    and not stored_art.get("checksum_changed_since_review")
+                    and art.get("checksum_recheck_status") != "bytes_changed"
+                ):
+                    # A legacy import (or a manual verification) marked this
+                    # image verified without the approvals the current rule
+                    # requires. With no revoked review input left to explain the
+                    # difference, the stored verification is unsupported.
+                    return "image"
+                if _artwork_is_cleared(stored_art) != _artwork_is_cleared(art):
+                    # Usage rights or the clearance flag changed the effective
+                    # verified state. A matching stored digest still satisfies an
+                    # unreviewed-baseline flag; every other change revokes.
+                    manifest_checksum = str(
+                        art.get("checksum") or art.get("sha256") or ""
+                    )
+                    only_checksum_flag_changed = bool(
+                        stored.status is ImageValidationStatus.VERIFIED
+                        and stored.checksum
+                        and manifest_checksum
+                        and stored.checksum == manifest_checksum
+                        and art.get("checksum_review_required")
+                        and not stored_art.get("checksum_review_required")
+                        and _artwork_is_cleared(
+                            {**art, "checksum_review_required": False}
+                        )
+                        == _artwork_is_cleared(stored_art)
+                    )
+                    if not only_checksum_flag_changed:
+                        return "image"
+                if (
+                    stored.status is ImageValidationStatus.VERIFIED
+                    and art.get("checksum_review_required")
+                ):
+                    # The collector recorded an unreviewed baseline digest for
+                    # the current bytes. A VERIFIED image may publish only after
+                    # an operator confirms those exact bytes, recorded as a
+                    # matching stored checksum; otherwise it must stay pending.
+                    manifest_checksum = str(
+                        art.get("checksum") or art.get("sha256") or ""
+                    )
+                    if not (
+                        stored.checksum
+                        and manifest_checksum
+                        and stored.checksum == manifest_checksum
+                    ):
+                        return "image"
+                stored_block = str(stored_art.get("publication_blocked_reason") or "")
+                manifest_block = str(art.get("publication_blocked_reason") or "")
+                if stored_block != manifest_block:
+                    return "image"
+                expected = _attach_artwork_metadata([row], artwork_by_cid)[0]["artwork"]
+                stored_compare = {
+                    k: v
+                    for k, v in stored_art.items()
+                    if k != "checksum_change_applied"
+                }
+                expected_compare = {
+                    k: v
+                    for k, v in expected.items()
+                    if k != "checksum_change_applied"
+                }
+                if stored_compare != expected_compare:
+                    # New descriptive review fields (e.g. verification notes on
+                    # an upgraded database) still need to be backfilled.
+                    return "metadata"
+                if (
+                    expected.get("checksum_change_applied")
+                    and not stored_art.get("checksum_change_applied")
+                ):
+                    # Existing rows receive the one-time marker; this is a
+                    # metadata-only write and must not repeat on later loads.
+                    return "metadata"
+                return None
+
+            for row in rows:
+                kind = _reconcile_kind(row)
+                if kind is None:
+                    continue
+                enriched = _attach_artwork_metadata([row], artwork_by_cid)[0]
+                current = existing[row["character_id"]]
+                art = artwork_by_cid.get(row["character_id"]) or {}
+                artwork_payload = dict(enriched.get("artwork") or {})
+                applied_marker = str(
+                    (current.artwork or {}).get("checksum_change_applied") or ""
+                )
+                if applied_marker:
+                    artwork_payload["checksum_change_applied"] = applied_marker
+                if kind == "metadata":
+                    # Only descriptive fields changed: keep the operator's image
+                    # metadata, status, and checksum untouched.
+                    image_obj = current.image
+                else:
+                    img = enriched["image"]
+                    if art.get("checksum_changed_since_review") or (
+                        art.get("checksum_recheck_status") == "bytes_changed"
+                    ):
+                        artwork_payload["checksum_change_applied"] = str(
+                            art.get("checksum") or art.get("sha256") or ""
+                        )
+                    image_obj = ImageMetadata(
+                        url_or_ref=str(img.get("url_or_ref", "")),
+                        source_ref=str(img.get("source_ref", "")),
+                        mime_type=str(img.get("mime_type", "")),
+                        width=img.get("width"),
+                        height=img.get("height"),
+                        checksum=str(img.get("checksum", "")),
+                        status=ImageValidationStatus(
+                            str(img.get("status") or ImageValidationStatus.PENDING.value)
+                        ),
+                    )
+                view.update_image_metadata(
+                    row["character_id"],
+                    image_obj,
+                    artwork=artwork_payload,
+                    now=now,
+                )
+
         if eval_rows_to_import:
             eval_batch = {
                 "format_version": payload["format_version"],
@@ -237,8 +531,19 @@ def load_one_piece_into_db(
             }
             import_evaluation_batch(view, eval_batch)
 
+        target_ids: list[str] | None = None
         if publish:
-            target_ids = validated_ids if validated_ids is not None else [r["character_id"] for r in rows]
+            target_ids = (
+                validated_ids
+                if validated_ids is not None
+                else [r["character_id"] for r in rows]
+            )
+        elif validated_ids is not None:
+            # An explicit owner-approved selection is applied even when this
+            # call only restores activation (startup fallback after a blocked
+            # publication). Publication itself stays gated below.
+            target_ids = validated_ids
+        if target_ids is not None:
             for cid in target_ids:
                 entry = view.get_character_entry(cid)
                 if entry.status is EvaluationStatus.DRAFT:
@@ -247,6 +552,8 @@ def load_one_piece_into_db(
                 if entry.status is EvaluationStatus.REVIEW:
                     view.approve_character(cid, now=now)
 
+        if publish:
+            assert target_ids is not None
             latest_ver = view.get_latest_published_version(ONE_PIECE_UNIVERSE_ID, kind=dataset_kind)
             should_publish = latest_ver is None
             if latest_ver is not None:
@@ -258,6 +565,22 @@ def load_one_piece_into_db(
                             "provide a new dataset_version to publish updated selection."
                         )
                     should_publish = True
+                elif dataset_kind is DatasetKind.PRODUCTION:
+                    # The immutable version is reused below without republishing,
+                    # so verify the live catalogue still passes the image gate.
+                    blocked = [
+                        cid
+                        for cid in target_ids
+                        if view.get_character_entry(cid).image.status
+                        is not ImageValidationStatus.VERIFIED
+                    ]
+                    if blocked:
+                        raise DatabaseError(
+                            DatabaseErrorCode.PUBLICATION_BLOCKED,
+                            "Production publication blocked: "
+                            f"{blocked[0]!r} image is "
+                            f"{view.get_character_entry(blocked[0]).image.status.value}",
+                        )
             if should_publish:
                 view.publish_dataset(
                     universe_id=ONE_PIECE_UNIVERSE_ID,
@@ -307,15 +630,37 @@ def bootstrap_one_piece_database(
         approved_ids = snap_data.get("approved_character_ids")
         if snap_data.get("universe_id") == ONE_PIECE_UNIVERSE_ID and approved_ids:
             ver = str(snap_data.get("dataset_version") or "one_piece-v1.0.0")
-            return load_one_piece_into_db(
-                db,
-                dataset_path=dataset_path,
-                activate=True,
-                publish=True,
-                approved_character_ids=approved_ids,
-                dataset_version=ver,
-                now=now,
-            )
+            try:
+                return load_one_piece_into_db(
+                    db,
+                    dataset_path=dataset_path,
+                    activate=True,
+                    publish=True,
+                    approved_character_ids=approved_ids,
+                    dataset_version=ver,
+                    now=now,
+                )
+            except DatabaseError as exc:
+                if exc.code is not DatabaseErrorCode.PUBLICATION_BLOCKED:
+                    raise
+                # One pending image (e.g. artwork awaiting rights clearance)
+                # must not stop startup for every universe. The transaction
+                # rolled back, so restore the approved activation without
+                # publishing; publication resumes once the image is verified.
+                logger.warning(
+                    "One Piece publication skipped at startup: %s. "
+                    "Activating without a published dataset.",
+                    exc,
+                )
+                return load_one_piece_into_db(
+                    db,
+                    dataset_path=dataset_path,
+                    activate=True,
+                    publish=False,
+                    approved_character_ids=approved_ids,
+                    dataset_version=ver,
+                    now=now,
+                )
 
     return load_one_piece_into_db(
         db,

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -41,6 +42,18 @@ def test_create_match_store_defaults_to_sqlite(tmp_path: Path) -> None:
     assert isinstance(char_db, CharacterDatabase)
     store.close()
     char_db.close()
+
+
+def test_mongo_image_gate_withholds_publication_for_malformed_image_data() -> None:
+    fake_db = _FakeMongoDatabase()
+    fake_db["characters"].insert_one(
+        {"_id": "c1", "image": ["not", "a", "mapping"]}
+    )
+    mdb = MongoCharacterDatabase(database=fake_db)
+    mdb.load_manifest = lambda _version: SimpleNamespace(  # type: ignore[method-assign]
+        records=[SimpleNamespace(character_id="c1")]
+    )
+    assert mdb.published_images_verified("v1") is False
 
 
 def test_mongo_character_database_naruto_bootstrap_and_dataset_pinning() -> None:
