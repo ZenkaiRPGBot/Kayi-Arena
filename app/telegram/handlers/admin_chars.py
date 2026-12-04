@@ -271,7 +271,10 @@ def render_char_browser_v2(
         ]
         if access is None or access.is_owner:
             batch_rows.append(
-                (RichButton("🚀 Approve & Publish All Eligible", callback_data=f"adm:chapppub:{universe_id}", style=STYLE_SUCCESS),)
+                (
+                    RichButton("🚀 Approve & Publish All Eligible", callback_data=f"adm:chapppub:{universe_id}", style=STYLE_SUCCESS),
+                    RichButton("📝 Publish All Descriptions", callback_data=f"adm:chdescpuball:{universe_id}"),
+                )
             )
         blocks.append(
             RichCollapsibleSection(
@@ -1328,3 +1331,51 @@ def reconcile_owner_approved_characters(db: Any, store: Any) -> int:
             except Exception:
                 continue
     return reconciled
+
+
+def approve_and_publish_all_descriptions(
+    coordinator: ArenaTelegramCoordinator,
+    *,
+    universe_id: str,
+    actor_id: str,
+) -> dict[str, int]:
+    """Approve and publish all non-empty staged/candidate descriptions for a universe, preserving newer published edits."""
+    published = 0
+    preserved = 0
+    missing = 0
+    for ch in coordinator.db.list_characters(universe_id):
+        existing_state = (
+            coordinator.store.get_character_description_state(ch.character_id)
+            if coordinator.store
+            else None
+        )
+        if existing_state and existing_state.get("approved") and str(existing_state.get("published_text") or "").strip():
+            preserved += 1
+            continue
+        draft_txt = str((existing_state or {}).get("draft_text") or "").strip()
+        if not draft_txt:
+            info = coordinator.public_info_map.get(ch.character_id)
+            if info is not None:
+                draft_txt = (info.draft_description or info.overview or "").strip()
+        if not draft_txt:
+            missing += 1
+            continue
+        if coordinator.store:
+            coordinator.store.save_character_description_state(
+                ch.character_id,
+                draft_text=draft_txt,
+                published_text=draft_txt,
+                approved=True,
+                updated_by=actor_id,
+                published_at=ch.updated_at,
+            )
+        coordinator.apply_published_description(ch.character_id, draft_txt, approved=True)
+        published += 1
+    coordinator.record_admin_audit(
+        actor_id,
+        "bulk_descriptions_published",
+        target_type="universe",
+        target_id=universe_id,
+        details={"published": published, "preserved": preserved, "missing": missing},
+    )
+    return {"published": published, "preserved": preserved, "missing": missing}

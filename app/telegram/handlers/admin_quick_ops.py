@@ -782,6 +782,37 @@ async def cmd_quick_approveall(message: Message, coordinator: ArenaTelegramCoord
     await _reply(coordinator, message.chat.id, "\n".join(lines))
 
 
+async def cmd_quick_approvedescs(message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> None:
+    from app.telegram.handlers.admin_chars import approve_and_publish_all_descriptions
+
+    if not await _private_gate(message, coordinator, "approvedescs"):
+        return
+    if not access.is_owner:
+        await _reply(coordinator, message.chat.id, "⛔ Owner-only command.")
+        return
+    args = split_command_args(message.text)
+    if not args:
+        await _reply(coordinator, message.chat.id, "❌ Usage: <code>/approvedescs &lt;universe&gt;</code>")
+        return
+    uid = args[0].strip().lower()
+    try:
+        coordinator.db.get_universe(uid)
+    except Exception:
+        await _reply(coordinator, message.chat.id, f"❌ Unknown universe <code>{esc_html(uid)}</code>.")
+        return
+    res = approve_and_publish_all_descriptions(
+        coordinator, universe_id=uid, actor_id=str(message.from_user.id)
+    )
+    await _reply(
+        coordinator,
+        message.chat.id,
+        f"📝 <b>Descriptions Published · {esc_html(uid)}</b>\n"
+        f"• Newly Published: <b>{res['published']}</b>\n"
+        f"• Newer Preserved: <b>{res['preserved']}</b>\n"
+        f"• Missing Source Text: <b>{res['missing']}</b>",
+    )
+
+
 async def cmd_quick_mediafailed(message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> None:
     if not await _private_gate(message, coordinator, "mediafailed"):
         return

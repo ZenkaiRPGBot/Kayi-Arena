@@ -441,7 +441,23 @@ async def _run_universe_media_sync(
         if ch.character_id in processed:
             continue
         asset = coordinator.store.get_media_asset_by_character(ch.character_id) if coordinator.store else None
-        if mode == "sync" and asset and asset.get("upload_status") == "uploaded" and asset.get("telegram_file_id"):
+        raw_ref = ch.image.url_or_ref.strip()
+        is_valid_cached = bool(
+            asset
+            and asset.get("upload_status") == "uploaded"
+            and str(asset.get("telegram_file_id") or "").strip()
+            and (
+                not coordinator.config.media_channel_id
+                or asset.get("channel_message_id") is not None
+                or str(asset.get("channel_id") or "").strip()
+            )
+            and (
+                not raw_ref
+                or str(asset.get("source_url") or "").strip() == raw_ref
+                or not (ch.image.checksum or "").strip()
+            )
+        )
+        if mode == "sync" and is_valid_cached:
             skipped += 1
         elif mode == "retry" and (not asset or asset.get("upload_status") != "failed"):
             skipped += 1

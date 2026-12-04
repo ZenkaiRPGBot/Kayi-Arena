@@ -782,39 +782,41 @@ class MediaPipeline:
             if existing:
                 return existing, None
 
-        if not raw_ref.startswith(("http://", "https://")) and ":" not in raw_ref:
-            if self._store is not None:
-                self._store.upsert_media_asset(
-                    media_key=cache_key,
-                    character_id=entry.character_id,
-                    universe_id=entry.universe_id,
-                    source_url=raw_ref,
-                    telegram_file_id=raw_ref,
-                    channel_id=str(channel_id),
-                    bot_username=bot_username,
-                    source_checksum=entry.image.checksum or "",
-                    verification_status=entry.image.status.value,
-                    upload_status="uploaded",
-                    attribution=entry.image.source_ref,
-                    last_error="",
-                )
-            return raw_ref, None
-
         caption = (
             f"Kayi Arena Media | {entry.name} ({entry.character_id})\n"
             f"Universe: {entry.universe_id} | Rarity: {entry.rarity}"
         )
         file_obj: Any = None
         digest = entry.image.checksum or ""
+        if not raw_ref.startswith(("http://", "https://")) and ":" not in raw_ref:
+            if not channel_id:
+                if self._store is not None:
+                    self._store.upsert_media_asset(
+                        media_key=cache_key,
+                        character_id=entry.character_id,
+                        universe_id=entry.universe_id,
+                        source_url=raw_ref,
+                        telegram_file_id=raw_ref,
+                        channel_id=str(channel_id),
+                        bot_username=bot_username,
+                        source_checksum=entry.image.checksum or "",
+                        verification_status=entry.image.status.value,
+                        upload_status="uploaded",
+                        attribution=entry.image.source_ref,
+                        last_error="",
+                    )
+                return raw_ref, None
+            file_obj = raw_ref
         try:
-            jpg_bytes, digest = await self.download_and_prepare(
-                raw_ref,
-                rarity=entry.rarity,
-                client=client,
-                resolve_dns=resolve_dns,
-                expected_sha256=entry.image.checksum or None,
-            )
-            file_obj = BufferedInputFile(jpg_bytes, filename=f"{entry.character_id}.jpg")
+            if file_obj is None:
+                jpg_bytes, digest = await self.download_and_prepare(
+                    raw_ref,
+                    rarity=entry.rarity,
+                    client=client,
+                    resolve_dns=resolve_dns,
+                    expected_sha256=entry.image.checksum or None,
+                )
+                file_obj = BufferedInputFile(jpg_bytes, filename=f"{entry.character_id}.jpg")
         except UnsafeMediaURLError as exc:
             err_msg = str(exc)
             if _artwork_revision_state() == "superseded":
@@ -1981,6 +1983,37 @@ async def _replace_character_artwork_locked(
         telegram_file_id = ref
 
     if telegram_file_id:
+        new_img = ImageMetadata(
+            url_or_ref=telegram_file_id,
+            status=ImageValidationStatus.VERIFIED,
+            source_ref=entry.image.source_ref,
+            checksum="",
+        )
+        posted_file_id = telegram_file_id
+        if coordinator.config.media_channel_id:
+            candidate_entry = _replace(
+                entry,
+                image=new_img,
+                artwork=_owner_artwork_fields(entry.artwork),
+            )
+            uploaded_id, upload_err = await coordinator.media_resolver._pipeline.upload_character_media_detailed(
+                coordinator.bot,
+                candidate_entry,
+                channel_id=coordinator.config.media_channel_id,
+                bot_username=coordinator.config.bot_username,
+                force=True,
+                entry_loader=None,
+            )
+            if not uploaded_id:
+                return ArtworkReplacementResult(
+                    ok=False,
+                    message=(
+                        f"❌ Artwork replacement failed for <b>{_esc_html(entry.name)}</b> "
+                        f"(previous artwork preserved): {_esc_html(upload_err or 'channel upload failed')}"
+                    ),
+                )
+            posted_file_id = uploaded_id
+
         if coordinator.store:
             coordinator.store.record_character_revision(
                 entry.character_id,
@@ -1990,55 +2023,53 @@ async def _replace_character_artwork_locked(
             )
         coordinator.media_resolver.invalidate_character_cache(entry)
         coordinator.invalidate_character_cache(entry.character_id)
-        new_img = ImageMetadata(
-            url_or_ref=telegram_file_id,
-            status=ImageValidationStatus.VERIFIED,
-            source_ref=entry.image.source_ref,
-            checksum="",
-        )
         updated_entry = coordinator.db.update_image_metadata(
             entry.character_id,
             new_img,
             artwork=_owner_artwork_fields(entry.artwork),
         )
-        coordinator.media_resolver.record_telegram_file_id(
-            updated_entry, telegram_file_id, source_checksum=""
-        )
-        await _cleanup_superseded_posts_for_character(
-            coordinator.bot, coordinator.store, entry.character_id
-        )
-        if coordinator.store:
-            cache_key = coordinator.media_resolver._cache_key(updated_entry, telegram_file_id)
-            coordinator.store.upsert_media_asset(
-                media_key=cache_key,
-                character_id=entry.character_id,
-                universe_id=entry.universe_id,
-                source_url=telegram_file_id,
-                telegram_file_id=telegram_file_id,
-                telegram_file_unique_id=telegram_file_unique_id,
-                channel_id=str(coordinator.config.media_channel_id or ""),
-                bot_username=coordinator.config.bot_username,
-                source_checksum="",
-                verification_status=updated_entry.image.status.value,
-                upload_status="uploaded",
-                attribution=updated_entry.image.source_ref,
-                last_error="",
+        if not coordinator.config.media_channel_id:
+            coordinator.media_resolver.record_telegram_file_id(
+                updated_entry, posted_file_id, source_checksum=""
             )
+            if coordinator.store:
+                cache_key = coordinator.media_resolver._cache_key(updated_entry, telegram_file_id)
+                coordinator.store.upsert_media_asset(
+                    media_key=cache_key,
+                    character_id=entry.character_id,
+                    universe_id=entry.universe_id,
+                    source_url=telegram_file_id,
+                    telegram_file_id=telegram_file_id,
+                    telegram_file_unique_id=telegram_file_unique_id,
+                    channel_id="",
+                    bot_username=coordinator.config.bot_username,
+                    source_checksum="",
+                    verification_status=updated_entry.image.status.value,
+                    upload_status="uploaded",
+                    attribution=updated_entry.image.source_ref,
+                    last_error="",
+                )
+        else:
+            cache_key = coordinator.media_resolver._cache_key(updated_entry, telegram_file_id)
+            coordinator.media_resolver._mem_put(cache_key, posted_file_id)
+            if coordinator.store:
+                coordinator.store.save_media_cache(cache_key, posted_file_id)
+        if coordinator.store:
             _persist_owner_artwork_override(
-                coordinator.store, entry.character_id, telegram_file_id, telegram_file_id=telegram_file_id
+                coordinator.store, entry.character_id, telegram_file_id, telegram_file_id=posted_file_id
             )
             coordinator.store.record_admin_action(
                 actor_id=actor_id,
                 action="replace_character_image_photo",
                 target_type="character",
                 target_id=entry.character_id,
-                details={"file_id_prefix": telegram_file_id[:16]},
+                details={"file_id_prefix": posted_file_id[:16], "posted_to_channel": bool(coordinator.config.media_channel_id)},
             )
         return ArtworkReplacementResult(
             ok=True,
             message=f"✅ Replaced & cached artwork for <b>{_esc_html(entry.name)}</b> (Ready for immediate use).",
             updated_entry=updated_entry,
-            uploaded_file_id=telegram_file_id,
+            uploaded_file_id=posted_file_id,
         )
 
     try:

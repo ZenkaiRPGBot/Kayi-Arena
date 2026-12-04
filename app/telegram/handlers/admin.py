@@ -566,6 +566,7 @@ _ACTION_PERMISSION_MAP: dict[str, str] = {
     "chappallc": "characters.approve",
     "chapppub": "characters.approve",
     "chapppubc": "characters.approve",
+    "chdescpuball": "descriptions.publish",
     "chreopen": "characters.edit",
     "dsets": "datasets.view",
     "dpub": "datasets.publish",
@@ -604,7 +605,7 @@ def _resolve_action_universe(
 ) -> str | None:
     if not args:
         return None
-    if action in {"uconf", "utog", "chflt", "chfltscreen", "chrange", "chreset", "chsearch", "chsuball", "chappall", "chappallc", "chapppub", "chapppubc", "dpub", "dpubt", "dpubc"}:
+    if action in {"uconf", "utog", "chflt", "chfltscreen", "chrange", "chreset", "chsearch", "chsuball", "chappall", "chappallc", "chapppub", "chapppubc", "chdescpuball", "dpub", "dpubt", "dpubc"}:
         return args[0]
     if action == "chars" and args[0] != "menu":
         return args[0]
@@ -1511,6 +1512,31 @@ async def _handle_admin_callback_inner(
             ),
         )
         await answer_callback_safe(query, f"Approved {res['approved_now']} characters.")
+        return
+
+    if action == "chdescpuball" and args:
+        from app.telegram.handlers.admin_chars import approve_and_publish_all_descriptions
+
+        if not access.is_owner:
+            await answer_callback_safe(query, "⛔ Owner-only action.", show_alert=True)
+            return
+        uid = args[0]
+        res = approve_and_publish_all_descriptions(coordinator, universe_id=uid, actor_id=actor_id)
+        await edit_message_text_safe(
+            coordinator.bot,
+            chat_id=chat_id,
+            message_id=msg_id,
+            text=(
+                f"📝 <b>Descriptions Published · {esc(uid)}</b>\n\n"
+                f"• Newly Published: <b>{res['published']}</b>\n"
+                f"• Newer Preserved: <b>{res['preserved']}</b>\n"
+                f"• Missing Source Text: <b>{res['missing']}</b>"
+            ),
+            reply_markup=InlineKeyboardMarkup(
+                inline_keyboard=[[_btn("« Back to Characters", f"adm:chars:{uid}:all:0")]]
+            ),
+        )
+        await answer_callback_safe(query, f"Published {res['published']} descriptions.")
         return
 
     # ------------------------------------------------------------------

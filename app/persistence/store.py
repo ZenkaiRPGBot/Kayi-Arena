@@ -1355,7 +1355,7 @@ class SqliteMatchStore:
 
     def get_media_asset_by_character(self, character_id: str) -> dict[str, Any] | None:
         row = self._conn.execute(
-            "SELECT * FROM media_assets WHERE character_id = ? ORDER BY updated_at DESC LIMIT 1",
+            "SELECT * FROM media_assets WHERE character_id = ? ORDER BY (upload_status = 'invalidated') ASC, updated_at DESC, rowid DESC LIMIT 1",
             (character_id,),
         ).fetchone()
         return dict(row) if row is not None else None

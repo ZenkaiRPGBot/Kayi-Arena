@@ -201,6 +201,10 @@ async def test_setart_url_file_id_and_reply_photo_resets_review_and_invalidates_
     priv = _make_chat(1001, "private")
     access = resolve_effective_access(store, coord.config, 1001)
 
+    async def _send_photo(**kwargs):  # type: ignore[no-untyped-def]
+        return MagicMock(message_id=501, photo=[MagicMock(file_id="obito_photo_file_id_1", file_unique_id="ob_u1")])
+    bot.send_photo = _send_photo  # type: ignore[method-assign]
+
     # 1) Reject unsafe URL
     await cmd_quick_setart(_make_msg(owner, priv, "/setart op_zoro http://127.0.0.1/evil.png"), coord, access)
     assert "Rejected unsafe URL" in bot.sent_messages[-1]["text"]
@@ -360,6 +364,10 @@ async def test_setart_partial_name_ambiguous_picker_rollback_and_restart_surviva
     owner = _make_user(1001, "Owner")
     priv = _make_chat(1001, "private")
     access = resolve_effective_access(store, coord.config, 1001)
+
+    async def _send_photo(**kwargs):  # type: ignore[no-untyped-def]
+        return MagicMock(message_id=501, photo=[MagicMock(file_id="obito_photo_file_id_1", file_unique_id="ob_u1")])
+    bot.send_photo = _send_photo  # type: ignore[method-assign]
 
     # 1) Reply to photo with unambiguous partial name: /setart Obito
     msg = _make_msg(owner, priv, "/setart Obito")
@@ -646,6 +654,10 @@ async def test_approve_all_and_publish_with_holds_blockers_and_restart(tmp_path:
     priv = _make_chat(1001, "private")
     access = resolve_effective_access(store, coord.config, 1001)
 
+    async def _send_photo(**kwargs):  # type: ignore[no-untyped-def]
+        return MagicMock(message_id=501, photo=[MagicMock(file_id="obito_photo_file_id_1", file_unique_id="ob_u1")])
+    bot.send_photo = _send_photo  # type: ignore[method-assign]
+
     await cmd_quick_approveall(_make_msg(owner, priv, "/approveall naruto"), coord, access)
     txt = bot.sent_messages[-1]["text"]
     assert "Newly Approved: <b>14</b>" in txt
@@ -734,6 +746,10 @@ async def test_checksum_recovery_raw_sha256_simplified_statuses_and_usage_auth(
     owner = _make_user(1001, "Owner")
     priv = _make_chat(1001, "private")
     access = resolve_effective_access(store, coord.config, 1001)
+
+    async def _send_photo(**kwargs):  # type: ignore[no-untyped-def]
+        return MagicMock(message_id=501, photo=[MagicMock(file_id="obito_photo_file_id_1", file_unique_id="ob_u1")])
+    bot.send_photo = _send_photo  # type: ignore[method-assign]
     await cmd_quick_fixchecksums(_make_msg(owner, priv, "/fixchecksums one_piece confirm"), coord, access)
     assert db.get_character_entry("op_boa").image.checksum == "new_raw_sha_999"
     assert db.get_character_entry("op_boa").image.status is ImageValidationStatus.VERIFIED
@@ -823,6 +839,68 @@ async def test_info_manage_character_shortcut_and_delegatable_stats_permission(t
         )
     )
     assert can_edit_player_stats(coord, 3003) is False
+
+    await coord.shutdown()
+    store.close()
+    db.close()
+
+
+@pytest.mark.asyncio
+async def test_direct_file_id_posts_to_media_channel_and_one_piece_descriptions_published(
+    tmp_path: Path,
+) -> None:
+    """Direct file_id replacements post to MEDIA_CHANNEL_ID; 178 One Piece descriptions are approved & /approvedescs works."""
+    from app.telegram.handlers.admin_quick_ops import cmd_quick_approvedescs
+
+    # 1) All 178 One Piece descriptions in candidates JSON are approved
+    info_map = load_public_character_info_map()
+    op_infos = [v for k, v in info_map.items() if k.startswith("one_piece_") and v.approved]
+    assert len(op_infos) == 178
+
+    db, store, bot, coord = _setup_env(tmp_path, admin_ids=())
+    coord.config = BotConfig(
+        bot_token="123:test",
+        owner_id=1001,
+        dataset_kind="seed",
+        media_channel_id=-100999888,
+    )
+    db.add_character(
+        character_id="one_piece_roronoa_zoro",
+        universe_id="one_piece",
+        name="Roronoa Zoro",
+        aliases=(),
+        canonical_version="Wano",
+        rarity="Epic",
+        power=4,
+        fit={r: 4 for r in SCORING_ROLES},
+        status=EvaluationStatus.APPROVED,
+        image=ImageMetadata(url_or_ref="https://cdn.example.com/old_zoro.png", status=ImageValidationStatus.VERIFIED),
+    )
+
+    # 2) Direct file_id replacement posts to MEDIA_CHANNEL_ID and records channel_message_id
+    async def _send_photo(**kwargs):  # type: ignore[no-untyped-def]
+        return MagicMock(message_id=777, photo=[MagicMock(file_id="channel_posted_zoro_fid", file_unique_id="uzoro")])
+    bot.send_photo = _send_photo  # type: ignore[method-assign]
+
+    owner = _make_user(1001, "Owner")
+    priv = _make_chat(1001, "private")
+    access = resolve_effective_access(store, coord.config, 1001)
+    await cmd_quick_setart(_make_msg(owner, priv, "/setart one_piece_roronoa_zoro AgACAgIAA_direct_fid"), coord, access)
+    asset = store.get_media_asset_by_character("one_piece_roronoa_zoro")
+    assert asset is not None
+    assert asset["channel_message_id"] == 777
+    assert asset["telegram_file_id"] == "channel_posted_zoro_fid"
+
+    # 3) Failed channel post preserves previous working artwork
+    async def _send_photo_fail(**kwargs):  # type: ignore[no-untyped-def]
+        raise OSError("channel write failed")
+    bot.send_photo = _send_photo_fail  # type: ignore[method-assign]
+    await cmd_quick_setart(_make_msg(owner, priv, "/setart one_piece_roronoa_zoro AgACAgIAA_new_fail"), coord, access)
+    assert db.get_character_entry("one_piece_roronoa_zoro").image.url_or_ref == "AgACAgIAA_direct_fid"
+
+    # 4) /approvedescs publishes descriptions while preserving newer manual edits
+    await cmd_quick_approvedescs(_make_msg(owner, priv, "/approvedescs one_piece"), coord, access)
+    assert "Newly Published: <b>1</b>" in bot.sent_messages[-1]["text"]
 
     await coord.shutdown()
     store.close()
