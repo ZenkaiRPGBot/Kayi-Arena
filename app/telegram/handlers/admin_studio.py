@@ -5,12 +5,13 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import uuid
 from typing import Any
 
 from aiogram.types import CallbackQuery
 
 from app.telegram.permissions import EffectiveAccess
-from app.telegram.rich_message import (
+from app.telegram.rich_messages import (
     RichButton,
     RichDocument,
     RichParagraph,
@@ -35,10 +36,6 @@ _MODES: tuple[tuple[str, str], ...] = (
 
 
 def _get_gemini_key(coordinator: ArenaTelegramCoordinator) -> str:
-    if coordinator.store is not None:
-        val = coordinator.store.get_setting("studio_gemini_api_key", "")
-        if val:
-            return val
     return os.getenv("GEMINI_API_KEY", "").strip()
 
 
@@ -51,7 +48,7 @@ def _get_gemini_model(coordinator: ArenaTelegramCoordinator) -> str:
 
 
 def render_studio_home(coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> RichDocument:
-    from tools.character_studio.storage import list_jobs
+    from tools.character_studio.engine import list_jobs
 
     jobs = list_jobs()[:6]
     key_ok = bool(_get_gemini_key(coordinator))
@@ -114,8 +111,15 @@ def render_studio_universe_picker(coordinator: ArenaTelegramCoordinator, mode: s
     )
 
 
-def render_studio_job(coordinator: ArenaTelegramCoordinator, access: EffectiveAccess, job_id: str, *, notice: str = "") -> RichDocument:
-    from tools.character_studio.storage import load_job
+def render_studio_job(
+    coordinator: ArenaTelegramCoordinator,
+    access: EffectiveAccess,
+    job_id: str,
+    *,
+    page: int = 0,
+    notice: str = "",
+) -> RichDocument:
+    from tools.character_studio.engine import load_job
 
     job = load_job(job_id)
     if job is None:
@@ -148,11 +152,23 @@ def render_studio_job(coordinator: ArenaTelegramCoordinator, access: EffectiveAc
     elif job.status in {"paused", "failed", "cancelled"}:
         btns.append((RichButton("▶️ Resume Job", callback_data=f"adm:studio:resume:{job_id}", style=STYLE_PRIMARY),))
 
-    for idx, c in enumerate(job.candidates[:5]):
+    per_page = 5
+    total_pages = max(1, (len(job.candidates) + per_page - 1) // per_page)
+    page = max(0, min(page, total_pages - 1))
+    chunk = job.candidates[page * per_page : (page + 1) * per_page]
+    for offset, c in enumerate(chunk):
+        idx = page * per_page + offset
         btns.append(
-            (RichButton(f"👤 {c.name} ({c.rarity} · {c.approval_status})", callback_data=f"adm:studio:cand:{job_id}:{idx}"),)
+            (RichButton(f"👤 {c.name} ({c.rarity} · {c.review_status})", callback_data=f"adm:studio:cand:{job_id}:{idx}"),)
         )
-    if access.has("studio.approve") and any(c.approval_status == "approved" for c in job.candidates):
+    nav: list[RichButton] = []
+    if page > 0:
+        nav.append(RichButton("◀ Prev", callback_data=f"adm:studio:job:{job_id}:{page - 1}"))
+    if page + 1 < total_pages:
+        nav.append(RichButton("Next ▶", callback_data=f"adm:studio:job:{job_id}:{page + 1}"))
+    if nav:
+        btns.append(tuple(nav))
+    if access.has("studio.approve") and any(c.review_status == "approved" for c in job.candidates):
         btns.append((RichButton("🚀 Publish Approved", callback_data=f"adm:studio:pub:{job_id}", style=STYLE_SUCCESS),))
 
     return RichDocument(
@@ -170,24 +186,45 @@ async def _launch_studio_job(
     mode: str,
     resume_job_id: str | None = None,
 ) -> str:
-    from tools.character_studio.engine import run_research_job
+    from tools.character_studio.engine import load_job, run_research_job, save_job
+    from tools.character_studio.models import StudioJob
     from tools.character_studio.providers import GeminiProvider
-    from tools.character_studio.storage import new_job_id
 
     api_key = _get_gemini_key(coordinator)
     model = _get_gemini_model(coordinator)
     provider = GeminiProvider(api_key=api_key, model=model)
-    jid = resume_job_id or new_job_id()
+    jid = resume_job_id or f"studio_{uuid.uuid4().hex[:10]}"
+    if resume_job_id is None:
+        save_job(StudioJob(job_id=jid, universe_id=universe_id, mode=mode, batch_size=5, status="running"))
 
     async def _runner() -> None:
         async with _STUDIO_SEMAPHORE:
-            await run_research_job(
-                provider,
-                universe_id=universe_id,
-                mode=mode,
-                batch_size=5,
-                resume_job_id=resume_job_id,
-            )
+            try:
+                await run_research_job(
+                    provider,
+                    universe_id=universe_id,
+                    mode=mode,
+                    batch_size=5,
+                    resume_job_id=jid,
+                )
+            except asyncio.CancelledError:
+                j = load_job(jid)
+                if j is not None:
+                    j.status = "cancelled"
+                    save_job(j)
+                raise
+            except Exception as exc:
+                from app.telegram.error_center import capture_error
+
+                await capture_error(
+                    exc,
+                    coordinator=coordinator,
+                    severity="error",
+                    module="app.telegram.handlers.admin_studio",
+                    handler="_launch_studio_job",
+                    universe_id=universe_id,
+                    job_id=jid,
+                )
 
     task = asyncio.create_task(_runner())
     _ACTIVE_STUDIO_TASKS[jid] = task
@@ -229,21 +266,28 @@ async def handle_studio_callback(
         await answer_callback_safe(query, f"Started {jid}.")
         return True
     if sub == "job" and len(args) > 1:
-        doc = render_studio_job(coordinator, access, args[1])
+        page = int(args[2]) if len(args) > 2 and args[2].isdigit() else 0
+        doc = render_studio_job(coordinator, access, args[1], page=page)
         await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
         await answer_callback_safe(query)
         return True
     if sub == "cancel" and len(args) > 1:
+        from tools.character_studio.engine import load_job, save_job
+
         jid = args[1]
         t = _ACTIVE_STUDIO_TASKS.get(jid)
         if t is not None and not t.done():
             t.cancel()
+        j = load_job(jid)
+        if j is not None:
+            j.status = "cancelled"
+            save_job(j)
         doc = render_studio_job(coordinator, access, jid, notice="Cancellation requested.")
         await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
         await answer_callback_safe(query, "Cancelled.")
         return True
     if sub == "resume" and len(args) > 1:
-        from tools.character_studio.storage import load_job
+        from tools.character_studio.engine import load_job
 
         jid = args[1]
         job = load_job(jid)
@@ -256,7 +300,7 @@ async def handle_studio_callback(
         await answer_callback_safe(query, "Resumed.")
         return True
     if sub == "cand" and len(args) > 2:
-        from tools.character_studio.storage import load_job, save_job
+        from tools.character_studio.engine import load_job, save_job
 
         jid = args[1]
         idx = int(args[2]) if args[2].isdigit() else -1
@@ -269,13 +313,13 @@ async def handle_studio_callback(
             if not access.has("studio.approve"):
                 await answer_callback_safe(query, "⛔ Permission denied (studio.approve).", show_alert=True)
                 return True
-            cand.approval_status = "approved" if args[3] == "approve" else "rejected"
+            cand.review_status = "approved" if args[3] == "approve" else "rejected"
             save_job(job)
         doc = RichDocument(
             title=f"👤 {cand.name} ({cand.rarity})",
             blocks=(
                 RichParagraph(cand.description or "(No description)", bold_label="Description"),
-                RichParagraph(f"Power: {cand.power} · Status: {cand.approval_status}", bold_label="Details"),
+                RichParagraph(f"Power: {cand.power} · Status: {cand.review_status}", bold_label="Details"),
             ),
             top_buttons=(
                 (
@@ -292,8 +336,7 @@ async def handle_studio_callback(
         if not access.has("studio.approve"):
             await answer_callback_safe(query, "⛔ Permission denied (studio.approve).", show_alert=True)
             return True
-        from tools.character_studio.storage import load_job
-        from tools.character_studio.engine import export_approved_bundle
+        from tools.character_studio.engine import export_approved_bundle, load_job
         from app.telegram.handlers.admin_chars import import_studio_bundle
 
         jid = args[1]

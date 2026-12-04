@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import platform
 from dataclasses import replace
 from datetime import datetime, timezone
@@ -29,7 +30,7 @@ from app.telegram.handlers.admin_quick_core import create_quick_confirmation, sp
 from app.telegram.handlers.admin_system import _to_ist
 from app.telegram.identity import esc_html, format_user_identity
 from app.telegram.permissions import EffectiveAccess, resolve_effective_access
-from app.telegram.safe_api import send_message_safe
+from app.telegram.safe_api import send_message_safe, send_rich_message_safe
 from app.telegram.service import ArenaTelegramCoordinator
 
 
@@ -1762,7 +1763,8 @@ async def cmd_quick_errors(
         return
     from app.telegram.handlers.admin_system import render_error_center
 
-    arg = _arg_text(message).strip().lower()
+    args = split_command_args(message.text or "")
+    arg = args[0].strip().lower() if args else ""
     status_filter = arg if arg in {"open", "resolved", "all"} else "open"
     doc = render_error_center(coordinator, status_filter=status_filter, page=0)
     await send_rich_message_safe(coordinator.bot, chat_id=message.chat.id, document=doc)
@@ -1776,7 +1778,8 @@ async def cmd_quick_error(
         return
     from app.telegram.handlers.admin_system import render_error_detail
 
-    error_id = _arg_text(message).strip()
+    args = split_command_args(message.text or "")
+    error_id = args[0].strip() if args else ""
     if not error_id:
         await _reply(coordinator, message.chat.id, "Usage: <code>/error &lt;error_id&gt;</code>")
         return
@@ -1792,7 +1795,8 @@ async def cmd_quick_retest(
         return
     from app.telegram.error_center import safe_retest_error
 
-    error_id = _arg_text(message).strip()
+    args = split_command_args(message.text or "")
+    error_id = args[0].strip() if args else ""
     if not error_id:
         await _reply(coordinator, message.chat.id, "Usage: <code>/retest &lt;error_id&gt;</code>")
         return
@@ -1801,7 +1805,7 @@ async def cmd_quick_retest(
     await _reply(
         coordinator,
         message.chat.id,
-        f"{badge} · <code>{html.escape(error_id)}</code>\n{html.escape(str(res.get('detail') or ''))}",
+        f"{badge} · <code>{esc_html(error_id)}</code>\n{esc_html(str(res.get('detail') or ''))}",
     )
 
 
@@ -1811,7 +1815,8 @@ async def cmd_quick_resolveerror(
     if not access.is_owner:
         await _reply(coordinator, message.chat.id, "⛔ Owner-only Error Center command.")
         return
-    error_id = _arg_text(message).strip()
+    args = split_command_args(message.text or "")
+    error_id = args[0].strip() if args else ""
     if not error_id:
         await _reply(coordinator, message.chat.id, "Usage: <code>/resolveerror &lt;error_id&gt;</code>")
         return
@@ -1824,9 +1829,9 @@ async def cmd_quick_resolveerror(
         resolved_by=message.from_user.id if message.from_user else None,
     )
     if updated is None:
-        await _reply(coordinator, message.chat.id, f"⚠️ Error <code>{html.escape(error_id)}</code> not found.")
+        await _reply(coordinator, message.chat.id, f"⚠️ Error <code>{esc_html(error_id)}</code> not found.")
         return
-    await _reply(coordinator, message.chat.id, f"✅ Error <code>{html.escape(error_id)}</code> marked resolved.")
+    await _reply(coordinator, message.chat.id, f"✅ Error <code>{esc_html(error_id)}</code> marked resolved.")
 
 
 async def cmd_quick_exporterrors(
@@ -1842,11 +1847,14 @@ async def cmd_quick_exporterrors(
         json.dumps(rows, indent=2, default=str).encode("utf-8"),
         filename="kayi_error_events.json",
     )
+    target_chat = coordinator.config.owner_id if _is_group(message) else message.chat.id
     await coordinator.bot.send_document(
-        chat_id=message.chat.id,
+        chat_id=target_chat,
         document=doc_file,
         caption=f"🚨 {len(rows)} error events",
     )
+    if _is_group(message):
+        await _reply(coordinator, message.chat.id, "📤 Error export sent privately to owner DM.")
 
 
 async def cmd_quick_testerror(
@@ -1867,12 +1875,12 @@ async def cmd_quick_testerror(
             module="app.telegram.handlers.admin_quick_ops",
             handler="cmd_quick_testerror",
             command="/testerror",
-            notify_owner=False,
+            notify_owner=True,
         )
     await _reply(
         coordinator,
         message.chat.id,
-        f"🧪 Recorded synthetic error event: <code>{html.escape(err_id)}</code>",
+        f"🧪 Recorded synthetic error event: <code>{esc_html(err_id)}</code>",
     )
 
 

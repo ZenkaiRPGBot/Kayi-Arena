@@ -1150,27 +1150,36 @@ class MongoMatchStore:
         error_id: str,
         *,
         status: str | None = None,
+        resolved_by: int | None = None,
         muted: bool | None = None,
         resolution_note: str | None = None,
+        last_retest_result: str | None = None,
         retest_entry: dict[str, Any] | None = None,
-    ) -> bool:
+    ) -> dict[str, Any] | None:
         cur = self.get_error_event(error_id)
         if cur is None:
-            return False
+            return None
         updates: dict[str, Any] = {}
         if status is not None:
             updates["status"] = status
+        if resolved_by is not None:
+            updates["resolved_by"] = resolved_by
         if muted is not None:
             updates["muted"] = int(muted)
+            if muted:
+                updates["status"] = "muted"
         if resolution_note is not None:
             updates["resolution_note"] = resolution_note
+        if last_retest_result is not None:
+            updates["last_retest_result"] = last_retest_result
         if retest_entry is not None:
             hist = list(cur.get("retest_history") or [])
             hist.append(retest_entry)
             updates["retest_history"] = hist[-20:]
+            updates["last_retest_result"] = f"{retest_entry.get('status', '')}: {retest_entry.get('detail', '')}"[:240]
         if updates:
             self._db["error_events"].update_one({"error_id": error_id}, {"$set": updates})
-        return True
+        return self.get_error_event(error_id)
 
     # ------------------------------------------------------------------
     # Admin Audit, Settings & Known Chats

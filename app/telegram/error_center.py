@@ -148,9 +148,11 @@ async def safe_retest_error(coordinator: Any, error_id: str) -> dict[str, Any]:
 
     cb = str(err.get("callback_data") or "")
     cid = str(err.get("character_id") or "")
+    cmd = str(err.get("command") or "")
     method = "diagnostic_check"
     status = "Not Reproducible"
     detail = "No automated retest adapter matched; verified error record intact."
+    new_error_id: str | None = None
 
     try:
         if cb.startswith("adm:chview:") and (cid or len(cb.split(":")) >= 3):
@@ -164,18 +166,54 @@ async def safe_retest_error(coordinator: Any, error_id: str) -> dict[str, Any]:
             doc.render_conventional()
             status = "Passed"
             detail = f"Simulated profile render succeeded for {target_cid}."
-        elif cb.startswith("adm:setartp:") or str(err.get("command") or "").startswith("/setart"):
-            method = "dry_run_artwork_resolver"
+        elif cb.startswith("adm:setartp:") or cmd.startswith("/setart"):
+            method = "character_resolver_check"
+            from app.telegram.handlers.admin_quick_ops import resolve_character_query
+
+            q = cid or "Obito"
+            res = resolve_character_query(coordinator, q)
+            status = "Passed" if (res.exact or res.candidates) else "Partial"
+            detail = f"Resolver exercised for {q!r}: exact={bool(res.exact)}, candidates={len(res.candidates)}."
+        elif cb.startswith("adm:studio:") or cmd.startswith("/studio"):
+            method = "studio_screen_render"
+            from app.telegram.handlers.admin_studio import render_studio_home
+            from app.telegram.permissions import resolve_effective_access
+
+            access = resolve_effective_access(store, coordinator.config, coordinator.config.owner_id)
+            doc = render_studio_home(coordinator, access)
+            doc.render_conventional()
             status = "Passed"
-            detail = "Artwork replacement uses compact index-based picker and isolated lock."
+            detail = "Studio home screen rendered and serialized cleanly."
+        elif cb.startswith("adm:err:") or cmd in {"/errors", "/error", "/retest", "/resolveerror", "/exporterrors"}:
+            method = "error_center_render"
+            from app.telegram.handlers.admin_system import render_error_center
+
+            doc = render_error_center(coordinator, status_filter="open", page=0)
+            doc.render_conventional()
+            status = "Passed"
+            detail = "Error Center screen rendered and serialized cleanly."
         elif err.get("match_id"):
             method = "readonly_match_state_check"
             m = coordinator.manager.get_match(str(err["match_id"]))
             status = "Passed" if m is not None else "Not Reproducible"
             detail = f"Match {err['match_id']} state: {'active' if m else 'ended/not in memory'}."
+        elif getattr(coordinator, "db", None) is not None:
+            method = "readonly_db_connectivity"
+            univs = coordinator.db.list_universes(active_only=False)
+            status = "Passed"
+            detail = f"Database connectivity OK ({len(univs)} universes)."
     except Exception as exc:
         status = "Failed"
         detail = f"{type(exc).__name__}: {sanitize_error_text(str(exc))[:200]}"
+        new_error_id = await capture_error(
+            exc,
+            coordinator=coordinator,
+            severity="error",
+            module="app.telegram.error_center",
+            handler="safe_retest_error",
+            context={"original_error_id": error_id, "method": method},
+            notify_owner=False,
+        )
 
     entry = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -185,9 +223,12 @@ async def safe_retest_error(coordinator: Any, error_id: str) -> dict[str, Any]:
         "detail": detail,
     }
     store.update_error_event_status(error_id, retest_entry=entry)
+    orig_type = err.get("error_type") or err.get("exception_type") or "Error"
     return {
+        "ok": status in {"Passed", "Not Reproducible"},
         "error_id": error_id,
-        "original_failure": f"{err['exception_type']}: {err['message'][:120]}",
+        "new_error_id": new_error_id,
+        "original_failure": f"{orig_type}: {str(err.get('message') or '')[:120]}",
         "current_build": entry["build_commit"] or "unknown",
         "method": method,
         "status": status,

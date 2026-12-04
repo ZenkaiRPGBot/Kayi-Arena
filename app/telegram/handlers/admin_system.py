@@ -471,7 +471,7 @@ def render_error_detail(
     blocks.append(RichParagraph(str(ev.get("message") or "")[:400], bold_label="Message"))
     tb = str(ev.get("traceback") or "").strip()
     if tb:
-        blocks.append(RichExpandableQuote(tb[-900:], title="Traceback (tail)"))
+        blocks.append(RichExpandableQuote(tb[-900:], label="Traceback (tail)"))
 
     btns: list[tuple[RichButton, ...]] = [
         (

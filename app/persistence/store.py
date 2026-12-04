@@ -1771,7 +1771,10 @@ class SqliteMatchStore:
         *,
         status: str | None = None,
         resolved_by: int | None = None,
+        muted: bool | None = None,
+        resolution_note: str | None = None,
         last_retest_result: str | None = None,
+        retest_entry: dict[str, Any] | None = None,
     ) -> dict[str, Any] | None:
         now = _utc_iso()
         self._conn.execute("BEGIN IMMEDIATE")
@@ -1783,11 +1786,14 @@ class SqliteMatchStore:
             if existing is None:
                 self._conn.execute("COMMIT")
                 return None
-            new_status = status if status is not None else str(existing["status"])
+            new_status = "muted" if muted is True else (status if status is not None else str(existing["status"]))
             resolved_at = now if new_status == "resolved" else (None if status is not None else existing["resolved_at"])
             new_resolved_by = resolved_by if new_status == "resolved" else (None if status is not None else existing["resolved_by"])
-            retest_at = now if last_retest_result is not None else existing["last_retest_at"]
-            retest_res = last_retest_result if last_retest_result is not None else existing["last_retest_result"]
+            retest_str = last_retest_result
+            if retest_str is None and retest_entry is not None:
+                retest_str = f"{retest_entry.get('status', '')}: {retest_entry.get('detail', '')}"[:240]
+            retest_at = now if retest_str is not None else existing["last_retest_at"]
+            retest_res = retest_str if retest_str is not None else existing["last_retest_result"]
             self._conn.execute(
                 """
                 UPDATE error_events
