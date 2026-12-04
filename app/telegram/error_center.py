@@ -107,9 +107,15 @@ async def capture_error(
     store = getattr(coord, "store", None) if coord is not None else None
     if store is not None and hasattr(store, "record_error_event"):
         try:
-            error_id, occ_count, _is_new = store.record_error_event(payload)
-            rec = store.get_error_event(error_id)
-            muted = bool(rec and rec.get("muted"))
+            res = store.record_error_event(payload)
+            if isinstance(res, dict):
+                error_id = str(res.get("error_id") or error_id)
+                occ_count = int(res.get("occurrence_count") or 1)
+                muted = bool(res.get("muted") or res.get("status") == "muted")
+            else:
+                error_id, occ_count, _is_new = res
+                rec = store.get_error_event(error_id)
+                muted = bool(rec and rec.get("muted"))
         except Exception as store_exc:
             logger.warning("Failed persisting error event: %s", type(store_exc).__name__)
 
@@ -121,6 +127,14 @@ async def capture_error(
         if owner_id and bot is not None and (now_ts - last_sent >= _NOTIFY_COOLDOWN_SECONDS):
             _NOTIFY_COOLDOWNS[fingerprint] = now_ts
             try:
+                from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
+
+                kb = InlineKeyboardMarkup(
+                    inline_keyboard=[[
+                        InlineKeyboardButton(text="🔎 Details", callback_data=f"adm:err:view:{error_id}"),
+                        InlineKeyboardButton(text="🧪 Retest", callback_data=f"adm:err:retest:{error_id}"),
+                    ]]
+                )
                 await bot.send_message(
                     chat_id=owner_id,
                     text=(
@@ -130,6 +144,7 @@ async def capture_error(
                         f"• Message: <code>{esc_html(msg[:220])}</code>"
                     ),
                     parse_mode="HTML",
+                    reply_markup=kb,
                 )
             except Exception as dm_exc:
                 logger.warning("Owner error DM delivery failed (%s): %s", error_id, type(dm_exc).__name__)
@@ -170,10 +185,14 @@ async def safe_retest_error(coordinator: Any, error_id: str) -> dict[str, Any]:
             method = "character_resolver_check"
             from app.telegram.handlers.admin_quick_ops import resolve_character_query
 
-            q = cid or "Obito"
-            res = resolve_character_query(coordinator, q)
-            status = "Passed" if (res.exact or res.candidates) else "Partial"
-            detail = f"Resolver exercised for {q!r}: exact={bool(res.exact)}, candidates={len(res.candidates)}."
+            q = cid or (cmd.split(maxsplit=1)[1].strip() if len(cmd.split(maxsplit=1)) > 1 else "")
+            if not q:
+                status = "Not Reproducible"
+                detail = "No character query or character_id recorded on original error."
+            else:
+                matches, suggestions = resolve_character_query(coordinator, q)
+                status = "Passed" if (matches or suggestions) else "Partial"
+                detail = f"Resolver exercised for {q!r}: matches={len(matches)}, suggestions={len(suggestions)}."
         elif cb.startswith("adm:studio:") or cmd.startswith("/studio"):
             method = "studio_screen_render"
             from app.telegram.handlers.admin_studio import render_studio_home
@@ -197,11 +216,6 @@ async def safe_retest_error(coordinator: Any, error_id: str) -> dict[str, Any]:
             m = coordinator.manager.get_match(str(err["match_id"]))
             status = "Passed" if m is not None else "Not Reproducible"
             detail = f"Match {err['match_id']} state: {'active' if m else 'ended/not in memory'}."
-        elif getattr(coordinator, "db", None) is not None:
-            method = "readonly_db_connectivity"
-            univs = coordinator.db.list_universes(active_only=False)
-            status = "Passed"
-            detail = f"Database connectivity OK ({len(univs)} universes)."
     except Exception as exc:
         status = "Failed"
         detail = f"{type(exc).__name__}: {sanitize_error_text(str(exc))[:200]}"
@@ -225,7 +239,7 @@ async def safe_retest_error(coordinator: Any, error_id: str) -> dict[str, Any]:
     store.update_error_event_status(error_id, retest_entry=entry)
     orig_type = err.get("error_type") or err.get("exception_type") or "Error"
     return {
-        "ok": status in {"Passed", "Not Reproducible"},
+        "ok": status == "Passed",
         "error_id": error_id,
         "new_error_id": new_error_id,
         "original_failure": f"{orig_type}: {str(err.get('message') or '')[:120]}",

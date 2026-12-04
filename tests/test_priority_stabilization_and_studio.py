@@ -204,3 +204,35 @@ def test_studio_scoring_roles_and_missing_fit_rejected() -> None:
     recompute_candidate_scoring(cand)
     assert set(cand.fit.keys()) == set(SCORING_ROLES)
     assert any("Incomplete role fit ratings" in issue for issue in cand.validation_issues)
+
+
+def test_error_center_dedup_and_not_reproducible_ok_false(tmp_path: Path) -> None:
+    store = SqliteMatchStore(tmp_path / "err_dedup.db")
+    try:
+        coord = _make_coordinator(store)
+
+        async def _run() -> None:
+            e1 = await capture_error(
+                RuntimeError("same error"),
+                coordinator=coord,
+                module="tests",
+                handler="h1",
+                notify_owner=False,
+            )
+            e2 = await capture_error(
+                RuntimeError("same error"),
+                coordinator=coord,
+                module="tests",
+                handler="h1",
+                notify_owner=False,
+            )
+            assert e1 == e2
+            rec = store.get_error_event(e1)
+            assert rec is not None and rec["occurrence_count"] == 2
+            res = await safe_retest_error(coord, e1)
+            assert res["status"] == "Not Reproducible"
+            assert res["ok"] is False
+
+        asyncio.run(_run())
+    finally:
+        store.close()

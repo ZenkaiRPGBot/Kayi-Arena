@@ -194,6 +194,9 @@ async def _launch_studio_job(
     model = _get_gemini_model(coordinator)
     provider = GeminiProvider(api_key=api_key, model=model)
     jid = resume_job_id or f"studio_{uuid.uuid4().hex[:10]}"
+    existing_task = _ACTIVE_STUDIO_TASKS.get(jid)
+    if existing_task is not None and not existing_task.done():
+        return jid
     if resume_job_id is None:
         save_job(StudioJob(job_id=jid, universe_id=universe_id, mode=mode, batch_size=5, status="running"))
 
@@ -257,6 +260,9 @@ async def handle_studio_callback(
         return True
     if sub == "run" and len(args) > 2:
         mode, uid = args[1], args[2]
+        if not access.can_access_universe(uid):
+            await answer_callback_safe(query, "⛔ Universe access denied.", show_alert=True)
+            return True
         if not _get_gemini_key(coordinator):
             await answer_callback_safe(query, "⚠️ GEMINI_API_KEY is not configured.", show_alert=True)
             return True
@@ -266,6 +272,12 @@ async def handle_studio_callback(
         await answer_callback_safe(query, f"Started {jid}.")
         return True
     if sub == "job" and len(args) > 1:
+        from tools.character_studio.engine import load_job
+
+        j = load_job(args[1])
+        if j is not None and not access.can_access_universe(j.universe_id):
+            await answer_callback_safe(query, "⛔ Universe access denied.", show_alert=True)
+            return True
         page = int(args[2]) if len(args) > 2 and args[2].isdigit() else 0
         doc = render_studio_job(coordinator, access, args[1], page=page)
         await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)

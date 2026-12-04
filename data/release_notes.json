@@ -9,9 +9,9 @@
       "title": "Permanent Diagnostics, Character Management Fixes & Telegram Character Studio",
       "notes": [
         "Shared 6-tier character resolver and 64-byte-safe /setart disambiguation callbacks",
-        "Centralized persistent Error Center (SQLite v15 + MongoDB) with secret sanitization, deduplication, owner DM alerts, and safe retesting",
+        "Centralized persistent Error Center (SQLite v15 + MongoDB) with secret sanitization, deduplication, owner DM alerts with Details/Retest buttons, and real retest adapters",
         "Owner-only Error Center UI (adm:err:...) and /errors, /error, /retest, /resolveerror, /exporterrors, /testerror commands",
-        "Integrated Telegram Character Studio (/studio and Admin -> Character Studio) with background jobs and studio.manage/studio.approve permissions",
+        "Integrated Telegram Character Studio (/studio and Admin -> Character Studio) with background jobs, duplicate-job guard, universe scope checks, and studio.manage/studio.approve permissions",
         "Fixed Studio V1 defects: SCORING_ROLES alignment, incomplete role-fit rejection, Gemini googleSearch grounding, and preserving inactive universes on import"
       ]
     },
