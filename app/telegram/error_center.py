@@ -76,6 +76,10 @@ async def capture_error(
         if frames:
             file_path = frames[-1].filename
             line_no = int(frames[-1].lineno or 0)
+            if not handler or handler in {"on_error", "dispatcher"}:
+                handler = frames[-1].name
+            if not module or module in {"app.telegram.handlers.errors", "telegram.dispatcher"}:
+                module = file_path.replace("\\", "/").split("/")[-1].removesuffix(".py")
 
     fp_raw = f"{exc_type}|{file_path}|{line_no}|{module}|{command}|{callback_data[:40]}"
     fingerprint = hashlib.sha256(fp_raw.encode("utf-8")).hexdigest()[:24]
@@ -202,7 +206,7 @@ async def safe_retest_error(coordinator: Any, error_id: str) -> dict[str, Any]:
             doc.render_conventional()
             status = "Passed"
             detail = f"Studio universe picker rendered and serialized cleanly for mode={mode}."
-        elif cb.startswith("adm:studio:") or cmd.startswith("/studio"):
+        elif cb.startswith("adm:studio:home") or cmd == "/studio":
             method = "studio_screen_render"
             from app.telegram.handlers.admin_studio import render_studio_home
             from app.telegram.permissions import resolve_effective_access
@@ -212,6 +216,16 @@ async def safe_retest_error(coordinator: Any, error_id: str) -> dict[str, Any]:
             doc.render_conventional()
             status = "Passed"
             detail = "Studio home screen rendered and serialized cleanly."
+        elif cb.startswith("adm:studio:"):
+            method = "studio_screen_render"
+            from app.telegram.handlers.admin_studio import render_studio_home
+            from app.telegram.permissions import resolve_effective_access
+
+            access = resolve_effective_access(store, coordinator.config, coordinator.config.owner_id)
+            doc = render_studio_home(coordinator, access)
+            doc.render_conventional()
+            status = "Partial"
+            detail = "Studio home rendered, but specific Studio sub-callback was not replayed."
         elif cmd.startswith("/version"):
             method = "version_manifest_load"
             from pathlib import Path

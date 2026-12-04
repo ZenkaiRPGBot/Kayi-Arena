@@ -302,13 +302,13 @@ async def handle_studio_callback(
         from tools.character_studio.engine import load_job, save_job
 
         jid = args[1]
-        t = _ACTIVE_STUDIO_TASKS.get(jid)
-        if t is not None and not t.done():
-            t.cancel()
         j = load_job(jid)
         if j is not None and not access.can_access_universe(j.universe_id):
             await answer_callback_safe(query, "⛔ Universe access denied.", show_alert=True)
             return True
+        t = _ACTIVE_STUDIO_TASKS.get(jid)
+        if t is not None and not t.done():
+            t.cancel()
         if j is not None:
             j.status = "cancelled"
             save_job(j)
@@ -346,6 +346,17 @@ async def handle_studio_callback(
             if not access.has("studio.approve"):
                 await answer_callback_safe(query, "⛔ Permission denied (studio.approve).", show_alert=True)
                 return True
+            if args[3] == "approve":
+                from tools.character_studio.engine import recompute_candidate_scoring
+
+                recompute_candidate_scoring(cand)
+                if cand.validation_issues:
+                    await answer_callback_safe(
+                        query,
+                        f"⛔ Cannot approve: {cand.validation_issues[0]}"[:180],
+                        show_alert=True,
+                    )
+                    return True
             cand.review_status = "approved" if args[3] == "approve" else "rejected"
             save_job(job)
         doc = RichDocument(

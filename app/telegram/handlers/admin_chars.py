@@ -1402,20 +1402,30 @@ async def import_studio_bundle(
     if not rows:
         raise ValueError("Studio bundle contains no approved characters.")
 
-    existing_ids = {c.character_id for c in coordinator.db.list_characters(uid)}
-    new_rows = [r for r in rows if str(r.get("character_id") or "") not in existing_ids]
-    skipped_dups = len(rows) - len(new_rows)
+    existing_chars = {c.character_id: c for c in coordinator.db.list_characters(uid)}
+    approved_ids_existing = {
+        cid for cid, c in existing_chars.items() if c.status is EvaluationStatus.APPROVED
+    }
+    new_rows = [r for r in rows if str(r.get("character_id") or "") not in existing_chars]
+    resume_rows = [
+        r
+        for r in rows
+        if str(r.get("character_id") or "") in existing_chars
+        and str(r.get("character_id") or "") not in approved_ids_existing
+    ]
+    skipped_dups = len(rows) - len(new_rows) - len(resume_rows)
 
     imported = 0
     media_uploaded = 0
     media_failed = 0
-    if new_rows:
-        import_catalogue_batch(
-            coordinator.db,
-            {"format_version": "KA-IMPORT-1.0", "batch_type": "catalogue", "universe_id": uid, "characters": new_rows},
-        )
+    if new_rows or resume_rows:
+        if new_rows:
+            import_catalogue_batch(
+                coordinator.db,
+                {"format_version": "KA-IMPORT-1.0", "batch_type": "catalogue", "universe_id": uid, "characters": new_rows},
+            )
         pipeline = MediaPipeline(coordinator.store) if (coordinator.store and coordinator.config.media_channel_id) else None
-        for r in new_rows:
+        for r in new_rows + resume_rows:
             cid = str(r["character_id"])
             entry = coordinator.db.get_character_entry(cid)
             if entry.status is EvaluationStatus.DRAFT:
