@@ -813,6 +813,39 @@ async def cmd_quick_approvedescs(message: Message, coordinator: ArenaTelegramCoo
     )
 
 
+async def cmd_quick_importstudio(message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> None:
+    import json as _json
+    from io import BytesIO
+    from app.telegram.handlers.admin_chars import import_studio_bundle
+
+    if not await _private_gate(message, coordinator, "importstudio"):
+        return
+    if not access.is_owner:
+        await _reply(coordinator, message.chat.id, "⛔ Owner-only command.")
+        return
+    doc_obj = getattr(message, "document", None) or getattr(getattr(message, "reply_to_message", None), "document", None)
+    if doc_obj is None:
+        await _reply(coordinator, message.chat.id, "❌ Reply to or attach a Studio bundle <code>.json</code> file with <code>/importstudio</code>.")
+        return
+    buf = BytesIO()
+    await coordinator.bot.download(doc_obj, destination=buf)
+    try:
+        bundle = _json.loads(buf.getvalue().decode("utf-8"))
+        res = await import_studio_bundle(coordinator, bundle, actor_id=str(message.from_user.id))
+    except Exception as exc:
+        await _reply(coordinator, message.chat.id, f"❌ Studio import failed: {esc_html(str(exc))}")
+        return
+    await _reply(
+        coordinator,
+        message.chat.id,
+        f"📥 <b>Studio Bundle Imported · {esc_html(res['universe_id'])}</b>\n"
+        f"• Imported: <b>{res['imported']}</b>\n"
+        f"• Skipped Duplicates: <b>{res['skipped_dups']}</b>\n"
+        f"• Media Cached: <b>{res['media_uploaded']}</b> (Failed: {res['media_failed']})\n"
+        f"• Published Version: <code>{esc_html(res['published_version'] or 'Unchanged')}</code>",
+    )
+
+
 async def cmd_quick_mediafailed(message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> None:
     if not await _private_gate(message, coordinator, "mediafailed"):
         return

@@ -29,3 +29,8 @@ Thumbs.db
 *.log
 temp/
 data/naruto_images/
+
+# Kayi Character Studio local config, secrets, and job cache
+tools/character_studio/studio_config.json
+tools/character_studio/.env.local
+tools/character_studio/data/

@@ -1379,3 +1379,90 @@ def approve_and_publish_all_descriptions(
         details={"published": published, "preserved": preserved, "missing": missing},
     )
     return {"published": published, "preserved": preserved, "missing": missing}
+
+
+async def import_studio_bundle(
+    coordinator: ArenaTelegramCoordinator,
+    bundle: dict[str, Any],
+    *,
+    actor_id: str,
+) -> dict[str, Any]:
+    """Validate and import an approved-only Kayi Character Studio bundle."""
+    from datetime import datetime, timezone
+    from app.database.io import import_catalogue_batch
+    from app.scoring import DatasetKind
+    from app.telegram.media import MediaPipeline
+
+    if bundle.get("batch_type") != "studio_bundle":
+        raise ValueError("Invalid Studio bundle: expected batch_type='studio_bundle'.")
+    uid = str(bundle.get("universe_id") or "").strip().lower()
+    if not uid:
+        raise ValueError("Invalid Studio bundle: missing universe_id.")
+    rows = list(bundle.get("characters") or [])
+    if not rows:
+        raise ValueError("Studio bundle contains no approved characters.")
+
+    existing_ids = {c.character_id for c in coordinator.db.list_characters(uid)}
+    new_rows = [r for r in rows if str(r.get("character_id") or "") not in existing_ids]
+    skipped_dups = len(rows) - len(new_rows)
+
+    imported = 0
+    media_uploaded = 0
+    media_failed = 0
+    if new_rows:
+        import_catalogue_batch(
+            coordinator.db,
+            {"format_version": "KA-IMPORT-1.0", "batch_type": "catalogue", "universe_id": uid, "characters": new_rows},
+        )
+        pipeline = MediaPipeline(coordinator.store) if (coordinator.store and coordinator.config.media_channel_id) else None
+        for r in new_rows:
+            cid = str(r["character_id"])
+            entry = coordinator.db.get_character_entry(cid)
+            if entry.status is EvaluationStatus.DRAFT:
+                coordinator.db.submit_for_review(cid)
+                coordinator.db.approve_character(cid)
+            desc = str(r.get("description") or "").strip()
+            if desc and coordinator.store:
+                coordinator.store.save_character_description_state(
+                    cid, draft_text=desc, published_text=desc, approved=True, updated_by=actor_id
+                )
+                coordinator.apply_published_description(cid, desc, approved=True)
+            if pipeline and entry.image.url_or_ref.strip():
+                fid, _err = await pipeline.upload_character_media_detailed(
+                    coordinator.bot,
+                    entry,
+                    channel_id=coordinator.config.media_channel_id,
+                    bot_username=coordinator.config.bot_username,
+                    entry_loader=coordinator.db.get_character_entry,
+                )
+                if fid:
+                    media_uploaded += 1
+                else:
+                    media_failed += 1
+            imported += 1
+
+    pub_ver = None
+    if imported > 0:
+        univ = coordinator.db.get_universe(uid)
+        if not univ.active:
+            coordinator.db.set_universe_active(uid, True)
+        ts = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+        approved_ids = [c.character_id for c in coordinator.db.list_characters(uid, status=EvaluationStatus.APPROVED)]
+        manifest, _ = coordinator.db.publish_dataset(uid, f"{uid}-studio-{ts}", kind=DatasetKind.PRODUCTION, character_ids=approved_ids)
+        pub_ver = manifest.dataset_version
+
+    coordinator.record_admin_audit(
+        actor_id,
+        "studio_bundle_imported",
+        target_type="universe",
+        target_id=uid,
+        details={"imported": imported, "skipped_dups": skipped_dups, "media_uploaded": media_uploaded, "media_failed": media_failed, "published_version": pub_ver or ""},
+    )
+    return {
+        "universe_id": uid,
+        "imported": imported,
+        "skipped_dups": skipped_dups,
+        "media_uploaded": media_uploaded,
+        "media_failed": media_failed,
+        "published_version": pub_ver,
+    }

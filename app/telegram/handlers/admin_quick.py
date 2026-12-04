@@ -376,6 +376,7 @@ QUICK_COMMAND_HANDLERS: dict[str, QuickHandler] = {
     # Bulk & Media
     "exportchars": ops.cmd_quick_exportchars,
     "importchars": ops.cmd_quick_importchars,
+    "importstudio": ops.cmd_quick_importstudio,
     "chartemplate": ops.cmd_quick_chartemplate,
     "starterkit": ops.cmd_quick_starterkit,
     "syncmedia": partial(ops.cmd_quick_media_sync, retry=False),

@@ -159,7 +159,8 @@
         "Removed the remaining published_images_verified gate from challenge acceptance so Naruto and One Piece matches start regardless of artwork status.",
         "Added owner-only Approve & Publish All Eligible dashboard flow and /approveall <universe> [release_holds] command with restart persistence and blocker reporting.",
         "Fixed raw-byte checksum reverification, added Use Current Source and /fixchecksums bulk recovery, simplified artwork statuses (Ready/Missing/Failed/Processing), added /info Manage Character shortcut, and made player stats editing delegatable via community.stats.edit.",
-        "Posted direct Telegram file_id artwork replacements to MEDIA_CHANNEL_ID with channel_message_id tracking, reconciled sync checks, published all 178 researched One Piece descriptions, and added /approvedescs."
+        "Posted direct Telegram file_id artwork replacements to MEDIA_CHANNEL_ID with channel_message_id tracking, reconciled sync checks, published all 178 researched One Piece descriptions, and added /approvedescs.",
+        "Added Kayi Character Studio V1 (tools/character_studio) with Gemini research, deterministic SCORE-1.0/rarity calculation, artwork validation, local browser UI, and /importstudio bundle import."
       ]
     }
   ]
