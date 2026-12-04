@@ -295,6 +295,7 @@ def test_studio_universe_picker_and_version_real_models(tmp_path: Path) -> None:
 
 def test_media_cache_requires_channel_post_and_sync_overlap_guard(tmp_path: Path) -> None:
     import json as _json
+    import os
     from app.database import CharacterEntry, EvaluationStatus, ImageMetadata, ImageValidationStatus
     from app.telegram.media import _cached_file_id_for_entry
     from app.telegram.handlers.admin_media_matches import _run_universe_media_sync
@@ -318,15 +319,20 @@ def test_media_cache_requires_channel_post_and_sync_overlap_guard(tmp_path: Path
             name="Test",
             aliases=(),
             canonical_version="Shippuden",
+            species="Human",
             power=3,
             fit={r: 3 for r in SCORING_ROLES},
-            role_scores={r: 3.0 for r in SCORING_ROLES},
+            scores={r: 3.0 for r in SCORING_ROLES},
+            scoring_version="SCORE-1.0",
             rarity="Rare",
+            evidence=(),
+            source_references=(),
+            revision_ref="rev1",
             status=EvaluationStatus.APPROVED,
             image=ImageMetadata(
                 url_or_ref="https://example.com/a.png",
                 checksum="abc",
-                validation_status=ImageValidationStatus.VERIFIED,
+                status=ImageValidationStatus.VERIFIED,
             ),
             created_at="2026-01-01T00:00:00Z",
             updated_at="2026-01-01T00:00:00Z",
