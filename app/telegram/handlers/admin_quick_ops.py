@@ -893,6 +893,38 @@ async def cmd_quick_mediarebuild(message: Message, coordinator: ArenaTelegramCoo
     await _reply(coordinator, message.chat.id, msg)
 
 
+async def cmd_quick_fixchecksums(message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> None:
+    from app.telegram.media_maintenance import bulk_recover_checksum_mismatches, list_checksum_mismatch_failures
+
+    if not await _private_gate(message, coordinator, "fixchecksums"):
+        return
+    if not access.is_owner:
+        await _reply(coordinator, message.chat.id, "⛔ Owner-only command.")
+        return
+    args = split_command_args(message.text)
+    confirm = any(a.lower() == "confirm" for a in args)
+    uid_scope = next((a.lower() for a in args if a.lower() != "confirm"), None)
+    if not confirm:
+        rows = list_checksum_mismatch_failures(coordinator, universe_id=uid_scope)
+        cmd = f"/fixchecksums {uid_scope} confirm" if uid_scope else "/fixchecksums confirm"
+        await _reply(
+            coordinator,
+            message.chat.id,
+            f"🔑 <b>Checksum Recovery Preview ({esc_html(uid_scope or 'all')})</b>\n"
+            f"Found <b>{len(rows)}</b> checksum-mismatch failure(s).\n\n"
+            f"Run <code>{esc_html(cmd)}</code> to download, validate, update checksums, and cache them.",
+        )
+        return
+    res = await bulk_recover_checksum_mismatches(
+        coordinator, universe_id=uid_scope, actor_id=str(message.from_user.id)
+    )
+    await _reply(
+        coordinator,
+        message.chat.id,
+        f"🔑 Checksum recovery complete: <b>{res['recovered']}</b> recovered, <b>{res['failed']}</b> failed.",
+    )
+
+
 async def cmd_quick_mediastatus(message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> None:
     if not await _private_gate(message, coordinator, "mediastatus"):
         return

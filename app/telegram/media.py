@@ -678,14 +678,15 @@ class MediaPipeline:
         except (UnidentifiedImageError, OSError, ValueError) as exc:
             raise MediaDownloadError(f"Invalid image payload: {exc}") from exc
 
+        raw_sha256 = hashlib.sha256(raw_bytes).hexdigest()
+        self._last_raw_sha256 = raw_sha256
         if expected_sha256:
             # The reviewed checksum describes the source bytes. A URL that now
             # serves different bytes must never be cached under the old key.
-            actual = hashlib.sha256(raw_bytes).hexdigest()
-            if actual.lower() != expected_sha256.strip().lower():
+            if raw_sha256.lower() != expected_sha256.strip().lower():
                 raise MediaDownloadError(
                     "Artwork bytes do not match the reviewed checksum "
-                    f"(expected {expected_sha256[:12]}..., got {actual[:12]}...)."
+                    f"(expected {expected_sha256[:12]}..., got {raw_sha256[:12]}...)."
                 )
 
         digest = hashlib.sha256(standardized).hexdigest()

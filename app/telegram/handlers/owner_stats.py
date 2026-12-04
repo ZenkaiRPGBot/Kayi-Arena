@@ -41,6 +41,19 @@ def is_strict_owner(coordinator: ArenaTelegramCoordinator, user_id: int | str | 
     return bool(coordinator.config.is_owner(user_id))
 
 
+def can_edit_player_stats(coordinator: ArenaTelegramCoordinator, user_id: int | str | None) -> bool:
+    """Return True for the owner or active staff explicitly granted `community.stats.edit`."""
+    if user_id is None:
+        return False
+    uid_str = str(user_id).strip()
+    if not uid_str.lstrip("-").isdigit():
+        return False
+    from app.telegram.permissions import resolve_effective_access
+
+    access = resolve_effective_access(coordinator.store, coordinator.config, int(uid_str))
+    return access.has("community.stats.edit")
+
+
 def parse_non_negative_int(token: str) -> int | None:
     raw = token.strip()
     if not _NON_NEG_INT_RE.match(raw):
@@ -94,9 +107,9 @@ def apply_owner_stats_mutation(
     draws: int | None = None,
     reason: str = "",
 ) -> tuple[PlayerStatsSummary, PlayerStatsSummary, PlayerStatAdjustment | None]:
-    """Apply an owner-only statistics adjustment and record a private administrative audit entry."""
-    if not is_strict_owner(coordinator, actor_id):
-        raise PermissionError("Owner-only action.")
+    """Apply a statistics adjustment (owner or `community.stats.edit`) and record an audit entry."""
+    if not can_edit_player_stats(coordinator, actor_id):
+        raise PermissionError("Permission denied (community.stats.edit).")
     store = coordinator.store
     if store is None or not hasattr(store, "apply_player_stats_mutation"):
         raise RuntimeError("Persistent store unavailable for player statistics adjustments.")
@@ -282,8 +295,8 @@ async def _run_single_field_cmd(
     mode: str,
     syntax: str,
 ) -> None:
-    if message.from_user is None or not is_strict_owner(coordinator, message.from_user.id):
-        await send_message_safe(coordinator.bot, chat_id=message.chat.id, text="⛔ Owner-only command.")
+    if message.from_user is None or not can_edit_player_stats(coordinator, message.from_user.id):
+        await send_message_safe(coordinator.bot, chat_id=message.chat.id, text="⛔ Permission denied (<code>community.stats.edit</code>).")
         return
 
     args = split_command_args(message.text)
@@ -349,8 +362,8 @@ async def cmd_owner_adddraws(message: Message, coordinator: ArenaTelegramCoordin
 
 async def cmd_owner_setstats(message: Message, coordinator: ArenaTelegramCoordinator, _access: EffectiveAccess) -> None:
     syntax = "/setstats <user> <wins> <losses> <draws>"
-    if message.from_user is None or not is_strict_owner(coordinator, message.from_user.id):
-        await send_message_safe(coordinator.bot, chat_id=message.chat.id, text="⛔ Owner-only command.")
+    if message.from_user is None or not can_edit_player_stats(coordinator, message.from_user.id):
+        await send_message_safe(coordinator.bot, chat_id=message.chat.id, text="⛔ Permission denied (<code>community.stats.edit</code>).")
         return
 
     args = split_command_args(message.text)
@@ -394,8 +407,8 @@ async def _run_reset_or_restore_cmd(
     mode: str,
     syntax: str,
 ) -> None:
-    if message.from_user is None or not is_strict_owner(coordinator, message.from_user.id):
-        await send_message_safe(coordinator.bot, chat_id=message.chat.id, text="⛔ Owner-only command.")
+    if message.from_user is None or not can_edit_player_stats(coordinator, message.from_user.id):
+        await send_message_safe(coordinator.bot, chat_id=message.chat.id, text="⛔ Permission denied (<code>community.stats.edit</code>).")
         return
 
     args = split_command_args(message.text)

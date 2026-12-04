@@ -51,7 +51,7 @@ def is_recoverable_media_error(last_error: str) -> bool:
 def classify_character_artwork_status(
     entry: Any, asset: dict[str, Any] | None
 ) -> str:
-    """Return simplified owner-facing status: Ready, Processing, Failed, Outdated, or Missing."""
+    """Return simplified owner-facing status: Ready, Processing, Failed, or Missing."""
     raw_ref = (entry.image.url_or_ref or "").strip()
     if not raw_ref:
         return "Missing"
@@ -65,13 +65,10 @@ def classify_character_artwork_status(
     if up_status in {"pending", "processing"}:
         return "Processing"
     if up_status == "uploaded" and str(asset.get("telegram_file_id") or "").strip():
-        cached_src = str(asset.get("source_url") or "").strip()
-        if cached_src and cached_src != raw_ref:
-            return "Outdated"
         expected_cs = (entry.image.checksum or "").strip()
         stored_cs = str(asset.get("source_checksum") or "").strip()
         if expected_cs and stored_cs != expected_cs:
-            return "Outdated"
+            return "Missing"
         return "Ready"
     return "Missing"
 
@@ -227,7 +224,7 @@ async def execute_duplicate_cleanup(
 def repair_cache_inconsistencies(
     coordinator: Any, *, universe_id: str | None = None, actor_id: str = ""
 ) -> dict[str, Any]:
-    """Repair missing media_cache entries from valid uploaded media_assets."""
+    """Repair missing media_cache entries and reconcile safe legacy metadata without reuploading."""
     store = coordinator.store
     if store is None or not hasattr(store, "list_media_assets"):
         return {"repaired": 0}
@@ -239,6 +236,17 @@ def repair_cache_inconsistencies(
             if mkey and fid and not store.get_media_cache(mkey):
                 store.save_media_cache(mkey, fid)
                 repaired += 1
+            cid = str(asset.get("character_id") or "")
+            if cid and fid:
+                try:
+                    entry = coordinator.db.get_character_entry(cid)
+                    if not (entry.image.checksum or "").strip():
+                        expected_key = coordinator.media_resolver._cache_key(entry, entry.image.url_or_ref.strip())
+                        if expected_key != mkey and not store.get_media_cache(expected_key):
+                            store.save_media_cache(expected_key, fid)
+                            repaired += 1
+                except Exception:
+                    pass
     if actor_id and hasattr(coordinator, "record_admin_audit"):
         coordinator.record_admin_audit(
             actor_id,
@@ -311,7 +319,7 @@ async def retry_recoverable_failures(
 async def reverify_character_artwork(
     coordinator: Any, character_id: str, *, actor_id: str = ""
 ) -> tuple[bool, str]:
-    """Compare source bytes against reviewed checksum without blindly updating checksums."""
+    """Compare raw source bytes against reviewed checksum with full URL validation."""
     try:
         entry = coordinator.db.get_character_entry(character_id)
     except Exception:
@@ -320,24 +328,25 @@ async def reverify_character_artwork(
     if not raw_ref.startswith(("http://", "https://")):
         return True, f"✅ {entry.name} uses a direct Telegram file reference (no remote URL checksum needed)."
     pipeline = MediaPipeline(coordinator.store)
+    pipeline._last_raw_sha256 = ""
     try:
         jpg_bytes, digest = await pipeline.download_and_prepare(
             raw_ref,
             rarity=entry.rarity,
-            resolve_dns=False,
+            resolve_dns=True,
             expected_sha256=None,
         )
     except Exception as exc:
         return False, f"❌ Reverify download failed: {type(exc).__name__}: {exc}"
 
-    expected = (entry.image.checksum or "").strip()
-    actual = digest or hashlib.sha256(jpg_bytes).hexdigest()
+    expected = (entry.image.checksum or "").strip().lower()
+    actual = (getattr(pipeline, "_last_raw_sha256", "") or digest or hashlib.sha256(jpg_bytes).hexdigest()).lower()
     if expected and actual != expected:
         return (
             False,
             f"⚠️ Checksum mismatch: expected <code>{expected[:12]}…</code>, "
             f"source returned <code>{actual[:12]}…</code>. "
-            "Use Replace Artwork or /setart to explicitly approve the new bytes.",
+            "Use 'Use Current Source' or 'Replace Artwork' to explicitly confirm the new image.",
         )
     from dataclasses import replace as _replace
     updated_img = _replace(entry.image, status=ImageValidationStatus.VERIFIED)
@@ -351,6 +360,126 @@ async def reverify_character_artwork(
             details={"checksum_prefix": actual[:12]},
         )
     return True, f"✅ Verified source bytes for <b>{entry.name}</b> ({actual[:12]}…)."
+
+
+async def preview_use_current_source(
+    coordinator: Any, character_id: str
+) -> dict[str, Any]:
+    """Download and validate the existing source URL and return preview metadata."""
+    try:
+        entry = coordinator.db.get_character_entry(character_id)
+    except Exception:
+        return {"ok": False, "error": "Character not found."}
+    raw_ref = entry.image.url_or_ref.strip()
+    if not raw_ref.startswith(("http://", "https://")):
+        return {"ok": False, "error": "Character does not use an HTTP/HTTPS source URL."}
+    pipeline = MediaPipeline(coordinator.store)
+    pipeline._last_raw_sha256 = ""
+    try:
+        jpg_bytes, digest = await pipeline.download_and_prepare(
+            raw_ref,
+            rarity=entry.rarity,
+            resolve_dns=True,
+            expected_sha256=None,
+        )
+    except Exception as exc:
+        return {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+    raw_sha = (getattr(pipeline, "_last_raw_sha256", "") or digest or hashlib.sha256(jpg_bytes).hexdigest()).lower()
+    return {
+        "ok": True,
+        "entry": entry,
+        "jpg_bytes": jpg_bytes,
+        "raw_sha256": raw_sha,
+        "old_checksum": (entry.image.checksum or "").strip(),
+    }
+
+
+async def apply_use_current_source(
+    coordinator: Any, character_id: str, *, actor_id: str
+) -> tuple[bool, str]:
+    """Confirm and apply the existing source URL with its validated raw-byte checksum."""
+    from dataclasses import replace as _replace
+    from app.telegram.media import _owner_artwork_fields, _persist_owner_artwork_override
+
+    prev = await preview_use_current_source(coordinator, character_id)
+    if not prev.get("ok"):
+        return False, f"❌ Validation failed (previous artwork preserved): {prev.get('error')}"
+    entry = prev["entry"]
+    raw_sha = str(prev["raw_sha256"])
+    new_img = _replace(
+        entry.image,
+        checksum=raw_sha,
+        status=ImageValidationStatus.VERIFIED,
+    )
+    candidate = _replace(entry, image=new_img, artwork=_owner_artwork_fields(entry.artwork))
+
+    uploaded_id: str | None = None
+    if coordinator.config.media_channel_id:
+        pipeline = MediaPipeline(coordinator.store)
+        uploaded_id, err = await pipeline.upload_character_media_detailed(
+            coordinator.bot,
+            candidate,
+            channel_id=coordinator.config.media_channel_id,
+            bot_username=coordinator.config.bot_username,
+            force=True,
+            entry_loader=None,
+        )
+        if not uploaded_id:
+            return False, f"❌ Channel upload failed (previous artwork preserved): {err}"
+
+    coordinator.media_resolver.invalidate_character_cache(entry)
+    coordinator.invalidate_character_cache(character_id)
+    updated = coordinator.db.update_image_metadata(
+        character_id,
+        new_img,
+        artwork=_owner_artwork_fields(entry.artwork),
+    )
+    if uploaded_id:
+        coordinator.media_resolver.record_telegram_file_id(
+            updated, uploaded_id, source_checksum=raw_sha
+        )
+    if coordinator.store:
+        _persist_owner_artwork_override(
+            coordinator.store,
+            character_id,
+            updated.image.url_or_ref,
+            telegram_file_id=uploaded_id or "",
+        )
+    if hasattr(coordinator, "record_admin_audit"):
+        coordinator.record_admin_audit(
+            actor_id,
+            "media_use_current_source",
+            target_type="character",
+            target_id=character_id,
+            details={"checksum_prefix": raw_sha[:12], "uploaded": bool(uploaded_id)},
+        )
+    return True, f"✅ Updated checksum & cached current source for <b>{entry.name}</b> (<code>{raw_sha[:12]}…</code>)."
+
+
+def list_checksum_mismatch_failures(
+    coordinator: Any, *, universe_id: str | None = None
+) -> list[dict[str, Any]]:
+    if coordinator.store is None:
+        return []
+    rows = coordinator.store.list_failed_media_assets(universe_id=universe_id, limit=500)
+    return [r for r in rows if "checksum" in str(r.get("last_error") or "").lower()]
+
+
+async def bulk_recover_checksum_mismatches(
+    coordinator: Any, *, universe_id: str | None = None, actor_id: str = ""
+) -> dict[str, int]:
+    targets = list_checksum_mismatch_failures(coordinator, universe_id=universe_id)
+    recovered = 0
+    failed = 0
+    for row in targets:
+        ok, _msg = await apply_use_current_source(
+            coordinator, str(row.get("character_id") or ""), actor_id=actor_id
+        )
+        if ok:
+            recovered += 1
+        else:
+            failed += 1
+    return {"targeted": len(targets), "recovered": recovered, "failed": failed}
 
 
 def get_channel_rebuild_state(coordinator: Any) -> dict[str, Any] | None:

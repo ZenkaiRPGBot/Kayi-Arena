@@ -667,3 +667,163 @@ async def test_approve_all_and_publish_with_holds_blockers_and_restart(tmp_path:
     await coord.shutdown()
     store.close()
     db.close()
+
+
+@pytest.mark.asyncio
+async def test_checksum_recovery_raw_sha256_simplified_statuses_and_usage_auth(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Reverify compares raw-byte sha256; Use Current Source & /fixchecksums recover mismatches; statuses stay simplified."""
+    from app.telegram.handlers.admin_media_matches import render_artwork_detail_doc
+    from app.telegram.handlers.admin_quick_ops import cmd_quick_fixchecksums
+    from app.telegram.media_maintenance import (
+        apply_use_current_source,
+        classify_character_artwork_status,
+        reverify_character_artwork,
+    )
+
+    db, store, bot, coord = _setup_env(tmp_path, admin_ids=())
+    coord.config = BotConfig(
+        bot_token="123:test",
+        owner_id=1001,
+        dataset_kind="seed",
+        media_channel_id=-100999888,
+    )
+    entry = db.add_character(
+        character_id="op_boa",
+        universe_id="one_piece",
+        name="Boa Hancock",
+        aliases=(),
+        canonical_version="Marineford",
+        rarity="Epic",
+        power=4,
+        fit={r: 4 for r in SCORING_ROLES},
+        status=EvaluationStatus.APPROVED,
+        image=ImageMetadata(url_or_ref="https://cdn.example.com/boa.png", checksum="raw_sha_boa"),
+    )
+    store.upsert_media_asset(
+        media_key="op_boa:raw_sha_boa",
+        character_id="op_boa",
+        universe_id="one_piece",
+        source_url="https://cdn.example.com/boa.png",
+        telegram_file_id="",
+        upload_status="failed",
+        last_error="Artwork bytes do not match the reviewed checksum (expected raw_sha_boa, got new_raw_sha)",
+    )
+
+    # 1) Raw-byte sha256 match succeeds even if processed JPEG digest differs
+    async def _fake_dl(self, url, **kwargs):  # type: ignore[no-untyped-def]
+        self._last_raw_sha256 = "raw_sha_boa"
+        return b"processed_jpeg_bytes", "processed_jpeg_sha_different"
+
+    monkeypatch.setattr(MediaPipeline, "download_and_prepare", _fake_dl)
+    ok_rev, msg_rev = await reverify_character_artwork(coord, "op_boa", actor_id="1001")
+    assert ok_rev is True
+    assert "Verified source bytes" in msg_rev
+
+    # 2) Changed raw bytes -> Use Current Source & /fixchecksums recover cleanly
+    async def _fake_dl_changed(self, url, **kwargs):  # type: ignore[no-untyped-def]
+        self._last_raw_sha256 = "new_raw_sha_999"
+        return b"processed_jpeg_bytes", "processed_jpeg_sha"
+
+    monkeypatch.setattr(MediaPipeline, "download_and_prepare", _fake_dl_changed)
+    async def _send_photo(**kwargs):  # type: ignore[no-untyped-def]
+        return MagicMock(message_id=301, photo=[MagicMock(file_id="fid_boa_301", file_unique_id="uboa")])
+    bot.send_photo = _send_photo  # type: ignore[method-assign]
+
+    owner = _make_user(1001, "Owner")
+    priv = _make_chat(1001, "private")
+    access = resolve_effective_access(store, coord.config, 1001)
+    await cmd_quick_fixchecksums(_make_msg(owner, priv, "/fixchecksums one_piece confirm"), coord, access)
+    assert db.get_character_entry("op_boa").image.checksum == "new_raw_sha_999"
+    assert db.get_character_entry("op_boa").image.status is ImageValidationStatus.VERIFIED
+
+    # 3) Simplified status never returns "Outdated"; usage rights in Source & Usage Details
+    asset = store.get_media_asset_by_character("op_boa")
+    assert classify_character_artwork_status(db.get_character_entry("op_boa"), asset) == "Ready"
+    doc = render_artwork_detail_doc(coord, access, "op_boa")
+    assert all("Outdated" not in str(b) for b in doc.blocks)
+
+    await coord.shutdown()
+    store.close()
+    db.close()
+
+
+@pytest.mark.asyncio
+async def test_info_manage_character_shortcut_and_delegatable_stats_permission(tmp_path: Path) -> None:
+    """/info shows Manage Character only to authorized staff; community.stats.edit is delegatable."""
+    from app.telegram.handlers.owner_stats import can_edit_player_stats, cmd_owner_setstats
+    from app.telegram.permissions import RoleRecord, StaffRecord
+
+    db, store, bot, coord = _setup_env(tmp_path, admin_ids=(2002,))
+    for i in range(14):
+        cid = "naruto_kakashi" if i == 0 else f"naruto_c{i}"
+        name = "Kakashi Hatake" if i == 0 else f"Shinobi {i}"
+        db.add_character(
+            character_id=cid,
+            universe_id="naruto",
+            name=name,
+            aliases=(),
+            canonical_version="Shippuden",
+            rarity="Epic" if i % 2 else "Rare",
+            power=4,
+            fit={r: 4 for r in SCORING_ROLES},
+            status=EvaluationStatus.APPROVED,
+        )
+    db.publish_dataset("naruto", "naruto-seed-1", kind=coord.config.dataset_kind, character_ids=[c.character_id for c in db.list_characters("naruto")])
+
+    # 1) Ordinary player does NOT see Manage Character button in /info
+    await coord.open_archive_search(chat_id=9009, requester_id="9009", query_text="Kakashi Hatake")
+    player_kb = str(bot.sent_messages[-1].get("reply_markup") or "")
+    assert "Manage Character" not in player_kb
+
+    # 2) Authorized staff (owner 1001) DOES see Manage Character button in /info
+    await coord.open_archive_search(chat_id=1001, requester_id="1001", query_text="Kakashi Hatake")
+    staff_kb = str(bot.sent_messages[-1].get("reply_markup") or "")
+    assert "Manage Character" in staff_kb
+    assert "adm:chview:naruto_kakashi" in staff_kb
+
+    # 3) Existing admin (2002) does NOT have community.stats.edit automatically
+    assert can_edit_player_stats(coord, 2002) is False
+    store.save_admin_role(
+        RoleRecord(
+            role_id="stats_mod",
+            name="Stats Moderator",
+            emoji="📊",
+            description="Can edit player stats",
+            permissions=("community.users.view", "community.stats.edit"),
+            universe_scope="all",
+        )
+    )
+    store.save_admin_staff(
+        StaffRecord(
+            user_id=3003,
+            display_name="StatsMod",
+            username="statsmod",
+            role_id="stats_mod",
+            status="active",
+        )
+    )
+    assert can_edit_player_stats(coord, 3003) is True
+    mod_user = _make_user(3003, "StatsMod")
+    mod_priv = _make_chat(3003, "private")
+    mod_access = resolve_effective_access(store, coord.config, 3003)
+    await cmd_owner_setstats(_make_msg(mod_user, mod_priv, "/setstats 9009 10 2 1"), coord, mod_access)
+    assert "Statistics Set" in bot.sent_messages[-1]["text"]
+
+    # Revoking permission blocks immediately
+    store.save_admin_role(
+        RoleRecord(
+            role_id="stats_mod",
+            name="Stats Moderator",
+            emoji="📊",
+            description="Revoked",
+            permissions=("community.users.view",),
+            universe_scope="all",
+        )
+    )
+    assert can_edit_player_stats(coord, 3003) is False
+
+    await coord.shutdown()
+    store.close()
+    db.close()

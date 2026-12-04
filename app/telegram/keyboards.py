@@ -699,12 +699,17 @@ def build_archive_character_keyboard(
     index: int = 0,
     total_count: int = 1,
     show_back: bool = False,
+    manage_character_id: str | None = None,
 ) -> InlineKeyboardMarkup:
+    rows: list[list[InlineKeyboardButton]] = []
+    if manage_character_id:
+        rows.append([_btn("🛠️ Manage Character", callback_data=f"adm:chview:{manage_character_id}", style=STYLE_PRIMARY)])
     row: list[InlineKeyboardButton] = []
     if show_back:
         row.append(_btn(f"« {to_bold_sans('Back')}", callback_data=encode_cb("ar", session_id, revision, "bk"), style=STYLE_PRIMARY))
     row.append(_btn(f"✕ {to_bold_sans('Close')}", callback_data=encode_cb("ar", session_id, revision, "cl"), style=STYLE_DANGER))
-    return InlineKeyboardMarkup(inline_keyboard=[row])
+    rows.append(row)
+    return InlineKeyboardMarkup(inline_keyboard=rows)
 
 
 def build_help_keyboard(topic: str = "menu") -> InlineKeyboardMarkup:

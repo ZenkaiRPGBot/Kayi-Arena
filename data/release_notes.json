@@ -157,7 +157,8 @@
         "Simplified /setart and Admin artwork replacement with name/ID/partial matching, disambiguation picker, rollback on failure, superseded channel post cleanup, and immediate owner approval.",
         "Redesigned Bulk Media Manager with searchable Manage Artwork, actionable failure recovery, Retry Recoverable, and owner-only Media Channel Maintenance (/mediaaudit, /mediaclean, /mediarebuild).",
         "Removed the remaining published_images_verified gate from challenge acceptance so Naruto and One Piece matches start regardless of artwork status.",
-        "Added owner-only Approve & Publish All Eligible dashboard flow and /approveall <universe> [release_holds] command with restart persistence and blocker reporting."
+        "Added owner-only Approve & Publish All Eligible dashboard flow and /approveall <universe> [release_holds] command with restart persistence and blocker reporting.",
+        "Fixed raw-byte checksum reverification, added Use Current Source and /fixchecksums bulk recovery, simplified artwork statuses (Ready/Missing/Failed/Processing), added /info Manage Character shortcut, and made player stats editing delegatable via community.stats.edit."
       ]
     }
   ]

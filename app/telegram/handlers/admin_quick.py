@@ -386,6 +386,7 @@ QUICK_COMMAND_HANDLERS: dict[str, QuickHandler] = {
     "mediaaudit": ops.cmd_quick_mediaaudit,
     "mediaclean": ops.cmd_quick_mediaclean,
     "mediarebuild": ops.cmd_quick_mediarebuild,
+    "fixchecksums": ops.cmd_quick_fixchecksums,
     "refreshart": ops.cmd_quick_refreshart,
     # Matches & Groups
     "activegames": ops.cmd_quick_activegames,

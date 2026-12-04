@@ -152,7 +152,7 @@ def _render_user_detail(
                 RichButton("✅ Clear", callback_data=f"adm:comm:urest:{user_id}:none:0", style=STYLE_SUCCESS),
             )
         )
-    if is_strict_owner(coordinator, access.user_id):
+    if access.has("community.stats.edit"):
         buttons.append(
             (RichButton("📊 Edit Statistics", callback_data=f"adm:comm:ustats:{user_id}", style=STYLE_PRIMARY),)
         )
@@ -394,9 +394,9 @@ async def handle_community_input(
             render_user_stats_screen,
         )
 
-        if not is_strict_owner(coordinator, uid):
+        if not access.has("community.stats.edit"):
             coordinator.clear_admin_input_state(uid)
-            await send_message_safe(coordinator.bot, chat_id=message.chat.id, text="⛔ Owner-only feature.")
+            await send_message_safe(coordinator.bot, chat_id=message.chat.id, text="⛔ Permission denied (<code>community.stats.edit</code>).")
             return True
 
         field = sub[len("ustats_") :]
@@ -512,8 +512,8 @@ async def handle_community_callback(
             render_user_stats_screen,
         )
 
-        if not is_strict_owner(coordinator, actor_id):
-            await answer_callback_safe(query, "⛔ Owner-only feature.", show_alert=True)
+        if not access.has("community.stats.edit"):
+            await answer_callback_safe(query, "⛔ Permission denied (community.stats.edit).", show_alert=True)
             return True
         target_uid = args[1]
 

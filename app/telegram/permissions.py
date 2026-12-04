@@ -136,6 +136,7 @@ PERMISSION_CATEGORIES: tuple[PermissionCategory, ...] = (
             PermissionDefinition("community.broadcast", "community", "Send Broadcast", "Broadcast messages to chats"),
             PermissionDefinition("community.users.view", "community", "View Users", "Inspect user profiles", implemented=False),
             PermissionDefinition("community.users.edit", "community", "Moderate Users", "Ban or moderate users", implemented=False),
+            PermissionDefinition("community.stats.edit", "community", "Edit Player Statistics", "Set, add, subtract, reset, or restore displayed player statistics"),
             PermissionDefinition("community.groups.view", "community", "View Groups", "Inspect known groups", implemented=False),
             PermissionDefinition("community.groups.edit", "community", "Manage Groups", "Configure group access", implemented=False),
             PermissionDefinition("community.support.view", "community", "View Support", "View support tickets", implemented=False),
@@ -182,7 +183,9 @@ ASSIGNABLE_PERMISSION_KEYS: frozenset[str] = frozenset(
 # Excludes owner-only role/staff management and all unimplemented/new permissions.
 LEGACY_ADMIN_ROLE_ID = "legacy_admin"
 LEGACY_ADMIN_PERMISSION_KEYS: frozenset[str] = frozenset(
-    k for k, p in PERMISSION_REGISTRY.items() if p.implemented and not p.owner_only
+    k
+    for k, p in PERMISSION_REGISTRY.items()
+    if p.implemented and not p.owner_only and k != "community.stats.edit"
 )
 
 

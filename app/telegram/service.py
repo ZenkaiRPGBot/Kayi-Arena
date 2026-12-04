@@ -2344,6 +2344,31 @@ class ArenaTelegramCoordinator:
             )
         )
 
+    def _can_manage_character_from_info(
+        self, requester_id: str, chat_id: str | int, universe_id: str
+    ) -> bool:
+        if not str(requester_id).isdigit():
+            return False
+        from app.telegram.permissions import resolve_effective_access
+
+        access = resolve_effective_access(self.store, self.config, int(requester_id))
+        if not access.is_active:
+            return False
+        if not (
+            access.has("characters.view", universe_id=universe_id)
+            or access.has("characters.edit", universe_id=universe_id)
+            or access.has("media.edit", universe_id=universe_id)
+        ):
+            return False
+        cid_str = str(chat_id)
+        if cid_str == str(requester_id) or (not cid_str.startswith("-") and int(cid_str) > 0 if cid_str.lstrip("-").isdigit() else False):
+            return True
+        return bool(
+            self.store is not None
+            and hasattr(self.store, "is_admin_group_allowed")
+            and self.store.is_admin_group_allowed(cid_str)
+        )
+
     async def open_archive_search(
         self,
         *,
@@ -2383,12 +2408,26 @@ class ArenaTelegramCoordinator:
                 universe_name=self.universe_name(ch.universe_id),
                 public_info=self.public_info_map.get(ch.character_id),
             )
-            markup = build_archive_character_keyboard(session_id=sid, revision=1, index=0, total_count=1, show_back=False)
+            manage_cid = (
+                ch.character_id
+                if self._can_manage_character_from_info(requester_id, chat_id, ch.universe_id)
+                else None
+            )
+            markup = build_archive_character_keyboard(
+                session_id=sid,
+                revision=1,
+                index=0,
+                total_count=1,
+                show_back=False,
+                manage_character_id=manage_cid,
+            )
             sent, is_photo = await self._send_archive_character_message(
                 chat_id=chat_id, character_id=ch.character_id, caption=text, markup=markup
             )
             if sent is None:
                 return
+            if manage_cid is not None:
+                self.register_admin_dashboard_owner(str(chat_id), sent.message_id, requester_id)
             self._register_archive_session(
                 ArchiveSession(
                     session_id=sid,
@@ -2668,18 +2707,26 @@ class ArenaTelegramCoordinator:
                     universe_name=self.universe_name(ch.universe_id),
                     public_info=self.public_info_map.get(ch.character_id),
                 )
+                manage_cid = (
+                    ch.character_id
+                    if self._can_manage_character_from_info(actor_id, chat_id, ch.universe_id)
+                    else None
+                )
                 markup = build_archive_character_keyboard(
                     session_id=session.session_id,
                     revision=next_rev,
                     index=cand_char_index,
                     total_count=len(cand_collection_ids),
                     show_back=bool(cand_search_query),
+                    manage_character_id=manage_cid,
                 )
                 sent, is_photo = await self._send_archive_character_message(
                     chat_id=chat_id, character_id=cid, caption=text, markup=markup
                 )
                 if sent is None:
                     return False, "Could not display character."
+                if manage_cid is not None:
+                    self.register_admin_dashboard_owner(str(chat_id), sent.message_id, actor_id)
                 old_msg_id = session.message_id
                 _commit_candidate(sent.message_id, is_photo)
                 await self._delete_or_strip_message(chat_id, old_msg_id)

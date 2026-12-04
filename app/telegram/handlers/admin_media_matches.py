@@ -210,7 +210,10 @@ def render_media_failures_doc(
 
     if access.has("media.edit") or access.has("media.sync"):
         retry_buttons.append(
-            (RichButton("♻️ Retry Recoverable", callback_data=f"adm:med2:retryrec:{scope_label}", style=STYLE_SUCCESS),)
+            (
+                RichButton("♻️ Retry Recoverable", callback_data=f"adm:med2:retryrec:{scope_label}", style=STYLE_SUCCESS),
+                RichButton("🔑 Fix Checksums", callback_data=f"adm:med2:fixcsum:{scope_label}", style=STYLE_PRIMARY),
+            )
         )
 
     nav_row: list[RichButton] = []
@@ -523,7 +526,7 @@ def render_manage_artwork_list(
         )
     ]
     row: list[RichButton] = []
-    badges = {"Ready": "✅", "Missing": "⚠️", "Failed": "❌", "Outdated": "🔄", "Processing": "⏳"}
+    badges = {"Ready": "✅", "Missing": "⚠️", "Failed": "❌", "Processing": "⏳"}
     for c in chunk:
         asset = coordinator.store.get_media_asset_by_character(c.character_id) if coordinator.store else None
         st = classify_character_artwork_status(c, asset)
@@ -570,8 +573,6 @@ def render_artwork_detail_doc(
         ("Validation", ch.image.status.value),
         ("Cached File ID", "Yes" if (asset and asset.get("telegram_file_id")) else "No"),
         ("Channel Post", str(asset.get("channel_message_id") or "—") if asset else "—"),
-        ("Source Ref", ch.image.source_ref or "—"),
-        ("Usage Rights", "Cleared" if art.get("usage_rights_cleared") else "Unreviewed"),
     )
     buttons: list[tuple[RichButton, ...]] = [
         (
@@ -583,6 +584,15 @@ def render_artwork_detail_doc(
             RichButton("👤 Profile", callback_data=f"adm:chview:{ch.character_id}"),
         ),
     ]
+    if access.is_owner:
+        buttons.append(
+            (
+                RichButton(
+                    "✅ Usage Auth Recorded" if art.get("usage_rights_cleared") else "🏷️ Record Usage Auth",
+                    callback_data=f"adm:med2:usage:{ch.character_id}",
+                ),
+            )
+        )
     art_revs = (
         coordinator.store.list_character_revisions(character_id, revision_kind="artwork", limit=1)
         if coordinator.store
@@ -599,12 +609,17 @@ def render_artwork_detail_doc(
     if extra_row:
         buttons.append(tuple(extra_row))
 
+    source_details = (
+        f"Source URL/Ref: {raw_ref or 'None'}\n"
+        f"Source Ref: {ch.image.source_ref or '—'}\n"
+        f"Usage Rights: {'Authorized by owner' if art.get('usage_rights_cleared') else 'Unreviewed'}"
+    )
     return RichDocument(
         title=f"🖼️ {ch.name}",
         subtitle=f"{ch.universe_id} · Artwork Status: {st}",
         blocks=(
             RichTable(headers=("Field", "Value"), rows=rows),
-            RichExpandableQuote(raw_ref or "No source URL or Telegram file_id.", label="Source"),
+            RichExpandableQuote(source_details, label="Source & Usage Details"),
         ),
         top_buttons=tuple(buttons),
         footer_buttons=(
@@ -630,10 +645,13 @@ def render_failed_artwork_detail_doc(
     buttons: list[tuple[RichButton, ...]] = [
         (
             RichButton("♻️ Retry Upload", callback_data=f"adm:med2:retry1:{ch.character_id}:{scope_label}:{page}", style=STYLE_PRIMARY),
-            RichButton("🔁 Replace Artwork", callback_data=f"adm:mrep:{ch.character_id}", style=STYLE_SUCCESS),
+            RichButton("✅ Use Current Source", callback_data=f"adm:med2:usecur:{ch.character_id}", style=STYLE_SUCCESS),
         ),
         (
+            RichButton("🔁 Replace Artwork", callback_data=f"adm:mrep:{ch.character_id}"),
             RichButton("🔎 Reverify Artwork", callback_data=f"adm:med2:reverify:{ch.character_id}"),
+        ),
+        (
             RichButton("👁️ Preview", callback_data=f"adm:mprev:{ch.character_id}"),
         ),
     ]
@@ -985,6 +1003,125 @@ async def handle_media_match_callback(
             ok, msg = await reverify_character_artwork(coordinator, cid, actor_id=actor_id)
             await send_message_safe(coordinator.bot, chat_id=chat_id, text=msg)
             await answer_callback_safe(query, "Reverified." if ok else "Mismatch / failed.")
+            return True
+
+        if sub == "usecur" and len(args) >= 2:
+            from aiogram.types import BufferedInputFile, InlineKeyboardMarkup
+            from app.telegram.media_maintenance import preview_use_current_source
+            from app.telegram.safe_api import make_inline_button, send_photo_or_text_safe
+
+            cid = ":".join(args[1:])
+            entry = coordinator.db.get_character_entry(cid)
+            if not access.has("media.edit", universe_id=entry.universe_id):
+                await answer_callback_safe(query, "⛔ Permission denied.", show_alert=True)
+                return True
+            prev = await preview_use_current_source(coordinator, cid)
+            if not prev.get("ok"):
+                await answer_callback_safe(query, f"❌ {prev.get('error')}", show_alert=True)
+                return True
+            sha = str(prev["raw_sha256"])
+            photo_file = BufferedInputFile(prev["jpg_bytes"], filename=f"{cid}.jpg")
+            kb = InlineKeyboardMarkup(
+                inline_keyboard=[
+                    [
+                        make_inline_button("✅ Confirm & Update Checksum", callback_data=f"adm:med2:usecurc:{cid}", style=STYLE_SUCCESS),
+                        make_inline_button("✖ Cancel", callback_data=f"adm:med2:faildet:{cid}"),
+                    ]
+                ]
+            )
+            await send_photo_or_text_safe(
+                coordinator.bot,
+                chat_id=chat_id,
+                photo=photo_file,
+                caption=(
+                    f"🔎 <b>Preview Current Source · {esc(entry.name)}</b>\n"
+                    f"New SHA-256: <code>{sha[:16]}…</code>\n"
+                    f"Old Checksum: <code>{(prev.get('old_checksum') or 'None')[:16]}</code>\n\n"
+                    "Confirm to update checksum, upload/cache, and clear failure?"
+                ),
+                reply_markup=kb,
+            )
+            await answer_callback_safe(query)
+            return True
+
+        if sub == "usecurc" and len(args) >= 2:
+            from app.telegram.media_maintenance import apply_use_current_source
+
+            cid = ":".join(args[1:])
+            entry = coordinator.db.get_character_entry(cid)
+            if not access.has("media.edit", universe_id=entry.universe_id):
+                await answer_callback_safe(query, "⛔ Permission denied.", show_alert=True)
+                return True
+            ok, msg = await apply_use_current_source(coordinator, cid, actor_id=actor_id)
+            await send_message_safe(coordinator.bot, chat_id=chat_id, text=msg)
+            await answer_callback_safe(query, "Updated & cached." if ok else "Failed.")
+            return True
+
+        if sub == "fixcsum" and len(args) >= 2:
+            from app.telegram.media_maintenance import list_checksum_mismatch_failures
+
+            if not access.is_owner:
+                await answer_callback_safe(query, "⛔ Owner-only action.", show_alert=True)
+                return True
+            univ_arg = args[1]
+            uid_scope = None if univ_arg == "all" else univ_arg
+            rows = list_checksum_mismatch_failures(coordinator, universe_id=uid_scope)
+            if not rows:
+                await answer_callback_safe(query, "No checksum-mismatch failures found.", show_alert=True)
+                return True
+            names = ", ".join(str(r.get("character_id", "")) for r in rows[:10])
+            doc = RichDocument(
+                title="🔑 Confirm Bulk Checksum Recovery",
+                subtitle=f"Scope: {univ_arg} · {len(rows)} mismatch(es)",
+                blocks=(
+                    RichParagraph(
+                        f"This will download, validate, update raw-byte checksums, and re-cache {len(rows)} checksum-mismatch character(s): {names}"
+                        + ("…" if len(rows) > 10 else ""),
+                    ),
+                ),
+                top_buttons=(
+                    (
+                        RichButton(f"✅ Confirm ({len(rows)})", callback_data=f"adm:med2:fixcsumc:{univ_arg}", style=STYLE_SUCCESS),
+                        RichButton("✖ Cancel", callback_data=f"adm:med2:fail:{univ_arg}:0"),
+                    ),
+                ),
+            )
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(query)
+            return True
+
+        if sub == "fixcsumc" and len(args) >= 2:
+            from app.telegram.media_maintenance import bulk_recover_checksum_mismatches
+
+            if not access.is_owner:
+                await answer_callback_safe(query, "⛔ Owner-only action.", show_alert=True)
+                return True
+            univ_arg = args[1]
+            uid_scope = None if univ_arg == "all" else univ_arg
+            res = await bulk_recover_checksum_mismatches(coordinator, universe_id=uid_scope, actor_id=actor_id)
+            doc = render_media_failures_doc(coordinator, access, universe_id=uid_scope, page=0)
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(
+                query,
+                f"Checksum recovery: {res['recovered']} fixed, {res['failed']} failed.",
+                show_alert=True,
+            )
+            return True
+
+        if sub == "usage" and len(args) >= 2:
+            if not access.is_owner:
+                await answer_callback_safe(query, "⛔ Owner-only action.", show_alert=True)
+                return True
+            cid = ":".join(args[1:])
+            entry = coordinator.db.get_character_entry(cid)
+            art = dict(entry.artwork)
+            new_val = not bool(art.get("usage_rights_cleared", False))
+            art["usage_rights_cleared"] = new_val
+            coordinator.db.update_image_metadata(cid, entry.image, artwork=art)
+            coordinator.record_admin_audit(actor_id, "media_usage_auth_toggled", target_type="character", target_id=cid, details={"usage_rights_cleared": new_val})
+            doc = render_artwork_detail_doc(coordinator, access, cid)
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(query, f"Usage authorization {'recorded' if new_val else 'cleared'}.")
             return True
 
         if sub == "maint":
