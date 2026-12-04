@@ -540,3 +540,130 @@ async def test_media_maintenance_audit_cleanup_retry_recoverable_and_rebuild(
     await coord.shutdown()
     store.close()
     db.close()
+
+
+@pytest.mark.asyncio
+async def test_accept_challenge_starts_matches_for_naruto_and_one_piece_despite_failed_artwork(
+    tmp_path: Path,
+) -> None:
+    """Challenge acceptance in PRODUCTION mode must start matches for both universes regardless of artwork status."""
+    from app.scoring import DatasetKind
+
+    db = CharacterDatabase(tmp_path / "arena.db")
+    store = SqliteMatchStore(tmp_path / "matches.db")
+    for uid in ("naruto", "one_piece"):
+        db.create_universe(uid, uid.title(), active=True)
+        for i in range(14):
+            db.add_character(
+                character_id=f"{uid}_c{i}",
+                universe_id=uid,
+                name=f"{uid} Char {i}",
+                aliases=(),
+                canonical_version="Base",
+                rarity="Rare" if i % 2 else "Epic",
+                power=3,
+                fit={r: 3 for r in SCORING_ROLES},
+                status=EvaluationStatus.APPROVED,
+                image=ImageMetadata(
+                    url_or_ref="https://cdn.example.com/art.png",
+                    status=ImageValidationStatus.FAILED if i == 0 else ImageValidationStatus.PENDING,
+                ),
+            )
+        db.publish_dataset(
+            universe_id=uid,
+            dataset_version=f"{uid}-prod-1",
+            kind=DatasetKind.PRODUCTION,
+            character_ids=[f"{uid}_c{i}" for i in range(14)],
+        )
+
+    mgr = MatchManager(db, dataset_kind=DatasetKind.PRODUCTION, store=store)
+    for idx, uid in enumerate(("naruto", "one_piece")):
+        p1 = f"p1_{idx}"
+        p2 = f"p2_{idx}"
+        created = await mgr.create_challenge(
+            challenger_id=p1,
+            chat_id="-100555",
+            universe_id=uid,
+            target_player_id=p2,
+        )
+        assert created.accepted is True and created.challenge is not None
+        accepted = await mgr.accept_challenge(
+            challenge_id=created.challenge.challenge_id,
+            player_id=p2,
+            expected_generation=created.challenge.generation,
+        )
+        assert accepted.accepted is True, accepted.message
+        assert accepted.match is not None
+        assert accepted.match.universe_id == uid
+
+    store.close()
+    db.close()
+
+
+@pytest.mark.asyncio
+async def test_approve_all_and_publish_with_holds_blockers_and_restart(tmp_path: Path) -> None:
+    """/approveall and dashboard Approve & Publish All Eligible approve valid drafts, respect holds, and persist."""
+    from app.telegram.handlers.admin_quick_ops import cmd_quick_approveall
+
+    db, store, bot, coord = _setup_env(tmp_path, admin_ids=())
+    for i in range(14):
+        db.add_character(
+            character_id=f"naruto_d{i}",
+            universe_id="naruto",
+            name=f"Ninja Draft {i}",
+            aliases=(),
+            canonical_version="Shippuden",
+            rarity="Rare" if i % 2 else "Epic",
+            power=3,
+            fit={r: 3 for r in SCORING_ROLES},
+            status=EvaluationStatus.DRAFT,
+            image=ImageMetadata(url_or_ref="", status=ImageValidationStatus.FAILED),
+        )
+    db.add_character(
+        character_id="naruto_lee",
+        universe_id="naruto",
+        name="Rock Lee",
+        aliases=(),
+        canonical_version="Shippuden",
+        rarity="Epic",
+        power=4,
+        fit={r: 4 for r in SCORING_ROLES},
+        status=EvaluationStatus.DRAFT,
+    )
+    db.add_character(
+        character_id="naruto_incomplete",
+        universe_id="naruto",
+        name="Incomplete Ninja",
+        aliases=(),
+        canonical_version="Shippuden",
+        rarity="Common",
+        power=None,
+        fit=None,
+        status=EvaluationStatus.DRAFT,
+    )
+
+    owner = _make_user(1001, "Owner")
+    priv = _make_chat(1001, "private")
+    access = resolve_effective_access(store, coord.config, 1001)
+
+    await cmd_quick_approveall(_make_msg(owner, priv, "/approveall naruto"), coord, access)
+    txt = bot.sent_messages[-1]["text"]
+    assert "Newly Approved: <b>14</b>" in txt
+    assert "Rock Lee" in txt
+    assert "Incomplete Ninja" in txt
+    assert db.get_character_entry("naruto_lee").status is EvaluationStatus.DRAFT
+    assert db.get_latest_published_version("naruto") is not None
+
+    await handle_admin_callback(_make_query(bot, owner, priv, "adm:chapppub:naruto"), coord)
+    assert "Confirm + Release Holds" in str(bot.edited_messages[-1]["reply_markup"])
+    await handle_admin_callback(_make_query(bot, owner, priv, "adm:chapppubc:naruto:1"), coord)
+    assert db.get_character_entry("naruto_lee").status is EvaluationStatus.APPROVED
+
+    db.reopen_to_draft("naruto_d0")
+    coord2 = ArenaTelegramCoordinator(bot=bot, config=coord.config, db=db, manager=MatchManager(db), store=store)
+    assert db.get_character_entry("naruto_d0").status is EvaluationStatus.APPROVED
+
+    await coord2.shutdown()
+    await coord.shutdown()
+    store.close()
+    db.close()

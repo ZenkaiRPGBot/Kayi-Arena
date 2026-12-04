@@ -561,73 +561,66 @@ class MatchManager:
                     challenge=chl,
                 )
             if self.dataset_kind is DatasetKind.PRODUCTION:
-                # The universe was offered earlier; its current images must still
-                # pass the same gate before a named-universe match is pinned.
-                image_gate = getattr(self.db, "published_images_verified", None)
-                if image_gate is not None:
+                # Verify published manifest integrity (independent of artwork status),
+                # then re-check universe activation and challenge expiry.
+                try:
                     if isinstance(self.db, MongoCharacterDatabase):
-                        # A synchronous Atlas query would stall every other
-                        # callback and timer on the event loop.
-                        images_verified = await asyncio.to_thread(image_gate, dver)
-                    else:
-                        images_verified = image_gate(dver)
-                    if not images_verified:
-                        return ChallengeOperationResult(
-                            accepted=False,
-                            error_code=MatchManagementErrorCode.UNIVERSE_NOT_ELIGIBLE,
-                            message="Universe artwork is no longer verified",
-                            challenge=chl,
-                        )
-                    # The image gate can wait on Atlas. Re-read activation so an
-                    # operator deactivation during that wait still blocks the
-                    # match instead of using the pre-wait snapshot.
-                    if isinstance(self.db, MongoCharacterDatabase):
-                        universe = await asyncio.to_thread(
-                            self.db.get_universe, resolved_universe_id
+                        await asyncio.to_thread(
+                            self.db.load_manifest, dver, verify_payload=True
                         )
                     else:
-                        universe = self.db.get_universe(resolved_universe_id)
-                    if not universe.active:
+                        self.db.load_manifest(dver, verify_payload=True)
+                except Exception:
+                    return ChallengeOperationResult(
+                        accepted=False,
+                        error_code=MatchManagementErrorCode.UNIVERSE_NOT_ELIGIBLE,
+                        message="Published dataset failed integrity verification",
+                        challenge=chl,
+                    )
+                if isinstance(self.db, MongoCharacterDatabase):
+                    universe = await asyncio.to_thread(
+                        self.db.get_universe, resolved_universe_id
+                    )
+                else:
+                    universe = self.db.get_universe(resolved_universe_id)
+                if not universe.active:
+                    return ChallengeOperationResult(
+                        accepted=False,
+                        error_code=MatchManagementErrorCode.UNIVERSE_NOT_ELIGIBLE,
+                        message="Universe is no longer active",
+                        challenge=chl,
+                    )
+                gate_now = self.clock()
+                if gate_now >= chl.expires_at:
+                    expired = ChallengeRecord(
+                        **{
+                            **{f: getattr(chl, f) for f in chl.__slots__},
+                            "status": ChallengeStatus.EXPIRED,
+                            "generation": chl.generation + 1,
+                        }
+                    )
+                    try:
+                        self._persist_challenge(expired)
+                    except PersistenceConflictError:
+                        current = self._challenges.get(challenge_id, chl)
+                        if self._store is not None:
+                            stored = self._store.load_challenge(challenge_id)
+                            if stored is not None:
+                                current = stored
+                                self._challenges[challenge_id] = stored
                         return ChallengeOperationResult(
                             accepted=False,
-                            error_code=MatchManagementErrorCode.UNIVERSE_NOT_ELIGIBLE,
-                            message="Universe is no longer active",
-                            challenge=chl,
+                            error_code=MatchManagementErrorCode.STALE_CONTROL_GENERATION,
+                            message="Challenge control is outdated",
+                            challenge=current,
                         )
-                    # Likewise, a challenge that expires while the gate waits
-                    # must not be accepted. This uses the same clock that sets
-                    # the match timestamps below.
-                    gate_now = self.clock()
-                    if gate_now >= chl.expires_at:
-                        expired = ChallengeRecord(
-                            **{
-                                **{f: getattr(chl, f) for f in chl.__slots__},
-                                "status": ChallengeStatus.EXPIRED,
-                                "generation": chl.generation + 1,
-                            }
-                        )
-                        try:
-                            self._persist_challenge(expired)
-                        except PersistenceConflictError:
-                            current = self._challenges.get(challenge_id, chl)
-                            if self._store is not None:
-                                stored = self._store.load_challenge(challenge_id)
-                                if stored is not None:
-                                    current = stored
-                                    self._challenges[challenge_id] = stored
-                            return ChallengeOperationResult(
-                                accepted=False,
-                                error_code=MatchManagementErrorCode.STALE_CONTROL_GENERATION,
-                                message="Challenge control is outdated",
-                                challenge=current,
-                            )
-                        self._challenges[challenge_id] = expired
-                        return ChallengeOperationResult(
-                            accepted=False,
-                            error_code=MatchManagementErrorCode.CHALLENGE_EXPIRED,
-                            message="Challenge has expired",
-                            challenge=expired,
-                        )
+                    self._challenges[challenge_id] = expired
+                    return ChallengeOperationResult(
+                        accepted=False,
+                        error_code=MatchManagementErrorCode.CHALLENGE_EXPIRED,
+                        message="Challenge has expired",
+                        challenge=expired,
+                    )
 
             catalog, rarity_weights, pinned_version = self.db.export_draft_catalog(dver)
             if self._store is not None and hasattr(self._store, "list_disabled_gameplay_character_ids"):

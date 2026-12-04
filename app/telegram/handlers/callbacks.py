@@ -115,6 +115,11 @@ def _map_challenge_error(
         MatchManagementErrorCode.CHALLENGE_NOT_FOUND,
     }:
         return "This challenge has already ended."
+    if code in {
+        MatchManagementErrorCode.UNIVERSE_NOT_ELIGIBLE,
+        MatchManagementErrorCode.NO_ELIGIBLE_UNIVERSES,
+    }:
+        return "This universe is currently unavailable."
     return "Unable to update challenge."
 
 

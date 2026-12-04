@@ -381,6 +381,7 @@ QUICK_COMMAND_HANDLERS: dict[str, QuickHandler] = {
     "syncmedia": partial(ops.cmd_quick_media_sync, retry=False),
     "retrymedia": partial(ops.cmd_quick_media_sync, retry=True),
     "mediastatus": ops.cmd_quick_mediastatus,
+    "approveall": ops.cmd_quick_approveall,
     "mediafailed": ops.cmd_quick_mediafailed,
     "mediaaudit": ops.cmd_quick_mediaaudit,
     "mediaclean": ops.cmd_quick_mediaclean,

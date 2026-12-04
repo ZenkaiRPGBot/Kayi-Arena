@@ -212,8 +212,10 @@ class ArenaTelegramCoordinator:
         self.media_resolver = CharacterMediaResolver(store)
         if store is not None:
             try:
+                from app.telegram.handlers.admin_chars import reconcile_owner_approved_characters
                 from app.telegram.media import reconcile_owner_artwork_replacements
 
+                reconcile_owner_approved_characters(db, store)
                 reconcile_owner_artwork_replacements(db, store, self.media_resolver)
             except Exception:
                 pass

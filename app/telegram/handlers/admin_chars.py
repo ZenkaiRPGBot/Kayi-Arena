@@ -263,17 +263,22 @@ def render_char_browser_v2(
     top_buttons.append(tuple(ctrl_row))
 
     if access is None or access.has("characters.approve", universe_id=universe_id):
+        batch_rows: list[tuple[RichButton, ...]] = [
+            (
+                RichButton("Submit Drafts", callback_data=f"adm:chsuball:{universe_id}", style=STYLE_PRIMARY),
+                RichButton("Approve Non-Held", callback_data=f"adm:chappall:{universe_id}", style=STYLE_SUCCESS),
+            )
+        ]
+        if access is None or access.is_owner:
+            batch_rows.append(
+                (RichButton("🚀 Approve & Publish All Eligible", callback_data=f"adm:chapppub:{universe_id}", style=STYLE_SUCCESS),)
+            )
         blocks.append(
             RichCollapsibleSection(
                 summary="Batch Actions",
                 expanded=False,
-                blocks=(RichParagraph("Submit drafts or approve non-held Review characters."),),
-                embedded_buttons=(
-                    (
-                        RichButton("Submit Drafts", callback_data=f"adm:chsuball:{universe_id}", style=STYLE_PRIMARY),
-                        RichButton("Approve Non-Held", callback_data=f"adm:chappall:{universe_id}", style=STYLE_SUCCESS),
-                    ),
-                ),
+                blocks=(RichParagraph("Submit drafts, approve Review characters, or approve & publish all eligible."),),
+                embedded_buttons=tuple(batch_rows),
             )
         )
 
@@ -1138,3 +1143,188 @@ async def handle_chars_callback(
             return True
 
     return False
+
+
+def inspect_universe_approval_eligibility(
+    coordinator: ArenaTelegramCoordinator,
+    *,
+    universe_id: str,
+    release_holds: bool = False,
+) -> dict[str, Any]:
+    """Inspect Draft/Review characters in a universe and report eligible IDs and exact blockers."""
+    from app.database.naruto_loader import ALL_HELD_NARUTO_NAMES
+
+    valid_rarities = {"Common", "Uncommon", "Rare", "Epic", "Legendary"}
+
+    chars = coordinator.db.list_characters(universe_id)
+    eligible_ids: list[str] = []
+    already_approved: list[str] = []
+    held_names: list[str] = []
+    blocked_reasons: list[tuple[str, str]] = []
+
+    for c in chars:
+        arch = (
+            coordinator.store.get_character_archive_state(c.character_id)
+            if coordinator.store
+            else None
+        )
+        if arch and (arch.get("is_archived") or not arch.get("gameplay_enabled", True)):
+            blocked_reasons.append((c.name, "Archived or disabled for gameplay"))
+            continue
+        if universe_id == "naruto" and c.name in ALL_HELD_NARUTO_NAMES:
+            held_names.append(c.name)
+            if not release_holds:
+                blocked_reasons.append((c.name, "Historical hold (release_holds=False)"))
+                continue
+        if c.status is EvaluationStatus.APPROVED:
+            already_approved.append(c.character_id)
+            continue
+        if c.power is None or c.fit is None:
+            blocked_reasons.append((c.name, "Missing power or role fits"))
+            continue
+        if c.rarity not in valid_rarities:
+            blocked_reasons.append((c.name, f"Invalid rarity: {c.rarity}"))
+            continue
+        if c.status in {EvaluationStatus.DRAFT, EvaluationStatus.REVIEW}:
+            eligible_ids.append(c.character_id)
+        else:
+            blocked_reasons.append((c.name, f"Unsupported status: {c.status.value}"))
+
+    return {
+        "eligible_ids": eligible_ids,
+        "already_approved": already_approved,
+        "held_names": held_names,
+        "blocked_reasons": blocked_reasons,
+    }
+
+
+def approve_and_publish_all_eligible(
+    coordinator: ArenaTelegramCoordinator,
+    *,
+    universe_id: str,
+    actor_id: str,
+    release_holds: bool = False,
+) -> dict[str, Any]:
+    """Approve all eligible Draft/Review characters (ignoring artwork) and publish a production dataset."""
+    import json as _json
+    from datetime import datetime, timezone
+    from app.scoring import DatasetKind
+
+    info = inspect_universe_approval_eligibility(
+        coordinator, universe_id=universe_id, release_holds=release_holds
+    )
+    approved_now: list[str] = []
+    blocked: list[tuple[str, str]] = list(info["blocked_reasons"])
+
+    for cid in info["eligible_ids"]:
+        try:
+            entry = coordinator.db.get_character_entry(cid)
+            if entry.status is EvaluationStatus.DRAFT:
+                coordinator.db.submit_for_review(cid)
+            coordinator.db.approve_character(cid)
+            approved_now.append(cid)
+        except Exception as exc:
+            blocked.append((cid, f"{type(exc).__name__}: {exc}"))
+
+    if coordinator.store is not None and approved_now:
+        raw_prev = coordinator.store.get_setting(f"owner_approved_chars:{universe_id}", "[]")
+        try:
+            merged = list(dict.fromkeys([*_json.loads(raw_prev), *approved_now]))
+        except Exception:
+            merged = list(approved_now)
+        coordinator.store.set_setting(
+            f"owner_approved_chars:{universe_id}", _json.dumps(merged)
+        )
+        raw_univs = coordinator.store.get_setting("owner_approved_universes", "[]")
+        try:
+            u_list = list(_json.loads(raw_univs))
+        except Exception:
+            u_list = []
+        if universe_id not in u_list:
+            u_list.append(universe_id)
+            coordinator.store.set_setting("owner_approved_universes", _json.dumps(u_list))
+
+    univ = coordinator.db.get_universe(universe_id)
+    if not univ.active:
+        coordinator.db.set_universe_active(universe_id, True)
+
+    publish_ids = []
+    for c in coordinator.db.list_characters(universe_id, status=EvaluationStatus.APPROVED):
+        arch = (
+            coordinator.store.get_character_archive_state(c.character_id)
+            if coordinator.store
+            else None
+        )
+        if arch and (arch.get("is_archived") or not arch.get("gameplay_enabled", True)):
+            continue
+        publish_ids.append(c.character_id)
+
+    ts = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+    dver = f"{universe_id}-prod-{ts}"
+    pub_error = ""
+    published_version: str | None = None
+    try:
+        manifest, _report = coordinator.db.publish_dataset(
+            universe_id,
+            dver,
+            kind=DatasetKind.PRODUCTION,
+            character_ids=publish_ids,
+        )
+        published_version = manifest.dataset_version
+    except Exception as exc:
+        pub_error = f"{type(exc).__name__}: {exc}"
+
+    coordinator.record_admin_audit(
+        actor_id,
+        "bulk_approve_and_publish",
+        target_type="universe",
+        target_id=universe_id,
+        details={
+            "approved_now": len(approved_now),
+            "release_holds": release_holds,
+            "published_version": published_version or "",
+            "pub_error": pub_error,
+        },
+    )
+    return {
+        "approved_now": len(approved_now),
+        "already_approved": len(info["already_approved"]),
+        "held_count": len(info["held_names"]),
+        "release_holds": release_holds,
+        "published_version": published_version,
+        "pub_error": pub_error,
+        "blocked_reasons": blocked,
+    }
+
+
+def reconcile_owner_approved_characters(db: Any, store: Any) -> int:
+    """Restore owner-approved character statuses persisted across restarts."""
+    if store is None or not hasattr(store, "get_setting"):
+        return 0
+    import json as _json
+
+    raw_univs = store.get_setting("owner_approved_universes", "[]")
+    try:
+        univs = list(_json.loads(raw_univs))
+    except Exception:
+        return 0
+    reconciled = 0
+    for uid in univs:
+        raw_ids = store.get_setting(f"owner_approved_chars:{uid}", "[]")
+        try:
+            cids = list(_json.loads(raw_ids))
+        except Exception:
+            continue
+        for cid in cids:
+            try:
+                entry = db.get_character_entry(cid)
+                if entry.status is EvaluationStatus.DRAFT:
+                    db.submit_for_review(cid)
+                    db.approve_character(cid)
+                    reconciled += 1
+                elif entry.status is EvaluationStatus.REVIEW:
+                    db.approve_character(cid)
+                    reconciled += 1
+            except Exception:
+                continue
+    return reconciled

@@ -738,6 +738,50 @@ async def cmd_quick_media_sync(
     await _reply(coordinator, message.chat.id, "\n".join(lines))
 
 
+async def cmd_quick_approveall(message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> None:
+    from app.telegram.handlers.admin_chars import approve_and_publish_all_eligible
+
+    if not await _private_gate(message, coordinator, "approveall"):
+        return
+    if not access.is_owner:
+        await _reply(coordinator, message.chat.id, "⛔ Owner-only command.")
+        return
+    args = split_command_args(message.text)
+    if not args:
+        await _reply(
+            coordinator,
+            message.chat.id,
+            "❌ Usage: <code>/approveall &lt;universe&gt; [release_holds]</code>",
+        )
+        return
+    uid = args[0].strip().lower()
+    release_holds = any(a.strip().lower() in {"release_holds", "release", "all"} for a in args[1:])
+    try:
+        coordinator.db.get_universe(uid)
+    except Exception:
+        await _reply(coordinator, message.chat.id, f"❌ Unknown universe <code>{esc_html(uid)}</code>.")
+        return
+    res = approve_and_publish_all_eligible(
+        coordinator,
+        universe_id=uid,
+        actor_id=str(message.from_user.id),
+        release_holds=release_holds,
+    )
+    lines = [
+        f"🚀 <b>Approve &amp; Publish · {esc_html(uid)}</b>",
+        f"• Newly Approved: <b>{res['approved_now']}</b>",
+        f"• Total Approved: <b>{res['approved_now'] + res['already_approved']}</b>",
+        f"• Published Version: <code>{esc_html(res['published_version'] or 'None')}</code>",
+    ]
+    if res["pub_error"]:
+        lines.append(f"• ⚠️ Publish Error: {esc_html(res['pub_error'])}")
+    if res["blocked_reasons"]:
+        lines.append("• Skipped:")
+        for cname, reason in res["blocked_reasons"][:10]:
+            lines.append(f"  - {esc_html(cname)}: {esc_html(reason)}")
+    await _reply(coordinator, message.chat.id, "\n".join(lines))
+
+
 async def cmd_quick_mediafailed(message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> None:
     if not await _private_gate(message, coordinator, "mediafailed"):
         return

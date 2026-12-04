@@ -564,6 +564,8 @@ _ACTION_PERMISSION_MAP: dict[str, str] = {
     "chsuball": "characters.approve",
     "chappall": "characters.approve",
     "chappallc": "characters.approve",
+    "chapppub": "characters.approve",
+    "chapppubc": "characters.approve",
     "chreopen": "characters.edit",
     "dsets": "datasets.view",
     "dpub": "datasets.publish",
@@ -602,7 +604,7 @@ def _resolve_action_universe(
 ) -> str | None:
     if not args:
         return None
-    if action in {"uconf", "utog", "chflt", "chfltscreen", "chrange", "chreset", "chsearch", "chsuball", "chappall", "chappallc", "dpub", "dpubt", "dpubc"}:
+    if action in {"uconf", "utog", "chflt", "chfltscreen", "chrange", "chreset", "chsearch", "chsuball", "chappall", "chappallc", "chapppub", "chapppubc", "dpub", "dpubt", "dpubc"}:
         return args[0]
     if action == "chars" and args[0] != "menu":
         return args[0]
@@ -1433,6 +1435,82 @@ async def _handle_admin_callback_inner(
             ),
         )
         await answer_callback_safe(query, f"Approved {approved} characters.")
+        return
+
+    if action == "chapppub" and args:
+        from app.telegram.handlers.admin_chars import inspect_universe_approval_eligibility
+
+        if not access.is_owner:
+            await answer_callback_safe(query, "⛔ Owner-only action.", show_alert=True)
+            return
+        uid = args[0]
+        info = inspect_universe_approval_eligibility(coordinator, universe_id=uid, release_holds=False)
+        lines = [
+            f"🚀 <b>Approve &amp; Publish All Eligible · {esc(uid)}</b>",
+            "",
+            f"• Already Approved: <b>{len(info['already_approved'])}</b>",
+            f"• Eligible Draft/Review: <b>{len(info['eligible_ids'])}</b>",
+            f"• Historical Holds: <b>{len(info['held_names'])}</b>",
+            f"• Skipped / Blocked: <b>{len(info['blocked_reasons'])}</b>",
+        ]
+        if info["blocked_reasons"]:
+            lines.append("")
+            lines.append("<b>Blockers (first 10):</b>")
+            for cname, reason in info["blocked_reasons"][:10]:
+                lines.append(f"• {esc(cname)}: {esc(reason)}")
+        kb_rows = [
+            [_btn(f"✅ Confirm ({len(info['eligible_ids'])} eligible)", f"adm:chapppubc:{uid}:0", style=STYLE_SUCCESS)]
+        ]
+        if info["held_names"]:
+            kb_rows.append(
+                [_btn(f"🔓 Confirm + Release Holds ({len(info['held_names'])})", f"adm:chapppubc:{uid}:1", style=STYLE_DANGER)]
+            )
+        kb_rows.append([_btn("✖ Cancel", f"adm:chars:{uid}:all:0")])
+        await edit_message_text_safe(
+            coordinator.bot,
+            chat_id=chat_id,
+            message_id=msg_id,
+            text=clamp_text("\n".join(lines)),
+            reply_markup=InlineKeyboardMarkup(inline_keyboard=kb_rows),
+        )
+        await answer_callback_safe(query)
+        return
+
+    if action == "chapppubc" and args:
+        from app.telegram.handlers.admin_chars import approve_and_publish_all_eligible
+
+        if not access.is_owner:
+            await answer_callback_safe(query, "⛔ Owner-only action.", show_alert=True)
+            return
+        uid = args[0]
+        release_holds = len(args) > 1 and args[1] == "1"
+        res = approve_and_publish_all_eligible(
+            coordinator, universe_id=uid, actor_id=actor_id, release_holds=release_holds
+        )
+        lines = [
+            f"🚀 <b>Approve &amp; Publish Complete · {esc(uid)}</b>",
+            "",
+            f"• Newly Approved: <b>{res['approved_now']}</b>",
+            f"• Total Approved: <b>{res['approved_now'] + res['already_approved']}</b>",
+            f"• Published Version: <code>{esc(res['published_version'] or 'None')}</code>",
+        ]
+        if res["pub_error"]:
+            lines.append(f"• ⚠️ Publish Error: {esc(res['pub_error'])}")
+        if res["blocked_reasons"]:
+            lines.append("")
+            lines.append("<b>Remaining Non-Approvable (first 10):</b>")
+            for cname, reason in res["blocked_reasons"][:10]:
+                lines.append(f"• {esc(cname)}: {esc(reason)}")
+        await edit_message_text_safe(
+            coordinator.bot,
+            chat_id=chat_id,
+            message_id=msg_id,
+            text=clamp_text("\n".join(lines)),
+            reply_markup=InlineKeyboardMarkup(
+                inline_keyboard=[[_btn("« Back to Characters", f"adm:chars:{uid}:approved:0")]]
+            ),
+        )
+        await answer_callback_safe(query, f"Approved {res['approved_now']} characters.")
         return
 
     # ------------------------------------------------------------------
