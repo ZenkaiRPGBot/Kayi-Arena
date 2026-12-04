@@ -40,11 +40,14 @@ def _get_gemini_key(coordinator: ArenaTelegramCoordinator) -> str:
 
 
 def _get_gemini_model(coordinator: ArenaTelegramCoordinator) -> str:
+    env_model = os.getenv("GEMINI_MODEL", "").strip()
+    if env_model:
+        return env_model
     if coordinator.store is not None:
-        val = coordinator.store.get_setting("studio_gemini_model", "")
-        if val:
+        val = coordinator.store.get_setting("studio_gemini_model", "").strip()
+        if val and val != "gemini-2.5-flash":
             return val
-    return os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    return "gemini-3.5-flash-lite"
 
 
 def render_studio_home(coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> RichDocument:

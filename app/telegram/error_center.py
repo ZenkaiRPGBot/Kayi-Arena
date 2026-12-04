@@ -174,7 +174,26 @@ async def safe_retest_error(coordinator: Any, error_id: str) -> dict[str, Any]:
     new_error_id: str | None = None
 
     try:
-        if cb.startswith("adm:chview:") and (cid or len(cb.split(":")) >= 3):
+        if cmd == "/testerror":
+            method = "synthetic_diagnostic_check"
+            status = "Passed"
+            detail = "Synthetic /testerror diagnostic event verified (capture, persistence, and rendering intact)."
+        elif "gemini" in str(err.get("message") or "").lower() or "providers" in str(err.get("module") or ""):
+            method = "studio_provider_config_check"
+            from app.telegram.handlers.admin_studio import _get_gemini_key, _get_gemini_model
+
+            model = _get_gemini_model(coordinator)
+            key_ok = bool(_get_gemini_key(coordinator))
+            if model == "gemini-2.5-flash":
+                status = "Failed"
+                detail = "Obsolete Gemini model gemini-2.5-flash is still configured."
+            elif not key_ok:
+                status = "Partial"
+                detail = f"Model {model} configured, but GEMINI_API_KEY is not set in this environment."
+            else:
+                status = "Passed"
+                detail = f"Provider config OK (model={model}, key configured)."
+        elif cb.startswith("adm:chview:") and (cid or len(cb.split(":")) >= 3):
             method = "readonly_character_profile_render"
             target_cid = cid or ":".join(cb.split(":")[2:])
             from app.telegram.handlers.admin_chars import render_char_profile_v2

@@ -359,3 +359,31 @@ def test_media_cache_requires_channel_post_and_sync_overlap_guard(tmp_path: Path
         assert res["status"] == "already_running"
     finally:
         store.close()
+
+
+def test_gemini_model_default_ignores_obsolete_and_testerror_retest(tmp_path: Path, monkeypatch) -> None:
+    from app.telegram.handlers.admin_studio import _get_gemini_model
+
+    store = SqliteMatchStore(tmp_path / "gemini_cfg.db")
+    try:
+        coord = _make_coordinator(store)
+        monkeypatch.delenv("GEMINI_MODEL", raising=False)
+        store.set_setting("studio_gemini_model", "gemini-2.5-flash")
+        assert _get_gemini_model(coord) == "gemini-3.5-flash-lite"
+        monkeypatch.setenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+        assert _get_gemini_model(coord) == "gemini-3.5-flash-lite"
+
+        async def _run() -> None:
+            eid = await capture_error(
+                RuntimeError("Synthetic /testerror diagnostic event"),
+                coordinator=coord,
+                command="/testerror",
+                notify_owner=False,
+            )
+            res = await safe_retest_error(coord, eid)
+            assert res["status"] == "Passed"
+            assert res["ok"] is True
+
+        asyncio.run(_run())
+    finally:
+        store.close()
