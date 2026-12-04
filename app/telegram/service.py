@@ -209,8 +209,8 @@ class ArenaTelegramCoordinator:
                             published_text,
                             approved=True,
                         )
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning("Startup description reconciliation failed: %s", type(exc).__name__)
         self.browser_service = CharacterBrowserService(db, dataset_kind=config.dataset_kind)
         self.media_resolver = CharacterMediaResolver(store)
         if store is not None:
@@ -220,8 +220,8 @@ class ArenaTelegramCoordinator:
 
                 reconcile_owner_approved_characters(db, store)
                 reconcile_owner_artwork_replacements(db, store, self.media_resolver)
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning("Startup description reconciliation failed: %s", type(exc).__name__)
         self.gameplay_logger = GameplayLogger(bot, channel_id=config.arena_log_channel_id)
 
         self._player_names: dict[str, str] = {}
@@ -669,8 +669,8 @@ class ArenaTelegramCoordinator:
                 prof = self.store.get_player_profile(str(player_id))
                 if prof is not None and prof.display_name and prof.display_name != str(player_id):
                     return prof.display_name
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning("Startup description reconciliation failed: %s", type(exc).__name__)
         return player_id
 
     def player_names_for_match(self, match: ManagedMatch) -> dict[str, str]:
@@ -1386,8 +1386,8 @@ class ArenaTelegramCoordinator:
                     (MessageReference(chat_id=target_chat_id, message_id="0", kind="chat"),),
                     bump_generation=False,
                 )
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning("Startup description reconciliation failed: %s", type(exc).__name__)
 
             # Reconcile latest durable state & deadline right before sending controls
             latest = self.manager.get_match(latest.match_id) or latest
@@ -1569,8 +1569,8 @@ class ArenaTelegramCoordinator:
                     group_title=self.chat_title(target_chat_id),
                     group_link=self.build_group_link(target_chat_id),
                 )
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning("Startup description reconciliation failed: %s", type(exc).__name__)
             return new_state
 
     def build_game_link(self, match: ManagedMatch) -> str | None:

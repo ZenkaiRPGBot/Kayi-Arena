@@ -407,6 +407,15 @@ async def _run_universe_media_sync(
     actor_id: str,
 ) -> dict[str, Any]:
     job = _load_media_job(coordinator) or {}
+    if job.get("status") == "running":
+        return {
+            "status": "already_running",
+            "universe_id": job.get("universe_id"),
+            "owner_id": job.get("owner_id"),
+            "uploaded": int(job.get("uploaded", 0)),
+            "skipped": int(job.get("skipped", 0)),
+            "failed": int(job.get("failed", 0)),
+        }
     if job.get("universe_id") == universe_id and job.get("mode") == mode and job.get("status") == "cancelled":
         processed = set(job.get("processed_ids", []))
         uploaded = int(job.get("uploaded", 0))
@@ -421,6 +430,8 @@ async def _run_universe_media_sync(
         error_counts = {}
 
     job = {
+        "job_id": f"media_{universe_id}_{mode}",
+        "owner_id": actor_id,
         "universe_id": universe_id,
         "mode": mode,
         "status": "running",
@@ -449,7 +460,6 @@ async def _run_universe_media_sync(
             and (
                 not coordinator.config.media_channel_id
                 or asset.get("channel_message_id") is not None
-                or str(asset.get("channel_id") or "").strip()
             )
             and (
                 not raw_ref

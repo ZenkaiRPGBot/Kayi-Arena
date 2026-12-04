@@ -1403,17 +1403,36 @@ async def import_studio_bundle(
         raise ValueError("Studio bundle contains no approved characters.")
 
     existing_chars = {c.character_id: c for c in coordinator.db.list_characters(uid)}
-    approved_ids_existing = {
-        cid for cid, c in existing_chars.items() if c.status is EvaluationStatus.APPROVED
-    }
+    bundle_ids = {str(r.get("character_id") or "") for r in rows}
+    interrupted_ids: set[str] = set()
+    if coordinator.store is not None:
+        try:
+            import json as _json
+            raw_state = coordinator.store.get_setting(f"studio_import_state:{uid}", "")
+            if raw_state:
+                st = _json.loads(raw_state)
+                interrupted_ids = set(st.get("pending_ids") or []) & bundle_ids
+        except Exception:
+            interrupted_ids = set()
     new_rows = [r for r in rows if str(r.get("character_id") or "") not in existing_chars]
     resume_rows = [
         r
         for r in rows
-        if str(r.get("character_id") or "") in existing_chars
-        and str(r.get("character_id") or "") not in approved_ids_existing
+        if str(r.get("character_id") or "") in interrupted_ids
+        and str(r.get("character_id") or "") in existing_chars
+        and existing_chars[str(r.get("character_id") or "")].status in {EvaluationStatus.DRAFT, EvaluationStatus.REVIEW}
     ]
     skipped_dups = len(rows) - len(new_rows) - len(resume_rows)
+
+    if coordinator.store is not None and (new_rows or resume_rows):
+        try:
+            import json as _json
+            coordinator.store.set_setting(
+                f"studio_import_state:{uid}",
+                _json.dumps({"pending_ids": sorted(bundle_ids)}),
+            )
+        except Exception:
+            pass
 
     imported = 0
     media_uploaded = 0
@@ -1430,6 +1449,8 @@ async def import_studio_bundle(
             entry = coordinator.db.get_character_entry(cid)
             if entry.status is EvaluationStatus.DRAFT:
                 coordinator.db.submit_for_review(cid)
+                coordinator.db.approve_character(cid)
+            elif entry.status is EvaluationStatus.REVIEW:
                 coordinator.db.approve_character(cid)
             desc = str(r.get("description") or "").strip()
             if desc and coordinator.store:
