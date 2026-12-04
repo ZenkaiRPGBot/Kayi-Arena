@@ -13,7 +13,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock
 
-from app.database import Universe
+from app.database import RARITY_TIERS, Universe
 from app.persistence.store import SqliteMatchStore
 from app.scoring import SCORING_ROLES
 from app.telegram.error_center import capture_error, safe_retest_error, sanitize_error_text
@@ -53,8 +53,26 @@ def _make_coordinator(store: SqliteMatchStore) -> SimpleNamespace:
     )
     db = MagicMock()
     db.list_universes.return_value = [
-        Universe(universe_id="naruto", name="Naruto", active=True),
-        Universe(universe_id="one_piece", name="One Piece", active=True),
+        Universe(
+            universe_id="naruto",
+            name="Naruto",
+            rarity_weights={r: 1.0 for r in RARITY_TIERS},
+            min_pool_size=24,
+            policy_version="1.0",
+            created_at="2026-01-01T00:00:00Z",
+            updated_at="2026-01-01T00:00:00Z",
+            active=True,
+        ),
+        Universe(
+            universe_id="one_piece",
+            name="One Piece",
+            rarity_weights={r: 1.0 for r in RARITY_TIERS},
+            min_pool_size=24,
+            policy_version="1.0",
+            created_at="2026-01-01T00:00:00Z",
+            updated_at="2026-01-01T00:00:00Z",
+            active=True,
+        ),
     ]
     return SimpleNamespace(
         bot=bot,
