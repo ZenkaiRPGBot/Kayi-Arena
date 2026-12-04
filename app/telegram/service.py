@@ -191,6 +191,9 @@ class ArenaTelegramCoordinator:
         self.manager = manager
         self.stats_provider: ProfileStatsProvider = stats_provider or UnavailableStatsProvider()
         self.store = store
+        from app.telegram.error_center import register_error_coordinator
+
+        register_error_coordinator(self)
         from app.telegram.disclosure import PublicInfoMap
 
         self.public_info_map: dict[str, PublicCharacterInfo] = (

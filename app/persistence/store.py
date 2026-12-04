@@ -42,7 +42,7 @@ from app.persistence.models import (
     timeout_policy_to_dict,
 )
 
-SCHEMA_VERSION = 14
+SCHEMA_VERSION = 15
 
 _MIGRATIONS: dict[int, tuple[str, ...]] = {
     1: (
@@ -412,6 +412,37 @@ _MIGRATIONS: dict[int, tuple[str, ...]] = {
             updated_at TEXT NOT NULL
         )
         """,
+    ),
+    15: (
+        """
+        CREATE TABLE IF NOT EXISTS error_events (
+            error_id TEXT PRIMARY KEY,
+            fingerprint TEXT NOT NULL UNIQUE,
+            severity TEXT NOT NULL DEFAULT 'error',
+            status TEXT NOT NULL DEFAULT 'open',
+            module TEXT NOT NULL DEFAULT '',
+            handler TEXT NOT NULL DEFAULT '',
+            command TEXT NOT NULL DEFAULT '',
+            callback_data TEXT NOT NULL DEFAULT '',
+            character_id TEXT NOT NULL DEFAULT '',
+            universe_id TEXT NOT NULL DEFAULT '',
+            match_id TEXT NOT NULL DEFAULT '',
+            job_id TEXT NOT NULL DEFAULT '',
+            error_type TEXT NOT NULL DEFAULT '',
+            message TEXT NOT NULL DEFAULT '',
+            traceback TEXT NOT NULL DEFAULT '',
+            context_json TEXT NOT NULL DEFAULT '{}',
+            occurrence_count INTEGER NOT NULL DEFAULT 1,
+            first_seen_at TEXT NOT NULL,
+            last_seen_at TEXT NOT NULL,
+            resolved_at TEXT,
+            resolved_by INTEGER,
+            last_retest_at TEXT,
+            last_retest_result TEXT NOT NULL DEFAULT ''
+        )
+        """,
+        "CREATE INDEX IF NOT EXISTS idx_error_events_status_last ON error_events(status, last_seen_at DESC)",
+        "CREATE INDEX IF NOT EXISTS idx_error_events_severity ON error_events(severity, last_seen_at DESC)",
     ),
 }
 
@@ -1591,6 +1622,193 @@ class SqliteMatchStore:
             self._conn.execute("COMMIT")
         except Exception:
             self._conn.execute("ROLLBACK")
+
+    # ------------------------------------------------------------------
+    # Error Events (v15)
+    # ------------------------------------------------------------------
+
+    def record_error_event(self, payload: dict[str, Any]) -> dict[str, Any]:
+        now = str(payload.get("last_seen_at") or _utc_iso())
+        fingerprint = str(payload.get("fingerprint") or "")
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            existing = self._conn.execute(
+                "SELECT * FROM error_events WHERE fingerprint = ?",
+                (fingerprint,),
+            ).fetchone()
+            if existing is not None:
+                error_id = str(existing["error_id"])
+                new_status = "open" if str(existing["status"]) == "resolved" else str(existing["status"])
+                self._conn.execute(
+                    """
+                    UPDATE error_events
+                    SET severity = ?,
+                        status = ?,
+                        message = ?,
+                        traceback = ?,
+                        context_json = ?,
+                        occurrence_count = occurrence_count + 1,
+                        last_seen_at = ?
+                    WHERE error_id = ?
+                    """,
+                    (
+                        str(payload.get("severity") or existing["severity"]),
+                        new_status,
+                        str(payload.get("message") or existing["message"]),
+                        str(payload.get("traceback") or existing["traceback"]),
+                        json.dumps(payload.get("context") or {}),
+                        now,
+                        error_id,
+                    ),
+                )
+            else:
+                error_id = str(payload.get("error_id") or "")
+                self._conn.execute(
+                    """
+                    INSERT INTO error_events (
+                        error_id, fingerprint, severity, status, module, handler, command,
+                        callback_data, character_id, universe_id, match_id, job_id,
+                        error_type, message, traceback, context_json, occurrence_count,
+                        first_seen_at, last_seen_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)
+                    """,
+                    (
+                        error_id,
+                        fingerprint,
+                        str(payload.get("severity") or "error"),
+                        str(payload.get("status") or "open"),
+                        str(payload.get("module") or ""),
+                        str(payload.get("handler") or ""),
+                        str(payload.get("command") or ""),
+                        str(payload.get("callback_data") or ""),
+                        str(payload.get("character_id") or ""),
+                        str(payload.get("universe_id") or ""),
+                        str(payload.get("match_id") or ""),
+                        str(payload.get("job_id") or ""),
+                        str(payload.get("error_type") or ""),
+                        str(payload.get("message") or ""),
+                        str(payload.get("traceback") or ""),
+                        json.dumps(payload.get("context") or {}),
+                        now,
+                        now,
+                    ),
+                )
+            row = self._conn.execute(
+                "SELECT * FROM error_events WHERE error_id = ?",
+                (error_id,),
+            ).fetchone()
+            self._conn.execute("COMMIT")
+            return self._row_to_error_event(row) if row is not None else {"error_id": error_id}
+        except Exception:
+            self._conn.execute("ROLLBACK")
+            raise
+
+    @staticmethod
+    def _row_to_error_event(row: sqlite3.Row) -> dict[str, Any]:
+        try:
+            ctx = json.loads(row["context_json"] or "{}")
+        except Exception:
+            ctx = {}
+        return {
+            "error_id": row["error_id"],
+            "fingerprint": row["fingerprint"],
+            "severity": row["severity"],
+            "status": row["status"],
+            "module": row["module"],
+            "handler": row["handler"],
+            "command": row["command"],
+            "callback_data": row["callback_data"],
+            "character_id": row["character_id"],
+            "universe_id": row["universe_id"],
+            "match_id": row["match_id"],
+            "job_id": row["job_id"],
+            "error_type": row["error_type"],
+            "message": row["message"],
+            "traceback": row["traceback"],
+            "context": ctx,
+            "occurrence_count": int(row["occurrence_count"] or 1),
+            "first_seen_at": row["first_seen_at"],
+            "last_seen_at": row["last_seen_at"],
+            "resolved_at": row["resolved_at"],
+            "resolved_by": row["resolved_by"],
+            "last_retest_at": row["last_retest_at"],
+            "last_retest_result": row["last_retest_result"],
+        }
+
+    def list_error_events(
+        self,
+        *,
+        status: str | None = None,
+        severity: str | None = None,
+        limit: int = 50,
+    ) -> list[dict[str, Any]]:
+        clauses: list[str] = []
+        params: list[Any] = []
+        if status:
+            clauses.append("status = ?")
+            params.append(status)
+        if severity:
+            clauses.append("severity = ?")
+            params.append(severity)
+        where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+        params.append(max(1, min(limit, 500)))
+        rows = self._conn.execute(
+            f"SELECT * FROM error_events {where} ORDER BY last_seen_at DESC LIMIT ?",
+            tuple(params),
+        ).fetchall()
+        return [self._row_to_error_event(r) for r in rows]
+
+    def get_error_event(self, error_id: str) -> dict[str, Any] | None:
+        row = self._conn.execute(
+            "SELECT * FROM error_events WHERE error_id = ?",
+            (error_id,),
+        ).fetchone()
+        return self._row_to_error_event(row) if row is not None else None
+
+    def update_error_event_status(
+        self,
+        error_id: str,
+        *,
+        status: str | None = None,
+        resolved_by: int | None = None,
+        last_retest_result: str | None = None,
+    ) -> dict[str, Any] | None:
+        now = _utc_iso()
+        self._conn.execute("BEGIN IMMEDIATE")
+        try:
+            existing = self._conn.execute(
+                "SELECT * FROM error_events WHERE error_id = ?",
+                (error_id,),
+            ).fetchone()
+            if existing is None:
+                self._conn.execute("COMMIT")
+                return None
+            new_status = status if status is not None else str(existing["status"])
+            resolved_at = now if new_status == "resolved" else (None if status is not None else existing["resolved_at"])
+            new_resolved_by = resolved_by if new_status == "resolved" else (None if status is not None else existing["resolved_by"])
+            retest_at = now if last_retest_result is not None else existing["last_retest_at"]
+            retest_res = last_retest_result if last_retest_result is not None else existing["last_retest_result"]
+            self._conn.execute(
+                """
+                UPDATE error_events
+                SET status = ?,
+                    resolved_at = ?,
+                    resolved_by = ?,
+                    last_retest_at = ?,
+                    last_retest_result = ?
+                WHERE error_id = ?
+                """,
+                (new_status, resolved_at, new_resolved_by, retest_at, retest_res, error_id),
+            )
+            row = self._conn.execute(
+                "SELECT * FROM error_events WHERE error_id = ?",
+                (error_id,),
+            ).fetchone()
+            self._conn.execute("COMMIT")
+            return self._row_to_error_event(row) if row is not None else None
+        except Exception:
+            self._conn.execute("ROLLBACK")
+            raise
 
     # ------------------------------------------------------------------
     # Admin Audit Log, Settings, Known Chats, Diagnostics & Stats (v2)

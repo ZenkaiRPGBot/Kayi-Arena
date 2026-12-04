@@ -77,6 +77,8 @@ def render_diagnostics_center(
     btns: list[tuple[RichButton, ...]] = []
     if access.has("media.sync"):
         btns.append((RichButton("⏹ Cancel Media Job", callback_data="adm:med2:cancel", style=STYLE_DANGER),))
+    if access.is_owner:
+        btns.append((RichButton("🚨 Error Center", callback_data="adm:err:list:open", style=STYLE_PRIMARY),))
     return RichDocument(
         title="🩺 Diagnostics & Operation Center",
         blocks=(RichTable(headers=("Check", "Status"), rows=rows),),
@@ -380,4 +382,165 @@ async def handle_system_callback(
         )
         return True
 
+    return True
+
+
+def render_error_center(
+    coordinator: ArenaTelegramCoordinator,
+    *,
+    status_filter: str = "open",
+    page: int = 0,
+) -> RichDocument:
+    rows_raw = (
+        coordinator.store.list_error_events(status=None if status_filter == "all" else status_filter, limit=200)
+        if coordinator.store is not None
+        else []
+    )
+    per_page = 6
+    total_pages = max(1, (len(rows_raw) + per_page - 1) // per_page)
+    page = max(0, min(page, total_pages - 1))
+    chunk = rows_raw[page * per_page : (page + 1) * per_page]
+
+    table_rows = tuple(
+        (
+            f"{str(r.get('error_id'))}",
+            f"{str(r.get('severity') or 'error').upper()} ({r.get('occurrence_count', 1)}x)",
+            f"{str(r.get('error_type') or 'Error')}: {str(r.get('message') or '')[:36]}",
+        )
+        for r in chunk
+    )
+    btns: list[tuple[RichButton, ...]] = [
+        (
+            RichButton("Open" + (" ✓" if status_filter == "open" else ""), callback_data="adm:err:list:open:0"),
+            RichButton("Resolved" + (" ✓" if status_filter == "resolved" else ""), callback_data="adm:err:list:resolved:0"),
+            RichButton("All" + (" ✓" if status_filter == "all" else ""), callback_data="adm:err:list:all:0"),
+        )
+    ]
+    for r in chunk:
+        eid = str(r.get("error_id") or "")
+        btns.append(
+            (RichButton(f"🔎 {eid} · {str(r.get('error_type') or 'Err')[:20]}", callback_data=f"adm:err:view:{eid}"),)
+        )
+    nav: list[RichButton] = []
+    if page > 0:
+        nav.append(RichButton("◀ Prev", callback_data=f"adm:err:list:{status_filter}:{page - 1}"))
+    if page + 1 < total_pages:
+        nav.append(RichButton("Next ▶", callback_data=f"adm:err:list:{status_filter}:{page + 1}"))
+    if nav:
+        btns.append(tuple(nav))
+    btns.append((RichButton("📤 Export JSON", callback_data="adm:err:export"),))
+
+    return RichDocument(
+        title=f"🚨 Error Center ({status_filter.title()} · {len(rows_raw)})",
+        blocks=(
+            RichTable(headers=("ID", "Severity", "Summary"), rows=table_rows)
+            if table_rows
+            else RichParagraph("No error events recorded for this filter."),
+        ),
+        top_buttons=tuple(btns),
+        footer_buttons=((RichButton("« Diagnostics", callback_data="adm:diag", style=STYLE_PRIMARY),),),
+    )
+
+
+def render_error_detail(
+    coordinator: ArenaTelegramCoordinator,
+    error_id: str,
+    *,
+    notice: str = "",
+) -> RichDocument:
+    ev = coordinator.store.get_error_event(error_id) if coordinator.store is not None else None
+    if ev is None:
+        return RichDocument(
+            title=f"🚨 Error {error_id}",
+            blocks=(RichParagraph("Error event not found."),),
+            footer_buttons=((RichButton("« Error Center", callback_data="adm:err:list:open:0", style=STYLE_PRIMARY),),),
+        )
+    rows = (
+        ("Status", str(ev.get("status") or "open")),
+        ("Severity", str(ev.get("severity") or "error")),
+        ("Occurrences", str(ev.get("occurrence_count") or 1)),
+        ("Module / Handler", f"{ev.get('module') or '-'} / {ev.get('handler') or '-'}"),
+        ("Command / CB", f"{ev.get('command') or '-'} / {ev.get('callback_data') or '-'}"),
+        ("Last Seen", str(ev.get("last_seen_at") or "-")),
+        ("Last Retest", str(ev.get("last_retest_result") or "-")),
+    )
+    blocks: list[Any] = []
+    if notice:
+        blocks.append(RichParagraph(notice, bold_label="Notice"))
+    blocks.append(RichTable(headers=("Field", "Value"), rows=rows))
+    blocks.append(RichParagraph(str(ev.get("message") or "")[:400], bold_label="Message"))
+    tb = str(ev.get("traceback") or "").strip()
+    if tb:
+        blocks.append(RichExpandableQuote(tb[-900:], title="Traceback (tail)"))
+
+    btns: list[tuple[RichButton, ...]] = [
+        (
+            RichButton("🧪 Retest", callback_data=f"adm:err:retest:{error_id}", style=STYLE_PRIMARY),
+            RichButton(
+                "✅ Resolve" if ev.get("status") != "resolved" else "🔄 Reopen",
+                callback_data=f"adm:err:{'resolve' if ev.get('status') != 'resolved' else 'reopen'}:{error_id}",
+                style=STYLE_SUCCESS if ev.get("status") != "resolved" else STYLE_PRIMARY,
+            ),
+        )
+    ]
+    return RichDocument(
+        title=f"🚨 {error_id} · {ev.get('error_type') or 'Error'}",
+        blocks=tuple(blocks),
+        top_buttons=tuple(btns),
+        footer_buttons=((RichButton("« Error Center", callback_data="adm:err:list:open:0", style=STYLE_PRIMARY),),),
+    )
+
+
+async def handle_error_center_callback(
+    *,
+    coordinator: ArenaTelegramCoordinator,
+    query: CallbackQuery,
+    access: EffectiveAccess,
+    actor_id: int,
+    chat_id: int,
+    msg_id: int,
+    args: list[str],
+) -> bool:
+    if not access.is_owner:
+        await answer_callback_safe(query, "⛔ Owner-only Error Center.", show_alert=True)
+        return True
+    sub = args[0] if args else "list"
+    if sub == "list":
+        status_filter = args[1] if len(args) > 1 else "open"
+        page = int(args[2]) if len(args) > 2 and args[2].isdigit() else 0
+        doc = render_error_center(coordinator, status_filter=status_filter, page=page)
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+        await answer_callback_safe(query)
+        return True
+    if sub == "view" and len(args) > 1:
+        doc = render_error_detail(coordinator, args[1])
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+        await answer_callback_safe(query)
+        return True
+    if sub == "retest" and len(args) > 1:
+        from app.telegram.error_center import safe_retest_error
+
+        res = await safe_retest_error(coordinator, args[1])
+        notice = f"{'PASS' if res.get('ok') else 'FAIL'}: {res.get('detail', '')}"
+        doc = render_error_detail(coordinator, args[1], notice=notice)
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+        await answer_callback_safe(query, notice[:180], show_alert=not bool(res.get("ok")))
+        return True
+    if sub in {"resolve", "reopen"} and len(args) > 1:
+        new_status = "resolved" if sub == "resolve" else "open"
+        if coordinator.store is not None:
+            coordinator.store.update_error_event_status(args[1], status=new_status, resolved_by=actor_id)
+        doc = render_error_detail(coordinator, args[1], notice=f"Marked as {new_status}.")
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+        await answer_callback_safe(query, f"Marked {new_status}.")
+        return True
+    if sub == "export":
+        rows = coordinator.store.list_error_events(limit=500) if coordinator.store is not None else []
+        doc_file = BufferedInputFile(
+            json.dumps(rows, indent=2, default=str).encode("utf-8"),
+            filename="kayi_error_events.json",
+        )
+        await coordinator.bot.send_document(chat_id=chat_id, document=doc_file, caption=f"🚨 {len(rows)} error events")
+        await answer_callback_safe(query, "Error events exported.")
+        return True
     return True

@@ -52,36 +52,73 @@ async def _reply(coordinator: ArenaTelegramCoordinator, chat_id: int | str, text
     await send_message_safe(coordinator.bot, chat_id=chat_id, text=text, **kwargs)
 
 
-def _find_character_matches(coordinator: ArenaTelegramCoordinator, query_str: str) -> list[Any]:
+def resolve_character_query(
+    coordinator: ArenaTelegramCoordinator,
+    query_str: str,
+    *,
+    allowed_universes: set[str] | frozenset[str] | None = None,
+) -> tuple[list[Any], list[str]]:
+    """Resolve character query using 6-tier priority, filtered by allowed_universes.
+
+    Returns (matches, fuzzy_suggestions).
+    """
+    import difflib
+
     q = query_str.strip()
     if not q:
-        return []
-    try:
-        return [coordinator.db.get_character_entry(q)]
-    except Exception:
-        pass
-    ql = q.lower()
+        return [], []
+
     all_chars = [
         ch
         for u in coordinator.db.list_universes(active_only=False)
+        if allowed_universes is None or u.universe_id in allowed_universes
         for ch in coordinator.db.list_characters(u.universe_id)
     ]
-    exact = [
+    if not all_chars:
+        return [], []
+
+    ql = q.lower()
+    # 1. Exact stable ID
+    exact_id = [ch for ch in all_chars if ch.character_id.lower() == ql]
+    if exact_id:
+        return exact_id, []
+    # 2. Exact normalized full name
+    exact_name = [ch for ch in all_chars if ch.name.strip().lower() == ql]
+    if exact_name:
+        return exact_name, []
+    # 3. Exact normalized alias
+    exact_alias = [ch for ch in all_chars if any(a.strip().lower() == ql for a in ch.aliases)]
+    if exact_alias:
+        return exact_alias, []
+    # 4. Unique complete name-token or name-prefix match
+    token_or_prefix = [
         ch
         for ch in all_chars
-        if ch.character_id.lower() == ql
-        or ch.name.lower() == ql
-        or any(a.lower() == ql for a in ch.aliases)
+        if ql in ch.name.lower().split() or ch.name.lower().startswith(ql + " ")
     ]
-    if exact:
-        return exact
-    return [
+    if len(token_or_prefix) == 1:
+        return token_or_prefix, []
+    if len(token_or_prefix) > 1:
+        return token_or_prefix, []
+    # 5. Partial substring matches
+    partial = [
         ch
         for ch in all_chars
         if ql in ch.character_id.lower()
         or ql in ch.name.lower()
         or any(ql in a.lower() for a in ch.aliases)
     ]
+    if partial:
+        return partial, []
+    # 6. Fuzzy suggestions
+    name_map = {ch.name.lower(): ch.name for ch in all_chars}
+    close = difflib.get_close_matches(ql, list(name_map.keys()), n=5, cutoff=0.55)
+    return [], [name_map[k] for k in close]
+
+
+def _find_character_matches(coordinator: ArenaTelegramCoordinator, query_str: str) -> list[Any]:
+    matches, _ = resolve_character_query(coordinator, query_str)
+    return matches
 
 
 def _find_character(coordinator: ArenaTelegramCoordinator, query_str: str):
@@ -335,9 +372,21 @@ async def cmd_quick_setart(message: Message, coordinator: ArenaTelegramCoordinat
         )
         return
 
-    matches = _find_character_matches(coordinator, char_query)
+    allowed_univs = (
+        None
+        if access.is_owner or access.universe_scope != "selected"
+        else set(access.allowed_universes)
+    )
+    matches, suggestions = resolve_character_query(
+        coordinator, char_query, allowed_universes=allowed_univs
+    )
     if not matches:
-        await _reply(coordinator, message.chat.id, f"❌ No character matched <code>{esc_html(char_query)}</code>.")
+        hint = (
+            f"\nDid you mean: {', '.join(f'<code>{esc_html(s)}</code>' for s in suggestions)}?"
+            if suggestions
+            else ""
+        )
+        await _reply(coordinator, message.chat.id, f"❌ No character matched <code>{esc_html(char_query)}</code>.{hint}")
         return
 
     actor_id = str(message.from_user.id)
@@ -349,8 +398,11 @@ async def cmd_quick_setart(message: Message, coordinator: ArenaTelegramCoordinat
         if pending is None:
             pending = {}
             coordinator._pending_setart = pending
+        picked_list = matches[:10]
         pending[actor_id] = {
             "pick_id": pick_id,
+            "chat_id": str(message.chat.id),
+            "candidates": [ch.character_id for ch in picked_list],
             "url_or_file_id": url_or_file_id,
             "telegram_file_id": tg_file_id,
             "telegram_file_unique_id": tg_unique_id,
@@ -359,10 +411,10 @@ async def cmd_quick_setart(message: Message, coordinator: ArenaTelegramCoordinat
             [
                 InlineKeyboardButton(
                     text=f"{ch.name} ({ch.universe_id})",
-                    callback_data=f"adm:setartp:{pick_id}:{ch.character_id}",
+                    callback_data=f"adm:setartp:{pick_id}:{idx}",
                 )
             ]
-            for ch in matches[:10]
+            for idx, ch in enumerate(picked_list)
         ]
         rows.append([InlineKeyboardButton(text="✖ Cancel", callback_data=f"adm:setartc:{pick_id}")])
         await send_message_safe(
@@ -1700,3 +1752,137 @@ async def cmd_quick_audit(message: Message, coordinator: ArenaTelegramCoordinato
             await _reply(coordinator, message.chat.id, "⚠️ Could not deliver audit log to your private chat.")
     else:
         await _reply(coordinator, message.chat.id, "\n".join(lines))
+
+
+async def cmd_quick_errors(
+    message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
+) -> None:
+    if not access.is_owner:
+        await _reply(coordinator, message.chat.id, "⛔ Owner-only Error Center command.")
+        return
+    from app.telegram.handlers.admin_system import render_error_center
+
+    arg = _arg_text(message).strip().lower()
+    status_filter = arg if arg in {"open", "resolved", "all"} else "open"
+    doc = render_error_center(coordinator, status_filter=status_filter, page=0)
+    await send_rich_message_safe(coordinator.bot, chat_id=message.chat.id, document=doc)
+
+
+async def cmd_quick_error(
+    message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
+) -> None:
+    if not access.is_owner:
+        await _reply(coordinator, message.chat.id, "⛔ Owner-only Error Center command.")
+        return
+    from app.telegram.handlers.admin_system import render_error_detail
+
+    error_id = _arg_text(message).strip()
+    if not error_id:
+        await _reply(coordinator, message.chat.id, "Usage: <code>/error &lt;error_id&gt;</code>")
+        return
+    doc = render_error_detail(coordinator, error_id)
+    await send_rich_message_safe(coordinator.bot, chat_id=message.chat.id, document=doc)
+
+
+async def cmd_quick_retest(
+    message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
+) -> None:
+    if not access.is_owner:
+        await _reply(coordinator, message.chat.id, "⛔ Owner-only Error Center command.")
+        return
+    from app.telegram.error_center import safe_retest_error
+
+    error_id = _arg_text(message).strip()
+    if not error_id:
+        await _reply(coordinator, message.chat.id, "Usage: <code>/retest &lt;error_id&gt;</code>")
+        return
+    res = await safe_retest_error(coordinator, error_id)
+    badge = "✅ PASS" if res.get("ok") else "❌ FAIL"
+    await _reply(
+        coordinator,
+        message.chat.id,
+        f"{badge} · <code>{html.escape(error_id)}</code>\n{html.escape(str(res.get('detail') or ''))}",
+    )
+
+
+async def cmd_quick_resolveerror(
+    message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
+) -> None:
+    if not access.is_owner:
+        await _reply(coordinator, message.chat.id, "⛔ Owner-only Error Center command.")
+        return
+    error_id = _arg_text(message).strip()
+    if not error_id:
+        await _reply(coordinator, message.chat.id, "Usage: <code>/resolveerror &lt;error_id&gt;</code>")
+        return
+    if coordinator.store is None:
+        await _reply(coordinator, message.chat.id, "⚠️ Persistence store unavailable.")
+        return
+    updated = coordinator.store.update_error_event_status(
+        error_id,
+        status="resolved",
+        resolved_by=message.from_user.id if message.from_user else None,
+    )
+    if updated is None:
+        await _reply(coordinator, message.chat.id, f"⚠️ Error <code>{html.escape(error_id)}</code> not found.")
+        return
+    await _reply(coordinator, message.chat.id, f"✅ Error <code>{html.escape(error_id)}</code> marked resolved.")
+
+
+async def cmd_quick_exporterrors(
+    message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
+) -> None:
+    if not access.is_owner:
+        await _reply(coordinator, message.chat.id, "⛔ Owner-only Error Center command.")
+        return
+    from aiogram.types import BufferedInputFile
+
+    rows = coordinator.store.list_error_events(limit=500) if coordinator.store is not None else []
+    doc_file = BufferedInputFile(
+        json.dumps(rows, indent=2, default=str).encode("utf-8"),
+        filename="kayi_error_events.json",
+    )
+    await coordinator.bot.send_document(
+        chat_id=message.chat.id,
+        document=doc_file,
+        caption=f"🚨 {len(rows)} error events",
+    )
+
+
+async def cmd_quick_testerror(
+    message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
+) -> None:
+    if not access.is_owner:
+        await _reply(coordinator, message.chat.id, "⛔ Owner-only Error Center command.")
+        return
+    from app.telegram.error_center import capture_error
+
+    try:
+        raise RuntimeError("Synthetic /testerror diagnostic event")
+    except RuntimeError as exc:
+        err_id = await capture_error(
+            exc,
+            coordinator=coordinator,
+            severity="warning",
+            module="app.telegram.handlers.admin_quick_ops",
+            handler="cmd_quick_testerror",
+            command="/testerror",
+            notify_owner=False,
+        )
+    await _reply(
+        coordinator,
+        message.chat.id,
+        f"🧪 Recorded synthetic error event: <code>{html.escape(err_id)}</code>",
+    )
+
+
+async def cmd_quick_studio(
+    message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
+) -> None:
+    if not access.has("studio.manage"):
+        await _reply(coordinator, message.chat.id, "⛔ Permission denied (studio.manage).")
+        return
+    from app.telegram.handlers.admin_studio import render_studio_home
+
+    doc = render_studio_home(coordinator, access)
+    await send_rich_message_safe(coordinator.bot, chat_id=message.chat.id, document=doc)

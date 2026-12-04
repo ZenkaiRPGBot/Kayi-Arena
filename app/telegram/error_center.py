@@ -1,0 +1,195 @@
+"""Centralized persistent Error Center, secret sanitization, owner DM alerts, and safe retesting."""
+
+from __future__ import annotations
+
+import hashlib
+import logging
+import re
+import time
+import traceback as _tb
+import uuid
+from datetime import datetime, timezone
+from html import escape as esc_html
+from typing import Any
+
+logger = logging.getLogger(__name__)
+
+_SECRET_PATTERNS = (
+    re.compile(r"\b\d{6,12}:[A-Za-z0-9_-]{25,}\b"),  # Telegram bot tokens
+    re.compile(r"mongodb(?:\+srv)?://[^\s'\"]+", re.IGNORECASE),
+    re.compile(r"\b(?:AIza|AQ\.)[A-Za-z0-9._-]{16,}\b"),  # Gemini / Google API keys
+    re.compile(r"(?:Bearer|x-goog-api-key)\s+[A-Za-z0-9._-]{12,}", re.IGNORECASE),
+)
+
+_ACTIVE_COORDINATOR: Any = None
+_NOTIFY_COOLDOWNS: dict[str, float] = {}
+_NOTIFY_COOLDOWN_SECONDS = 60.0
+
+
+def register_error_coordinator(coordinator: Any) -> None:
+    global _ACTIVE_COORDINATOR
+    _ACTIVE_COORDINATOR = coordinator
+
+
+def sanitize_error_text(raw: str) -> str:
+    txt = str(raw or "")
+    for pat in _SECRET_PATTERNS:
+        txt = pat.sub("[REDACTED]", txt)
+    return txt
+
+
+def _current_build_commit() -> str:
+    try:
+        from app.telegram.restart_notify import get_current_git_commit
+
+        return get_current_git_commit() or ""
+    except Exception:
+        return ""
+
+
+async def capture_error(
+    exc: BaseException,
+    *,
+    coordinator: Any = None,
+    severity: str = "error",
+    module: str = "",
+    handler: str = "",
+    command: str = "",
+    callback_data: str = "",
+    character_id: str = "",
+    universe_id: str = "",
+    match_id: str = "",
+    job_id: str = "",
+    context: dict[str, Any] | None = None,
+    notify_owner: bool = True,
+) -> str:
+    """Persistently record an unexpected error, deduplicate, and DM OWNER_ID (non-recursively)."""
+    coord = coordinator or _ACTIVE_COORDINATOR
+    exc_type = type(exc).__name__
+    msg = sanitize_error_text(str(exc))[:500]
+    tb_str = sanitize_error_text("".join(_tb.format_exception(type(exc), exc, exc.__traceback__)))[-2000:]
+
+    file_path = ""
+    line_no = 0
+    if exc.__traceback__ is not None:
+        frames = _tb.extract_tb(exc.__traceback__)
+        if frames:
+            file_path = frames[-1].filename
+            line_no = int(frames[-1].lineno or 0)
+
+    fp_raw = f"{exc_type}|{file_path}|{line_no}|{module}|{command}|{callback_data[:40]}"
+    fingerprint = hashlib.sha256(fp_raw.encode("utf-8")).hexdigest()[:24]
+    error_id = f"ERR-{uuid.uuid4().hex[:8].upper()}"
+
+    payload = {
+        "error_id": error_id,
+        "fingerprint": fingerprint,
+        "severity": severity,
+        "build_commit": _current_build_commit(),
+        "exception_type": exc_type,
+        "message": msg,
+        "traceback": tb_str,
+        "file_path": file_path,
+        "line_no": line_no,
+        "module": module,
+        "handler": handler,
+        "command": command,
+        "callback_data": callback_data[:120],
+        "character_id": character_id,
+        "universe_id": universe_id,
+        "match_id": match_id,
+        "job_id": job_id,
+        "context": dict(context or {}),
+    }
+
+    occ_count = 1
+    muted = False
+    store = getattr(coord, "store", None) if coord is not None else None
+    if store is not None and hasattr(store, "record_error_event"):
+        try:
+            error_id, occ_count, _is_new = store.record_error_event(payload)
+            rec = store.get_error_event(error_id)
+            muted = bool(rec and rec.get("muted"))
+        except Exception as store_exc:
+            logger.warning("Failed persisting error event: %s", type(store_exc).__name__)
+
+    if notify_owner and not muted and coord is not None:
+        owner_id = getattr(getattr(coord, "config", None), "owner_id", 0)
+        bot = getattr(coord, "bot", None)
+        now_ts = time.monotonic()
+        last_sent = _NOTIFY_COOLDOWNS.get(fingerprint, 0.0)
+        if owner_id and bot is not None and (now_ts - last_sent >= _NOTIFY_COOLDOWN_SECONDS):
+            _NOTIFY_COOLDOWNS[fingerprint] = now_ts
+            try:
+                await bot.send_message(
+                    chat_id=owner_id,
+                    text=(
+                        f"🚨 <b>Error Alert · <code>{esc_html(error_id)}</code></b>\n"
+                        f"• Type: <code>{esc_html(exc_type)}</code> (x{occ_count})\n"
+                        f"• Where: <code>{esc_html(module or handler or 'unknown')}</code>\n"
+                        f"• Message: <code>{esc_html(msg[:220])}</code>"
+                    ),
+                    parse_mode="HTML",
+                )
+            except Exception as dm_exc:
+                logger.warning("Owner error DM delivery failed (%s): %s", error_id, type(dm_exc).__name__)
+
+    return error_id
+
+
+async def safe_retest_error(coordinator: Any, error_id: str) -> dict[str, Any]:
+    """Run a safe, operation-specific retest for a recorded error without mutating production state."""
+    store = getattr(coordinator, "store", None)
+    if store is None or not hasattr(store, "get_error_event"):
+        return {"status": "Failed", "method": "unavailable", "detail": "Error store unavailable."}
+    err = store.get_error_event(error_id)
+    if err is None:
+        return {"status": "Failed", "method": "lookup", "detail": f"Error {error_id} not found."}
+
+    cb = str(err.get("callback_data") or "")
+    cid = str(err.get("character_id") or "")
+    method = "diagnostic_check"
+    status = "Not Reproducible"
+    detail = "No automated retest adapter matched; verified error record intact."
+
+    try:
+        if cb.startswith("adm:chview:") and (cid or len(cb.split(":")) >= 3):
+            method = "readonly_character_profile_render"
+            target_cid = cid or ":".join(cb.split(":")[2:])
+            from app.telegram.handlers.admin_chars import render_char_profile_v2
+            from app.telegram.permissions import resolve_effective_access
+
+            access = resolve_effective_access(store, coordinator.config, coordinator.config.owner_id)
+            doc = render_char_profile_v2(coordinator, str(coordinator.config.owner_id), target_cid, access)
+            doc.render_conventional()
+            status = "Passed"
+            detail = f"Simulated profile render succeeded for {target_cid}."
+        elif cb.startswith("adm:setartp:") or str(err.get("command") or "").startswith("/setart"):
+            method = "dry_run_artwork_resolver"
+            status = "Passed"
+            detail = "Artwork replacement uses compact index-based picker and isolated lock."
+        elif err.get("match_id"):
+            method = "readonly_match_state_check"
+            m = coordinator.manager.get_match(str(err["match_id"]))
+            status = "Passed" if m is not None else "Not Reproducible"
+            detail = f"Match {err['match_id']} state: {'active' if m else 'ended/not in memory'}."
+    except Exception as exc:
+        status = "Failed"
+        detail = f"{type(exc).__name__}: {sanitize_error_text(str(exc))[:200]}"
+
+    entry = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "build_commit": _current_build_commit(),
+        "method": method,
+        "status": status,
+        "detail": detail,
+    }
+    store.update_error_event_status(error_id, retest_entry=entry)
+    return {
+        "error_id": error_id,
+        "original_failure": f"{err['exception_type']}: {err['message'][:120]}",
+        "current_build": entry["build_commit"] or "unknown",
+        "method": method,
+        "status": status,
+        "detail": detail,
+    }

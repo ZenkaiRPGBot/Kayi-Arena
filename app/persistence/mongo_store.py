@@ -1065,6 +1065,113 @@ class MongoMatchStore:
     def release_media_upload_lock(self, lock_key: str, owner_id: str) -> None:
         self._db["media_upload_locks"].delete_one({"lock_key": lock_key, "owner_id": owner_id})
 
+    def record_error_event(self, event: dict[str, Any]) -> tuple[str, int, bool]:
+        now = _utc_now()
+        fp = str(event["fingerprint"])
+        existing = self._db["error_events"].find_one({"fingerprint": fp})
+        if existing is not None:
+            eid = str(existing["error_id"])
+            cnt = int(existing.get("occurrence_count", 1)) + 1
+            new_status = "open" if existing.get("status") == "resolved" else str(existing.get("status", "open"))
+            self._db["error_events"].update_one(
+                {"error_id": eid},
+                {
+                    "$set": {
+                        "last_seen": now,
+                        "status": new_status,
+                        "build_commit": str(event.get("build_commit") or ""),
+                        "message": str(event.get("message") or ""),
+                        "traceback": str(event.get("traceback") or ""),
+                    },
+                    "$inc": {"occurrence_count": 1},
+                },
+            )
+            return eid, cnt, False
+        eid = str(event["error_id"])
+        self._db["error_events"].insert_one(
+            {
+                "error_id": eid,
+                "fingerprint": fp,
+                "severity": str(event.get("severity") or "error"),
+                "build_commit": str(event.get("build_commit") or ""),
+                "exception_type": str(event.get("exception_type") or "Exception"),
+                "message": str(event.get("message") or ""),
+                "traceback": str(event.get("traceback") or ""),
+                "file_path": str(event.get("file_path") or ""),
+                "line_no": int(event.get("line_no") or 0),
+                "module": str(event.get("module") or ""),
+                "handler": str(event.get("handler") or ""),
+                "command": str(event.get("command") or ""),
+                "callback_data": str(event.get("callback_data") or ""),
+                "character_id": str(event.get("character_id") or ""),
+                "universe_id": str(event.get("universe_id") or ""),
+                "match_id": str(event.get("match_id") or ""),
+                "job_id": str(event.get("job_id") or ""),
+                "context": dict(event.get("context") or {}),
+                "occurrence_count": 1,
+                "first_seen": now,
+                "last_seen": now,
+                "status": "open",
+                "muted": 0,
+                "resolution_note": "",
+                "retest_history": [],
+            }
+        )
+        return eid, 1, True
+
+    def list_error_events(
+        self,
+        *,
+        status: str | None = None,
+        severity: str | None = None,
+        module: str | None = None,
+        limit: int = 50,
+    ) -> list[dict[str, Any]]:
+        query: dict[str, Any] = {}
+        if status:
+            query["status"] = status
+        if severity:
+            query["severity"] = severity
+        if module:
+            query["module"] = module
+        docs = sorted(
+            self._db["error_events"].find(query),
+            key=lambda d: str(d.get("last_seen", "")),
+            reverse=True,
+        )
+        return [{k: v for k, v in d.items() if k != "_id"} for d in docs[:limit]]
+
+    def get_error_event(self, error_id: str) -> dict[str, Any] | None:
+        doc = self._db["error_events"].find_one({"error_id": error_id})
+        return {k: v for k, v in doc.items() if k != "_id"} if doc is not None else None
+
+    def update_error_event_status(
+        self,
+        error_id: str,
+        *,
+        status: str | None = None,
+        muted: bool | None = None,
+        resolution_note: str | None = None,
+        retest_entry: dict[str, Any] | None = None,
+    ) -> bool:
+        cur = self.get_error_event(error_id)
+        if cur is None:
+            return False
+        updates: dict[str, Any] = {}
+        if status is not None:
+            updates["status"] = status
+        if muted is not None:
+            updates["muted"] = int(muted)
+        if resolution_note is not None:
+            updates["resolution_note"] = resolution_note
+        if retest_entry is not None:
+            hist = list(cur.get("retest_history") or [])
+            hist.append(retest_entry)
+            updates["retest_history"] = hist[-20:]
+        if updates:
+            self._db["error_events"].update_one({"error_id": error_id}, {"$set": updates})
+        return True
+
     # ------------------------------------------------------------------
     # Admin Audit, Settings & Known Chats
     # ------------------------------------------------------------------

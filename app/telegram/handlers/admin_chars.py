@@ -1443,9 +1443,6 @@ async def import_studio_bundle(
 
     pub_ver = None
     if imported > 0:
-        univ = coordinator.db.get_universe(uid)
-        if not univ.active:
-            coordinator.db.set_universe_active(uid, True)
         ts = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
         approved_ids = [c.character_id for c in coordinator.db.list_characters(uid, status=EvaluationStatus.APPROVED)]
         manifest, _ = coordinator.db.publish_dataset(uid, f"{uid}-studio-{ts}", kind=DatasetKind.PRODUCTION, character_ids=approved_ids)

@@ -92,6 +92,7 @@ def load_existing_catalogue_index() -> tuple[dict[str, set[str]], list[dict[str,
 def recompute_candidate_scoring(cand: StudioCandidate) -> StudioCandidate:
     """Recompute deterministic SCORE-1.0 role scores, rarity, and validation issues."""
     pwr = max(1, min(5, int(cand.power)))
+    missing_roles = [r for r in SCORING_ROLES if r not in cand.fit]
     fit = {r: max(0, min(5, int(cand.fit.get(r, 0)))) for r in SCORING_ROLES}
     cand.power = pwr
     cand.fit = fit
@@ -103,6 +104,8 @@ def recompute_candidate_scoring(cand: StudioCandidate) -> StudioCandidate:
     cand.rarity = classify_rarity_v02(power=pwr, role_fits=fit).final_rarity
 
     issues: list[str] = []
+    if missing_roles:
+        issues.append(f"Incomplete role fit ratings (missing: {', '.join(missing_roles)})")
     if not cand.name.strip():
         issues.append("Missing character name")
     if not cand.canonical_version.strip():
@@ -216,7 +219,9 @@ async def run_research_job(
         save_job(job)
 
     existing_by_univ, calibration = load_existing_catalogue_index()
-    excluded = existing_by_univ.get(job.universe_id, set()) | {n.lower() for n in job.processed_names}
+    excluded = {n.lower() for n in job.processed_names}
+    if job.mode == "discover_missing":
+        excluded |= existing_by_univ.get(job.universe_id, set())
     cache = _load_cache()
 
     if job.api_usage["requests"] >= job.max_requests or job.api_usage["total_tokens"] >= job.token_budget:
@@ -237,8 +242,8 @@ async def run_research_job(
             f"Held names (if reevaluating): {held_hint}. "
             f"Calibration examples: {json.dumps(calibration[:4])}. "
             "Return JSON with key 'candidates': list of objects with name, aliases, canonical_version, "
-            "description, abilities, affiliation, power (1-5), fit (dict of captain, strategist, vanguard, "
-            "tank, support, scout, healer 0-5), evidence (list of {target, grade, source_ref, summary}), "
+            "description, abilities, affiliation, power (1-5), fit (dict of "
+            f"{', '.join(SCORING_ROLES)} 0-5), evidence (list of {{target, grade, source_ref, summary}}), "
             "source_references, confidence, unresolved_concerns, artwork_urls."
         )
         data, usage = await provider.generate_json(

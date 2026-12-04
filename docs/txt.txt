@@ -1,0 +1,26 @@
+Render Hosting with email
+
+1. 2305101270081@gmail.com - kayi-mail-bot
+	- Usage : 109hrs/750hrs
+	- Bandwidth : 22mb/5gb
+
+2. giyanrtjd@gmail.com - kayi-image-bot
+	- Usage : 136.13 hours / 750 hours
+	- Bandwidth :28 MB / 5 GB
+
+3. ibrahimfajlani@gmail.com - kayi-stream-bot
+	- Usage : 93.97 hours / 750 hours
+	- Bandwidth :4.71 GB / 5 GB
+
+4. ibrahimfajlani@gmail.com - kayi-stream-bot
+	- Usage : 93.97 hours / 750 hours
+	- Bandwidth :4.71 GB / 5 GB
+
+5. ibrahimfazlani47@gmail.com - kayi-image-compressor
+	- Usage : 580.6 hours / 750 hours
+	- Bandwidth : 1 MB / 5 GB
+
+6. kamuiwanderer47@gmail.com - kayi-pdf-bot
+	- Usage : 0.98 hours / 750 hours
+	- Bandwidth : 4 MB / 5 GB
+

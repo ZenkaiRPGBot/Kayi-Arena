@@ -1,0 +1,315 @@
+"""Telegram Character Studio integration (`adm:studio:...` and `/studio`)."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import os
+from typing import Any
+
+from aiogram.types import CallbackQuery
+
+from app.telegram.permissions import EffectiveAccess
+from app.telegram.rich_message import (
+    RichButton,
+    RichDocument,
+    RichParagraph,
+    RichTable,
+    STYLE_DANGER,
+    STYLE_PRIMARY,
+    STYLE_SUCCESS,
+)
+from app.telegram.safe_api import answer_callback_safe, edit_rich_message_safe
+from app.telegram.service import ArenaTelegramCoordinator
+
+_STUDIO_SEMAPHORE = asyncio.Semaphore(2)
+_ACTIVE_STUDIO_TASKS: dict[str, asyncio.Task[Any]] = {}
+
+_MODES: tuple[tuple[str, str], ...] = (
+    ("discover_missing", "Discover Missing"),
+    ("reevaluate_held", "Reevaluate Held"),
+    ("research_character", "Research Character"),
+    ("generate_descriptions", "Generate Descriptions"),
+    ("find_artwork", "Find Artwork"),
+)
+
+
+def _get_gemini_key(coordinator: ArenaTelegramCoordinator) -> str:
+    if coordinator.store is not None:
+        val = coordinator.store.get_setting("studio_gemini_api_key", "")
+        if val:
+            return val
+    return os.getenv("GEMINI_API_KEY", "").strip()
+
+
+def _get_gemini_model(coordinator: ArenaTelegramCoordinator) -> str:
+    if coordinator.store is not None:
+        val = coordinator.store.get_setting("studio_gemini_model", "")
+        if val:
+            return val
+    return os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+
+
+def render_studio_home(coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> RichDocument:
+    from tools.character_studio.storage import list_jobs
+
+    jobs = list_jobs()[:6]
+    key_ok = bool(_get_gemini_key(coordinator))
+    model = _get_gemini_model(coordinator)
+    rows = tuple(
+        (
+            j.job_id,
+            j.universe_id,
+            j.mode,
+            f"{j.status} ({len(j.candidates)})",
+        )
+        for j in jobs
+    )
+    btns: list[tuple[RichButton, ...]] = [
+        (
+            RichButton("🔎 Discover Missing", callback_data="adm:studio:new:discover_missing", style=STYLE_PRIMARY),
+            RichButton("♻️ Reevaluate Held", callback_data="adm:studio:new:reevaluate_held"),
+        ),
+        (
+            RichButton("📝 Descriptions", callback_data="adm:studio:new:generate_descriptions"),
+            RichButton("🖼 Find Artwork", callback_data="adm:studio:new:find_artwork"),
+        ),
+    ]
+    for j in jobs[:4]:
+        btns.append(
+            (RichButton(f"📂 {j.job_id} · {j.universe_id} ({j.status})", callback_data=f"adm:studio:job:{j.job_id}"),)
+        )
+    return RichDocument(
+        title="🎨 Kayi Character Studio",
+        blocks=(
+            RichTable(
+                headers=("Setting", "Value"),
+                rows=(
+                    ("Provider", f"Gemini ({model})"),
+                    ("API Key", "Configured" if key_ok else "Missing (set GEMINI_API_KEY)"),
+                    ("Active Tasks", str(sum(1 for t in _ACTIVE_STUDIO_TASKS.values() if not t.done()))),
+                ),
+            ),
+            RichTable(headers=("Job", "Universe", "Mode", "Status"), rows=rows)
+            if rows
+            else RichParagraph("No Character Studio jobs yet."),
+        ),
+        top_buttons=tuple(btns),
+        footer_buttons=((RichButton("« Back to Admin", callback_data="adm:dash", style=STYLE_PRIMARY),),),
+    )
+
+
+def render_studio_universe_picker(coordinator: ArenaTelegramCoordinator, mode: str) -> RichDocument:
+    universes = coordinator.db.list_universes(active_only=False)
+    btns: list[tuple[RichButton, ...]] = []
+    for u in universes[:10]:
+        btns.append(
+            (RichButton(f"{u.display_name} ({u.universe_id})", callback_data=f"adm:studio:run:{mode}:{u.universe_id}"),)
+        )
+    return RichDocument(
+        title=f"🎨 Studio · Select Universe ({mode})",
+        blocks=(RichParagraph("Choose a universe to launch a background Character Studio job."),),
+        top_buttons=tuple(btns),
+        footer_buttons=((RichButton("« Studio Home", callback_data="adm:studio:home", style=STYLE_PRIMARY),),),
+    )
+
+
+def render_studio_job(coordinator: ArenaTelegramCoordinator, access: EffectiveAccess, job_id: str, *, notice: str = "") -> RichDocument:
+    from tools.character_studio.storage import load_job
+
+    job = load_job(job_id)
+    if job is None:
+        return RichDocument(
+            title=f"🎨 Job {job_id}",
+            blocks=(RichParagraph("Studio job not found."),),
+            footer_buttons=((RichButton("« Studio Home", callback_data="adm:studio:home", style=STYLE_PRIMARY),),),
+        )
+    blocks: list[Any] = []
+    if notice:
+        blocks.append(RichParagraph(notice, bold_label="Notice"))
+    blocks.append(
+        RichTable(
+            headers=("Field", "Value"),
+            rows=(
+                ("Universe", job.universe_id),
+                ("Mode", job.mode),
+                ("Status", job.status),
+                ("Candidates", str(len(job.candidates))),
+                ("Requests / Tokens", f"{job.api_usage.get('requests', 0)}/{job.max_requests} · {job.api_usage.get('total_tokens', 0)}/{job.token_budget}"),
+                ("Last Error", job.last_error or "-"),
+            ),
+        )
+    )
+    btns: list[tuple[RichButton, ...]] = [
+        (RichButton("🔄 Refresh", callback_data=f"adm:studio:job:{job_id}"),)
+    ]
+    if job.status == "running" and job_id in _ACTIVE_STUDIO_TASKS and not _ACTIVE_STUDIO_TASKS[job_id].done():
+        btns.append((RichButton("⏹ Cancel Job", callback_data=f"adm:studio:cancel:{job_id}", style=STYLE_DANGER),))
+    elif job.status in {"paused", "failed", "cancelled"}:
+        btns.append((RichButton("▶️ Resume Job", callback_data=f"adm:studio:resume:{job_id}", style=STYLE_PRIMARY),))
+
+    for idx, c in enumerate(job.candidates[:5]):
+        btns.append(
+            (RichButton(f"👤 {c.name} ({c.rarity} · {c.approval_status})", callback_data=f"adm:studio:cand:{job_id}:{idx}"),)
+        )
+    if access.has("studio.approve") and any(c.approval_status == "approved" for c in job.candidates):
+        btns.append((RichButton("🚀 Publish Approved", callback_data=f"adm:studio:pub:{job_id}", style=STYLE_SUCCESS),))
+
+    return RichDocument(
+        title=f"🎨 Studio Job {job_id}",
+        blocks=tuple(blocks),
+        top_buttons=tuple(btns),
+        footer_buttons=((RichButton("« Studio Home", callback_data="adm:studio:home", style=STYLE_PRIMARY),),),
+    )
+
+
+async def _launch_studio_job(
+    coordinator: ArenaTelegramCoordinator,
+    *,
+    universe_id: str,
+    mode: str,
+    resume_job_id: str | None = None,
+) -> str:
+    from tools.character_studio.engine import run_research_job
+    from tools.character_studio.providers import GeminiProvider
+    from tools.character_studio.storage import new_job_id
+
+    api_key = _get_gemini_key(coordinator)
+    model = _get_gemini_model(coordinator)
+    provider = GeminiProvider(api_key=api_key, model=model)
+    jid = resume_job_id or new_job_id()
+
+    async def _runner() -> None:
+        async with _STUDIO_SEMAPHORE:
+            await run_research_job(
+                provider,
+                universe_id=universe_id,
+                mode=mode,
+                batch_size=5,
+                resume_job_id=resume_job_id,
+            )
+
+    task = asyncio.create_task(_runner())
+    _ACTIVE_STUDIO_TASKS[jid] = task
+    return jid
+
+
+async def handle_studio_callback(
+    *,
+    coordinator: ArenaTelegramCoordinator,
+    query: CallbackQuery,
+    access: EffectiveAccess,
+    actor_id: int,
+    chat_id: int,
+    msg_id: int,
+    args: list[str],
+) -> bool:
+    if not access.has("studio.manage"):
+        await answer_callback_safe(query, "⛔ Permission denied (studio.manage).", show_alert=True)
+        return True
+    sub = args[0] if args else "home"
+    if sub == "home":
+        doc = render_studio_home(coordinator, access)
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+        await answer_callback_safe(query)
+        return True
+    if sub == "new" and len(args) > 1:
+        doc = render_studio_universe_picker(coordinator, args[1])
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+        await answer_callback_safe(query)
+        return True
+    if sub == "run" and len(args) > 2:
+        mode, uid = args[1], args[2]
+        if not _get_gemini_key(coordinator):
+            await answer_callback_safe(query, "⚠️ GEMINI_API_KEY is not configured.", show_alert=True)
+            return True
+        jid = await _launch_studio_job(coordinator, universe_id=uid, mode=mode)
+        doc = render_studio_job(coordinator, access, jid, notice=f"Started background job {jid} for {uid}.")
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+        await answer_callback_safe(query, f"Started {jid}.")
+        return True
+    if sub == "job" and len(args) > 1:
+        doc = render_studio_job(coordinator, access, args[1])
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+        await answer_callback_safe(query)
+        return True
+    if sub == "cancel" and len(args) > 1:
+        jid = args[1]
+        t = _ACTIVE_STUDIO_TASKS.get(jid)
+        if t is not None and not t.done():
+            t.cancel()
+        doc = render_studio_job(coordinator, access, jid, notice="Cancellation requested.")
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+        await answer_callback_safe(query, "Cancelled.")
+        return True
+    if sub == "resume" and len(args) > 1:
+        from tools.character_studio.storage import load_job
+
+        jid = args[1]
+        job = load_job(jid)
+        if job is None:
+            await answer_callback_safe(query, "Job not found.", show_alert=True)
+            return True
+        await _launch_studio_job(coordinator, universe_id=job.universe_id, mode=job.mode, resume_job_id=jid)
+        doc = render_studio_job(coordinator, access, jid, notice="Resumed background job.")
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+        await answer_callback_safe(query, "Resumed.")
+        return True
+    if sub == "cand" and len(args) > 2:
+        from tools.character_studio.storage import load_job, save_job
+
+        jid = args[1]
+        idx = int(args[2]) if args[2].isdigit() else -1
+        job = load_job(jid)
+        if job is None or idx < 0 or idx >= len(job.candidates):
+            await answer_callback_safe(query, "Candidate not found.", show_alert=True)
+            return True
+        cand = job.candidates[idx]
+        if len(args) > 3 and args[3] in {"approve", "reject"}:
+            if not access.has("studio.approve"):
+                await answer_callback_safe(query, "⛔ Permission denied (studio.approve).", show_alert=True)
+                return True
+            cand.approval_status = "approved" if args[3] == "approve" else "rejected"
+            save_job(job)
+        doc = RichDocument(
+            title=f"👤 {cand.name} ({cand.rarity})",
+            blocks=(
+                RichParagraph(cand.description or "(No description)", bold_label="Description"),
+                RichParagraph(f"Power: {cand.power} · Status: {cand.approval_status}", bold_label="Details"),
+            ),
+            top_buttons=(
+                (
+                    RichButton("✅ Approve", callback_data=f"adm:studio:cand:{jid}:{idx}:approve", style=STYLE_SUCCESS),
+                    RichButton("❌ Reject", callback_data=f"adm:studio:cand:{jid}:{idx}:reject", style=STYLE_DANGER),
+                ),
+            ),
+            footer_buttons=((RichButton("« Back to Job", callback_data=f"adm:studio:job:{jid}", style=STYLE_PRIMARY),),),
+        )
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+        await answer_callback_safe(query)
+        return True
+    if sub == "pub" and len(args) > 1:
+        if not access.has("studio.approve"):
+            await answer_callback_safe(query, "⛔ Permission denied (studio.approve).", show_alert=True)
+            return True
+        from tools.character_studio.storage import load_job
+        from tools.character_studio.engine import export_approved_bundle
+        from app.telegram.handlers.admin_chars import import_studio_bundle
+
+        jid = args[1]
+        job = load_job(jid)
+        if job is None:
+            await answer_callback_safe(query, "Job not found.", show_alert=True)
+            return True
+        bundle = export_approved_bundle(job)
+        res = await import_studio_bundle(coordinator, bundle, actor_id=str(actor_id))
+        doc = render_studio_job(
+            coordinator,
+            access,
+            jid,
+            notice=f"Published {res.get('imported', 0)} new characters (skipped {res.get('skipped_dups', 0)} duplicates).",
+        )
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+        await answer_callback_safe(query, "Published.")
+        return True
+    return True

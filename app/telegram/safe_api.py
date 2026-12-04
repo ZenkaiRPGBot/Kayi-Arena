@@ -180,6 +180,19 @@ async def send_photo_or_text_safe(
             continue
         except Exception as exc:
             logger.warning("Failed sending photo to %s: %s", chat_id, type(exc).__name__)
+            try:
+                from app.telegram.error_center import capture_error
+
+                await capture_error(
+                    exc,
+                    severity="warning",
+                    module="app.telegram.safe_api",
+                    handler="send_photo_with_fallback_safe",
+                    context={"chat_id": chat_id},
+                    notify_owner=False,
+                )
+            except Exception:
+                pass
             continue
 
     msg = await send_message_safe(

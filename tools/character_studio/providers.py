@@ -53,6 +53,7 @@ class GeminiProvider(ResearchProvider):
         )
         body: dict[str, Any] = {
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "tools": [{"googleSearch": {}}],
             "generationConfig": {
                 "responseMimeType": "application/json",
                 "maxOutputTokens": max_tokens,

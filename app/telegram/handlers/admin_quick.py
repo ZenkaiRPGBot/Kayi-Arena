@@ -427,6 +427,13 @@ QUICK_COMMAND_HANDLERS: dict[str, QuickHandler] = {
     "jobstatus": ops.cmd_quick_jobstatus,
     "canceljob": ops.cmd_quick_canceljob,
     "audit": ops.cmd_quick_audit,
+    "errors": ops.cmd_quick_errors,
+    "error": ops.cmd_quick_error,
+    "retest": ops.cmd_quick_retest,
+    "resolveerror": ops.cmd_quick_resolveerror,
+    "exporterrors": ops.cmd_quick_exporterrors,
+    "testerror": ops.cmd_quick_testerror,
+    "studio": ops.cmd_quick_studio,
 }
 
 

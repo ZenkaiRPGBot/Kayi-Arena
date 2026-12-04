@@ -105,6 +105,7 @@ from app.telegram.handlers.admin_analytics import (
 )
 from app.telegram.handlers.admin_system import (
     handle_system_callback,
+    handle_error_center_callback,
     handle_system_input,
     render_diagnostics_center,
 )
@@ -351,6 +352,8 @@ def _render_dashboard_doc(
         sr1: list[RichButton] = []
         if _can("overview.diagnostics.view"):
             sr1.append(RichButton("🩺 Diagnostics", callback_data="adm:diag"))
+        if access.has("studio.manage"):
+            sr1.append(RichButton("🎨 Character Studio", callback_data="adm:studio:home"))
         if _can("system.backup.export"):
             sr1.append(RichButton("💾 Backups", callback_data="adm:backup"))
         if sr1:
@@ -610,11 +613,7 @@ def _resolve_action_universe(
     if action == "chars" and args[0] != "menu":
         return args[0]
     if action == "setartp" and args:
-        cid = ":".join(args[1:]) if len(args) >= 2 and len(args[0]) == 6 else ":".join(args)
-        try:
-            return coordinator.db.get_character_entry(cid).universe_id
-        except Exception:
-            return None
+        return None
     if action in {"chview", "chconf", "chsub", "chappr", "chreopen", "mprev", "mrep"}:
         try:
             return coordinator.db.get_character_entry(":".join(args)).universe_id
@@ -1019,6 +1018,30 @@ async def _handle_admin_callback_inner(
     if await handle_analytics_callback(query, coordinator, access, action, args):
         return
 
+    if action == "err":
+        await handle_error_center_callback(
+            coordinator=coordinator,
+            query=query,
+            access=access,
+            actor_id=actor_id,
+            chat_id=chat_id,
+            msg_id=msg_id,
+            args=args,
+        )
+        return
+    if action == "studio":
+        from app.telegram.handlers.admin_studio import handle_studio_callback
+
+        await handle_studio_callback(
+            coordinator=coordinator,
+            query=query,
+            access=access,
+            actor_id=actor_id,
+            chat_id=chat_id,
+            msg_id=msg_id,
+            args=args,
+        )
+        return
     if await handle_system_callback(query, coordinator, access, action, args):
         return
 
@@ -2224,17 +2247,25 @@ async def _handle_admin_callback_inner(
         if not cur:
             await answer_callback_safe(query, "Selection expired. Please run /setart again.", show_alert=True)
             return
+        if cur.get("chat_id") and str(cur["chat_id"]) != chat_id:
+            await answer_callback_safe(query, "Please use the picker in the chat where /setart was run.", show_alert=True)
+            return
         if cur.get("pick_id") and len(args) >= 2:
             if args[0] != cur["pick_id"]:
                 await answer_callback_safe(query, "This picker has been superseded. Use the latest picker.", show_alert=True)
                 return
-            cid = ":".join(args[1:])
+            cands = cur.get("candidates") or []
+            if args[1].isdigit() and cands:
+                idx = int(args[1])
+                if idx < 0 or idx >= len(cands):
+                    await answer_callback_safe(query, "Invalid selection.", show_alert=True)
+                    return
+                cid = str(cands[idx])
+            else:
+                cid = ":".join(args[1:])
         else:
             cid = ":".join(args)
-        payload = pending.pop(actor_id, None)
-        if not payload:
-            await answer_callback_safe(query, "Selection expired. Please run /setart again.", show_alert=True)
-            return
+
         entry = coordinator.db.get_character_entry(cid)
         if not access.can_access_universe(entry.universe_id):
             await answer_callback_safe(query, "⛔ Universe scope denied.", show_alert=True)
@@ -2243,11 +2274,12 @@ async def _handle_admin_callback_inner(
             coordinator,
             entry,
             actor_id=actor_id,
-            url_or_file_id=str(payload.get("url_or_file_id") or ""),
-            telegram_file_id=str(payload.get("telegram_file_id") or ""),
-            telegram_file_unique_id=str(payload.get("telegram_file_unique_id") or ""),
+            url_or_file_id=str(cur.get("url_or_file_id") or ""),
+            telegram_file_id=str(cur.get("telegram_file_id") or ""),
+            telegram_file_unique_id=str(cur.get("telegram_file_unique_id") or ""),
         )
         if res.ok:
+            pending.pop(actor_id, None)
             coordinator.record_admin_audit(actor_id, "char_art_set", target_type="character", target_id=cid)
         await edit_message_text_safe(
             coordinator.bot,
