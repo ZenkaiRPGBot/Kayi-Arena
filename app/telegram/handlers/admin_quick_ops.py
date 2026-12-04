@@ -1541,12 +1541,12 @@ async def cmd_quick_version(message: Message, coordinator: ArenaTelegramCoordina
     if not access.has("overview.diagnostics.view"):
         await _reply(coordinator, message.chat.id, "⛔ Permission denied.")
         return
-    from app.telegram.restart_notifier import load_release_manifest
+    from app.telegram.restart_notify import load_release_manifest
 
     releases = load_release_manifest(Path("data/release_notes.json"))
-    latest = releases[-1] if releases else None
+    latest = releases[0] if releases else None
     ver = str(latest.release_id) if latest else "Unknown"
-    title = str(latest.summary) if latest else "No release notes loaded"
+    title = str(latest.title) if latest else "No release notes loaded"
     await _reply(coordinator, message.chat.id, f"🏷️ <b>Version:</b> <code>{esc_html(ver)}</code>\n• {esc_html(title)}")
 
 

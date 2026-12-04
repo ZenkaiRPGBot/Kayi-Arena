@@ -13,6 +13,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock
 
+from app.database import Universe
 from app.persistence.store import SqliteMatchStore
 from app.scoring import SCORING_ROLES
 from app.telegram.error_center import capture_error, safe_retest_error, sanitize_error_text
@@ -24,8 +25,14 @@ from app.telegram.handlers.admin_quick_ops import (
     cmd_quick_retest,
     cmd_quick_studio,
     cmd_quick_testerror,
+    cmd_quick_version,
 )
-from app.telegram.handlers.admin_studio import handle_studio_callback, render_studio_home, render_studio_job
+from app.telegram.handlers.admin_studio import (
+    handle_studio_callback,
+    render_studio_home,
+    render_studio_job,
+    render_studio_universe_picker,
+)
 from app.telegram.handlers.admin_system import handle_error_center_callback, render_error_center, render_error_detail
 from app.telegram.permissions import EffectiveAccess, resolve_effective_access
 from tools.character_studio.engine import recompute_candidate_scoring, save_job
@@ -45,7 +52,10 @@ def _make_coordinator(store: SqliteMatchStore) -> SimpleNamespace:
         dataset_kind=SimpleNamespace(value="production"),
     )
     db = MagicMock()
-    db.list_universes.return_value = []
+    db.list_universes.return_value = [
+        Universe(universe_id="naruto", name="Naruto", active=True),
+        Universe(universe_id="one_piece", name="One Piece", active=True),
+    ]
     return SimpleNamespace(
         bot=bot,
         store=store,
@@ -232,6 +242,33 @@ def test_error_center_dedup_and_not_reproducible_ok_false(tmp_path: Path) -> Non
             res = await safe_retest_error(coord, e1)
             assert res["status"] == "Not Reproducible"
             assert res["ok"] is False
+
+        asyncio.run(_run())
+    finally:
+        store.close()
+
+
+def test_studio_universe_picker_and_version_real_models(tmp_path: Path) -> None:
+    store = SqliteMatchStore(tmp_path / "studio_univ.db")
+    try:
+        coord = _make_coordinator(store)
+        access = _owner_access(store, coord)
+
+        async def _run() -> None:
+            picker = render_studio_universe_picker(coord, "discover_missing", access=access)
+            rendered = picker.render_conventional()[0]
+            assert "Choose a universe" in rendered
+            await handle_studio_callback(
+                coordinator=coord,
+                query=_make_query("adm:studio:new:discover_missing"),
+                access=access,
+                actor_id=1,
+                chat_id=1,
+                msg_id=55,
+                args=["new", "discover_missing"],
+            )
+            await cmd_quick_version(_make_message("/version"), coord, access)
+            coord.bot.send_message.assert_awaited()
 
         asyncio.run(_run())
     finally:

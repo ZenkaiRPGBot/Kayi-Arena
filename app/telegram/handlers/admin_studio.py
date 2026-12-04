@@ -50,7 +50,7 @@ def _get_gemini_model(coordinator: ArenaTelegramCoordinator) -> str:
 def render_studio_home(coordinator: ArenaTelegramCoordinator, access: EffectiveAccess) -> RichDocument:
     from tools.character_studio.engine import list_jobs
 
-    jobs = list_jobs()[:6]
+    jobs = [j for j in list_jobs() if access.can_access_universe(j.universe_id)][:6]
     key_ok = bool(_get_gemini_key(coordinator))
     model = _get_gemini_model(coordinator)
     rows = tuple(
@@ -96,12 +96,20 @@ def render_studio_home(coordinator: ArenaTelegramCoordinator, access: EffectiveA
     )
 
 
-def render_studio_universe_picker(coordinator: ArenaTelegramCoordinator, mode: str) -> RichDocument:
-    universes = coordinator.db.list_universes(active_only=False)
+def render_studio_universe_picker(
+    coordinator: ArenaTelegramCoordinator,
+    mode: str,
+    access: EffectiveAccess | None = None,
+) -> RichDocument:
+    universes = [
+        u
+        for u in coordinator.db.list_universes(active_only=False)
+        if access is None or access.can_access_universe(u.universe_id)
+    ]
     btns: list[tuple[RichButton, ...]] = []
     for u in universes[:10]:
         btns.append(
-            (RichButton(f"{u.display_name} ({u.universe_id})", callback_data=f"adm:studio:run:{mode}:{u.universe_id}"),)
+            (RichButton(f"{u.name} ({u.universe_id})", callback_data=f"adm:studio:run:{mode}:{u.universe_id}"),)
         )
     return RichDocument(
         title=f"🎨 Studio · Select Universe ({mode})",
@@ -217,8 +225,13 @@ async def _launch_studio_job(
                     save_job(j)
                 raise
             except Exception as exc:
-                from app.telegram.error_center import capture_error
+                from app.telegram.error_center import capture_error, sanitize_error_text
 
+                j = load_job(jid)
+                if j is not None:
+                    j.status = "failed"
+                    j.last_error = sanitize_error_text(str(exc))[:300]
+                    save_job(j)
                 await capture_error(
                     exc,
                     coordinator=coordinator,
@@ -228,6 +241,8 @@ async def _launch_studio_job(
                     universe_id=universe_id,
                     job_id=jid,
                 )
+            finally:
+                _ACTIVE_STUDIO_TASKS.pop(jid, None)
 
     task = asyncio.create_task(_runner())
     _ACTIVE_STUDIO_TASKS[jid] = task
@@ -254,7 +269,7 @@ async def handle_studio_callback(
         await answer_callback_safe(query)
         return True
     if sub == "new" and len(args) > 1:
-        doc = render_studio_universe_picker(coordinator, args[1])
+        doc = render_studio_universe_picker(coordinator, args[1], access=access)
         await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
         await answer_callback_safe(query)
         return True
@@ -291,6 +306,9 @@ async def handle_studio_callback(
         if t is not None and not t.done():
             t.cancel()
         j = load_job(jid)
+        if j is not None and not access.can_access_universe(j.universe_id):
+            await answer_callback_safe(query, "⛔ Universe access denied.", show_alert=True)
+            return True
         if j is not None:
             j.status = "cancelled"
             save_job(j)
@@ -305,6 +323,9 @@ async def handle_studio_callback(
         job = load_job(jid)
         if job is None:
             await answer_callback_safe(query, "Job not found.", show_alert=True)
+            return True
+        if not access.can_access_universe(job.universe_id):
+            await answer_callback_safe(query, "⛔ Universe access denied.", show_alert=True)
             return True
         await _launch_studio_job(coordinator, universe_id=job.universe_id, mode=job.mode, resume_job_id=jid)
         doc = render_studio_job(coordinator, access, jid, notice="Resumed background job.")
@@ -355,6 +376,9 @@ async def handle_studio_callback(
         job = load_job(jid)
         if job is None:
             await answer_callback_safe(query, "Job not found.", show_alert=True)
+            return True
+        if not access.can_access_universe(job.universe_id):
+            await answer_callback_safe(query, "⛔ Universe access denied.", show_alert=True)
             return True
         bundle = export_approved_bundle(job)
         res = await import_studio_bundle(coordinator, bundle, actor_id=str(actor_id))

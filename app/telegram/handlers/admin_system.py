@@ -405,7 +405,7 @@ def render_error_center(
         (
             f"{str(r.get('error_id'))}",
             f"{str(r.get('severity') or 'error').upper()} ({r.get('occurrence_count', 1)}x)",
-            f"{str(r.get('error_type') or 'Error')}: {str(r.get('message') or '')[:36]}",
+            f"{str(r.get('error_type') or r.get('exception_type') or 'Error')}: {str(r.get('message') or '')[:36]}",
         )
         for r in chunk
     )
@@ -418,8 +418,9 @@ def render_error_center(
     ]
     for r in chunk:
         eid = str(r.get("error_id") or "")
+        etype = str(r.get("error_type") or r.get("exception_type") or "Err")
         btns.append(
-            (RichButton(f"🔎 {eid} · {str(r.get('error_type') or 'Err')[:20]}", callback_data=f"adm:err:view:{eid}"),)
+            (RichButton(f"🔎 {eid} · {etype[:20]}", callback_data=f"adm:err:view:{eid}"),)
         )
     nav: list[RichButton] = []
     if page > 0:
@@ -455,14 +456,18 @@ def render_error_detail(
             blocks=(RichParagraph("Error event not found."),),
             footer_buttons=((RichButton("« Error Center", callback_data="adm:err:list:open:0", style=STYLE_PRIMARY),),),
         )
+    retest_hist = ev.get("retest_history") or []
+    last_retest = ev.get("last_retest_result") or (
+        f"{retest_hist[-1].get('status', '')}: {retest_hist[-1].get('detail', '')}" if retest_hist else "-"
+    )
     rows = (
         ("Status", str(ev.get("status") or "open")),
         ("Severity", str(ev.get("severity") or "error")),
         ("Occurrences", str(ev.get("occurrence_count") or 1)),
         ("Module / Handler", f"{ev.get('module') or '-'} / {ev.get('handler') or '-'}"),
         ("Command / CB", f"{ev.get('command') or '-'} / {ev.get('callback_data') or '-'}"),
-        ("Last Seen", str(ev.get("last_seen_at") or "-")),
-        ("Last Retest", str(ev.get("last_retest_result") or "-")),
+        ("Last Seen", str(ev.get("last_seen_at") or ev.get("last_seen") or "-")),
+        ("Last Retest", str(last_retest)),
     )
     blocks: list[Any] = []
     if notice:
@@ -484,7 +489,7 @@ def render_error_detail(
         )
     ]
     return RichDocument(
-        title=f"🚨 {error_id} · {ev.get('error_type') or 'Error'}",
+        title=f"🚨 {error_id} · {ev.get('error_type') or ev.get('exception_type') or 'Error'}",
         blocks=tuple(blocks),
         top_buttons=tuple(btns),
         footer_buttons=((RichButton("« Error Center", callback_data="adm:err:list:open:0", style=STYLE_PRIMARY),),),
@@ -521,7 +526,7 @@ async def handle_error_center_callback(
         from app.telegram.error_center import safe_retest_error
 
         res = await safe_retest_error(coordinator, args[1])
-        notice = f"{'PASS' if res.get('ok') else 'FAIL'}: {res.get('detail', '')}"
+        notice = f"{res.get('status', 'Unknown')}: {res.get('detail', '')}"
         doc = render_error_detail(coordinator, args[1], notice=notice)
         await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
         await answer_callback_safe(query, notice[:180], show_alert=not bool(res.get("ok")))
@@ -540,7 +545,8 @@ async def handle_error_center_callback(
             json.dumps(rows, indent=2, default=str).encode("utf-8"),
             filename="kayi_error_events.json",
         )
-        await coordinator.bot.send_document(chat_id=chat_id, document=doc_file, caption=f"🚨 {len(rows)} error events")
-        await answer_callback_safe(query, "Error events exported.")
+        target_chat = coordinator.config.owner_id if getattr(coordinator.config, "owner_id", 0) else chat_id
+        await coordinator.bot.send_document(chat_id=target_chat, document=doc_file, caption=f"🚨 {len(rows)} error events")
+        await answer_callback_safe(query, "Error events exported to owner DM.")
         return True
     return True
