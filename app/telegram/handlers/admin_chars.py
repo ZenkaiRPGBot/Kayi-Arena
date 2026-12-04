@@ -1478,6 +1478,11 @@ async def import_studio_bundle(
         approved_ids = [c.character_id for c in coordinator.db.list_characters(uid, status=EvaluationStatus.APPROVED)]
         manifest, _ = coordinator.db.publish_dataset(uid, f"{uid}-studio-{ts}", kind=DatasetKind.PRODUCTION, character_ids=approved_ids)
         pub_ver = manifest.dataset_version
+        if coordinator.store is not None:
+            try:
+                coordinator.store.set_setting(f"studio_import_state:{uid}", "")
+            except Exception:
+                pass
 
     coordinator.record_admin_audit(
         actor_id,

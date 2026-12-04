@@ -406,8 +406,11 @@ async def _run_universe_media_sync(
     mode: str,
     actor_id: str,
 ) -> dict[str, Any]:
+    import os
+
     job = _load_media_job(coordinator) or {}
-    if job.get("status") == "running":
+    cur_pid = os.getpid()
+    if job.get("status") == "running" and job.get("pid") == cur_pid:
         return {
             "status": "already_running",
             "universe_id": job.get("universe_id"),
@@ -416,7 +419,11 @@ async def _run_universe_media_sync(
             "skipped": int(job.get("skipped", 0)),
             "failed": int(job.get("failed", 0)),
         }
-    if job.get("universe_id") == universe_id and job.get("mode") == mode and job.get("status") == "cancelled":
+    if (
+        job.get("universe_id") == universe_id
+        and job.get("mode") == mode
+        and job.get("status") in {"cancelled", "running"}
+    ):
         processed = set(job.get("processed_ids", []))
         uploaded = int(job.get("uploaded", 0))
         skipped = int(job.get("skipped", 0))
@@ -432,6 +439,7 @@ async def _run_universe_media_sync(
     job = {
         "job_id": f"media_{universe_id}_{mode}",
         "owner_id": actor_id,
+        "pid": cur_pid,
         "universe_id": universe_id,
         "mode": mode,
         "status": "running",

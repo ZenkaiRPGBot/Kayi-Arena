@@ -448,7 +448,12 @@ def _artwork_revision_changed(
 
 
 def _cached_file_id_for_entry(
-    store: Any, entry: CharacterEntry, cache_key: str, raw_ref: str
+    store: Any,
+    entry: CharacterEntry,
+    cache_key: str,
+    raw_ref: str,
+    *,
+    require_channel_post: bool = False,
 ) -> str | None:
     """Return a cached file id only when it belongs to the reviewed bytes.
 
@@ -464,11 +469,12 @@ def _cached_file_id_for_entry(
         and str(asset.get("source_url") or "").strip() == raw_ref
         and str(asset.get("media_key") or "") == cache_key
         and CharacterMediaResolver._asset_matches_reviewed_checksum(entry, asset)
+        and (not require_channel_post or asset.get("channel_message_id") is not None)
     ):
         return str(asset["telegram_file_id"])
-    if entry.image.checksum.strip():
-        # The legacy media_cache table has no checksum column, so it cannot
-        # satisfy a reviewed-artwork lookup.
+    if require_channel_post or entry.image.checksum.strip():
+        # The legacy media_cache table has no checksum or channel_message_id,
+        # so it cannot satisfy a reviewed-artwork or channel-post lookup.
         return None
     return store.get_media_cache(cache_key)
 

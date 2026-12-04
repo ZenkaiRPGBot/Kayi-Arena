@@ -291,3 +291,52 @@ def test_studio_universe_picker_and_version_real_models(tmp_path: Path) -> None:
         asyncio.run(_run())
     finally:
         store.close()
+
+
+def test_media_cache_requires_channel_post_and_sync_overlap_guard(tmp_path: Path) -> None:
+    import json as _json
+    from app.database import CharacterEntry, EvaluationStatus, ImageMetadata, ImageValidationStatus
+    from app.telegram.media import _cached_file_id_for_entry
+    from app.telegram.handlers.admin_media_matches import _run_universe_media_sync
+
+    store = SqliteMatchStore(tmp_path / "media_sync.db")
+    try:
+        store.upsert_media_asset(
+            media_key="k1",
+            character_id="naruto:test",
+            universe_id="naruto",
+            source_url="https://example.com/a.png",
+            source_checksum="abc",
+            telegram_file_id="file_123",
+            upload_status="uploaded",
+            channel_id="-100123",
+            channel_message_id=None,
+        )
+        entry = CharacterEntry(
+            character_id="naruto:test",
+            universe_id="naruto",
+            name="Test",
+            aliases=(),
+            canonical_version="Shippuden",
+            power=3,
+            fit={r: 3 for r in SCORING_ROLES},
+            role_scores={r: 3.0 for r in SCORING_ROLES},
+            rarity="Rare",
+            status=EvaluationStatus.APPROVED,
+            image=ImageMetadata(
+                url_or_ref="https://example.com/a.png",
+                checksum="abc",
+                validation_status=ImageValidationStatus.VERIFIED,
+            ),
+            created_at="2026-01-01T00:00:00Z",
+            updated_at="2026-01-01T00:00:00Z",
+        )
+        assert _cached_file_id_for_entry(store, entry, "k1", "https://example.com/a.png", require_channel_post=False) == "file_123"
+        assert _cached_file_id_for_entry(store, entry, "k1", "https://example.com/a.png", require_channel_post=True) is None
+
+        coord = _make_coordinator(store)
+        store.set_setting("media_sync_job", _json.dumps({"status": "running", "pid": os.getpid(), "universe_id": "naruto", "owner_id": "1"}))
+        res = asyncio.run(_run_universe_media_sync(coord, universe_id="naruto", mode="sync", actor_id="1"))
+        assert res["status"] == "already_running"
+    finally:
+        store.close()
