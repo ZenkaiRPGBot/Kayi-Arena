@@ -82,6 +82,7 @@ def _make_coordinator(store: SqliteMatchStore) -> SimpleNamespace:
         manager=MagicMock(),
         is_admin_group_allowed=lambda _cid: True,
         register_admin_dashboard_owner=lambda *a, **kw: None,
+        record_admin_audit=lambda *a, **kw: None,
     )
 
 
@@ -340,8 +341,20 @@ def test_media_cache_requires_channel_post_and_sync_overlap_guard(tmp_path: Path
         assert _cached_file_id_for_entry(store, entry, "k1", "https://example.com/a.png", require_channel_post=False) == "file_123"
         assert _cached_file_id_for_entry(store, entry, "k1", "https://example.com/a.png", require_channel_post=True) is None
 
+        import app.telegram.handlers.admin_media_matches as amm
+
+        amm._MEDIA_BOOT_ID = getattr(amm, "_MEDIA_BOOT_ID", "testboot")
         coord = _make_coordinator(store)
-        store.set_setting("media_sync_job", _json.dumps({"status": "running", "pid": os.getpid(), "universe_id": "naruto", "owner_id": "1"}))
+        store.set_setting(
+            "media_sync_job",
+            _json.dumps({
+                "status": "running",
+                "pid": os.getpid(),
+                "boot_id": amm._MEDIA_BOOT_ID,
+                "universe_id": "naruto",
+                "owner_id": "1",
+            }),
+        )
         res = asyncio.run(_run_universe_media_sync(coord, universe_id="naruto", mode="sync", actor_id="1"))
         assert res["status"] == "already_running"
     finally:

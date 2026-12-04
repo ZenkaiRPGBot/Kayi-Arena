@@ -407,10 +407,12 @@ async def _run_universe_media_sync(
     actor_id: str,
 ) -> dict[str, Any]:
     import os
+    import uuid
 
+    _boot_id = globals().setdefault("_MEDIA_BOOT_ID", uuid.uuid4().hex[:8])
     job = _load_media_job(coordinator) or {}
     cur_pid = os.getpid()
-    if job.get("status") == "running" and job.get("pid") == cur_pid:
+    if job.get("status") == "running" and job.get("pid") == cur_pid and job.get("boot_id") == _boot_id:
         return {
             "status": "already_running",
             "universe_id": job.get("universe_id"),
@@ -440,6 +442,7 @@ async def _run_universe_media_sync(
         "job_id": f"media_{universe_id}_{mode}",
         "owner_id": actor_id,
         "pid": cur_pid,
+        "boot_id": _boot_id,
         "universe_id": universe_id,
         "mode": mode,
         "status": "running",

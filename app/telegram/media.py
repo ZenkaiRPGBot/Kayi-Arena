@@ -783,7 +783,7 @@ class MediaPipeline:
 
         if not force and self._store is not None:
             existing = _cached_file_id_for_entry(
-                self._store, entry, cache_key, raw_ref
+                self._store, entry, cache_key, raw_ref, require_channel_post=bool(channel_id)
             )
             if existing:
                 return existing, None
@@ -1844,12 +1844,19 @@ def _owner_artwork_fields(existing_artwork: Mapping[str, Any]) -> dict[str, Any]
         "technical_validation_status": "verified",
         "owner_approved": True,
         "owner_replaced": True,
-        "usage_rights_cleared": bool(existing_artwork.get("usage_rights_cleared", False)),
+        "usage_rights_cleared": False,
     }
 
 
 def _persist_owner_artwork_override(
-    store: Any, character_id: str, url_or_ref: str, *, telegram_file_id: str = ""
+    store: Any,
+    character_id: str,
+    url_or_ref: str,
+    *,
+    telegram_file_id: str = "",
+    checksum: str = "",
+    source_provenance: str = "",
+    revision_ref: str = "",
 ) -> None:
     if store is None or not hasattr(store, "set_setting"):
         return
@@ -1859,6 +1866,9 @@ def _persist_owner_artwork_override(
         "character_id": character_id,
         "url_or_ref": url_or_ref,
         "telegram_file_id": telegram_file_id,
+        "checksum": checksum,
+        "source_provenance": source_provenance,
+        "revision_ref": revision_ref,
     }
     store.set_setting(f"owner_art:{character_id}", _json.dumps(payload, sort_keys=True))
     if hasattr(store, "get_setting"):
