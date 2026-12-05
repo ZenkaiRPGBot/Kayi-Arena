@@ -1027,6 +1027,17 @@ async def _handle_admin_callback_inner(
             args=args,
         )
         return
+    if action == "readiness" and args:
+        from app.telegram.handlers.admin_chars import render_universe_readiness
+
+        uid = args[0].strip().lower()
+        if not access.can_access_universe(uid):
+            await answer_callback_safe(query, "⛔ Universe access denied.", show_alert=True)
+            return
+        doc = render_universe_readiness(coordinator, uid)
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+        await answer_callback_safe(query)
+        return
     if action == "studio":
         await answer_callback_safe(
             query,

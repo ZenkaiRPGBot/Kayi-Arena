@@ -3,7 +3,6 @@
 The following items remain deferred from the stabilization closeout and should be tracked before or alongside future releases:
 
 1. **Media Maintenance & Artwork Restoration:**
-   - Bind `apply_use_current_source` confirmation to the exact reviewed image bytes and revision.
    - Complete `reconcile_owner_artwork_replacements` checksum and provenance restoration across restarts.
    - Add media-job cancellation race protection (`_save_media_job` checking `cancelled` before overwriting).
 

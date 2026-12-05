@@ -395,7 +395,11 @@ async def preview_use_current_source(
 
 
 async def apply_use_current_source(
-    coordinator: Any, character_id: str, *, actor_id: str
+    coordinator: Any,
+    character_id: str,
+    *,
+    actor_id: str,
+    expected_checksum: str | None = None,
 ) -> tuple[bool, str]:
     """Confirm and apply the existing source URL with its validated raw-byte checksum."""
     from dataclasses import replace as _replace
@@ -406,6 +410,8 @@ async def apply_use_current_source(
         return False, f"❌ Validation failed (previous artwork preserved): {prev.get('error')}"
     entry = prev["entry"]
     raw_sha = str(prev["raw_sha256"])
+    if expected_checksum and raw_sha != expected_checksum:
+        return False, "❌ Source image bytes changed after preview; please run preview again."
     new_img = _replace(
         entry.image,
         checksum=raw_sha,
