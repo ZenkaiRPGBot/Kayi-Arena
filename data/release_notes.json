@@ -2,6 +2,18 @@
   "schema_version": 1,
   "releases": [
     {
+      "release_id": "2026.12.05-media-reconciliation",
+      "date": "2026-12-05",
+      "build": "pending",
+      "commits": [],
+      "title": "Artwork Reliability & Media State Improvements",
+      "notes": [
+        "Improved artwork state tracking and media channel consistency",
+        "Protected custom and archived characters during bulk artwork updates",
+        "Added safer artwork replacement and media reconciliation controls"
+      ]
+    },
+    {
       "release_id": "2026.12.05-aot-media-stabilization",
       "date": "2026-12-05",
       "build": "c92dc4c",

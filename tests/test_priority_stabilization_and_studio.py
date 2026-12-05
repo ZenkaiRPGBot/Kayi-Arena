@@ -456,5 +456,12 @@ def test_bulk_artwork_manifest_protects_kiyomi_and_archived(tmp_path: Path) -> N
         assert applied["skipped_archived"] == 1
         coord.db.update_image_metadata.assert_called_once()
         assert coord.db.update_image_metadata.call_args.kwargs["artwork"]["owner_replaced"] is False
+
+        from app.telegram.handlers.admin_quick_ops import cmd_quick_reconcilemedia
+
+        coord.db.list_characters.return_value = [base_entry]
+        access = _owner_access(store, coord)
+        asyncio.run(cmd_quick_reconcilemedia(_make_message("/reconcilemedia"), coord, access))
+        coord.bot.send_message.assert_awaited()
     finally:
         store.close()

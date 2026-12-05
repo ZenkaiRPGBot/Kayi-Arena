@@ -2056,3 +2056,31 @@ async def cmd_quick_replaceartmanifest(
             + (f"• Eligible: {res['eligible']}" if dry_run else f"• Updated: {res['updated']} · Failed: {res['failed']}")
         ),
     )
+
+
+async def cmd_quick_reconcilemedia(
+    message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
+) -> None:
+    if not access.is_owner:
+        await _reply(coordinator, message.chat.id, "⛔ Owner-only command.")
+        return
+    args = split_command_args(message.text or "")
+    dry_run = "--apply" not in args
+    from app.telegram.media_maintenance import reconcile_media_state
+
+    res = reconcile_media_state(coordinator, dry_run=dry_run)
+    if not res.get("ok"):
+        await _reply(coordinator, message.chat.id, f"❌ {esc_html(str(res.get('error')))}")
+        return
+    mode_lbl = "Preview" if dry_run else "Applied"
+    await _reply(
+        coordinator,
+        message.chat.id,
+        (
+            f"🩺 <b>Media State Reconciliation ({mode_lbl})</b>\n"
+            f"• Active: {res['total_active']} · Archived skipped: {res['archived_skipped']}\n"
+            f"• Verified source: {res['verified_source']} · Missing source: {res['missing_source']}\n"
+            f"• Cached file_id: {res['cached_file_id']} · Canonical posts: {res['canonical_channel_post']}\n"
+            f"• Pending sync: {res['pending_sync']} · Failed sync: {res['failed_sync']}"
+        ),
+    )

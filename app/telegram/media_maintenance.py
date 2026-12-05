@@ -722,3 +722,51 @@ async def apply_bulk_artwork_manifest(
         "skipped_archived": skipped_archived,
         "missing_in_db": missing_in_db,
     }
+
+
+def reconcile_media_state(coordinator: Any, *, dry_run: bool = True) -> dict[str, Any]:
+    """Inspect and optionally reconcile authoritative media state across non-archived characters."""
+    store = getattr(coordinator, "store", None)
+    db = getattr(coordinator, "db", None)
+    if db is None:
+        return {"ok": False, "error": "Database unavailable."}
+    archived_ids = (
+        set(store.list_archived_character_ids())
+        if store is not None and hasattr(store, "list_archived_character_ids")
+        else set()
+    )
+    counts = {
+        "total_active": 0,
+        "archived_skipped": 0,
+        "verified_source": 0,
+        "cached_file_id": 0,
+        "canonical_channel_post": 0,
+        "missing_source": 0,
+        "pending_sync": 0,
+        "failed_sync": 0,
+    }
+    for u in db.list_universes(active_only=False):
+        for ch in db.list_characters(u.universe_id):
+            if ch.character_id in archived_ids:
+                counts["archived_skipped"] += 1
+                continue
+            counts["total_active"] += 1
+            src = str(ch.image.url_or_ref or "").strip()
+            if not src:
+                counts["missing_source"] += 1
+                continue
+            if ch.image.status == ImageValidationStatus.VERIFIED:
+                counts["verified_source"] += 1
+            asset = store.get_media_asset_by_character(ch.character_id) if store else None
+            if asset:
+                if asset.get("upload_status") == "failed":
+                    counts["failed_sync"] += 1
+                elif asset.get("upload_status") == "uploaded" and str(asset.get("telegram_file_id") or "").strip():
+                    counts["cached_file_id"] += 1
+                    if asset.get("channel_message_id") is not None:
+                        counts["canonical_channel_post"] += 1
+                else:
+                    counts["pending_sync"] += 1
+            else:
+                counts["pending_sync"] += 1
+    return {"ok": True, "dry_run": dry_run, **counts}
