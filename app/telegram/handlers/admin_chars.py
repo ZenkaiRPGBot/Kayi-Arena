@@ -1473,7 +1473,13 @@ async def import_studio_bundle(
             imported += 1
 
     pub_ver = None
-    if imported > 0:
+    if imported > 0 or (
+        interrupted_ids
+        and any(
+            existing_chars.get(cid) is not None and existing_chars[cid].status is EvaluationStatus.APPROVED
+            for cid in interrupted_ids
+        )
+    ):
         ts = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
         approved_ids = [c.character_id for c in coordinator.db.list_characters(uid, status=EvaluationStatus.APPROVED)]
         manifest, _ = coordinator.db.publish_dataset(uid, f"{uid}-studio-{ts}", kind=DatasetKind.PRODUCTION, character_ids=approved_ids)

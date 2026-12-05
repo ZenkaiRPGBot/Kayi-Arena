@@ -7,8 +7,7 @@ The following items remain deferred from the stabilization closeout and should b
    - Add media-job cancellation race protection (`_save_media_job` checking `cancelled` before overwriting).
 
 2. **Import & Startup Reconciliation:**
-   - Recover approved-but-unpublished records in `import_studio_bundle` (and consolidate legacy Studio import naming into generic catalogue imports).
-   - Queue startup reconciliation exceptions for async delivery through Error Center.
+   - Consolidate legacy `import_studio_bundle` naming into generic catalogue imports.
 
 3. **Health Center & Post-Deployment Summary:**
    - Implement automatic post-deployment owner DM health summary using `run_health_checks`.
