@@ -1963,3 +1963,43 @@ async def cmd_quick_readiness(
 
     doc = render_universe_readiness(coordinator, uid)
     await send_rich_message_safe(coordinator.bot, chat_id=message.chat.id, document=doc)
+
+
+async def cmd_quick_releaseuniverse(
+    message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
+) -> None:
+    if not access.is_owner:
+        await _reply(coordinator, message.chat.id, "⛔ Owner-only command.")
+        return
+    args = split_command_args(message.text or "")
+    uid = args[0].strip().lower() if args else ""
+    if uid != "attack_on_titan":
+        await _reply(coordinator, message.chat.id, "Usage: <code>/releaseuniverse attack_on_titan</code>")
+        return
+    from app.database.aot_loader import release_attack_on_titan_universe
+
+    actor = str(message.from_user.id) if message.from_user else "owner"
+    res = release_attack_on_titan_universe(
+        coordinator.db,
+        store=coordinator.store,
+        activate=True,
+        actor_id=actor,
+    )
+    coordinator.record_admin_audit(
+        actor,
+        "release_universe",
+        target_type="universe",
+        target_id=uid,
+        details=res,
+    )
+    await _reply(
+        coordinator,
+        message.chat.id,
+        (
+            f"🚀 <b>Released {esc_html(uid)}</b>\n"
+            f"• Characters: {res['total_characters']}\n"
+            f"• Descriptions: {res['descriptions_published']}\n"
+            f"• Dataset: <code>{esc_html(str(res['published_version']))}</code>\n"
+            f"• Active: {'Yes' if res['active'] else 'No'}"
+        ),
+    )

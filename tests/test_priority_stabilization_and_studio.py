@@ -361,9 +361,27 @@ def test_attack_on_titan_full_170_release_isolated(tmp_path: Path) -> None:
         assert dist["Uncommon"] == 38
         assert dist["Common"] == 117
 
-        # Idempotent retry
+        # Idempotent retry + owner description preservation
+        first_cid = chars[0].character_id
+        store.save_character_description_state(
+            first_cid,
+            draft_text="Owner custom edit",
+            published_text="Owner custom edit",
+            approved=True,
+            updated_by="1",
+        )
         res2 = release_attack_on_titan_universe(db, store=store, activate=True)
         assert res2["total_characters"] == 170
+        assert store.get_character_description_state(first_cid)["published_text"] == "Owner custom edit"
+
+        # /releaseuniverse command execution
+        from app.telegram.handlers.admin_quick_ops import cmd_quick_releaseuniverse
+
+        coord = _make_coordinator(store)
+        coord.db = db
+        access = _owner_access(store, coord)
+        asyncio.run(cmd_quick_releaseuniverse(_make_message("/releaseuniverse attack_on_titan"), coord, access))
+        coord.bot.send_message.assert_awaited()
     finally:
         db.close()
         store.close()

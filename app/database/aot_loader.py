@@ -40,6 +40,9 @@ def release_attack_on_titan_universe(
 
     cat_payload = json.loads((base_dir / "attack_on_titan_catalogue.json").read_text(encoding="utf-8"))
     eval_payload = json.loads((base_dir / "attack_on_titan_evaluations.json").read_text(encoding="utf-8"))
+    art_path = base_dir / "artwork_manifest.json"
+    art_records = json.loads(art_path.read_text(encoding="utf-8")).get("records", []) if art_path.exists() else []
+    target_ids = {str(c["character_id"]) for c in cat_payload["characters"]}
 
     existing_chars = {c.character_id: c for c in db.list_characters(uid)}
     new_cat = [c for c in cat_payload["characters"] if c["character_id"] not in existing_chars]
@@ -57,19 +60,31 @@ def release_attack_on_titan_universe(
     desc_count = 0
     if store is not None and hasattr(store, "save_character_description_state"):
         for item in cat_payload["characters"]:
+            cid = str(item["character_id"])
             desc = str(item.get("description") or "").strip()
-            if desc:
-                store.save_character_description_state(
-                    str(item["character_id"]),
-                    draft_text=desc,
-                    published_text=desc,
-                    approved=True,
-                    updated_by=actor_id,
-                )
+            if not desc:
+                continue
+            existing_desc = (
+                store.get_character_description_state(cid)
+                if hasattr(store, "get_character_description_state")
+                else None
+            )
+            if existing_desc and (existing_desc.get("published_text") or existing_desc.get("draft_text")):
                 desc_count += 1
+                continue
+            store.save_character_description_state(
+                cid,
+                draft_text=desc,
+                published_text=desc,
+                approved=True,
+                updated_by=actor_id,
+            )
+            desc_count += 1
 
     approved_ids: list[str] = []
     for c in db.list_characters(uid):
+        if c.character_id not in target_ids:
+            continue
         if c.status is EvaluationStatus.DRAFT:
             db.submit_for_review(c.character_id)
             db.approve_character(c.character_id)
@@ -82,7 +97,8 @@ def release_attack_on_titan_universe(
 
     pub_version = ""
     if activate:
-        if not db.get_universe(uid).active:
+        was_active = bool(db.get_universe(uid).active)
+        if not was_active:
             db.set_universe_active(uid, True)
         try:
             pub_manifest, _ = db.publish_dataset(
@@ -92,13 +108,19 @@ def release_attack_on_titan_universe(
                 character_ids=approved_ids,
             )
             pub_version = pub_manifest.dataset_version
-        except Exception:
-            pub_version = dataset_version
+        except Exception as exc:
+            if "VERSION_EXISTS" in str(exc) or "already exists" in str(exc).lower():
+                pub_version = dataset_version
+            else:
+                if not was_active:
+                    db.set_universe_active(uid, False)
+                raise
 
     return {
         "universe_id": uid,
         "total_characters": len(approved_ids),
         "descriptions_published": desc_count,
+        "artwork_records": len(art_records),
         "published_version": pub_version,
         "active": bool(db.get_universe(uid).active),
     }
