@@ -1027,6 +1027,22 @@ async def _handle_admin_callback_inner(
             args=args,
         )
         return
+    if action == "artjob" and args:
+        if not access.is_owner:
+            await answer_callback_safe(query, "⛔ Owner-only.", show_alert=True)
+            return
+        import json as _json
+        from app.telegram.media_maintenance import render_bulk_art_progress
+
+        raw = coordinator.store.get_setting("bulk_art_job", "{}") if coordinator.store else "{}"
+        job = _json.loads(raw or "{}")
+        if args[0] == "cancel" and job.get("status") == "running" and coordinator.store is not None:
+            job["status"] = "cancelled"
+            coordinator.store.set_setting("bulk_art_job", _json.dumps(job))
+        doc = render_bulk_art_progress(job)
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+        await answer_callback_safe(query, "Cancelled." if args[0] == "cancel" else "Refreshed.")
+        return
     if action == "readiness" and args:
         from app.telegram.handlers.admin_chars import render_universe_readiness
 

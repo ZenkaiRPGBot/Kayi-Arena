@@ -740,6 +740,169 @@ async def apply_bulk_artwork_manifest(
     }
 
 
+def render_bulk_art_progress(job: dict[str, Any]) -> Any:
+    """Render a RichDocument for live bulk artwork replacement progress."""
+    from app.telegram.rich_messages import RichButton, RichDocument, RichParagraph, RichTable, STYLE_DANGER, STYLE_PRIMARY
+
+    total = max(1, int(job.get("eligible_total") or job.get("total") or 1))
+    processed = int(job.get("processed") or 0)
+    pct = min(100, int((processed * 100) / total))
+    filled = pct // 10
+    bar = "█" * filled + "░" * (10 - filled)
+    status = str(job.get("status") or "running")
+    elapsed = int(job.get("elapsed_sec") or 0)
+    eta = str(job.get("eta_str") or "-")
+    rows = (
+        ("Status", f"{status.upper()} · [{bar}] {pct}%"),
+        ("Processed", f"{processed}/{total}"),
+        ("Updated / Failed", f"{job.get('updated', 0)} / {job.get('failed', 0)}"),
+        ("Unavailable / Protected", f"{job.get('unavailable', 0)} / {int(job.get('skipped_owner', 0)) + int(job.get('skipped_archived', 0))}"),
+        ("Current", str(job.get("current_character") or "-")),
+        ("Elapsed / ETA", f"{elapsed}s / {eta}"),
+    )
+    btns: list[tuple[RichButton, ...]] = []
+    if status == "running":
+        btns.append((
+            RichButton("🔄 Refresh", callback_data="adm:artjob:refresh", style=STYLE_PRIMARY),
+            RichButton("⏹ Cancel", callback_data="adm:artjob:cancel", style=STYLE_DANGER),
+        ))
+    return RichDocument(
+        title="🖼 Bulk Artwork Replacement",
+        blocks=(RichTable(headers=("Metric", "Value"), rows=rows),),
+        top_buttons=tuple(btns),
+        footer_buttons=((RichButton("« Back to Admin", callback_data="adm:dash", style=STYLE_PRIMARY),),),
+    )
+
+
+async def run_bulk_artwork_manifest_job(
+    coordinator: Any,
+    manifest: dict[str, Any],
+    *,
+    actor_id: str = "owner",
+    chat_id: int = 0,
+    message_id: int = 0,
+) -> dict[str, Any]:
+    """Run bulk artwork replacement in the background with throttled live progress edits."""
+    import json as _json
+    import time as _time
+    from dataclasses import replace as _replace
+    from app.telegram.safe_api import edit_rich_message_safe
+
+    store = getattr(coordinator, "store", None)
+    if store is not None:
+        raw = store.get_setting("bulk_art_job", "")
+        if raw:
+            try:
+                cur = _json.loads(raw)
+                if cur.get("status") == "running":
+                    return {"ok": False, "status": "already_running"}
+            except Exception:
+                pass
+
+    prev = await apply_bulk_artwork_manifest(coordinator, manifest, actor_id=actor_id, dry_run=True)
+    if not prev.get("ok"):
+        return prev
+
+    records = manifest.get("records") if isinstance(manifest.get("records"), dict) else manifest
+    archived_ids = (
+        set(store.list_archived_character_ids())
+        if store is not None and hasattr(store, "list_archived_character_ids")
+        else set()
+    )
+    t0 = _time.monotonic()
+    last_edit = 0.0
+    job: dict[str, Any] = {
+        "status": "running",
+        "owner_id": actor_id,
+        "total": prev["total"],
+        "eligible_total": prev["eligible"],
+        "processed": 0,
+        "updated": 0,
+        "failed": 0,
+        "unavailable": prev["unavailable"],
+        "skipped_owner": prev["skipped_owner"],
+        "skipped_archived": prev["skipped_archived"],
+        "current_character": "-",
+        "elapsed_sec": 0,
+        "eta_str": "-",
+    }
+    if store is not None:
+        store.set_setting("bulk_art_job", _json.dumps(job))
+
+    pipeline = MediaPipeline(store) if (store and getattr(coordinator.config, "media_channel_id", "")) else None
+    for cid, info in records.items():
+        if store is not None:
+            try:
+                cur = _json.loads(store.get_setting("bulk_art_job", "{}") or "{}")
+                if cur.get("status") == "cancelled":
+                    job["status"] = "cancelled"
+                    break
+            except Exception:
+                pass
+        if not isinstance(info, dict) or cid in archived_ids:
+            continue
+        try:
+            entry = coordinator.db.get_character_entry(cid)
+        except Exception:
+            continue
+        if cid == "attack_on_titan_kiyomi" or (isinstance(entry.artwork, dict) and entry.artwork.get("owner_replaced")):
+            continue
+        src = str(info.get("replacement_url") or info.get("image_url") or info.get("source_url") or info.get("url_or_ref") or "").strip()
+        if not src:
+            continue
+
+        job["current_character"] = entry.name
+        chk = str(info.get("checksum") or info.get("sha256") or "").strip()
+        new_img = _replace(entry.image, url_or_ref=src, checksum=chk, status=ImageValidationStatus.VERIFIED)
+        new_art = {
+            **dict(entry.artwork or {}),
+            "source_url": src,
+            "checksum": chk,
+            "technical_validation_status": "verified",
+            "owner_replaced": False,
+            "provenance": str(info.get("attribution") or info.get("provenance") or "manifest_replacement"),
+        }
+        candidate = _replace(entry, image=new_img, artwork=new_art)
+        if pipeline is not None:
+            fid, _err = await pipeline.upload_character_media_detailed(
+                coordinator.bot,
+                candidate,
+                channel_id=coordinator.config.media_channel_id,
+                bot_username=coordinator.config.bot_username,
+                force=True,
+                entry_loader=None,
+            )
+            if not fid:
+                job["failed"] += 1
+            else:
+                coordinator.db.update_image_metadata(cid, new_img, artwork=new_art)
+                job["updated"] += 1
+        else:
+            coordinator.db.update_image_metadata(cid, new_img, artwork=new_art)
+            job["updated"] += 1
+
+        job["processed"] += 1
+        elapsed = max(1.0, _time.monotonic() - t0)
+        job["elapsed_sec"] = int(elapsed)
+        rem = max(0, job["eligible_total"] - job["processed"])
+        rate = job["processed"] / elapsed
+        job["eta_str"] = f"{int(rem / rate)}s" if rate > 0 else "-"
+        if store is not None:
+            store.set_setting("bulk_art_job", _json.dumps(job))
+        if chat_id and message_id and (_time.monotonic() - last_edit >= 2.5):
+            last_edit = _time.monotonic()
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=message_id, document=render_bulk_art_progress(job))
+
+    if job["status"] == "running":
+        job["status"] = "completed"
+    job["current_character"] = "-"
+    if store is not None:
+        store.set_setting("bulk_art_job", _json.dumps(job))
+    if chat_id and message_id:
+        await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=message_id, document=render_bulk_art_progress(job))
+    return {"ok": True, **job}
+
+
 def reconcile_media_state(coordinator: Any, *, dry_run: bool = True) -> dict[str, Any]:
     """Inspect and optionally reconcile authoritative media state across non-archived characters."""
     store = getattr(coordinator, "store", None)

@@ -525,5 +525,16 @@ def test_color_replacement_manifest_recognizes_153_urls(tmp_path: Path) -> None:
         assert prev["total"] == 169
         assert prev["eligible"] == 153
         assert prev["unavailable"] == 16
+
+        from app.telegram.media_maintenance import render_bulk_art_progress, run_bulk_artwork_manifest_job
+
+        small_manifest = {
+            "attack_on_titan_eren_yeager": {"replacement_url": "https://new.example/eren.png", "sha256": "new1"}
+        }
+        job_res = asyncio.run(run_bulk_artwork_manifest_job(coord, small_manifest, chat_id=1, message_id=55))
+        assert job_res["status"] == "completed"
+        assert job_res["updated"] == 1
+        doc = render_bulk_art_progress(job_res)
+        assert "COMPLETED" in doc.render_conventional()[0]
     finally:
         store.close()

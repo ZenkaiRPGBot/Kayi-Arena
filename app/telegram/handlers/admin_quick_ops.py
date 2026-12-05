@@ -2035,26 +2035,42 @@ async def cmd_quick_replaceartmanifest(
         return
     dry_run = "--apply" not in args
     manifest = json.loads(path.read_text(encoding="utf-8"))
-    from app.telegram.media_maintenance import apply_bulk_artwork_manifest
-
-    res = await apply_bulk_artwork_manifest(
-        coordinator,
-        manifest,
-        actor_id=str(message.from_user.id) if message.from_user else "owner",
-        dry_run=dry_run,
+    from app.telegram.media_maintenance import (
+        apply_bulk_artwork_manifest,
+        render_bulk_art_progress,
+        run_bulk_artwork_manifest_job,
     )
-    if not res.get("ok"):
-        await _reply(coordinator, message.chat.id, f"❌ {esc_html(str(res.get('error')))}")
+
+    actor = str(message.from_user.id) if message.from_user else "owner"
+    if dry_run:
+        res = await apply_bulk_artwork_manifest(coordinator, manifest, actor_id=actor, dry_run=True)
+        if not res.get("ok"):
+            await _reply(coordinator, message.chat.id, f"❌ {esc_html(str(res.get('error')))}")
+            return
+        await _reply(
+            coordinator,
+            message.chat.id,
+            (
+                f"🖼 <b>Bulk Artwork Manifest (Preview)</b>\n"
+                f"• Total: {res['total']} · Eligible: {res['eligible']} · Unavailable: {res.get('unavailable', 0)}\n"
+                f"• Skipped owner: {res['skipped_owner']} · Skipped archived: {res['skipped_archived']}"
+            ),
+        )
         return
-    mode_lbl = "Preview" if dry_run else "Applied"
-    await _reply(
-        coordinator,
-        message.chat.id,
-        (
-            f"🖼 <b>Bulk Artwork Manifest ({mode_lbl})</b>\n"
-            f"• Total: {res['total']} · Skipped owner: {res['skipped_owner']} · Skipped archived: {res['skipped_archived']}\n"
-            + (f"• Eligible: {res['eligible']}" if dry_run else f"• Updated: {res['updated']} · Failed: {res['failed']}")
-        ),
+
+    import asyncio
+
+    init_doc = render_bulk_art_progress({"status": "running", "total": len(manifest), "eligible_total": len(manifest)})
+    sent = await send_rich_message_safe(coordinator.bot, chat_id=message.chat.id, document=init_doc)
+    msg_id = int(getattr(sent, "message_id", 0) or 0)
+    asyncio.create_task(
+        run_bulk_artwork_manifest_job(
+            coordinator,
+            manifest,
+            actor_id=actor,
+            chat_id=message.chat.id,
+            message_id=msg_id,
+        )
     )
 
 
