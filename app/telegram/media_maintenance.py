@@ -951,6 +951,19 @@ def reconcile_media_state(coordinator: Any, *, dry_run: bool = True) -> dict[str
                     counts["cached_file_id"] += 1
                     if asset.get("channel_message_id") is not None:
                         counts["canonical_channel_post"] += 1
+                    elif not dry_run and store is not None and hasattr(store, "upsert_media_asset"):
+                        store.upsert_media_asset(
+                            media_key=str(asset.get("media_key") or ""),
+                            character_id=ch.character_id,
+                            universe_id=u.universe_id,
+                            source_url=src,
+                            source_checksum=str(ch.image.checksum or ""),
+                            telegram_file_id=str(asset.get("telegram_file_id") or ""),
+                            upload_status="pending",
+                            channel_id="",
+                            channel_message_id=None,
+                        )
+                        counts["reconciled"] = counts.get("reconciled", 0) + 1
                 else:
                     counts["pending_sync"] += 1
             else:
