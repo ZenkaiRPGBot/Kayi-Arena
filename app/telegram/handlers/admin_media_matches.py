@@ -460,7 +460,7 @@ async def _run_universe_media_sync(
         cur_job = _load_media_job(coordinator)
         if cur_job and cur_job.get("status") == "cancelled":
             break
-        if str(getattr(ch.status, "value", ch.status)).lower() == "archived":
+        if getattr(ch, "archived", False) or str(getattr(ch.status, "value", ch.status)).lower() == "archived":
             continue
         if ch.character_id in processed:
             continue

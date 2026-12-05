@@ -389,3 +389,67 @@ def test_attack_on_titan_full_170_release_isolated(tmp_path: Path) -> None:
     finally:
         db.close()
         store.close()
+
+
+def test_bulk_artwork_manifest_protects_kiyomi_and_archived(tmp_path: Path) -> None:
+    from app.telegram.media_maintenance import apply_bulk_artwork_manifest
+
+    store = SqliteMatchStore(tmp_path / "bulk_art.db")
+    try:
+        coord = _make_coordinator(store)
+        base_entry = CharacterEntry(
+            character_id="attack_on_titan_eren_yeager",
+            universe_id="attack_on_titan",
+            name="Eren",
+            aliases=(),
+            canonical_version="S4",
+            species="human",
+            power=5,
+            fit={r: 3 for r in SCORING_ROLES},
+            scores={r: 3.0 for r in SCORING_ROLES},
+            scoring_version="SCORE-1.0",
+            rarity="Legendary",
+            evidence=(),
+            source_references=(),
+            revision_ref="r1",
+            status=EvaluationStatus.APPROVED,
+            image=ImageMetadata(url_or_ref="https://old.example/a.png", checksum="old", status=ImageValidationStatus.VERIFIED),
+            created_at="2026-01-01T00:00:00Z",
+            updated_at="2026-01-01T00:00:00Z",
+        )
+        kiyomi = CharacterEntry(
+            character_id="attack_on_titan_kiyomi",
+            universe_id="attack_on_titan",
+            name="Kiyomi",
+            aliases=(),
+            canonical_version="S4",
+            species="human",
+            power=2,
+            fit={r: 3 for r in SCORING_ROLES},
+            scores={r: 3.0 for r in SCORING_ROLES},
+            scoring_version="SCORE-1.0",
+            rarity="Common",
+            evidence=(),
+            source_references=(),
+            revision_ref="r1",
+            status=EvaluationStatus.APPROVED,
+            image=ImageMetadata(url_or_ref="https://custom.example/kiyomi.png", checksum="k1", status=ImageValidationStatus.VERIFIED),
+            created_at="2026-01-01T00:00:00Z",
+            updated_at="2026-01-01T00:00:00Z",
+        )
+        coord.db.get_character_entry.side_effect = lambda cid: kiyomi if cid == "attack_on_titan_kiyomi" else base_entry
+
+        manifest = {
+            "attack_on_titan_eren_yeager": {"image_url": "https://new.example/eren.png", "sha256": "new1"},
+            "attack_on_titan_kiyomi": {"image_url": "https://new.example/kiyomi.png", "sha256": "new2"},
+        }
+        prev = asyncio.run(apply_bulk_artwork_manifest(coord, manifest, dry_run=True))
+        assert prev["eligible"] == 1
+        assert prev["skipped_owner"] == 1
+
+        applied = asyncio.run(apply_bulk_artwork_manifest(coord, manifest, dry_run=False))
+        assert applied["updated"] == 1
+        assert applied["skipped_owner"] == 1
+        coord.db.update_image_metadata.assert_called_once()
+    finally:
+        store.close()

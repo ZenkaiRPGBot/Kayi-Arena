@@ -2013,3 +2013,42 @@ async def cmd_quick_releaseuniverse(
             f"• Active: {'Yes' if res['active'] else 'No'}"
         ),
     )
+
+
+async def cmd_quick_replaceartmanifest(
+    message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
+) -> None:
+    if not access.is_owner:
+        await _reply(coordinator, message.chat.id, "⛔ Owner-only command.")
+        return
+    args = split_command_args(message.text or "")
+    if not args:
+        await _reply(coordinator, message.chat.id, "Usage: <code>/replaceartmanifest &lt;json_path&gt; [--apply]</code>")
+        return
+    path = Path(args[0])
+    if not path.exists():
+        await _reply(coordinator, message.chat.id, f"⚠️ File not found: <code>{esc_html(str(path))}</code>")
+        return
+    dry_run = "--apply" not in args
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    from app.telegram.media_maintenance import apply_bulk_artwork_manifest
+
+    res = await apply_bulk_artwork_manifest(
+        coordinator,
+        manifest,
+        actor_id=str(message.from_user.id) if message.from_user else "owner",
+        dry_run=dry_run,
+    )
+    if not res.get("ok"):
+        await _reply(coordinator, message.chat.id, f"❌ {esc_html(str(res.get('error')))}")
+        return
+    mode_lbl = "Preview" if dry_run else "Applied"
+    await _reply(
+        coordinator,
+        message.chat.id,
+        (
+            f"🖼 <b>Bulk Artwork Manifest ({mode_lbl})</b>\n"
+            f"• Total: {res['total']} · Skipped owner: {res['skipped_owner']} · Skipped archived: {res['skipped_archived']}\n"
+            + (f"• Eligible: {res['eligible']}" if dry_run else f"• Updated: {res['updated']} · Failed: {res['failed']}")
+        ),
+    )

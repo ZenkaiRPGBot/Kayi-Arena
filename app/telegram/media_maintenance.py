@@ -619,3 +619,90 @@ def rollback_channel_rebuild(coordinator: Any, *, actor_id: str) -> tuple[bool, 
             details={},
         )
     return True, f"↩️ Rolled back active media channel reference to <code>{prev or 'default'}</code>."
+
+
+async def apply_bulk_artwork_manifest(
+    coordinator: Any,
+    manifest: dict[str, Any],
+    *,
+    actor_id: str = "owner",
+    dry_run: bool = True,
+) -> dict[str, Any]:
+    """Preview or apply a character-ID-keyed bulk artwork replacement manifest."""
+    from dataclasses import replace as _replace
+    from app.telegram.media import _owner_artwork_fields, _persist_owner_artwork_override
+
+    records = manifest.get("records") if isinstance(manifest.get("records"), dict) else manifest
+    if not isinstance(records, dict):
+        return {"ok": False, "error": "Manifest must be a dict keyed by character_id."}
+
+    eligible: list[tuple[str, dict[str, Any], Any]] = []
+    skipped_owner = 0
+    skipped_archived = 0
+    missing_in_db = 0
+
+    for cid, info in records.items():
+        if not isinstance(info, dict):
+            continue
+        try:
+            entry = coordinator.db.get_character_entry(cid)
+        except Exception:
+            missing_in_db += 1
+            continue
+        if getattr(entry, "archived", False) or str(getattr(entry.status, "value", entry.status)).lower() == "archived":
+            skipped_archived += 1
+            continue
+        if cid == "attack_on_titan_kiyomi" or (isinstance(entry.artwork, dict) and entry.artwork.get("owner_replaced")):
+            skipped_owner += 1
+            continue
+        src = str(info.get("image_url") or info.get("source_url") or info.get("url_or_ref") or "").strip()
+        if not src:
+            continue
+        eligible.append((cid, info, entry))
+
+    if dry_run:
+        return {
+            "ok": True,
+            "dry_run": True,
+            "total": len(records),
+            "eligible": len(eligible),
+            "skipped_owner": skipped_owner,
+            "skipped_archived": skipped_archived,
+            "missing_in_db": missing_in_db,
+        }
+
+    updated = 0
+    failed = 0
+    pipeline = MediaPipeline(coordinator.store) if (coordinator.store and getattr(coordinator.config, "media_channel_id", "")) else None
+    for cid, info, entry in eligible:
+        src = str(info.get("image_url") or info.get("source_url") or info.get("url_or_ref") or "").strip()
+        chk = str(info.get("checksum") or info.get("sha256") or "").strip()
+        new_img = _replace(entry.image, url_or_ref=src, checksum=chk, status=ImageValidationStatus.VERIFIED)
+        new_art = _owner_artwork_fields(entry.artwork or {})
+        candidate = _replace(entry, image=new_img, artwork=new_art)
+        if pipeline is not None:
+            fid, _err = await pipeline.upload_character_media_detailed(
+                coordinator.bot,
+                candidate,
+                channel_id=coordinator.config.media_channel_id,
+                bot_username=coordinator.config.bot_username,
+                force=True,
+                entry_loader=None,
+            )
+            if not fid:
+                failed += 1
+                continue
+        coordinator.db.update_image_metadata(cid, new_img, artwork=new_art)
+        _persist_owner_artwork_override(coordinator.store, cid, src, checksum=chk)
+        updated += 1
+
+    return {
+        "ok": True,
+        "dry_run": False,
+        "total": len(records),
+        "updated": updated,
+        "failed": failed,
+        "skipped_owner": skipped_owner,
+        "skipped_archived": skipped_archived,
+        "missing_in_db": missing_in_db,
+    }
