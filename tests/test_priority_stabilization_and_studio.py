@@ -249,8 +249,8 @@ def test_health_center_repairs_stale_job(tmp_path: Path) -> None:
         report = run_health_checks(coord)
         assert report["warnings"] >= 1
         repair = apply_safe_health_repairs(coord)
-        assert repair["repaired_count"] == 1
-        assert json.loads(store.get_setting("media_sync_job", "{}"))["status"] == "interrupted"
+        assert repair["repaired_count"] == 0
+        assert json.loads(store.get_setting("media_sync_job", "{}"))["status"] == "running"
     finally:
         store.close()
 

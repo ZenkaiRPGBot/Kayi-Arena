@@ -1818,7 +1818,7 @@ class CharacterMediaResolver:
         return f"{entry.character_id}:{checksum or raw_ref}"
 
     @staticmethod
-    def _asset_matches_reviewed_checksum(entry: CharacterEntry, asset: Mapping[str, Any]) -> bool:
+    def _asset_matches_reviewed_checksum(entry: CharacterEntry, asset: dict[str, Any]) -> bool:
         """Whether a stored asset was created for the entry's reviewed bytes.
 
         Legacy rows written before source checksums were recorded carry an empty
@@ -1838,7 +1838,7 @@ class ArtworkReplacementResult:
     uploaded_file_id: str | None = None
 
 
-def _owner_artwork_fields(existing_artwork: Mapping[str, Any]) -> dict[str, Any]:
+def _owner_artwork_fields(existing_artwork: dict[str, Any]) -> dict[str, Any]:
     return {
         **dict(existing_artwork),
         "technical_validation_status": "verified",

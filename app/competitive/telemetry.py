@@ -91,7 +91,7 @@ def build_telemetry_report(
             short_matches.append(mid)
 
     reciprocal = tuple(
-        sorted(player_pair)
+        sorted((winner, loser))
         for (winner, loser) in wins
         if wins.get((loser, winner), 0) > 0 and winner < loser
     )

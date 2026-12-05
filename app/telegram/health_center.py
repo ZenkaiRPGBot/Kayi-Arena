@@ -66,36 +66,9 @@ def run_health_checks(coordinator: Any) -> dict[str, Any]:
 
 
 def apply_safe_health_repairs(coordinator: Any, *, actor_id: str = "system") -> dict[str, Any]:
-    """Perform only proven-safe, non-destructive repairs (e.g., clearing stale dead-boot media job status)."""
-    repairs: list[str] = []
-    errors: list[str] = []
-    store = getattr(coordinator, "store", None)
-    if store is not None and hasattr(store, "get_setting"):
-        raw_job = store.get_setting("media_sync_job", "")
-        if raw_job:
-            try:
-                import app.telegram.handlers.admin_media_matches as amm
+    """Perform only proven-safe, non-destructive repairs.
 
-                cur_boot = getattr(amm, "_MEDIA_BOOT_ID", "")
-                job = json.loads(raw_job)
-                is_stale = (
-                    job.get("status") == "running"
-                    and job.get("pid") != os.getpid()
-                    and (not cur_boot or job.get("boot_id") != cur_boot)
-                )
-                if is_stale:
-                    job["status"] = "interrupted"
-                    store.set_setting("media_sync_job", json.dumps(job))
-                    msg = f"Marked stale media_sync_job ({job.get('universe_id')}) as interrupted."
-                    repairs.append(msg)
-                    if hasattr(coordinator, "record_admin_audit"):
-                        coordinator.record_admin_audit(
-                            actor_id,
-                            "health_repair",
-                            target_type="media_sync_job",
-                            target_id=str(job.get("universe_id") or ""),
-                            details={"repair": msg},
-                        )
-            except Exception as exc:
-                errors.append(f"{type(exc).__name__}: {exc}")
-    return {"repaired_count": len(repairs), "repairs": repairs, "errors": errors}
+    Automatic stale-media-job interruption is disabled unless worker inactivity
+    is reliably established; operators should inspect and resume/cancel explicitly.
+    """
+    return {"repaired_count": 0, "repairs": [], "errors": []}

@@ -1155,7 +1155,6 @@ async def _handle_admin_callback_inner(
         )
         # Refresh universe list
         query_copy = query
-        parts[:] = ["adm", "univ"]
         await edit_message_text_safe(
             coordinator.bot,
             chat_id=chat_id,
