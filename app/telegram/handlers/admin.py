@@ -1039,6 +1039,81 @@ async def _handle_admin_callback_inner(
         if args[0] == "cancel" and job.get("status") == "running" and coordinator.store is not None:
             job["status"] = "cancelled"
             coordinator.store.set_setting("bulk_art_job", _json.dumps(job))
+        elif args[0] == "failures":
+            from app.telegram.rich_messages import RichButton, RichDocument, RichParagraph, RichTable, STYLE_PRIMARY
+
+            failed_items = dict(job.get("failed_items") or {})
+            if not failed_items:
+                from pathlib import Path
+
+                mpath = Path("data/research/attack_on_titan/color_replacement_manifest.json")
+                if mpath.exists():
+                    mdata = _json.loads(mpath.read_text(encoding="utf-8"))
+                    for cid, info in mdata.items():
+                        if not isinstance(info, dict):
+                            continue
+                        rep_url = str(info.get("replacement_url") or "").strip()
+                        if not rep_url:
+                            continue
+                        try:
+                            ent = coordinator.db.get_character_entry(cid)
+                            if str(ent.image.url_or_ref or "").strip() != rep_url:
+                                failed_items[cid] = "Replacement not yet applied"
+                        except Exception:
+                            pass
+            rows = tuple((cid, str(err)[:60]) for cid, err in list(failed_items.items())[:15])
+            doc = RichDocument(
+                title=f"🔎 Bulk Art Failures ({len(failed_items)})",
+                blocks=(
+                    RichTable(headers=("Character ID", "Reason"), rows=rows)
+                    if rows
+                    else RichParagraph("No failed items recorded.")
+                ),
+                footer_buttons=((RichButton("« Back", callback_data="adm:artjob:refresh", style=STYLE_PRIMARY),),),
+            )
+            await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
+            await answer_callback_safe(query)
+            return
+        elif args[0] == "retry":
+            import asyncio
+            from pathlib import Path
+            from app.telegram.media_maintenance import run_bulk_artwork_manifest_job
+
+            failed_ids = set((job.get("failed_items") or {}).keys())
+            mpath = Path("data/research/attack_on_titan/color_replacement_manifest.json")
+            sub_manifest: dict[str, Any] = {}
+            if mpath.exists():
+                mdata = _json.loads(mpath.read_text(encoding="utf-8"))
+                for cid, info in mdata.items():
+                    if not isinstance(info, dict):
+                        continue
+                    rep_url = str(info.get("replacement_url") or "").strip()
+                    if not rep_url:
+                        continue
+                    if failed_ids:
+                        if cid in failed_ids:
+                            sub_manifest[cid] = info
+                    else:
+                        try:
+                            ent = coordinator.db.get_character_entry(cid)
+                            if str(ent.image.url_or_ref or "").strip() != rep_url:
+                                sub_manifest[cid] = info
+                        except Exception:
+                            pass
+            if not sub_manifest:
+                await answer_callback_safe(query, "No failed/unapplied items to retry.", show_alert=True)
+                return
+            asyncio.create_task(
+                run_bulk_artwork_manifest_job(
+                    coordinator,
+                    sub_manifest,
+                    actor_id=str(actor_id),
+                    chat_id=chat_id,
+                    message_id=msg_id,
+                )
+            )
+            await answer_callback_safe(query, f"Retrying {len(sub_manifest)} item(s)...")
+            return
         doc = render_bulk_art_progress(job)
         await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
         await answer_callback_safe(query, "Cancelled." if args[0] == "cancel" else "Refreshed.")

@@ -766,6 +766,11 @@ def render_bulk_art_progress(job: dict[str, Any]) -> Any:
             RichButton("🔄 Refresh", callback_data="adm:artjob:refresh", style=STYLE_PRIMARY),
             RichButton("⏹ Cancel", callback_data="adm:artjob:cancel", style=STYLE_DANGER),
         ))
+    elif int(job.get("failed") or 0) > 0:
+        btns.append((
+            RichButton("🔎 View Failures", callback_data="adm:artjob:failures", style=STYLE_PRIMARY),
+            RichButton("🔄 Retry Failed", callback_data="adm:artjob:retry", style=STYLE_DANGER),
+        ))
     return RichDocument(
         title="🖼 Bulk Artwork Replacement",
         blocks=(RichTable(headers=("Metric", "Value"), rows=rows),),
@@ -825,6 +830,7 @@ async def run_bulk_artwork_manifest_job(
         "current_character": "-",
         "elapsed_sec": 0,
         "eta_str": "-",
+        "failed_items": {},
     }
     if store is not None:
         store.set_setting("bulk_art_job", _json.dumps(job))
@@ -874,6 +880,7 @@ async def run_bulk_artwork_manifest_job(
             )
             if not fid:
                 job["failed"] += 1
+                job.setdefault("failed_items", {})[cid] = str(_err or "Upload failed")[:200]
             else:
                 coordinator.db.update_image_metadata(cid, new_img, artwork=new_art)
                 job["updated"] += 1

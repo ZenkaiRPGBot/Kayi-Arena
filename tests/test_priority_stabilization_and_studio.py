@@ -536,5 +536,7 @@ def test_color_replacement_manifest_recognizes_153_urls(tmp_path: Path) -> None:
         assert job_res["updated"] == 1
         doc = render_bulk_art_progress(job_res)
         assert "COMPLETED" in doc.render_conventional()[0]
+        fail_doc = render_bulk_art_progress({**job_res, "failed": 2, "failed_items": {"c1": "HTTP 404"}})
+        assert "View Failures" in str(fail_doc.top_buttons)
     finally:
         store.close()
