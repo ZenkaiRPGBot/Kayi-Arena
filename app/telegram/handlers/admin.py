@@ -352,8 +352,6 @@ def _render_dashboard_doc(
         sr1: list[RichButton] = []
         if _can("overview.diagnostics.view"):
             sr1.append(RichButton("🩺 Diagnostics", callback_data="adm:diag"))
-        if access.has("studio.manage"):
-            sr1.append(RichButton("🎨 Character Studio", callback_data="adm:studio:home"))
         if _can("system.backup.export"):
             sr1.append(RichButton("💾 Backups", callback_data="adm:backup"))
         if sr1:
@@ -1030,16 +1028,10 @@ async def _handle_admin_callback_inner(
         )
         return
     if action == "studio":
-        from app.telegram.handlers.admin_studio import handle_studio_callback
-
-        await handle_studio_callback(
-            coordinator=coordinator,
-            query=query,
-            access=access,
-            actor_id=actor_id,
-            chat_id=chat_id,
-            msg_id=msg_id,
-            args=args,
+        await answer_callback_safe(
+            query,
+            "Character Studio has been retired. Use /importchars for dataset imports.",
+            show_alert=True,
         )
         return
     if await handle_system_callback(query, coordinator, access, action, args):

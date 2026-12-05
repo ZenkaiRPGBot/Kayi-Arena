@@ -433,7 +433,10 @@ QUICK_COMMAND_HANDLERS: dict[str, QuickHandler] = {
     "resolveerror": ops.cmd_quick_resolveerror,
     "exporterrors": ops.cmd_quick_exporterrors,
     "testerror": ops.cmd_quick_testerror,
-    "studio": ops.cmd_quick_studio,
+    "healthcheck": ops.cmd_quick_healthcheck,
+    "healthreport": ops.cmd_quick_healthreport,
+    "retestall": ops.cmd_quick_retestall,
+    "healthfix": ops.cmd_quick_healthfix,
 }
 
 

@@ -2712,7 +2712,7 @@ class ArenaTelegramCoordinator:
                 )
                 manage_cid = (
                     ch.character_id
-                    if self._can_manage_character_from_info(str(user_id), chat_id, ch.universe_id)
+                    if self._can_manage_character_from_info(str(session.requester_id), chat_id, ch.universe_id)
                     else None
                 )
                 markup = build_archive_character_keyboard(
@@ -2729,7 +2729,7 @@ class ArenaTelegramCoordinator:
                 if sent is None:
                     return False, "Could not display character."
                 if manage_cid is not None:
-                    self.register_admin_dashboard_owner(str(chat_id), sent.message_id, str(user_id))
+                    self.register_admin_dashboard_owner(str(chat_id), sent.message_id, str(session.requester_id))
                 old_msg_id = session.message_id
                 _commit_candidate(sent.message_id, is_photo)
                 await self._delete_or_strip_message(chat_id, old_msg_id)

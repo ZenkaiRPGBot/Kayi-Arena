@@ -162,15 +162,6 @@ PERMISSION_CATEGORIES: tuple[PermissionCategory, ...] = (
             PermissionDefinition("access.staff.manage", "access", "Manage Staff", "Assign, suspend, and remove staff", owner_only=True),
         ),
     ),
-    PermissionCategory(
-        category_id="studio",
-        label="Character Studio",
-        emoji="🎨",
-        permissions=(
-            PermissionDefinition("studio.manage", "studio", "Run Character Studio", "Launch and inspect Character Studio research jobs"),
-            PermissionDefinition("studio.approve", "studio", "Approve Studio Candidates", "Approve and publish Character Studio candidates", owner_only=True),
-        ),
-    ),
 )
 
 PERMISSION_REGISTRY: dict[str, PermissionDefinition] = {

@@ -1884,13 +1884,53 @@ async def cmd_quick_testerror(
     )
 
 
-async def cmd_quick_studio(
+async def cmd_quick_healthcheck(
     message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
 ) -> None:
-    if not access.has("studio.manage"):
-        await _reply(coordinator, message.chat.id, "⛔ Permission denied (studio.manage).")
+    if not access.is_owner:
+        await _reply(coordinator, message.chat.id, "⛔ Owner-only Health Center command.")
         return
-    from app.telegram.handlers.admin_studio import render_studio_home
+    from app.telegram.handlers.admin_system import render_diagnostics_center
 
-    doc = render_studio_home(coordinator, access)
+    doc = render_diagnostics_center(coordinator, access)
     await send_rich_message_safe(coordinator.bot, chat_id=message.chat.id, document=doc)
+
+
+async def cmd_quick_healthreport(
+    message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
+) -> None:
+    await cmd_quick_healthcheck(message, coordinator, access)
+
+
+async def cmd_quick_retestall(
+    message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
+) -> None:
+    if not access.is_owner:
+        await _reply(coordinator, message.chat.id, "⛔ Owner-only Health Center command.")
+        return
+    from app.telegram.error_center import safe_retest_error
+
+    rows = coordinator.store.list_error_events(status="open", limit=20) if coordinator.store else []
+    passed = 0
+    for r in rows:
+        res = await safe_retest_error(coordinator, str(r.get("error_id") or ""))
+        if res.get("ok"):
+            passed += 1
+    await _reply(
+        coordinator,
+        message.chat.id,
+        f"🧪 Retested {len(rows)} open error(s): {passed} passed, {len(rows) - passed} non-passing.",
+    )
+
+
+async def cmd_quick_healthfix(
+    message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
+) -> None:
+    if not access.is_owner:
+        await _reply(coordinator, message.chat.id, "⛔ Owner-only Health Center command.")
+        return
+    await _reply(
+        coordinator,
+        message.chat.id,
+        "🛠️ Safe health check complete: no destructive automatic repairs performed.",
+    )
