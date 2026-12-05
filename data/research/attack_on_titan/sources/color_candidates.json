@@ -1,0 +1,2284 @@
+{
+  "attack_on_titan_eren_yeager": {
+    "character_id": "attack_on_titan_eren_yeager",
+    "name": "Eren Yeager",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/6/69/Eren_Yeager_character_image.png/revision/latest?cb=20200910221354",
+    "fandom_candidates": [
+      "File:Eren Jaeger (Anime) character image.png",
+      "File:Eren Jaeger (Anime) character image 2.png",
+      "File:Eren Jaeger (Anime) character image (850).png",
+      "File:Eren Jaeger (Anime) character image (845).png",
+      "File:Eren Jaeger (Anime) character image (854).png",
+      "File:Eren Jaeger (Anime) character image (Pure Titan).png",
+      "File:Eren Jaeger (Anime) character image (Founding Titan).png",
+      "File:Jaeger (Anime) character image (817).png"
+    ],
+    "anilist": {
+      "id": 40882,
+      "full_name": "Eren Yeager",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b40882-dsj7IP943WFF.jpg",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin OVA",
+        "Shingeki no Kyojin: Chimi Kyara Gekijou - Tondeke! Kunren Heidan",
+        "Shingeki no Kyojin Zenpen: Guren no Yumiya",
+        "Shingeki no Kyojin Kouhen: Jiyuu no Tsubasa",
+        "Shingeki no Kyojin Season 2",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou",
+        "Sungeki no Kyojin"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_mikasa_ackerman": {
+    "character_id": "attack_on_titan_mikasa_ackerman",
+    "name": "Mikasa Ackerman",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/f/f7/Mikasa_Ackerman_character_image.png/revision/latest?cb=20210410131531",
+    "fandom_candidates": [
+      "File:Mikasa Ackermann (Anime) character image.png",
+      "File:Mikasa Ackermann (Anime) character image (850).png",
+      "File:Mikasa Ackermann (Anime) character image (854).png",
+      "File:Mikasa Ackermann (Anime) character image (845).png"
+    ],
+    "anilist": {
+      "id": 40881,
+      "full_name": "Mikasa Ackerman",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b40881-F3gr1PkreDvj.png",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin OVA",
+        "Shingeki no Kyojin: Chimi Kyara Gekijou - Tondeke! Kunren Heidan",
+        "Shingeki no Kyojin Zenpen: Guren no Yumiya",
+        "Shingeki no Kyojin Kouhen: Jiyuu no Tsubasa",
+        "Shingeki no Kyojin Season 2",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou",
+        "Sungeki no Kyojin"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_armin_arlert": {
+    "character_id": "attack_on_titan_armin_arlert",
+    "name": "Armin Arlert",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/2/23/Armin_Arlert_character_image.png/revision/latest?cb=20190408131322",
+    "fandom_candidates": [
+      "File:Armin Arlelt (Anime) character image.png",
+      "File:Armin Arlelt (Anime) character image (854).png",
+      "File:Armin Arlelt (Anime) character image (845).png",
+      "File:Armin Arlelt (Anime) character image (850).png",
+      "File:Armin Arlelt (Anime) character image (Pure Titan).png"
+    ],
+    "anilist": {
+      "id": 46494,
+      "full_name": "Armin Arlert",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b46494-g7xYYuBtYPnO.png",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin OVA",
+        "Shingeki no Kyojin: Chimi Kyara Gekijou - Tondeke! Kunren Heidan",
+        "Shingeki no Kyojin Zenpen: Guren no Yumiya",
+        "Shingeki no Kyojin Kouhen: Jiyuu no Tsubasa",
+        "Shingeki no Kyojin Season 2",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou",
+        "Sungeki no Kyojin"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_levi_ackerman": {
+    "character_id": "attack_on_titan_levi_ackerman",
+    "name": "Levi Ackerman",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/9/94/Levi_Ackerman_character_image.png/revision/latest?cb=20210410135001",
+    "fandom_candidates": [
+      "File:Levi Ackermann (Anime) character image.png",
+      "File:Levi Ackermann (Anime) character image (850).png",
+      "File:Levi Ackermann (Anime) character image (854).png",
+      "File:Levi Ackermann (Anime) character image (Child).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_erwin_smith": {
+    "character_id": "attack_on_titan_erwin_smith",
+    "name": "Erwin Smith",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/1/18/Erwin_Smith_character_image.png/revision/latest?cb=20190514212751",
+    "fandom_candidates": [
+      "File:Erwin Smith (Anime) character image.png",
+      "File:Erwin Smith (Anime) character image (845).png",
+      "File:Erwin Smith (Anime) character image (Child).png"
+    ],
+    "anilist": {
+      "id": 46496,
+      "full_name": "Erwin Smith",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b46496-Mu86MENd5wNB.png",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin OVA",
+        "Shingeki no Kyojin: Chimi Kyara Gekijou - Tondeke! Kunren Heidan",
+        "Shingeki no Kyojin Zenpen: Guren no Yumiya",
+        "Shingeki no Kyojin Kouhen: Jiyuu no Tsubasa",
+        "Shingeki no Kyojin Gaiden: Kuinaki Sentaku",
+        "Shingeki no Kyojin Season 2",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_hange_zoe": {
+    "character_id": "attack_on_titan_hange_zoe",
+    "name": "Hange Zoe",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/8/87/Hange_Zo%C3%AB_character_image.png/revision/latest?cb=20190527193035",
+    "fandom_candidates": [
+      "File:Hange Zoë (Anime) character image.png",
+      "File:Hange Zoë (Anime) character image (850).png"
+    ],
+    "anilist": {
+      "id": 71121,
+      "full_name": "Hange Zoe",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b71121-7R7CnQd3lHgt.png",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin OVA",
+        "Shingeki no Kyojin: Chimi Kyara Gekijou - Tondeke! Kunren Heidan",
+        "Shingeki no Kyojin Zenpen: Guren no Yumiya",
+        "Shingeki no Kyojin Kouhen: Jiyuu no Tsubasa",
+        "Shingeki no Kyojin Gaiden: Kuinaki Sentaku",
+        "Shingeki no Kyojin Season 2",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_zeke_yeager": {
+    "character_id": "attack_on_titan_zeke_yeager",
+    "name": "Zeke Yeager",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/c/c8/Zeke_Yeager_character_image.png/revision/latest?cb=20210209034254",
+    "fandom_candidates": [
+      "File:Zeke Jaeger (Anime) character image.png",
+      "File:Zeke Jaeger (Anime) character image (845).png",
+      "File:Zeke Jaeger (Anime) character image (832).png",
+      "File:Zeke Jaeger (Anime) character image (850).png",
+      "File:Zeke Jaeger (Anime) character image (c. 842).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_reiner_braun": {
+    "character_id": "attack_on_titan_reiner_braun",
+    "name": "Reiner Braun",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/0/0f/Reiner_Braun_character_image.png/revision/latest?cb=20190710044204",
+    "fandom_candidates": [
+      "File:Reiner Braun (Anime) character image.png",
+      "File:Reiner Braun (Anime) character image (854).png",
+      "File:Reiner Braun (Anime) character image (850).png",
+      "File:Reiner Braun (Anime) character image (845).png"
+    ],
+    "anilist": {
+      "id": 46484,
+      "full_name": "Reiner Braun",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b46484-P6A2GjNQn49F.png",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin OVA",
+        "Shingeki no Kyojin: Chimi Kyara Gekijou - Tondeke! Kunren Heidan",
+        "Shingeki no Kyojin Zenpen: Guren no Yumiya",
+        "Shingeki no Kyojin Kouhen: Jiyuu no Tsubasa",
+        "Shingeki no Kyojin Season 2",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou",
+        "Sungeki no Kyojin"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_bertolt_hoover": {
+    "character_id": "attack_on_titan_bertolt_hoover",
+    "name": "Bertolt Hoover",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/0/02/Bertolt_Hoover_character_image.png/revision/latest?cb=20190717190848",
+    "fandom_candidates": [
+      "File:Bertholdt Hoover (Anime) character image.png",
+      "File:Bertholdt Hoover (Anime) character image (845).png"
+    ],
+    "anilist": {
+      "id": 46488,
+      "full_name": "Bertolt Hoover",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b46488-wm6HvkdkHoZu.jpg",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin OVA",
+        "Shingeki no Kyojin: Chimi Kyara Gekijou - Tondeke! Kunren Heidan",
+        "Shingeki no Kyojin Zenpen: Guren no Yumiya",
+        "Shingeki no Kyojin Kouhen: Jiyuu no Tsubasa",
+        "Shingeki no Kyojin Season 2",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin Season 3"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_annie_leonhart": {
+    "character_id": "attack_on_titan_annie_leonhart",
+    "name": "Annie Leonhart",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/2/2e/Annie_Leonhart_character_image.png/revision/latest?cb=20210410134101",
+    "fandom_candidates": [
+      "File:Annie Leonhart (Anime) character image.png",
+      "File:Annie Leonhart (Anime) character image (845).png",
+      "File:Annie Leonhart (Anime) character image (850).png",
+      "File:Annie Leonhart (Anime) character image (854).png",
+      "File:Leonhart (Anime) character image.png",
+      "File:Leonhart (Anime) character image (845).png",
+      "File:Leonhart (Anime) character image (Unknown).png",
+      "File:Leonhart (Anime) character image (Pure Titan).png"
+    ],
+    "anilist": {
+      "id": 46490,
+      "full_name": "Annie Leonhart",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b46490-tan274Ifc1Jf.jpg",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin OVA",
+        "Shingeki no Kyojin: Chimi Kyara Gekijou - Tondeke! Kunren Heidan",
+        "Shingeki no Kyojin Zenpen: Guren no Yumiya",
+        "Shingeki no Kyojin Kouhen: Jiyuu no Tsubasa",
+        "Shingeki no Kyojin Season 2",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou",
+        "Sungeki no Kyojin"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_lara_tybur": {
+    "character_id": "attack_on_titan_lara_tybur",
+    "name": "Lara Tybur",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/5/58/Lara_Tybur_character_image.png/revision/latest?cb=20190412160120",
+    "fandom_candidates": [
+      "File:Lara Tybur (Anime) character image.png",
+      "File:Lara Tybur (Anime) character image (Titan).png"
+    ],
+    "anilist": {
+      "id": 205015,
+      "full_name": "Lara Tybur",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b205015-MgmgKmwFBbRA.png",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin: The Final Season"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_pieck_finger": {
+    "character_id": "attack_on_titan_pieck_finger",
+    "name": "Pieck Finger",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/5/58/Pieck_Finger_character_image.png/revision/latest?cb=20210410141509",
+    "fandom_candidates": [
+      "File:Pieck Finger (Anime) character image.png",
+      "File:Pieck Finger (Anime) character image (854).png",
+      "File:Pieck Finger (Anime) character image (845).png",
+      "File:Finger (Anime) character image.png"
+    ],
+    "anilist": {
+      "id": 125603,
+      "full_name": "Pieck Finger",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b125603-Z2rgiHUGbAmY.png",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou: Seishun! Tonari no Marley Gakuen",
+        "Shingeki no Kyojin: The Final Season",
+        "Shingeki no Kyojin: The Final Season Part 2",
+        "Shingeki no Kyojin: The Final Season - Kanketsu-hen Zenpen",
+        "Shingeki no Kyojin: The Final Season - Kanketsu-hen Kouhen"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_porco_galliard": {
+    "character_id": "attack_on_titan_porco_galliard",
+    "name": "Porco Galliard",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/7/7b/Porco_Galliard_character_image.png/revision/latest?cb=20190410154154",
+    "fandom_candidates": [
+      "File:Porco Galliard (Anime) character image.png",
+      "File:Porco Galliard (Anime) character image (c. 842).png"
+    ],
+    "anilist": {
+      "id": 125662,
+      "full_name": "Porco Galliard",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b125662-an9dgh4LZ016.png",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou: Seishun! Tonari no Marley Gakuen",
+        "Shingeki no Kyojin: The Final Season",
+        "Shingeki no Kyojin: The Final Season Part 2"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_falco_grice": {
+    "character_id": "attack_on_titan_falco_grice",
+    "name": "Falco Grice",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/9/93/Falco_Grice_character_image.png/revision/latest?cb=20210410113524",
+    "fandom_candidates": [
+      "File:Falco Grice (Anime) character image.png",
+      "File:Falco Grice (Anime) character image (854).png",
+      "File:Falco Grice (Anime) character image (Pure Titan).png",
+      "File:Grice (Anime) character image.png"
+    ],
+    "anilist": {
+      "id": 125660,
+      "full_name": "Falco Grice",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b125660-mrmpOJLjJIkv.jpg",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou: Seishun! Tonari no Marley Gakuen",
+        "Shingeki no Kyojin: The Final Season",
+        "Shingeki no Kyojin: The Final Season Part 2",
+        "Shingeki no Kyojin: Chimi Kyara Gekijou - Final",
+        "Gachiakuta",
+        "Shingeki no Kyojin: The Final Season - Kanketsu-hen Zenpen",
+        "Shingeki no Kyojin: The Final Season - Kanketsu-hen Kouhen"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_colt_grice": {
+    "character_id": "attack_on_titan_colt_grice",
+    "name": "Colt Grice",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/c/cf/Colt_Grice_character_image.png/revision/latest?cb=20190409222447",
+    "fandom_candidates": [
+      "File:Colt Grice (Anime) character image.png",
+      "File:Grice (Anime) character image.png"
+    ],
+    "anilist": {
+      "id": 125665,
+      "full_name": "Colt Grice",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b125665-TicVG3OEhTqc.jpg",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou: Seishun! Tonari no Marley Gakuen",
+        "Shingeki no Kyojin: The Final Season",
+        "Shingeki no Kyojin: The Final Season Part 2"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_gabi_braun": {
+    "character_id": "attack_on_titan_gabi_braun",
+    "name": "Gabi Braun",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/c/c5/Gabi_Braun_character_image.png/revision/latest?cb=20190713113228",
+    "fandom_candidates": [
+      "File:Gabi Braun (Anime) character image.png",
+      "File:Gabi Braun (Anime) character image (854).png",
+      "File:Gabi Braun (Anime) character image (Pure Titan).png"
+    ],
+    "anilist": {
+      "id": 125659,
+      "full_name": "Gabi Braun",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b125659-O37MZQWibV7g.png",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou: Seishun! Tonari no Marley Gakuen",
+        "Shingeki no Kyojin: The Final Season",
+        "Shingeki no Kyojin: The Final Season Part 2",
+        "Shingeki no Kyojin: Chimi Kyara Gekijou - Final",
+        "Shingeki no Kyojin: The Final Season - Kanketsu-hen Zenpen",
+        "Shingeki no Kyojin: The Final Season - Kanketsu-hen Kouhen"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_eren_kruger": {
+    "character_id": "attack_on_titan_eren_kruger",
+    "name": "Eren Kruger",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/5/50/Eren_Kruger_character_image.png/revision/latest?cb=20190914165719",
+    "fandom_candidates": [
+      "File:Eren Kruger (Anime) character image.png",
+      "File:Eren Kruger (Anime) character image (817).png",
+      "File:Eren Kruger (Anime) character image (Child).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_grisha_yeager": {
+    "character_id": "attack_on_titan_grisha_yeager",
+    "name": "Grisha Yeager",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/6/61/Grisha_Yeager_character_image.png/revision/latest?cb=20190909125210",
+    "fandom_candidates": [
+      "File:Grisha Jaeger (Anime) character image.png",
+      "File:Grisha Jaeger (Anime) character image (817).png",
+      "File:Grisha Jaeger (Anime) character image (832).png",
+      "File:Jaeger (Anime) character image.png"
+    ],
+    "anilist": {
+      "id": 62477,
+      "full_name": "Grisha Yeager",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b62477-3AHBGul9bXK8.jpg",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin OVA",
+        "Shingeki no Kyojin Zenpen: Guren no Yumiya",
+        "Shingeki no Kyojin Kouhen: Jiyuu no Tsubasa",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin: LOST GIRLS",
+        "Shingeki no Kyojin Season 3",
+        "Shingeki no Kyojin: LOST GIRLS"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_tom_ksaver": {
+    "character_id": "attack_on_titan_tom_ksaver",
+    "name": "Tom Ksaver",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/8/89/Tom_Ksaver_character_image.png/revision/latest?cb=20190228200053",
+    "fandom_candidates": [
+      "File:Tom Xaver (Anime) character image.png",
+      "File:Tom Xaver (Anime) character image (817).png",
+      "File:Tom Xaver (Anime) character image (Beast Titan).png"
+    ],
+    "anilist": {
+      "id": 140852,
+      "full_name": "Tom Ksaver",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b140852-TdGBEPLEJ2Mr.png",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin Season 3 Part 2",
+        "Shingeki no Kyojin: The Final Season"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_frieda_reiss": {
+    "character_id": "attack_on_titan_frieda_reiss",
+    "name": "Frieda Reiss",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/d/db/Frieda_Reiss_character_image.png/revision/latest?cb=20190909115353",
+    "fandom_candidates": [
+      "File:Frieda Reiss (Anime) character image.png",
+      "File:Frieda Reiss (Anime) character image (842).png",
+      "File:Frieda Reiss (Anime) character image (Pure Titan).png",
+      "File:Frieda Reiss (Anime) character image (Founding Titan).png"
+    ],
+    "anilist": {
+      "id": 127624,
+      "full_name": "Frieda Reiss",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/n127624-mmQqGCYRW69r.jpg",
+      "media": [
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin Season 3",
+        "Shingeki no Kyojin Season 3 Part 2",
+        "Shingeki! Kyojin Chuugakkou: Seishun! Tonari no Marley Gakuen",
+        "Shingeki no Kyojin: The Final Season Part 2"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_uri_reiss": {
+    "character_id": "attack_on_titan_uri_reiss",
+    "name": "Uri Reiss",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/c/cb/Uri_Reiss_character_image.png/revision/latest?cb=20181017190101",
+    "fandom_candidates": [
+      "File:Uri Reiss (Anime) character image.png",
+      "File:Uri Reiss (Anime) character image (Titan).png",
+      "File:Uri Reiss (Anime) character image (Unknown).png"
+    ],
+    "anilist": {
+      "id": 127570,
+      "full_name": "Uri Reiss",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/127570-b7zpa6DSq2iA.png",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin Season 3",
+        "Shingeki no Kyojin Season 3 Part 2"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_karl_fritz": {
+    "character_id": "attack_on_titan_karl_fritz",
+    "name": "Karl Fritz",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/0/02/Karl_Fritz_character_image.png/revision/latest?cb=20180224210400",
+    "fandom_candidates": [
+      "File:Karl Fritz (Anime) character image.png",
+      "File:Fritz (Anime) character image.png",
+      "File:Fritz (Anime) character image (1003 B1).png"
+    ],
+    "anilist": {
+      "id": 205914,
+      "full_name": "Karl Fritz",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b205914-J9T4M6sXAqGg.png",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin: The Final Season"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_ymir_fritz": {
+    "character_id": "attack_on_titan_ymir_fritz",
+    "name": "Ymir Fritz",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/0/0f/Ymir_Fritz_character_image.png/revision/latest?cb=20191228063655",
+    "fandom_candidates": [
+      "File:Ymir Fritz (Anime) character image.png",
+      "File:Ymir Fritz (Anime) character image (990 B1).png",
+      "File:Ymir Fritz (Anime) character image (1003 B1).png",
+      "File:Fritz (Anime) character image.png",
+      "File:Fritz (Anime) character image (1003 B1).png"
+    ],
+    "anilist": {
+      "id": 199551,
+      "full_name": "Ymir Fritz",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b199551-UNzb9vgcbOIx.png",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin: The Final Season Part 2",
+        "Shingeki no Kyojin: The Final Season - Kanketsu-hen Zenpen",
+        "Shingeki no Kyojin: The Final Season - Kanketsu-hen Kouhen"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_rod_reiss": {
+    "character_id": "attack_on_titan_rod_reiss",
+    "name": "Rod Reiss",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/4/44/Rod_Reiss_character_image_%28Titan%29.png/revision/latest?cb=20180224213703",
+    "fandom_candidates": [
+      "File:Rod Reiss (Anime) character image.png",
+      "File:Rod Reiss (Anime) character image (Titan).png",
+      "File:Rod Reiss (Anime) character image (c. 829).png"
+    ],
+    "anilist": {
+      "id": 127360,
+      "full_name": "Rod Reiss",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/127360-UgSpq6e0DAYz.jpg",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin Season 3",
+        "Shingeki no Kyojin Season 3 Part 2",
+        "Shingeki no Kyojin: The Final Season Part 2"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_dina_fritz": {
+    "character_id": "attack_on_titan_dina_fritz",
+    "name": "Dina Fritz",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/6/6b/Dina_Fritz_character_image_%28Titan%29.png/revision/latest?cb=20180224214257",
+    "fandom_candidates": [
+      "File:Dina Fritz (Anime) character image.png",
+      "File:Dina Fritz (Anime) character image (Titan).png",
+      "File:Fritz (Anime) character image.png",
+      "File:Fritz (Anime) character image (1003 B1).png"
+    ],
+    "anilist": {
+      "id": 133215,
+      "full_name": "Dina Fritz",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b133215-ifxjiTHsEGNl.png",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin Season 3 Part 2",
+        "Shingeki no Kyojin: The Final Season"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_historia_reiss": {
+    "character_id": "attack_on_titan_historia_reiss",
+    "name": "Historia Reiss",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/9/9f/Historia_Reiss_character_image.png/revision/latest?cb=20210411172422",
+    "fandom_candidates": [
+      "File:Historia Reiss (Anime) character image.png",
+      "File:Historia Reiss (Anime) character image (850).png",
+      "File:Historia Reiss (Anime) character image (845).png",
+      "File:Historia Reiss (Anime) character image (854).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_willy_tybur": {
+    "character_id": "attack_on_titan_willy_tybur",
+    "name": "Willy Tybur",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/6/6a/Willy_Tybur_character_image.png/revision/latest?cb=20190411232839",
+    "fandom_candidates": [
+      "File:Willy Tybur (Anime) character image.png"
+    ],
+    "anilist": {
+      "id": 131762,
+      "full_name": "Willy Tybur",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b131762-kOPlEZO6nkyC.png",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou: Seishun! Tonari no Marley Gakuen",
+        "Shingeki no Kyojin: The Final Season"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_theo_magath": {
+    "character_id": "attack_on_titan_theo_magath",
+    "name": "Theo Magath",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/d/db/Theo_Magath_character_image.png/revision/latest?cb=20170516090235",
+    "fandom_candidates": [
+      "File:Theo Magath (Anime) character image.png",
+      "File:Theo Magath (Anime) character image (832).png"
+    ],
+    "anilist": {
+      "id": 131763,
+      "full_name": "Theo Magath",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b131763-YNYd9scK4Den.jpg",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin: The Final Season",
+        "Shingeki no Kyojin: The Final Season Part 2"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_yelena": {
+    "character_id": "attack_on_titan_yelena",
+    "name": "Yelena",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/6/6f/Yelena_character_image.png/revision/latest?cb=20190417025310",
+    "fandom_candidates": [
+      "File:Yelena (Anime) character image.png"
+    ],
+    "anilist": {
+      "id": 133216,
+      "full_name": "Yelena",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b133216-HKl61n4F7eYv.png",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin: The Final Season",
+        "Shingeki no Kyojin: The Final Season Part 2",
+        "Shingeki no Kyojin: The Final Season - Kanketsu-hen Zenpen"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_onyankopon": {
+    "character_id": "attack_on_titan_onyankopon",
+    "name": "Onyankopon",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/8/82/Onyankopon_character_image.png/revision/latest?cb=20200108183440",
+    "fandom_candidates": [
+      "File:Onyankopon (Anime) character image.png"
+    ],
+    "anilist": {
+      "id": 192909,
+      "full_name": "Onyankopon",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b192909-81EoCndP0uEH.png",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin: The Final Season",
+        "Shingeki no Kyojin: The Final Season Part 2",
+        "Shingeki no Kyojin: The Final Season - Kanketsu-hen Zenpen",
+        "Shingeki no Kyojin: The Final Season - Kanketsu-hen Kouhen"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_kenny_ackerman": {
+    "character_id": "attack_on_titan_kenny_ackerman",
+    "name": "Kenny Ackerman",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/b/ba/Kenny_Ackerman_character_image.png/revision/latest?cb=20190517224141",
+    "fandom_candidates": [
+      "File:Kenny Ackermann (Anime) character image.png",
+      "File:Kenny Ackermann (Anime) character image (Unknown).png"
+    ],
+    "anilist": {
+      "id": 127443,
+      "full_name": "Kenny Ackerman",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/127443-aVMXGOchpsvj.png",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin Season 3",
+        "Shingeki no Kyojin Season 3 Part 2",
+        "Shingeki no Kyojin: Chimi Kyara Gekijou - Rivai-han",
+        "Shingeki no Kyojin: The Final Season",
+        "Shingeki no Kyojin: Chronicle"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_jean_kirstein": {
+    "character_id": "attack_on_titan_jean_kirstein",
+    "name": "Jean Kirstein",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/f/f0/Jean_Kirstein_character_image.png/revision/latest?cb=20190410005146",
+    "fandom_candidates": [
+      "File:Jean Kirschtein (Anime) character image.png",
+      "File:Jean Kirschtein (Anime) character image (850).png",
+      "File:Jean Kirschtein (Anime) character image (854).png",
+      "File:Jean Kirschtein (Anime) character image (Child).png",
+      "File:Jean Kirschtein (Anime) character image (Pure Titan).png"
+    ],
+    "anilist": {
+      "id": 46498,
+      "full_name": "Jean Kirstein",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b46498-ritqAj9FW6jX.png",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin OVA",
+        "Shingeki no Kyojin: Chimi Kyara Gekijou - Tondeke! Kunren Heidan",
+        "Shingeki no Kyojin Zenpen: Guren no Yumiya",
+        "Shingeki no Kyojin Kouhen: Jiyuu no Tsubasa",
+        "Shingeki no Kyojin Season 2",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou",
+        "Sungeki no Kyojin"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_sasha_blouse": {
+    "character_id": "attack_on_titan_sasha_blouse",
+    "name": "Sasha Blouse",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/3/3d/Sasha_Blouse_character_image.png/revision/latest?cb=20260920182359",
+    "fandom_candidates": [
+      "File:Sasha Braus (Anime) character image.png",
+      "File:Sasha Braus (Anime) character image (850).png"
+    ],
+    "anilist": {
+      "id": 45887,
+      "full_name": "Sasha Blouse",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b45887-QPtJH0KwqthW.jpg",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin OVA",
+        "Shingeki no Kyojin: Chimi Kyara Gekijou - Tondeke! Kunren Heidan",
+        "Shingeki no Kyojin Zenpen: Guren no Yumiya",
+        "Shingeki no Kyojin Kouhen: Jiyuu no Tsubasa",
+        "Shingeki no Kyojin Season 2",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou",
+        "Sungeki no Kyojin"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_connie_springer": {
+    "character_id": "attack_on_titan_connie_springer",
+    "name": "Connie Springer",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/3/3b/Connie_Springer_character_image.png/revision/latest?cb=20210410123629",
+    "fandom_candidates": [
+      "File:Conny Springer (Anime) character image.png",
+      "File:Conny Springer (Anime) character image (850).png",
+      "File:Conny Springer (Anime) character image (854).png",
+      "File:Conny Springer (Anime) character image (Pure Titan).png"
+    ],
+    "anilist": {
+      "id": 46486,
+      "full_name": "Connie Springer",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/n46486-izhPjzut6WCZ.png",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin OVA",
+        "Shingeki no Kyojin: Chimi Kyara Gekijou - Tondeke! Kunren Heidan",
+        "Shingeki no Kyojin Zenpen: Guren no Yumiya",
+        "Shingeki no Kyojin Kouhen: Jiyuu no Tsubasa",
+        "Shingeki no Kyojin Season 2",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou",
+        "Sungeki no Kyojin"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_marcel_galliard": {
+    "character_id": "attack_on_titan_marcel_galliard",
+    "name": "Marcel Galliard",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/5/5e/Marcel_Galliard_character_image.png/revision/latest?cb=20190405152419",
+    "fandom_candidates": [
+      "File:Marcel Galliard (Anime) character image.png"
+    ],
+    "anilist": {
+      "id": 127683,
+      "full_name": "Marcel Galliard",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b127683-VDnuXVkMerjU.png",
+      "media": [
+        "Shingeki no Kyojin Season 2",
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin: The Final Season",
+        "Shingeki no Kyojin: The Final Season Part 2"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_darius_zackly": {
+    "character_id": "attack_on_titan_darius_zackly",
+    "name": "Darius Zackly",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/6/69/Darius_Zackly_character_image.png/revision/latest?cb=20180912204154",
+    "fandom_candidates": [],
+    "anilist": {
+      "id": 71125,
+      "full_name": "Darius Zackly",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/b71125-XXymqijVoYzV.png",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin Kouhen: Jiyuu no Tsubasa",
+        "Shingeki no Kyojin Gaiden: Kuinaki Sentaku",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin Gaiden: Kuinaki Sentaku",
+        "Shingeki no Kyojin Season 3",
+        "Shingeki no Kyojin Season 3 Part 2",
+        "Shingeki no Kyojin: The Final Season"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_mike_zacharias": {
+    "character_id": "attack_on_titan_mike_zacharias",
+    "name": "Mike Zacharias",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/5/51/Mike_Zacharias_character_image.png/revision/latest?cb=20190530145119",
+    "fandom_candidates": [
+      "File:Miche Zacharius (Anime) character image.png"
+    ],
+    "anilist": {
+      "id": 71119,
+      "full_name": "Mike Zacharias",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/71119.jpg",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin OVA",
+        "Shingeki no Kyojin Gaiden: Kuinaki Sentaku",
+        "Shingeki no Kyojin Season 2",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin Gaiden: Kuinaki Sentaku",
+        "Shingeki no Kyojin Season 2: Kakusei no Houkou",
+        "Shingeki! Kyojin Chuugakkou: Seishun! Tonari no Marley Gakuen"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_petra_ral": {
+    "character_id": "attack_on_titan_petra_ral",
+    "name": "Petra Ral",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/9/91/Petra_Ral_character_image.png/revision/latest?cb=20190824104211",
+    "fandom_candidates": [
+      "File:Petra Rall (Anime) character image.png"
+    ],
+    "anilist": {
+      "id": 62501,
+      "full_name": "Petra Ral",
+      "image": "https://s4.anilist.co/file/anilistcdn/character/large/n62501-CfTtAAgs64nE.jpg",
+      "media": [
+        "Shingeki no Kyojin",
+        "Shingeki no Kyojin OVA",
+        "Shingeki no Kyojin: Chimi Kyara Gekijou - Tondeke! Kunren Heidan",
+        "Shingeki no Kyojin Zenpen: Guren no Yumiya",
+        "Shingeki no Kyojin Kouhen: Jiyuu no Tsubasa",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki no Kyojin",
+        "Shingeki! Kyojin Chuugakkou",
+        "Shingeki! Kyojin Chuugakkou: Seishun! Tonari no Marley Gakuen",
+        "Shingeki no Kyotou"
+      ],
+      "is_aot": true,
+      "name_match": true
+    }
+  },
+  "attack_on_titan_oluo_bozado": {
+    "character_id": "attack_on_titan_oluo_bozado",
+    "name": "Oluo Bozado",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/b/b7/Oluo_Bozado_character_image.png/revision/latest?cb=20190325145631",
+    "fandom_candidates": [
+      "File:Oruo Bozad (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_eld_jinn": {
+    "character_id": "attack_on_titan_eld_jinn",
+    "name": "Eld Jinn",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/a/a6/Eld_Jinn_character_image.png/revision/latest?cb=20190403164155",
+    "fandom_candidates": [
+      "File:Eld Gin (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_gunther_schultz": {
+    "character_id": "attack_on_titan_gunther_schultz",
+    "name": "Gunther Schultz",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/b/bd/Gunther_Schultz_character_image.png/revision/latest?cb=20190403160720",
+    "fandom_candidates": [
+      "File:Gunther Schultz (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_gelgar": {
+    "character_id": "attack_on_titan_gelgar",
+    "name": "Gelgar",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/6/6a/Gelgar_character_image.png/revision/latest?cb=20180216164051",
+    "fandom_candidates": [
+      "File:Gelgar (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_nanaba": {
+    "character_id": "attack_on_titan_nanaba",
+    "name": "Nanaba",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/5/50/Nanaba_character_image.png/revision/latest?cb=20180216163656",
+    "fandom_candidates": [
+      "File:Nanaba (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_henning": {
+    "character_id": "attack_on_titan_henning",
+    "name": "Henning",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/8/85/Henning_character_image.png/revision/latest?cb=20180216164457",
+    "fandom_candidates": [
+      "File:Henning (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_lynne": {
+    "character_id": "attack_on_titan_lynne",
+    "name": "Lynne",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/0/05/Lynne_character_image.png/revision/latest?cb=20180216164823",
+    "fandom_candidates": [
+      "File:Lynne (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_nifa": {
+    "character_id": "attack_on_titan_nifa",
+    "name": "Nifa",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/2/24/Nifa_character_image.png/revision/latest?cb=20190402194900",
+    "fandom_candidates": [
+      "File:Nifa (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_keiji": {
+    "character_id": "attack_on_titan_keiji",
+    "name": "Keiji",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/b/b6/Keiji_character_image.png/revision/latest?cb=20180216162115",
+    "fandom_candidates": [
+      "File:Keiji (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_abel": {
+    "character_id": "attack_on_titan_abel",
+    "name": "Abel",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/d/d7/Abel_character_image.png/revision/latest?cb=20190925172928",
+    "fandom_candidates": [
+      "File:Abel (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_moblit_berner": {
+    "character_id": "attack_on_titan_moblit_berner",
+    "name": "Moblit Berner",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/6/61/Moblit_Berner_character_image.png/revision/latest?cb=20200910032013",
+    "fandom_candidates": [
+      "File:Moblit Berner (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_dita_ness": {
+    "character_id": "attack_on_titan_dita_ness",
+    "name": "Dita Ness",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/f/fd/Dita_Ness_character_image.png/revision/latest?cb=20180216191552",
+    "fandom_candidates": [
+      "File:Dieter Ness (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_luke_siss": {
+    "character_id": "attack_on_titan_luke_siss",
+    "name": "Luke Siss",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/4/42/Luke_Siss_character_image.png/revision/latest?cb=20190812195100",
+    "fandom_candidates": [],
+    "anilist": null
+  },
+  "attack_on_titan_ilse_langnar": {
+    "character_id": "attack_on_titan_ilse_langnar",
+    "name": "Ilse Langnar",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/9/94/Ilse_Langnar_character_image.png/revision/latest?cb=20170112030815",
+    "fandom_candidates": [
+      "File:Ilse Langnar (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_moses_braun": {
+    "character_id": "attack_on_titan_moses_braun",
+    "name": "Moses Braun",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/e/e9/Moses_Braun_character_image.png/revision/latest?cb=20170414204927",
+    "fandom_candidates": [
+      "File:Moses (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_varis": {
+    "character_id": "attack_on_titan_varis",
+    "name": "Varis",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/c/c5/Varis_character_image_%28Titan%29.png/revision/latest?cb=20190228200455",
+    "fandom_candidates": [
+      "File:Varis (Anime) character image.png",
+      "File:Varis (Anime) character image (Pure Titan).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_darius_baer_varbrun": {
+    "character_id": "attack_on_titan_darius_baer_varbrun",
+    "name": "Darius Baer-Varbrun",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/7/79/Darius_Baer-Varbrun_character_image.png/revision/latest?cb=20170414205742",
+    "fandom_candidates": [
+      "File:Darius Baer Walbrunn (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_lauda": {
+    "character_id": "attack_on_titan_lauda",
+    "name": "Lauda",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/9/95/Lauda_character_image.png/revision/latest?cb=20161223003144",
+    "fandom_candidates": [
+      "File:Lauda (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_rashad": {
+    "character_id": "attack_on_titan_rashad",
+    "name": "Rashad",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/6/6b/Rashad_character_image.png/revision/latest?cb=20190405064838",
+    "fandom_candidates": [
+      "File:Rashad (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_thomas": {
+    "character_id": "attack_on_titan_thomas",
+    "name": "Thomas",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/7/71/Thomas_character_image.png/revision/latest?cb=20191212180559",
+    "fandom_candidates": [
+      "File:Tomas (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_sandra": {
+    "character_id": "attack_on_titan_sandra",
+    "name": "Sandra",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/5/52/Sandra_character_image.png/revision/latest?cb=20180713222154",
+    "fandom_candidates": [
+      "File:Sandra (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_gordon": {
+    "character_id": "attack_on_titan_gordon",
+    "name": "Gordon",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/a/a9/Gordon_character_image.png/revision/latest?cb=20180713164209",
+    "fandom_candidates": [
+      "File:Gordon (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_klaus": {
+    "character_id": "attack_on_titan_klaus",
+    "name": "Klaus",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/1/14/Klaus_character_image.png/revision/latest?cb=20190402173827",
+    "fandom_candidates": [
+      "File:Klaus (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_marlene": {
+    "character_id": "attack_on_titan_marlene",
+    "name": "Marlene",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/1/1c/Marlene_character_image.png/revision/latest?cb=20190402173718",
+    "fandom_candidates": [
+      "File:Marlene (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_dirk": {
+    "character_id": "attack_on_titan_dirk",
+    "name": "Dirk",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/c/cb/Dirk_character_image.png/revision/latest?cb=20190402173601",
+    "fandom_candidates": [
+      "File:Dirk (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_harold": {
+    "character_id": "attack_on_titan_harold",
+    "name": "Harold",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/c/c6/Harold_character_image.png/revision/latest?cb=20190402194730",
+    "fandom_candidates": [
+      "File:Harold (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_charlotte": {
+    "character_id": "attack_on_titan_charlotte",
+    "name": "Charlotte",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/9/90/Charlotte_character_image.png/revision/latest?cb=20200909090259",
+    "fandom_candidates": [],
+    "anilist": null
+  },
+  "attack_on_titan_lobov": {
+    "character_id": "attack_on_titan_lobov",
+    "name": "Lobov",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/b/b6/Lobov_character_image.png/revision/latest?cb=20190812193438",
+    "fandom_candidates": [
+      "File:Lobov (Anime) character image.png",
+      "File:Lobov (Anime) character image (850).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_nile_dok": {
+    "character_id": "attack_on_titan_nile_dok",
+    "name": "Nile Dok",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/7/7b/Nile_Dok_character_image_%28Pure_Titan%29.png/revision/latest?cb=20191208173411",
+    "fandom_candidates": [
+      "File:Nile Dawk (Anime) character image.png",
+      "File:Nile Dawk (Anime) character image (Titan).png",
+      "File:Nile Dawk (Anime) character image (Unknown).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_traute_caven": {
+    "character_id": "attack_on_titan_traute_caven",
+    "name": "Traute Caven",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/a/a1/Traute_Caven_character_image.png/revision/latest?cb=20161121205825",
+    "fandom_candidates": [
+      "File:Traute Carven (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_hitch_dreyse": {
+    "character_id": "attack_on_titan_hitch_dreyse",
+    "name": "Hitch Dreyse",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/9/95/Hitch_Dreyse_character_image.png/revision/latest?cb=20190327063305",
+    "fandom_candidates": [
+      "File:Hitch Dreyse (Anime) character image.png",
+      "File:Hitch Dreyse (Anime) character image (850).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_marlowe_freudenberg": {
+    "character_id": "attack_on_titan_marlowe_freudenberg",
+    "name": "Marlowe Freudenberg",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/d/d0/Marlowe_Freudenberg_character_image.png/revision/latest?cb=20190409004631",
+    "fandom_candidates": [
+      "File:Marlo Freudenberg (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_boris_feulner": {
+    "character_id": "attack_on_titan_boris_feulner",
+    "name": "Boris Feulner",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/5/51/Boris_Feulner_character_image.png/revision/latest?cb=20180220041609",
+    "fandom_candidates": [
+      "File:Boris Feulner (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_dennis_aiblinger": {
+    "character_id": "attack_on_titan_dennis_aiblinger",
+    "name": "Dennis Aiblinger",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/d/df/Dennis_Aiblinger_character_image.png/revision/latest?cb=20180219024801",
+    "fandom_candidates": [
+      "File:Dennis Aiblinger (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_roger": {
+    "character_id": "attack_on_titan_roger",
+    "name": "Roger",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/b/b6/Roger_character_image.png/revision/latest?cb=20180219003115",
+    "fandom_candidates": [
+      "File:Roger (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_roeg": {
+    "character_id": "attack_on_titan_roeg",
+    "name": "Roeg",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/5/5d/Roeg_character_image_%28Pure_Titan%29.png/revision/latest?cb=20191212004637",
+    "fandom_candidates": [
+      "File:Roeg (Anime) character image.png",
+      "File:Roeg (Anime) character image (Titan).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_duran": {
+    "character_id": "attack_on_titan_duran",
+    "name": "Duran",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/2/23/Duran_character_image.png/revision/latest?cb=20180219023926",
+    "fandom_candidates": [
+      "File:Duran (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_dot_pixis": {
+    "character_id": "attack_on_titan_dot_pixis",
+    "name": "Dot Pixis",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/e/e7/Dot_Pixis_character_image_%28Pure_Titan%29.png/revision/latest?cb=20191209070611",
+    "fandom_candidates": [
+      "File:Dot Pyxis (Anime) character image.png",
+      "File:Dot Pyxis (Anime) character image (850).png",
+      "File:Dot Pyxis (Anime) character image (Titan).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_hannes": {
+    "character_id": "attack_on_titan_hannes",
+    "name": "Hannes",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/3/3d/Hannes_character_image.png/revision/latest?cb=20180224192834",
+    "fandom_candidates": [
+      "File:Hannes (Anime) character image.png",
+      "File:Hannes (Anime) character image (832).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_rico_brzenska": {
+    "character_id": "attack_on_titan_rico_brzenska",
+    "name": "Rico Brzenska",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/d/da/Rico_Brzenska_character_image.png/revision/latest?cb=20180706141210",
+    "fandom_candidates": [
+      "File:Rico Brzenska (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_ian_dietrich": {
+    "character_id": "attack_on_titan_ian_dietrich",
+    "name": "Ian Dietrich",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/4/44/Ian_Dietrich_character_image.png/revision/latest?cb=20190804124054",
+    "fandom_candidates": [
+      "File:Ian Dietrich (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_mitabi_jarnach": {
+    "character_id": "attack_on_titan_mitabi_jarnach",
+    "name": "Mitabi Jarnach",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/6/6a/Mitabi_Jarnach_character_image.png/revision/latest?cb=20190817141109",
+    "fandom_candidates": [
+      "File:Mitabi Jarnach (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_kitz_weilman": {
+    "character_id": "attack_on_titan_kitz_weilman",
+    "name": "Kitz Weilman",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/9/9f/Kitz_Weilman_character_image.png/revision/latest?cb=20191209223310",
+    "fandom_candidates": [
+      "File:Kitz Woermann (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_anka_rheinberger": {
+    "character_id": "attack_on_titan_anka_rheinberger",
+    "name": "Anka Rheinberger",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/c/c1/Anka_Rheinberger_character_image.png/revision/latest?cb=20170531054642",
+    "fandom_candidates": [
+      "File:Anka Rheinberger (Anime) character image.png",
+      "File:Anka Rheinberger (Anime) character image (850).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_gustav": {
+    "character_id": "attack_on_titan_gustav",
+    "name": "Gustav",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/c/c6/Gustav_character_image.png/revision/latest?cb=20180220043602",
+    "fandom_candidates": [
+      "File:Gustav (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_phil": {
+    "character_id": "attack_on_titan_phil",
+    "name": "Phil",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/2/20/Phil_character_image.png/revision/latest?cb=20180219171124",
+    "fandom_candidates": [
+      "File:Phil (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_fugo": {
+    "character_id": "attack_on_titan_fugo",
+    "name": "Fugo",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/e/e9/Fugo_character_image.png/revision/latest?cb=20181125124049",
+    "fandom_candidates": [],
+    "anilist": null
+  },
+  "attack_on_titan_keith_shadis": {
+    "character_id": "attack_on_titan_keith_shadis",
+    "name": "Keith Shadis",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/1/1f/Keith_Shadis_character_image.png/revision/latest?cb=20190713122255",
+    "fandom_candidates": [
+      "File:Keith Sadies (Anime) character image.png",
+      "File:Keith Sadies (Anime) character image (832).png",
+      "File:Keith Sadies (Anime) character image (845).png",
+      "File:Keith Sadies (Anime) character image (850).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_marco_bott": {
+    "character_id": "attack_on_titan_marco_bott",
+    "name": "Marco Bott",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/4/4f/Marco_Bott_character_image.png/revision/latest?cb=20201108194608",
+    "fandom_candidates": [
+      "File:Marco Bodt (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_thomas_wagner": {
+    "character_id": "attack_on_titan_thomas_wagner",
+    "name": "Thomas Wagner",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/8/88/Thomas_Wagner_character_image.png/revision/latest?cb=20190325145146",
+    "fandom_candidates": [
+      "File:Thomas Wagner (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_mina_carolina": {
+    "character_id": "attack_on_titan_mina_carolina",
+    "name": "Mina Carolina",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/5/55/Mina_Carolina_character_image.png/revision/latest?cb=20190325145005",
+    "fandom_candidates": [
+      "File:Mina Carolina (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_nac_tias": {
+    "character_id": "attack_on_titan_nac_tias",
+    "name": "Nac Tias",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/a/ab/Nac_Tias_character_image.png/revision/latest?cb=20190325144839",
+    "fandom_candidates": [],
+    "anilist": null
+  },
+  "attack_on_titan_mylius_zeramuski": {
+    "character_id": "attack_on_titan_mylius_zeramuski",
+    "name": "Mylius Zeramuski",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/2/2e/Mylius_Zeramuski_character_image.png/revision/latest?cb=20180929202608",
+    "fandom_candidates": [],
+    "anilist": null
+  },
+  "attack_on_titan_hannah_diamant": {
+    "character_id": "attack_on_titan_hannah_diamant",
+    "name": "Hannah Diamant",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/e/e4/Hannah_Diamant_character_image.png/revision/latest?cb=20180219160455",
+    "fandom_candidates": [
+      "File:Hanna Diament (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_franz_kefka": {
+    "character_id": "attack_on_titan_franz_kefka",
+    "name": "Franz Kefka",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/e/e1/Franz_Kefka_character_image.png/revision/latest?cb=20190325145249",
+    "fandom_candidates": [
+      "File:Franz Kefka (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_ruth_d_kline": {
+    "character_id": "attack_on_titan_ruth_d_kline",
+    "name": "Ruth D. Kline",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/a/aa/Ruth_D._Kline_character_image.png/revision/latest?cb=20190817144645",
+    "fandom_candidates": [
+      "File:Ruth D. Kline (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_tom": {
+    "character_id": "attack_on_titan_tom",
+    "name": "Tom",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/8/8b/Tom_character_image.png/revision/latest?cb=20190817151504",
+    "fandom_candidates": [
+      "File:Tom (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_carlo": {
+    "character_id": "attack_on_titan_carlo",
+    "name": "Carlo",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/a/a3/Carlo_character_image.png/revision/latest?cb=20181009024426",
+    "fandom_candidates": [
+      "File:Carlo (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_muller": {
+    "character_id": "attack_on_titan_muller",
+    "name": "Muller",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/d/df/Muller_character_image.png/revision/latest?cb=20210108172512",
+    "fandom_candidates": [
+      "File:Müller (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_gross": {
+    "character_id": "attack_on_titan_gross",
+    "name": "Gross",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/3/3b/Gross_character_image.png/revision/latest?cb=20180219173504",
+    "fandom_candidates": [
+      "File:Gross (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_roderich": {
+    "character_id": "attack_on_titan_roderich",
+    "name": "Roderich",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/a/ad/Roderich_character_image.png/revision/latest?cb=20180218235127",
+    "fandom_candidates": [
+      "File:Roderich (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_urklyn_reiss": {
+    "character_id": "attack_on_titan_urklyn_reiss",
+    "name": "Urklyn Reiss",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/8/8b/Urklyn_Reiss_character_image.png/revision/latest?cb=20170419013622",
+    "fandom_candidates": [
+      "File:Ulklin Reiss (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_florian_reiss": {
+    "character_id": "attack_on_titan_florian_reiss",
+    "name": "Florian Reiss",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/7/70/Florian_Reiss_character_image.png/revision/latest?cb=20170419013647",
+    "fandom_candidates": [
+      "File:Florian Reiss (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_abel_reiss": {
+    "character_id": "attack_on_titan_abel_reiss",
+    "name": "Abel Reiss",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/9/95/Abel_Reiss_character_image.png/revision/latest?cb=20170825153556",
+    "fandom_candidates": [
+      "File:Abel Reiss (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_dirk_reiss": {
+    "character_id": "attack_on_titan_dirk_reiss",
+    "name": "Dirk Reiss",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/0/08/Dirk_Reiss_character_image.png/revision/latest?cb=20190925192836",
+    "fandom_candidates": [
+      "File:Dirk Reiss (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_fritz_ancient": {
+    "character_id": "attack_on_titan_fritz_ancient",
+    "name": "Fritz",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/3/3e/Fritz_character_image.png/revision/latest?cb=20191020033930",
+    "fandom_candidates": [
+      "File:Fritz (Anime) character image.png",
+      "File:Fritz (Anime) character image (1003 B1).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_fritz_figurehead": {
+    "character_id": "attack_on_titan_fritz_figurehead",
+    "name": "Fritz (Figurehead)",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/2/21/Fritz_%28Figurehead%29_character_image.png/revision/latest?cb=20170419012032",
+    "fandom_candidates": [
+      "File:Fritz (Anime) character image.png",
+      "File:Fritz (Anime) character image (1003 B1).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_ellie": {
+    "character_id": "attack_on_titan_ellie",
+    "name": "Ellie",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/0/0a/Ellie_character_image.png/revision/latest?cb=20170419015343",
+    "fandom_candidates": [
+      "File:Ellie (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_artur_blouse": {
+    "character_id": "attack_on_titan_artur_blouse",
+    "name": "Artur Blouse",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/d/d3/Artur_Blouse_character_image.png/revision/latest?cb=20180708212114",
+    "fandom_candidates": [
+      "File:Artur Braus (Anime) character image.png",
+      "File:Artur Braus (Anime) character image (847).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_kaya": {
+    "character_id": "attack_on_titan_kaya",
+    "name": "Kaya",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/e/e1/Kaya_character_image.png/revision/latest?cb=20181002211222",
+    "fandom_candidates": [
+      "File:Kaya (Anime) Character Image.jpg",
+      "File:Kaya (Anime) character image.png",
+      "File:Kaya (Anime) character image (850).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_ralph": {
+    "character_id": "attack_on_titan_ralph",
+    "name": "Ralph",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/4/44/Ralph_character_image.png/revision/latest?cb=20140309195130",
+    "fandom_candidates": [
+      "File:Ralph (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_djel_sannes": {
+    "character_id": "attack_on_titan_djel_sannes",
+    "name": "Djel Sannes",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/f/f2/Djel_Sannes_character_image.png/revision/latest?cb=20170516092042",
+    "fandom_candidates": [
+      "File:Djel Sannes (Anime) character image.png",
+      "File:Djel Sannes (Anime) character image (Unknown).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_ackerman_father": {
+    "character_id": "attack_on_titan_ackerman_father",
+    "name": "Ackerman",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/b/bd/Ackerman_character_image.png/revision/latest?cb=20180219200911",
+    "fandom_candidates": [],
+    "anilist": null
+  },
+  "attack_on_titan_kuchel_ackerman": {
+    "character_id": "attack_on_titan_kuchel_ackerman",
+    "name": "Kuchel Ackerman",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/2/2e/Kuchel_Ackerman_character_image.png/revision/latest?cb=20170423215706",
+    "fandom_candidates": [
+      "File:Kuchel Ackermann (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_leonhart_father": {
+    "character_id": "attack_on_titan_leonhart_father",
+    "name": "Leonhart",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/7/7b/Leonhart_character_image.png/revision/latest?cb=20210525230017",
+    "fandom_candidates": [
+      "File:Leonhart (Anime) character image.png",
+      "File:Leonhart (Anime) character image (845).png",
+      "File:Leonhart (Anime) character image (Unknown).png",
+      "File:Leonhart (Anime) character image (Pure Titan).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_finger_father": {
+    "character_id": "attack_on_titan_finger_father",
+    "name": "Finger",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/b/b5/Finger_character_image.png/revision/latest?cb=20201009100340",
+    "fandom_candidates": [
+      "File:Finger (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_karina_braun": {
+    "character_id": "attack_on_titan_karina_braun",
+    "name": "Karina Braun",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/8/86/Karina_Braun_character_image.png/revision/latest?cb=20170609085553",
+    "fandom_candidates": [
+      "File:Karina Braun (Anime) character image.png",
+      "File:Karina Braun (Anime) character image (Pure Titan).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_yeager_grandfather": {
+    "character_id": "attack_on_titan_yeager_grandfather",
+    "name": "Yeager",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/3/30/Yeager_character_image.png/revision/latest?cb=20200912120120",
+    "fandom_candidates": [],
+    "anilist": null
+  },
+  "attack_on_titan_ramzi": {
+    "character_id": "attack_on_titan_ramzi",
+    "name": "Ramzi",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/1/16/Ramzi_character_image.png/revision/latest?cb=20200806181250",
+    "fandom_candidates": [
+      "File:Ramzi (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_halil": {
+    "character_id": "attack_on_titan_halil",
+    "name": "Halil",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/3/37/Halil_character_image.png/revision/latest?cb=20200806180913",
+    "fandom_candidates": [
+      "File:Halil (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_ymir_jaw": {
+    "character_id": "attack_on_titan_ymir_jaw",
+    "name": "Ymir",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/c/cb/Ymir_character_image.png/revision/latest?cb=20190820142730",
+    "fandom_candidates": [
+      "File:Ymir (Anime) character image.png",
+      "File:Ymir (Anime) character image (c. 785).png",
+      "File:Ymir (Anime) character image (c. 777).png",
+      "File:Ymir (Anime) character image (Pure Titan).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_faye_yeager": {
+    "character_id": "attack_on_titan_faye_yeager",
+    "name": "Faye Yeager",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/f/fc/Faye_Yeager_character_image.png/revision/latest?cb=20190405121514",
+    "fandom_candidates": [
+      "File:Fay Jaeger (Anime) character image.png",
+      "File:Jaeger (Anime) character image (817).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_griez": {
+    "character_id": "attack_on_titan_griez",
+    "name": "Griez",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/b/be/Griez_character_image.png/revision/latest?cb=20190301083829",
+    "fandom_candidates": [],
+    "anilist": null
+  },
+  "attack_on_titan_ogweno": {
+    "character_id": "attack_on_titan_ogweno",
+    "name": "Ogweno",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/e/e0/Ogweno_character_image.png/revision/latest?cb=20190323133419",
+    "fandom_candidates": [
+      "File:Ogweno (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_nambia": {
+    "character_id": "attack_on_titan_nambia",
+    "name": "Nambia",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/e/e1/Nambia_character_image.png/revision/latest?cb=20190323130808",
+    "fandom_candidates": [
+      "File:Nambia (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_louise": {
+    "character_id": "attack_on_titan_louise",
+    "name": "Louise",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/1/18/Louise_character_image.png/revision/latest?cb=20181009031413",
+    "fandom_candidates": [
+      "File:Louise (Anime) character image.png",
+      "File:Louise (Anime) character image (850).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_wim": {
+    "character_id": "attack_on_titan_wim",
+    "name": "Wim",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/c/c8/Wim_character_image.png/revision/latest?cb=20190817152750",
+    "fandom_candidates": [
+      "File:Wim (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_holger": {
+    "character_id": "attack_on_titan_holger",
+    "name": "Holger",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/3/37/Holger_character_image.png/revision/latest?cb=20200227160920",
+    "fandom_candidates": [
+      "File:Holger (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_surma": {
+    "character_id": "attack_on_titan_surma",
+    "name": "Surma",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/e/eb/Surma_character_image.png/revision/latest?cb=20190108204458",
+    "fandom_candidates": [
+      "File:Surma (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_samuel": {
+    "character_id": "attack_on_titan_samuel",
+    "name": "Samuel",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/7/7b/Samuel_character_image.png/revision/latest?cb=20200408121808",
+    "fandom_candidates": [],
+    "anilist": null
+  },
+  "attack_on_titan_daz": {
+    "character_id": "attack_on_titan_daz",
+    "name": "Daz",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/4/4a/Daz_character_image.png/revision/latest?cb=20200408201834",
+    "fandom_candidates": [
+      "File:Daz (Anime) character image.png",
+      "File:Daz (Anime) character image (850).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_oliver": {
+    "character_id": "attack_on_titan_oliver",
+    "name": "Oliver",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/5/55/Oliver_character_image.png/revision/latest?cb=20200207033421",
+    "fandom_candidates": [
+      "File:Oliver (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_udo": {
+    "character_id": "attack_on_titan_udo",
+    "name": "Udo",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/5/51/Udo_character_image.png/revision/latest?cb=20171111053404",
+    "fandom_candidates": [
+      "File:Udo (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_zofia": {
+    "character_id": "attack_on_titan_zofia",
+    "name": "Zofia",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/5/5e/Zofia_character_image.png/revision/latest?cb=20190809154013",
+    "fandom_candidates": [
+      "File:Zofia (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_sonny": {
+    "character_id": "attack_on_titan_sonny",
+    "name": "Sonny",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/a/a6/Sonny_character_image.png/revision/latest?cb=20180219220628",
+    "fandom_candidates": [],
+    "anilist": null
+  },
+  "attack_on_titan_bean": {
+    "character_id": "attack_on_titan_bean",
+    "name": "Bean",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/f/fd/Bean_character_image.png/revision/latest?cb=20180219220629",
+    "fandom_candidates": [
+      "File:Beane (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_peering_titan": {
+    "character_id": "attack_on_titan_peering_titan",
+    "name": "Peering Titan",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/6/6c/Peering_Titan_character_image_%28Titan%29.png/revision/latest?cb=20180219221645",
+    "fandom_candidates": [
+      "File:Comrade D (Anime) character image.png",
+      "File:Comrade D (Anime) character image (Titan).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_talking_titan": {
+    "character_id": "attack_on_titan_talking_titan",
+    "name": "Talking Titan",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/5/51/Talking_Titan_character_image_%28Titan%29.png/revision/latest?cb=20180219215916",
+    "fandom_candidates": [
+      "File:Talking Titan (Anime) character image.png",
+      "File:Talking Titan (Anime) character image (Titan).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_koslow": {
+    "character_id": "attack_on_titan_koslow",
+    "name": "Koslow",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/c/cf/Koslow_character_image.png/revision/latest?cb=20180219172205",
+    "fandom_candidates": [
+      "File:Koslow (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_fine_tybur": {
+    "character_id": "attack_on_titan_fine_tybur",
+    "name": "Fine Tybur",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/a/a5/Fine_Tybur_character_image.png/revision/latest?cb=20210619160010",
+    "fandom_candidates": [
+      "File:Fine Tybur (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_sheena_fritz": {
+    "character_id": "attack_on_titan_sheena_fritz",
+    "name": "Sheena Fritz",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/8/8c/Sheena_Fritz_character_image.png/revision/latest?cb=20191029012254",
+    "fandom_candidates": [
+      "File:Fritz (Anime) character image.png",
+      "File:Fritz (Anime) character image (1003 B1).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_rose_fritz": {
+    "character_id": "attack_on_titan_rose_fritz",
+    "name": "Rose Fritz",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/e/eb/Rose_Fritz_character_image.png/revision/latest?cb=20191014211050",
+    "fandom_candidates": [
+      "File:Rose Fritz (Anime) character image.png",
+      "File:Fritz (Anime) character image.png",
+      "File:Fritz (Anime) character image (1003 B1).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_maria_fritz": {
+    "character_id": "attack_on_titan_maria_fritz",
+    "name": "Maria Fritz",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/e/ee/Maria_Fritz_character_image.png/revision/latest?cb=20191014210501",
+    "fandom_candidates": [
+      "File:Maria Fritz (Anime) character image.png",
+      "File:Fritz (Anime) character image.png",
+      "File:Fritz (Anime) character image (1003 B1).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_gerald": {
+    "character_id": "attack_on_titan_gerald",
+    "name": "Gerald",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/8/8d/Gerald_character_image.png/revision/latest?cb=20180218235134",
+    "fandom_candidates": [
+      "File:Gerald (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_aurille": {
+    "character_id": "attack_on_titan_aurille",
+    "name": "Aurille",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/1/1c/Aurille_character_image.png/revision/latest?cb=20180219031609",
+    "fandom_candidates": [
+      "File:Aurille (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_deltoff": {
+    "character_id": "attack_on_titan_deltoff",
+    "name": "Deltoff",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/0/00/Deltoff_character_image.png/revision/latest?cb=20180218235130",
+    "fandom_candidates": [
+      "File:Deltoff (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_flegel_reeves": {
+    "character_id": "attack_on_titan_flegel_reeves",
+    "name": "Flegel Reeves",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/f/f5/Flegel_Reeves_character_image.png/revision/latest?cb=20190410153005",
+    "fandom_candidates": [
+      "File:Flegel Reeves (Anime) character image.png",
+      "File:Flegel Reeves (Anime) character image (850).png",
+      "File:Flegel Reeves (Anime) character image (854).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_roy": {
+    "character_id": "attack_on_titan_roy",
+    "name": "Roy",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/9/91/Roy_character_image.png/revision/latest?cb=20190319214213",
+    "fandom_candidates": [
+      "File:Roy (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_peaure": {
+    "character_id": "attack_on_titan_peaure",
+    "name": "Peaure",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/8/87/Peaure_character_image.png/revision/latest?cb=20190319214044",
+    "fandom_candidates": [
+      "File:Peaure (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_niccolo": {
+    "character_id": "attack_on_titan_niccolo",
+    "name": "Niccolo",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/e/ec/Niccolo_character_image.png/revision/latest?cb=20190815101800",
+    "fandom_candidates": [
+      "File:Nicolo (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_lisa_blouse": {
+    "character_id": "attack_on_titan_lisa_blouse",
+    "name": "Lisa Blouse",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/2/2e/Lisa_Blouse_character_image.png/revision/latest?cb=20180919103443",
+    "fandom_candidates": [
+      "File:Lisa Braus (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_dimo_reeves": {
+    "character_id": "attack_on_titan_dimo_reeves",
+    "name": "Dimo Reeves",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/3/30/Dimo_Reeves_character_image.png/revision/latest?cb=20190319213927",
+    "fandom_candidates": [
+      "File:Dimo Reeves (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_dan": {
+    "character_id": "attack_on_titan_dan",
+    "name": "Dan",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/0/08/Dan_and_Jim_character_image.png/revision/latest?cb=20180728192707",
+    "fandom_candidates": [],
+    "anilist": null
+  },
+  "attack_on_titan_jim": {
+    "character_id": "attack_on_titan_jim",
+    "name": "Jim",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/0/08/Dan_and_Jim_character_image.png/revision/latest?cb=20180728192707",
+    "fandom_candidates": [],
+    "anilist": null
+  },
+  "attack_on_titan_nick": {
+    "character_id": "attack_on_titan_nick",
+    "name": "Nick",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/f/f9/Nick_character_image.png/revision/latest?cb=20180219182817",
+    "fandom_candidates": [
+      "File:Nick (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_sunny_springer": {
+    "character_id": "attack_on_titan_sunny_springer",
+    "name": "Sunny Springer",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/0/0a/Sunny_Springer_character_image.png/revision/latest?cb=20200113082840",
+    "fandom_candidates": [
+      "File:Sunny Springer (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_martin_springer": {
+    "character_id": "attack_on_titan_martin_springer",
+    "name": "Martin Springer",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/7/73/Martin_Springer_character_image.png/revision/latest?cb=20200113083115",
+    "fandom_candidates": [
+      "File:Martin Springer (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_alma": {
+    "character_id": "attack_on_titan_alma",
+    "name": "Alma",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/6/63/Alma_character_image.png/revision/latest?cb=20170419010334",
+    "fandom_candidates": [
+      "File:Alma (Anime) character image.png",
+      "File:Alma (Anime) character image (c. 829).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_carla_yeager": {
+    "character_id": "attack_on_titan_carla_yeager",
+    "name": "Carla Yeager",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/d/df/Carla_Yeager_character_image.png/revision/latest?cb=20161228113930",
+    "fandom_candidates": [
+      "File:Carla Jaeger (Anime) character image.png",
+      "File:Carla Jaeger (Anime) character image (832).png",
+      "File:Jaeger (Anime) character image (817).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_waltz": {
+    "character_id": "attack_on_titan_waltz",
+    "name": "Waltz",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/d/dd/Waltz_character_image.png/revision/latest?cb=20180219021328",
+    "fandom_candidates": [
+      "File:Waltz (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_floch_forster": {
+    "character_id": "attack_on_titan_floch_forster",
+    "name": "Floch Forster",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/5/5e/Floch_Forster_character_image.png/revision/latest?cb=20200913051909",
+    "fandom_candidates": [
+      "File:Floch Forster (Anime) character image.png",
+      "File:Floch Forster (Anime) character image (850).png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_calvi": {
+    "character_id": "attack_on_titan_calvi",
+    "name": "Calvi",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/0/06/Calvi_character_image.png/revision/latest?cb=20180219172441",
+    "fandom_candidates": [
+      "File:Calvi (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_grice": {
+    "character_id": "attack_on_titan_grice",
+    "name": "Grice",
+    "old_status": "verified",
+    "old_image_url": "https://static.wikia.nocookie.net/shingekinokyojin/images/8/87/Grice_character_image.png/revision/latest?cb=20191007104936",
+    "fandom_candidates": [
+      "File:Grice (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_furlan_church": {
+    "character_id": "attack_on_titan_furlan_church",
+    "name": "Furlan Church",
+    "old_status": "missing",
+    "old_image_url": "",
+    "fandom_candidates": [
+      "File:Furlan Church (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_isabel_magnolia": {
+    "character_id": "attack_on_titan_isabel_magnolia",
+    "name": "Isabel Magnolia",
+    "old_status": "missing",
+    "old_image_url": "",
+    "fandom_candidates": [
+      "File:Isabel Magnolia (Anime) character image.png"
+    ],
+    "anilist": null
+  },
+  "attack_on_titan_lima": {
+    "character_id": "attack_on_titan_lima",
+    "name": "Lima",
+    "old_status": "missing",
+    "old_image_url": "",
+    "fandom_candidates": [],
+    "anilist": null
+  },
+  "attack_on_titan_claude_duvalier": {
+    "character_id": "attack_on_titan_claude_duvalier",
+    "name": "Claude Duvalier",
+    "old_status": "missing",
+    "old_image_url": "",
+    "fandom_candidates": [],
+    "anilist": null
+  },
+  "attack_on_titan_alois_tybur": {
+    "character_id": "attack_on_titan_alois_tybur",
+    "name": "Alois Tybur",
+    "old_status": "missing",
+    "old_image_url": "",
+    "fandom_candidates": [],
+    "anilist": null
+  },
+  "attack_on_titan_bruno_tybur": {
+    "character_id": "attack_on_titan_bruno_tybur",
+    "name": "Bruno Tybur",
+    "old_status": "missing",
+    "old_image_url": "",
+    "fandom_candidates": [],
+    "anilist": null
+  },
+  "attack_on_titan_rico_tybur": {
+    "character_id": "attack_on_titan_rico_tybur",
+    "name": "Rico Tybur",
+    "old_status": "missing",
+    "old_image_url": "",
+    "fandom_candidates": [],
+    "anilist": null
+  },
+  "attack_on_titan_marie_dok": {
+    "character_id": "attack_on_titan_marie_dok",
+    "name": "Marie Dok",
+    "old_status": "missing",
+    "old_image_url": "",
+    "fandom_candidates": [],
+    "anilist": null
+  }
+}

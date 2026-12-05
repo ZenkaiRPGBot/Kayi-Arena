@@ -85,6 +85,55 @@ def test_every_evaluated_character_has_artwork_disposition() -> None:
         assert status in {"verified", "missing"}, f"{cid} has no artwork disposition"
 
 
+def test_color_replacement_manifest_is_complete() -> None:
+    path = DATA / "color_replacement_manifest.json"
+    assert path.exists(), "color_replacement_manifest.json is required"
+    package = json.loads(path.read_text(encoding="utf-8"))
+    records = package["records"]
+    assert package["universe_id"] == "attack_on_titan"
+    assert package["rights_status"].startswith("copyrighted-reference-only")
+    expected_ids = {
+        cid for cid, entry in json.loads(
+            (DATA / "artwork_manifest.json").read_text(encoding="utf-8")
+        ).items()
+        if cid != "attack_on_titan_kiyomi_azumabito"
+    }
+    assert set(records) == expected_ids
+    assert "attack_on_titan_kiyomi" not in records
+    assert "attack_on_titan_kiyomi_azumabito" not in records
+    summary = package["summary"]
+    counts = {
+        status: sum(1 for entry in records.values() if entry["status"] == status)
+        for status in ("replaced", "recovered", "unavailable")
+    }
+    assert summary["eligible_records"] == len(records)
+    assert summary["replaced"] == counts["replaced"]
+    assert summary["recovered"] == counts["recovered"]
+    assert summary["unavailable"] == counts["unavailable"]
+    assert sum(counts.values()) == len(records)
+    assert summary["recovered"] == 2
+    for cid, entry in records.items():
+        assert entry["character_id"] == cid
+        assert entry["name"]
+        assert entry["status"] in {"replaced", "recovered", "unavailable"}
+        assert entry["rights_status"].startswith("copyrighted-reference-only")
+        assert entry["previous_reference"] is not None
+        assert entry["replacement_reason"]
+        if entry["status"] == "unavailable":
+            assert entry["replacement_url"] is None
+            assert entry["local_reference_path"] is None
+            continue
+        assert entry["replacement_url"].startswith("https://")
+        assert entry["source_page"].startswith("https://")
+        assert len(entry["sha256"]) == 64
+        assert entry["width"] >= 120 and entry["height"] >= 120
+        assert entry["mime_type"].startswith("image/")
+        assert entry["color_validation"] and entry["identity_verification"]
+        assert entry["local_reference_path"].startswith(
+            "data/research/attack_on_titan/replacements/"
+        )
+
+
 def test_dataset_imports_through_real_import_path(tmp_path: Path) -> None:
     db = CharacterDatabase(str(tmp_path / "aot.sqlite3"))
     try:

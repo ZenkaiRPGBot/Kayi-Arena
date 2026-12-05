@@ -1,0 +1,872 @@
+[
+  {
+    "id": 40882,
+    "name": {
+      "full": "Eren Yeager",
+      "native": "エレン・イェーガー"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b40882-dsj7IP943WFF.jpg"
+    }
+  },
+  {
+    "id": 40881,
+    "name": {
+      "full": "Mikasa Ackerman",
+      "native": "ミカサ・アッカーマン"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b40881-F3gr1PkreDvj.png"
+    }
+  },
+  {
+    "id": 46494,
+    "name": {
+      "full": "Armin Arlert",
+      "native": "アルミン・アルレルト"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b46494-g7xYYuBtYPnO.png"
+    }
+  },
+  {
+    "id": 45627,
+    "name": {
+      "full": "Levi",
+      "native": "リヴァイ"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b45627-CR68RyZmddGG.png"
+    }
+  },
+  {
+    "id": 45887,
+    "name": {
+      "full": "Sasha Blouse",
+      "native": "サシャ・ブラウス"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b45887-QPtJH0KwqthW.jpg"
+    }
+  },
+  {
+    "id": 46484,
+    "name": {
+      "full": "Reiner Braun",
+      "native": "ライナー・ブラウン"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b46484-P6A2GjNQn49F.png"
+    }
+  },
+  {
+    "id": 46486,
+    "name": {
+      "full": "Connie Springer",
+      "native": "コニー・スプリンガー"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n46486-izhPjzut6WCZ.png"
+    }
+  },
+  {
+    "id": 46488,
+    "name": {
+      "full": "Bertolt Hoover",
+      "native": "ベルトルト・フーバー"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b46488-wm6HvkdkHoZu.jpg"
+    }
+  },
+  {
+    "id": 46490,
+    "name": {
+      "full": "Annie Leonhart",
+      "native": "アニ・レオンハート"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b46490-tan274Ifc1Jf.jpg"
+    }
+  },
+  {
+    "id": 46492,
+    "name": {
+      "full": "Hannes",
+      "native": "ハンネス"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b46492-5kRaMLDCVD0B.jpg"
+    }
+  },
+  {
+    "id": 46496,
+    "name": {
+      "full": "Erwin Smith",
+      "native": "エルヴィン・スミス"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b46496-Mu86MENd5wNB.png"
+    }
+  },
+  {
+    "id": 46498,
+    "name": {
+      "full": "Jean Kirstein",
+      "native": "ジャン・キルシュタイン"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b46498-ritqAj9FW6jX.png"
+    }
+  },
+  {
+    "id": 62475,
+    "name": {
+      "full": "Carla Yeager",
+      "native": "カルラ・イェーガー"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n62475-CExspVnLfweu.png"
+    }
+  },
+  {
+    "id": 62477,
+    "name": {
+      "full": "Grisha Yeager",
+      "native": "グリシャ・イェーガー"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b62477-3AHBGul9bXK8.jpg"
+    }
+  },
+  {
+    "id": 62479,
+    "name": {
+      "full": "Marco Bott",
+      "native": "マルコ・ボット"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b62479-mYcTkU1RXymL.jpg"
+    }
+  },
+  {
+    "id": 62481,
+    "name": {
+      "full": "Krista Lenz",
+      "native": "クリスタ・レンズ"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b62481-ZZDa7vn17lMU.png"
+    }
+  },
+  {
+    "id": 62483,
+    "name": {
+      "full": "Thomas Wagner",
+      "native": "トーマス・ワグナー"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b62483-zpSlfucUEgwQ.png"
+    }
+  },
+  {
+    "id": 62485,
+    "name": {
+      "full": "Dot Pixis",
+      "native": "ドット・ピクシス"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b62485-I0U5Cat3z65K.png"
+    }
+  },
+  {
+    "id": 62501,
+    "name": {
+      "full": "Petra Ral",
+      "native": "ペトラ・ラル"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n62501-CfTtAAgs64nE.jpg"
+    }
+  },
+  {
+    "id": 71119,
+    "name": {
+      "full": "Mike Zacharias",
+      "native": "マイク・ザカリアス"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/71119.jpg"
+    }
+  },
+  {
+    "id": 71121,
+    "name": {
+      "full": "Hange Zoe",
+      "native": "ハンジ・ゾエ"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b71121-7R7CnQd3lHgt.png"
+    }
+  },
+  {
+    "id": 71125,
+    "name": {
+      "full": "Darius Zackly",
+      "native": "ダリス・ザックレー"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b71125-XXymqijVoYzV.png"
+    }
+  },
+  {
+    "id": 71453,
+    "name": {
+      "full": "Nick",
+      "native": "ニック"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n71453-IxgKWV5eR1pw.jpg"
+    }
+  },
+  {
+    "id": 71455,
+    "name": {
+      "full": "Keiji",
+      "native": null
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n71455-Mvk4Pz3tWUuN.jpg"
+    }
+  },
+  {
+    "id": 71457,
+    "name": {
+      "full": "Marlo Freudenberg",
+      "native": "マルロ・フロイデンベルク"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b71457-7H5bMZezo4ze.png"
+    }
+  },
+  {
+    "id": 71459,
+    "name": {
+      "full": "Dieter Ness",
+      "native": "ディータ・ネス"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n71459-LTpcvj8aO6i2.jpg"
+    }
+  },
+  {
+    "id": 71461,
+    "name": {
+      "full": "Luke Siss",
+      "native": "ルーク・シス"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/71461.jpg"
+    }
+  },
+  {
+    "id": 71479,
+    "name": {
+      "full": "Ymir",
+      "native": "ユミル"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b71479-huCD908XIdqv.png"
+    }
+  },
+  {
+    "id": 71481,
+    "name": {
+      "full": "Nanaba",
+      "native": "ナナバ"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b71481-q2pfKJRFiNUE.png"
+    }
+  },
+  {
+    "id": 71687,
+    "name": {
+      "full": "Oluo Bozard",
+      "native": "オルオ・ボザド"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b71687-jd78w4orXonI.png"
+    }
+  },
+  {
+    "id": 71689,
+    "name": {
+      "full": "Eld Gin",
+      "native": "エルド・ジン"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b71689-AkkBVdgOWjFU.png"
+    }
+  },
+  {
+    "id": 71691,
+    "name": {
+      "full": "Gunther Schultz",
+      "native": "グンタ・シュルツ"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b71691-9xxv0NFB2CWm.png"
+    }
+  },
+  {
+    "id": 83181,
+    "name": {
+      "full": "Mina Carolina",
+      "native": "ミーナ・カロライナ"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b83181-EiVdjFn702Mc.png"
+    }
+  },
+  {
+    "id": 84305,
+    "name": {
+      "full": "Keith Shadis",
+      "native": "キース・シャーディス"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n84305-15nngV5nTUp6.png"
+    }
+  },
+  {
+    "id": 84307,
+    "name": {
+      "full": "Hugo",
+      "native": "フーゴ"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b84307-faKVhlw386q7.jpg"
+    }
+  },
+  {
+    "id": 84309,
+    "name": {
+      "full": "Moses",
+      "native": "モーゼス"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b84309-ntK7TKP6RkPe.png"
+    }
+  },
+  {
+    "id": 84311,
+    "name": {
+      "full": "Moses no Haha",
+      "native": "モーゼスの母"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n84311-iVwsDOzTSyvJ.png"
+    }
+  },
+  {
+    "id": 84313,
+    "name": {
+      "full": "Armin no Ojii-san",
+      "native": "アルミンのお祖父さん"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b84313-kYfb2g4OR7je.jpg"
+    }
+  },
+  {
+    "id": 84315,
+    "name": {
+      "full": "Samuel Linke-Jackson ",
+      "native": "サムエル・リンケ-ジャクソン"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b84315-MwzNp8eSjg8v.png"
+    }
+  },
+  {
+    "id": 84317,
+    "name": {
+      "full": "Franz Kefka",
+      "native": "フランツ・ケフカ"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b84317-mIg4hGXJKhQt.png"
+    }
+  },
+  {
+    "id": 84319,
+    "name": {
+      "full": "Hannah Diament",
+      "native": "ハンナ・ディアマント"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b84319-MkSqCC8JlYR3.png"
+    }
+  },
+  {
+    "id": 84321,
+    "name": {
+      "full": "Daz",
+      "native": "ダズ"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b84321-i4A69zVC6YMM.png"
+    }
+  },
+  {
+    "id": 84323,
+    "name": {
+      "full": "Megane no Kyoukan",
+      "native": "眼鏡の教官"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b84323-zHWF3Z83EZ7U.png"
+    }
+  },
+  {
+    "id": 84325,
+    "name": {
+      "full": "Kitz Weilman",
+      "native": "キッツ・ヴェールマン"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b84325-RGWFyLMV6JZV.jpg"
+    }
+  },
+  {
+    "id": 84327,
+    "name": {
+      "full": "Bart",
+      "native": "バルト"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b84327-Wg2P1FSDecGc.jpg"
+    }
+  },
+  {
+    "id": 84329,
+    "name": {
+      "full": "Gustav",
+      "native": "グスタフ"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b84329-vLIxfAIYGPug.png"
+    }
+  },
+  {
+    "id": 84331,
+    "name": {
+      "full": "Anka Rheinberger",
+      "native": "アンカ・ラインベルガー"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b84331-9r0TU5kEFitO.png"
+    }
+  },
+  {
+    "id": 84333,
+    "name": {
+      "full": "Ian Dietrich",
+      "native": "イアン・ディートリッヒ"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b84333-s7JjasoIYuLK.png"
+    }
+  },
+  {
+    "id": 84335,
+    "name": {
+      "full": "Nack Tierce",
+      "native": "ナック・ティアス"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b84335-o4ECgCR70JoD.png"
+    }
+  },
+  {
+    "id": 84337,
+    "name": {
+      "full": "Mylius Zeramuski",
+      "native": "ミリウス・ゼルムスキー"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b84337-qoU8Uea1oT9C.png"
+    }
+  },
+  {
+    "id": 84339,
+    "name": {
+      "full": "Mikasa no Chichi",
+      "native": "ミカサの父"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n84339-O2BcKvQoHT94.jpg"
+    }
+  },
+  {
+    "id": 84341,
+    "name": {
+      "full": "Mikasa no Haha",
+      "native": "ミカサの母"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n84341-o3ojpfHhp7o8.png"
+    }
+  },
+  {
+    "id": 84707,
+    "name": {
+      "full": "Rico Brzenska",
+      "native": "リコ・ブレツェンスカ"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b84707-b43XdPG1SCRK.jpg"
+    }
+  },
+  {
+    "id": 85211,
+    "name": {
+      "full": "Tom",
+      "native": "トム"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b85211-twgcd2ZHhi1D.jpg"
+    }
+  },
+  {
+    "id": 86017,
+    "name": {
+      "full": "Hitch Dreyse",
+      "native": "ヒッチ・ドリス"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b86017-m6vXFRKWMwUo.jpg"
+    }
+  },
+  {
+    "id": 87385,
+    "name": {
+      "full": "Mitabi Jarnach",
+      "native": "ミタビ・ヤルナッハ"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b87385-4vMsvdmAUlNe.jpg"
+    }
+  },
+  {
+    "id": 127568,
+    "name": {
+      "full": "Boris Feulner",
+      "native": "ボリス・フォイルナー"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n127568-nYT2K5sXb1Y8.png"
+    }
+  },
+  {
+    "id": 127572,
+    "name": {
+      "full": "Dimo Reeves",
+      "native": "ディモ・リーブス"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n127572-7jc4LF687Ifv.jpg"
+    }
+  },
+  {
+    "id": 127573,
+    "name": {
+      "full": "Moblit Berner",
+      "native": "モブリット・バーナー"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n127573-VSYSvQ1VK1c7.jpg"
+    }
+  },
+  {
+    "id": 127681,
+    "name": {
+      "full": "Abel",
+      "native": "ゴーグル"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n127681-9Xhk8VzIuKQ4.jpg"
+    }
+  },
+  {
+    "id": 130625,
+    "name": {
+      "full": "Phil",
+      "native": "フィル"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b130625-PpwqwuxgDr1A.png"
+    }
+  },
+  {
+    "id": 130657,
+    "name": {
+      "full": "Dennis Aiblinger",
+      "native": "デニス・アイブリンガー"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b130657-66AtdJLhzfSk.png"
+    }
+  },
+  {
+    "id": 131208,
+    "name": {
+      "full": "Waltz",
+      "native": "ヴァルツ"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b131208-5499RN17GQAw.png"
+    }
+  },
+  {
+    "id": 131455,
+    "name": {
+      "full": "Jurgen",
+      "native": "ユルゲン"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b131455-8WPESzF24pcm.png"
+    }
+  },
+  {
+    "id": 131456,
+    "name": {
+      "full": "Darius  Baer Walbrunn",
+      "native": "ダリウス・ベーア＝ヴァルブルン "
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b131456-QWlf8CJM1iib.png"
+    }
+  },
+  {
+    "id": 131457,
+    "name": {
+      "full": "Dieter",
+      "native": "ディター"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b131457-vXCilQkE0NxX.png"
+    }
+  },
+  {
+    "id": 131986,
+    "name": {
+      "full": "Gunther Sofu",
+      "native": "グンタ祖父"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n131986-6Re0rJWtpeJe.jpg"
+    }
+  },
+  {
+    "id": 131987,
+    "name": {
+      "full": "Petra no Chichi",
+      "native": "ペトラの父"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b131987-JYRTZAMvHL7U.png"
+    }
+  },
+  {
+    "id": 131988,
+    "name": {
+      "full": "Eld no Haha",
+      "native": "エルドの母"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n131988-XMa1skXV2E0L.jpg"
+    }
+  },
+  {
+    "id": 131989,
+    "name": {
+      "full": "Peer",
+      "native": "ペール"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b131989-FWaEoAayjB4N.png"
+    }
+  },
+  {
+    "id": 131990,
+    "name": {
+      "full": "Gunther no Haha",
+      "native": "グンタの母"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n131990-v6rILcgW9MQa.jpg"
+    }
+  },
+  {
+    "id": 131991,
+    "name": {
+      "full": "Oluo no Haha",
+      "native": "オルオの母"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n131991-nW7ztKNllB8z.jpg"
+    }
+  },
+  {
+    "id": 131992,
+    "name": {
+      "full": "Eld's Lover",
+      "native": "エルド恋人"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n131992-isinQRQQHyec.jpg"
+    }
+  },
+  {
+    "id": 131994,
+    "name": {
+      "full": "Oluo no Chichi",
+      "native": "オルオの父"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n131994-F0MLEE5rQ0Oy.jpg"
+    }
+  },
+  {
+    "id": 137201,
+    "name": {
+      "full": "Ellie",
+      "native": "エリー"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b137201-SLx9NWWjdE5g.png"
+    }
+  },
+  {
+    "id": 137283,
+    "name": {
+      "full": "Zoku 3",
+      "native": "賊３"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b137283-ykMUBMJq2OBx.png"
+    }
+  },
+  {
+    "id": 137284,
+    "name": {
+      "full": "Zoku 2",
+      "native": "賊２"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b137284-N6WzhrtSRLVL.png"
+    }
+  },
+  {
+    "id": 137286,
+    "name": {
+      "full": "Zoku 1",
+      "native": "賊１"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b137286-K7DBiibnqjKq.png"
+    }
+  },
+  {
+    "id": 71123,
+    "name": {
+      "full": "Nile Dok",
+      "native": "ナイル・ドーク"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b71123-FswK9rrdbR9h.png"
+    }
+  },
+  {
+    "id": 209872,
+    "name": {
+      "full": "Lobov",
+      "native": "ロボフ"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b209872-Q1oywyIDj05n.png"
+    }
+  },
+  {
+    "id": 36309,
+    "name": {
+      "full": "Narrator",
+      "native": "ナレーター"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
+    }
+  },
+  {
+    "id": 131257,
+    "name": {
+      "full": "Annie no Chichi",
+      "native": "アニの父"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b131257-EywhPQF0aqVU.png"
+    }
+  },
+  {
+    "id": 131458,
+    "name": {
+      "full": "Ivan",
+      "native": "イヴァン"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n131458-X7IACq1k4I7N.png"
+    }
+  },
+  {
+    "id": 133211,
+    "name": {
+      "full": "Bean",
+      "native": "ビーン"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n133211-aFP1NreETocM.png"
+    }
+  },
+  {
+    "id": 133212,
+    "name": {
+      "full": "Sonny",
+      "native": "ソニー"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/n133212-236DUAUFEHPr.png"
+    }
+  },
+  {
+    "id": 140903,
+    "name": {
+      "full": "Mitsumete no Kyojin",
+      "native": "見つめての巨人"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b140903-arzkiU9S48ZZ.png"
+    }
+  },
+  {
+    "id": 209870,
+    "name": {
+      "full": "Louise",
+      "native": "ルイーゼ"
+    },
+    "image": {
+      "large": "https://s4.anilist.co/file/anilistcdn/character/large/b209870-urk2Tf2nV0mQ.png"
+    }
+  }
+]

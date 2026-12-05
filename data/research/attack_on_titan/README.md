@@ -27,8 +27,15 @@ drafts pending review.
 | `attack_on_titan_catalogue.json` | KA-IMPORT-1.0 catalogue batch (170 drafts). |
 | `attack_on_titan_evaluations.json` | KA-IMPORT-1.0 evaluation batch (170 records). |
 | `artwork_manifest.json` | Artwork provenance, checksums, validation, rights status. |
+| `color_replacement_manifest.json` | Colour-artwork replacement package: 169 eligible records, replacement URLs, source pages, dimensions/MIME, SHA-256, colour and identity validation, rights, and explicit unavailability reasons. |
+| `color_replacement_progress.json` | Batch progress tracker for the colour replacement pass. |
+| `sources/image_triage.json` | Per-image saturation/colourfulness triage of the original references. |
+| `sources/color_candidates.json` | Candidate discovery results (Fandom search + AniList). |
+| `sources/color_downloads.json` | Downloaded candidate metadata, metrics, and checksums. |
+| `sources/color_selection.json` | Scored candidate selection used to build the replacement package. |
+| `replacements/` | Selected colour reference artwork; gitignored, never uploaded or redistributed. |
 | `audit_report.json` | Latest Goal-7 audit output. |
-| `images/` | Reference-only artwork; never uploaded or redistributed. |
+| `images/` | Original reference-only artwork; never uploaded or redistributed. |
 | `integration_manifest.json` | Machine-readable handover metadata (files, hashes, counts, config). |
 
 Production integration handover: `docs/ATTACK_ON_TITAN_RELEASE_HANDOVER.md`.
@@ -50,6 +57,7 @@ python -m pytest tests/test_attack_on_titan_dataset.py -q
 - Held: 2 (Helos, Devil of All Earth - mythological, no verifiable feats)
 - Excluded: 24 (unnamed roles/relatives, Jean's horse, non-canon spin-offs)
 - Artwork: 162 verified manifest records, 8 recorded missing on the source wiki (reference files are gitignored; gameplay unaffected)
+- Colour replacement: 153 of 169 eligible records now have verified colour artwork (151 replaced B&W/manga references, 2 recovered from the previously-missing set). 16 minor characters remain documented as unavailable with explicit reasons in `color_replacement_manifest.json`. Both Kiyomi records are excluded from this package.
 - Rarity (RARITY-0.2): Legendary 6, Epic 4, Rare 5, Uncommon 38, Common 117
 
 ## Policy

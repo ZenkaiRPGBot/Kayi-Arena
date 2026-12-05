@@ -1,0 +1,27 @@
+{
+  "universe_id": "attack_on_titan",
+  "updated": "2026-12-05",
+  "total_eligible": 169,
+  "reviewed": 169,
+  "replaced": 151,
+  "recovered": 2,
+  "unavailable": 16,
+  "batches": [
+    {
+      "batch": 1,
+      "range": "records 1-85",
+      "state": "complete"
+    },
+    {
+      "batch": 2,
+      "range": "records 86-169",
+      "state": "complete"
+    },
+    {
+      "batch": 3,
+      "range": "verified recolour / missing-character recovery",
+      "state": "complete"
+    }
+  ],
+  "notes": "Any record not marked unavailable has a verified colour replacement in color_replacement_manifest.json."
+}
