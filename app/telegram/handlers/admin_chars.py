@@ -1510,10 +1510,15 @@ def compute_universe_readiness(coordinator: ArenaTelegramCoordinator, universe_i
     rarity_dist: dict[str, int] = {}
     with_desc = 0
     verified_art = 0
+    incomplete_evals = 0
     for c in chars:
         st = c.status.value if hasattr(c.status, "value") else str(c.status)
         if st in counts:
             counts[st] += 1
+        if getattr(c, "disabled", False):
+            counts["disabled"] += 1
+        if c.power is None or c.fit is None:
+            incomplete_evals += 1
         rarity_dist[c.rarity] = rarity_dist.get(c.rarity, 0) + 1
         info = coordinator.public_info_map.get(c.character_id) if hasattr(coordinator, "public_info_map") else None
         if info is not None and str(getattr(info, "description", "") or "").strip():
@@ -1524,6 +1529,8 @@ def compute_universe_readiness(coordinator: ArenaTelegramCoordinator, universe_i
     gameplay_blockers: list[str] = []
     if counts["approved"] < univ.min_pool_size:
         gameplay_blockers.append(f"Approved pool {counts['approved']}/{univ.min_pool_size} below minimum.")
+    if incomplete_evals > 0:
+        gameplay_blockers.append(f"Incomplete evaluations: {incomplete_evals}")
     cosmetic_deficiencies: list[str] = []
     if with_desc < len(chars):
         cosmetic_deficiencies.append(f"Missing descriptions: {len(chars) - with_desc}/{len(chars)}")

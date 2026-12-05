@@ -844,7 +844,10 @@ async def handle_media_match_callback(
             job = _load_media_job(coordinator)
             if job:
                 job["status"] = "cancelled"
-                _save_media_job(coordinator, job)
+                cur_before_save = _load_media_job(coordinator)
+            if cur_before_save and cur_before_save.get("status") == "cancelled":
+                return
+            _save_media_job(coordinator, job)
             doc = render_media_manager_v2(coordinator, access)
             await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
             await answer_callback_safe(query, "Sync cancelled.")

@@ -299,7 +299,13 @@ def test_new_universe_aot_lifecycle_isolated(tmp_path: Path) -> None:
 
 
 def test_universe_readiness_and_elo_baseline(tmp_path: Path) -> None:
-    from app.competitive.simulation import ConfigurableEloFormula, EloConfig, SyntheticMatch, run_offline_simulation
+    from app.competitive.simulation import (
+        ConfigurableEloFormula,
+        EloConfig,
+        SyntheticMatch,
+        run_offline_simulation,
+        summarize_simulation_metrics,
+    )
     from app.telegram.handlers.admin_chars import compute_universe_readiness
     from app.telegram.health_center import send_post_deploy_health_summary
 
@@ -313,8 +319,9 @@ def test_universe_readiness_and_elo_baseline(tmp_path: Path) -> None:
         assert r["gameplay_ready"] is False
         assert r["gameplay_blockers"]
 
-        ok = asyncio.run(send_post_deploy_health_summary(coord, commit_id="ad8c928"))
-        assert ok is True
+        ok1 = asyncio.run(send_post_deploy_health_summary(coord, commit_id="ad8c928"))
+        ok2 = asyncio.run(send_post_deploy_health_summary(coord, commit_id="ad8c928"))
+        assert ok1 is True and ok2 is False
 
         formula = ConfigurableEloFormula(EloConfig(initial_rating=1000.0, k_factor=32.0))
         res = run_offline_simulation(
@@ -324,5 +331,7 @@ def test_universe_readiness_and_elo_baseline(tmp_path: Path) -> None:
         )
         assert res.final_state["ratings"]["p1"] > 1000.0
         assert res.final_state["ratings"]["p2"] < 1000.0
+        metrics = summarize_simulation_metrics(res)
+        assert metrics["players"] == 2 and metrics["matches_processed"] == 1
     finally:
         store.close()

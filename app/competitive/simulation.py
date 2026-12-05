@@ -122,6 +122,14 @@ class EloConfig:
     win_streak_bonus: float = 0.0
     scale: float = 400.0
 
+    def __post_init__(self) -> None:
+        if self.scale <= 0:
+            raise ValueError("EloConfig.scale must be > 0")
+        if self.k_factor < 0 or self.placement_k_factor < 0:
+            raise ValueError("EloConfig K-factors must be >= 0")
+        if self.rating_floor < 0:
+            raise ValueError("EloConfig.rating_floor must be >= 0")
+
 
 class ConfigurableEloFormula:
     """Reference Elo baseline implementing RatingFormula."""
@@ -171,12 +179,30 @@ class ConfigurableEloFormula:
         d1 = k1 * (s1 - e1) + (self.config.win_streak_bonus if s1 == 1.0 and streaks.get(p1, 0) >= 2 else 0.0)
         d2 = k2 * (s2 - e2) + (self.config.win_streak_bonus if s2 == 1.0 and streaks.get(p2, 0) >= 2 else 0.0)
 
-        ratings[p1] = max(self.config.rating_floor, r1 + d1)
-        ratings[p2] = max(self.config.rating_floor, r2 + d2)
+        new_r1 = max(self.config.rating_floor, r1 + d1)
+        new_r2 = max(self.config.rating_floor, r2 + d2)
+        ratings[p1] = new_r1
+        ratings[p2] = new_r2
         played[p1] = played.get(p1, 0) + 1
         played[p2] = played.get(p2, 0) + 1
-        state["deltas"].append((d1, d2))
+        state["deltas"].append((new_r1 - r1, new_r2 - r2))
         return state
+
+
+def summarize_simulation_metrics(result: SimulationResult, *, initial_rating: float = 1000.0) -> dict[str, Any]:
+    """Compute rating distribution and inflation metrics from a SimulationResult."""
+    ratings = list((result.final_state or {}).get("ratings", {}).values())
+    if not ratings:
+        return {"players": 0, "min": 0.0, "max": 0.0, "mean": 0.0, "inflation": 0.0, "matches_processed": result.events_processed}
+    mean_r = sum(ratings) / len(ratings)
+    return {
+        "players": len(ratings),
+        "min": min(ratings),
+        "max": max(ratings),
+        "mean": mean_r,
+        "inflation": mean_r - initial_rating,
+        "matches_processed": result.events_processed,
+    }
 
 
 __all__ = [
@@ -186,4 +212,5 @@ __all__ = [
     "SimulationResult",
     "SyntheticMatch",
     "run_offline_simulation",
+    "summarize_simulation_metrics",
 ]

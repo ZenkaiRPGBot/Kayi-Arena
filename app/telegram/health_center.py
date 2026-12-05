@@ -75,21 +75,47 @@ def apply_safe_health_repairs(coordinator: Any, *, actor_id: str = "system") -> 
 
 
 async def send_post_deploy_health_summary(coordinator: Any, *, commit_id: str = "") -> bool:
-    """Send a concise post-deployment health summary DM to the owner."""
+    """Send a concise, deduplicated, HTML-escaped post-deployment health summary DM to the owner."""
+    import html as _html
+
     owner_id = getattr(getattr(coordinator, "config", None), "owner_id", 0)
     bot = getattr(coordinator, "bot", None)
+    store = getattr(coordinator, "store", None)
     if not owner_id or bot is None:
         return False
+
+    startup_errs = getattr(coordinator, "_startup_reconciliation_errors", None) or []
+    if startup_errs:
+        from app.telegram.error_center import capture_error
+
+        for stage, exc in list(startup_errs):
+            await capture_error(
+                exc,
+                coordinator=coordinator,
+                severity="error",
+                module="app.telegram.service",
+                handler=str(stage),
+                notify_owner=False,
+            )
+        startup_errs.clear()
+
+    if commit_id and store is not None and hasattr(store, "get_setting"):
+        if store.get_setting("last_health_summary_commit", "") == commit_id:
+            return False
+
     report = run_health_checks(coordinator)
+    cid_badge = f" (<code>{_html.escape(commit_id[:7])}</code>)" if commit_id else ""
     lines = [
-        f"🩺 <b>Post-Deploy Health Summary</b>" + (f" (<code>{commit_id[:7]}</code>)" if commit_id else ""),
+        f"🩺 <b>Post-Deploy Health Summary</b>{cid_badge}",
         f"• Passed: {report['passed']} · Warnings: {report['warnings']} · Errors: {report['errors']}",
     ]
     for c in report["checks"]:
         if c["status"] != "ok":
-            lines.append(f"• {c['name']}: {c['detail']}")
+            lines.append(f"• {_html.escape(str(c['name']))}: {_html.escape(str(c['detail']))}")
     try:
         await bot.send_message(chat_id=owner_id, text="\n".join(lines), parse_mode="HTML")
+        if commit_id and store is not None and hasattr(store, "set_setting"):
+            store.set_setting("last_health_summary_commit", commit_id)
         return True
     except Exception:
         return False

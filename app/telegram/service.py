@@ -211,6 +211,8 @@ class ArenaTelegramCoordinator:
                         )
             except Exception as exc:
                 logger.warning("Startup description reconciliation failed: %s", type(exc).__name__)
+                self._startup_reconciliation_errors = getattr(self, "_startup_reconciliation_errors", [])
+                self._startup_reconciliation_errors.append(("description_reconciliation", exc))
         self.browser_service = CharacterBrowserService(db, dataset_kind=config.dataset_kind)
         self.media_resolver = CharacterMediaResolver(store)
         if store is not None:
@@ -222,6 +224,8 @@ class ArenaTelegramCoordinator:
                 reconcile_owner_artwork_replacements(db, store, self.media_resolver)
             except Exception as exc:
                 logger.warning("Startup description reconciliation failed: %s", type(exc).__name__)
+                self._startup_reconciliation_errors = getattr(self, "_startup_reconciliation_errors", [])
+                self._startup_reconciliation_errors.append(("description_reconciliation", exc))
         self.gameplay_logger = GameplayLogger(bot, channel_id=config.arena_log_channel_id)
 
         self._player_names: dict[str, str] = {}
@@ -671,6 +675,8 @@ class ArenaTelegramCoordinator:
                     return prof.display_name
             except Exception as exc:
                 logger.warning("Startup description reconciliation failed: %s", type(exc).__name__)
+                self._startup_reconciliation_errors = getattr(self, "_startup_reconciliation_errors", [])
+                self._startup_reconciliation_errors.append(("description_reconciliation", exc))
         return player_id
 
     def player_names_for_match(self, match: ManagedMatch) -> dict[str, str]:
@@ -1388,6 +1394,8 @@ class ArenaTelegramCoordinator:
                 )
             except Exception as exc:
                 logger.warning("Startup description reconciliation failed: %s", type(exc).__name__)
+                self._startup_reconciliation_errors = getattr(self, "_startup_reconciliation_errors", [])
+                self._startup_reconciliation_errors.append(("description_reconciliation", exc))
 
             # Reconcile latest durable state & deadline right before sending controls
             latest = self.manager.get_match(latest.match_id) or latest
@@ -1571,6 +1579,8 @@ class ArenaTelegramCoordinator:
                 )
             except Exception as exc:
                 logger.warning("Startup description reconciliation failed: %s", type(exc).__name__)
+                self._startup_reconciliation_errors = getattr(self, "_startup_reconciliation_errors", [])
+                self._startup_reconciliation_errors.append(("description_reconciliation", exc))
             return new_state
 
     def build_game_link(self, match: ManagedMatch) -> str | None:
