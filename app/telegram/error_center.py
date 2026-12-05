@@ -176,8 +176,12 @@ async def safe_retest_error(coordinator: Any, error_id: str) -> dict[str, Any]:
     try:
         if cmd == "/testerror":
             method = "synthetic_diagnostic_check"
+            from app.telegram.handlers.admin_system import render_error_detail
+
+            doc = render_error_detail(coordinator, error_id)
+            doc.render_conventional()
             status = "Passed"
-            detail = "Synthetic /testerror diagnostic event verified (capture, persistence, and rendering intact)."
+            detail = f"Synthetic /testerror event {error_id} loaded and serialized cleanly."
         elif (
             "gemini" in str(err.get("message") or "").lower()
             or "providers" in str(err.get("module") or "")

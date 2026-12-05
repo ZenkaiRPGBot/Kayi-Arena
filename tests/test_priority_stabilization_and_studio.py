@@ -292,5 +292,7 @@ def test_new_universe_aot_lifecycle_isolated(tmp_path: Path) -> None:
         manifest, _ = db.publish_dataset("aot", "aot-v1", kind=DatasetKind.PRODUCTION, character_ids=[f"aot:char_{i}" for i in range(24)])
         assert manifest.dataset_version == "aot-v1"
         assert db.get_universe("aot").active is True
+        approved = db.list_characters("aot", status=EvaluationStatus.APPROVED)
+        assert len(approved) == 24
     finally:
         db.close()

@@ -49,6 +49,20 @@ def main() -> int:
     for mod in MODULES_TO_IMPORT:
         importlib.import_module(mod)
     print(f"Imported {len(MODULES_TO_IMPORT)} core modules cleanly.")
+    try:
+        ruff_res = subprocess.run(
+            [sys.executable, "-m", "ruff", "check", "--select", "F821", "app", "tests"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if "No module named ruff" in (ruff_res.stderr or ""):
+            print("ruff not installed; skipping F821 check.")
+        elif ruff_res.returncode != 0:
+            print(ruff_res.stdout or ruff_res.stderr)
+            return 1
+    except Exception:
+        pass
     res = subprocess.run(
         [
             sys.executable,

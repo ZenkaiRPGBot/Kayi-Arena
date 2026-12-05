@@ -37,8 +37,16 @@ def run_health_checks(coordinator: Any) -> dict[str, Any]:
         raw_job = store.get_setting("media_sync_job", "")
         if raw_job:
             try:
+                import app.telegram.handlers.admin_media_matches as amm
+
+                cur_boot = getattr(amm, "_MEDIA_BOOT_ID", "")
                 job = json.loads(raw_job)
-                if job.get("status") == "running" and job.get("pid") != os.getpid():
+                is_stale = (
+                    job.get("status") == "running"
+                    and job.get("pid") != os.getpid()
+                    and (not cur_boot or job.get("boot_id") != cur_boot)
+                )
+                if is_stale:
                     checks.append({
                         "name": "Media Sync Job",
                         "status": "warn",
@@ -46,8 +54,8 @@ def run_health_checks(coordinator: Any) -> dict[str, Any]:
                     })
                 else:
                     checks.append({"name": "Media Sync Job", "status": "ok", "detail": str(job.get("status") or "idle")})
-            except Exception:
-                checks.append({"name": "Media Sync Job", "status": "warn", "detail": "Corrupt media_sync_job JSON"})
+            except Exception as exc:
+                checks.append({"name": "Media Sync Job", "status": "warn", "detail": f"Unreadable media_sync_job: {type(exc).__name__}"})
         else:
             checks.append({"name": "Media Sync Job", "status": "ok", "detail": "idle"})
 
@@ -57,19 +65,37 @@ def run_health_checks(coordinator: Any) -> dict[str, Any]:
     return {"checks": checks, "passed": passed, "warnings": warnings, "errors": errors}
 
 
-def apply_safe_health_repairs(coordinator: Any) -> dict[str, Any]:
-    """Perform only proven-safe, non-destructive repairs (e.g., clearing stale dead-PID media job status)."""
+def apply_safe_health_repairs(coordinator: Any, *, actor_id: str = "system") -> dict[str, Any]:
+    """Perform only proven-safe, non-destructive repairs (e.g., clearing stale dead-boot media job status)."""
     repairs: list[str] = []
+    errors: list[str] = []
     store = getattr(coordinator, "store", None)
     if store is not None and hasattr(store, "get_setting"):
         raw_job = store.get_setting("media_sync_job", "")
         if raw_job:
             try:
+                import app.telegram.handlers.admin_media_matches as amm
+
+                cur_boot = getattr(amm, "_MEDIA_BOOT_ID", "")
                 job = json.loads(raw_job)
-                if job.get("status") == "running" and job.get("pid") != os.getpid():
+                is_stale = (
+                    job.get("status") == "running"
+                    and job.get("pid") != os.getpid()
+                    and (not cur_boot or job.get("boot_id") != cur_boot)
+                )
+                if is_stale:
                     job["status"] = "interrupted"
                     store.set_setting("media_sync_job", json.dumps(job))
-                    repairs.append(f"Marked stale media_sync_job ({job.get('universe_id')}) as interrupted.")
-            except Exception:
-                pass
-    return {"repaired_count": len(repairs), "repairs": repairs}
+                    msg = f"Marked stale media_sync_job ({job.get('universe_id')}) as interrupted."
+                    repairs.append(msg)
+                    if hasattr(coordinator, "record_admin_audit"):
+                        coordinator.record_admin_audit(
+                            actor_id,
+                            "health_repair",
+                            target_type="media_sync_job",
+                            target_id=str(job.get("universe_id") or ""),
+                            details={"repair": msg},
+                        )
+            except Exception as exc:
+                errors.append(f"{type(exc).__name__}: {exc}")
+    return {"repaired_count": len(repairs), "repairs": repairs, "errors": errors}
