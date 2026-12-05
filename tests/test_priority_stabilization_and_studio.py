@@ -491,3 +491,39 @@ def test_restart_notifier_selects_newest_release_and_same_build(tmp_path: Path) 
         manual_note="",
     )
     assert same_items == ["No new updates in this restart."]
+
+
+def test_color_replacement_manifest_recognizes_153_urls(tmp_path: Path) -> None:
+    from app.telegram.media_maintenance import apply_bulk_artwork_manifest
+
+    store = SqliteMatchStore(tmp_path / "aot_color_prev.db")
+    try:
+        coord = _make_coordinator(store)
+        dummy = CharacterEntry(
+            character_id="attack_on_titan_eren_yeager",
+            universe_id="attack_on_titan",
+            name="Eren",
+            aliases=(),
+            canonical_version="S4",
+            species="human",
+            power=5,
+            fit={r: 3 for r in SCORING_ROLES},
+            scores={r: 3.0 for r in SCORING_ROLES},
+            scoring_version="SCORE-1.0",
+            rarity="Legendary",
+            evidence=(),
+            source_references=(),
+            revision_ref="r1",
+            status=EvaluationStatus.APPROVED,
+            image=ImageMetadata(url_or_ref="https://old.example/a.png", checksum="old", status=ImageValidationStatus.VERIFIED),
+            created_at="2026-01-01T00:00:00Z",
+            updated_at="2026-01-01T00:00:00Z",
+        )
+        coord.db.get_character_entry.return_value = dummy
+        manifest = json.loads(Path("data/research/attack_on_titan/color_replacement_manifest.json").read_text(encoding="utf-8"))
+        prev = asyncio.run(apply_bulk_artwork_manifest(coord, manifest, dry_run=True))
+        assert prev["total"] == 169
+        assert prev["eligible"] == 153
+        assert prev["unavailable"] == 16
+    finally:
+        store.close()

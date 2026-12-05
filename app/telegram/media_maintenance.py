@@ -645,6 +645,7 @@ async def apply_bulk_artwork_manifest(
     eligible: list[tuple[str, dict[str, Any], Any]] = []
     skipped_owner = 0
     skipped_archived = 0
+    unavailable = 0
     missing_in_db = 0
 
     for cid, info in records.items():
@@ -661,8 +662,15 @@ async def apply_bulk_artwork_manifest(
         if cid == "attack_on_titan_kiyomi" or (isinstance(entry.artwork, dict) and entry.artwork.get("owner_replaced")):
             skipped_owner += 1
             continue
-        src = str(info.get("image_url") or info.get("source_url") or info.get("url_or_ref") or "").strip()
+        src = str(
+            info.get("replacement_url")
+            or info.get("image_url")
+            or info.get("source_url")
+            or info.get("url_or_ref")
+            or ""
+        ).strip()
         if not src:
+            unavailable += 1
             continue
         eligible.append((cid, info, entry))
 
@@ -672,6 +680,7 @@ async def apply_bulk_artwork_manifest(
             "dry_run": True,
             "total": len(records),
             "eligible": len(eligible),
+            "unavailable": unavailable,
             "skipped_owner": skipped_owner,
             "skipped_archived": skipped_archived,
             "missing_in_db": missing_in_db,
@@ -681,7 +690,13 @@ async def apply_bulk_artwork_manifest(
     failed = 0
     pipeline = MediaPipeline(coordinator.store) if (coordinator.store and getattr(coordinator.config, "media_channel_id", "")) else None
     for cid, info, entry in eligible:
-        src = str(info.get("image_url") or info.get("source_url") or info.get("url_or_ref") or "").strip()
+        src = str(
+            info.get("replacement_url")
+            or info.get("image_url")
+            or info.get("source_url")
+            or info.get("url_or_ref")
+            or ""
+        ).strip()
         chk = str(info.get("checksum") or info.get("sha256") or "").strip()
         new_img = _replace(entry.image, url_or_ref=src, checksum=chk, status=ImageValidationStatus.VERIFIED)
         new_art = {
@@ -718,6 +733,7 @@ async def apply_bulk_artwork_manifest(
         "total": len(records),
         "updated": updated,
         "failed": failed,
+        "unavailable": unavailable,
         "skipped_owner": skipped_owner,
         "skipped_archived": skipped_archived,
         "missing_in_db": missing_in_db,

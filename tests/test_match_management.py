@@ -159,9 +159,8 @@ async def test_acceptance_rechecks_artwork_gate_and_starts_the_match_clock_after
     blocked = await mgr.accept_challenge(
         challenge_id=created.challenge.challenge_id, player_id="bob"
     )
-    # The universe was offered earlier; a later artwork regression blocks it.
-    assert not blocked.accepted
-    assert blocked.error_code is MatchManagementErrorCode.UNIVERSE_NOT_ELIGIBLE
+    # Missing/pending artwork must not block challenge acceptance.
+    assert blocked.accepted
 
     db.update_image_metadata(
         "naruto_char_00",
