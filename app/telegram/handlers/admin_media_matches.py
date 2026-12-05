@@ -455,12 +455,17 @@ async def _run_universe_media_sync(
     _save_media_job(coordinator, job)
 
     chars = coordinator.db.list_characters(universe_id)
+    archived_ids = (
+        set(coordinator.store.list_archived_character_ids())
+        if coordinator.store is not None and hasattr(coordinator.store, "list_archived_character_ids")
+        else set()
+    )
     pipeline = MediaPipeline(coordinator.store) if coordinator.store else None
     for ch in chars:
         cur_job = _load_media_job(coordinator)
         if cur_job and cur_job.get("status") == "cancelled":
             break
-        if getattr(ch, "archived", False) or str(getattr(ch.status, "value", ch.status)).lower() == "archived":
+        if ch.character_id in archived_ids:
             continue
         if ch.character_id in processed:
             continue

@@ -1517,7 +1517,15 @@ def compute_universe_readiness(coordinator: ArenaTelegramCoordinator, universe_i
     with_desc = 0
     verified_art = 0
     incomplete_evals = 0
+    archived_ids = (
+        set(coordinator.store.list_archived_character_ids())
+        if getattr(coordinator, "store", None) is not None and hasattr(coordinator.store, "list_archived_character_ids")
+        else set()
+    )
     for c in chars:
+        if c.character_id in archived_ids:
+            counts["archived"] += 1
+            continue
         st = c.status.value if hasattr(c.status, "value") else str(c.status)
         if st in counts:
             counts[st] += 1
@@ -1525,8 +1533,6 @@ def compute_universe_readiness(coordinator: ArenaTelegramCoordinator, universe_i
             counts["disabled"] += 1
         if c.power is None or c.fit is None:
             incomplete_evals += 1
-        if st == "archived":
-            continue
         rarity_dist[c.rarity] = rarity_dist.get(c.rarity, 0) + 1
         info = coordinator.public_info_map.get(c.character_id) if hasattr(coordinator, "public_info_map") else None
         if info is not None and str(getattr(info, "description", "") or "").strip():

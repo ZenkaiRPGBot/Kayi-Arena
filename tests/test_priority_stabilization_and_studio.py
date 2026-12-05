@@ -437,19 +437,24 @@ def test_bulk_artwork_manifest_protects_kiyomi_and_archived(tmp_path: Path) -> N
             created_at="2026-01-01T00:00:00Z",
             updated_at="2026-01-01T00:00:00Z",
         )
+        store.set_character_archive_state("attack_on_titan_kiyomi_archived", is_archived=True, updated_by="1")
         coord.db.get_character_entry.side_effect = lambda cid: kiyomi if cid == "attack_on_titan_kiyomi" else base_entry
 
         manifest = {
             "attack_on_titan_eren_yeager": {"image_url": "https://new.example/eren.png", "sha256": "new1"},
             "attack_on_titan_kiyomi": {"image_url": "https://new.example/kiyomi.png", "sha256": "new2"},
+            "attack_on_titan_kiyomi_archived": {"image_url": "https://new.example/kiyomi_arch.png", "sha256": "new3"},
         }
         prev = asyncio.run(apply_bulk_artwork_manifest(coord, manifest, dry_run=True))
         assert prev["eligible"] == 1
         assert prev["skipped_owner"] == 1
+        assert prev["skipped_archived"] == 1
 
         applied = asyncio.run(apply_bulk_artwork_manifest(coord, manifest, dry_run=False))
         assert applied["updated"] == 1
         assert applied["skipped_owner"] == 1
+        assert applied["skipped_archived"] == 1
         coord.db.update_image_metadata.assert_called_once()
+        assert coord.db.update_image_metadata.call_args.kwargs["artwork"]["owner_replaced"] is False
     finally:
         store.close()

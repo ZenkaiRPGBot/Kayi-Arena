@@ -2025,7 +2025,11 @@ async def cmd_quick_replaceartmanifest(
     if not args:
         await _reply(coordinator, message.chat.id, "Usage: <code>/replaceartmanifest &lt;json_path&gt; [--apply]</code>")
         return
-    path = Path(args[0])
+    allowed_root = Path("data/research").resolve()
+    path = Path(args[0]).resolve()
+    if allowed_root not in path.parents:
+        await _reply(coordinator, message.chat.id, "⛔ Manifest path must be inside data/research/.")
+        return
     if not path.exists():
         await _reply(coordinator, message.chat.id, f"⚠️ File not found: <code>{esc_html(str(path))}</code>")
         return

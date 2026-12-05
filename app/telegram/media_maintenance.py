@@ -630,11 +630,17 @@ async def apply_bulk_artwork_manifest(
 ) -> dict[str, Any]:
     """Preview or apply a character-ID-keyed bulk artwork replacement manifest."""
     from dataclasses import replace as _replace
-    from app.telegram.media import _owner_artwork_fields, _persist_owner_artwork_override
 
     records = manifest.get("records") if isinstance(manifest.get("records"), dict) else manifest
     if not isinstance(records, dict):
         return {"ok": False, "error": "Manifest must be a dict keyed by character_id."}
+
+    archived_ids = (
+        set(coordinator.store.list_archived_character_ids())
+        if getattr(coordinator, "store", None) is not None
+        and hasattr(coordinator.store, "list_archived_character_ids")
+        else set()
+    )
 
     eligible: list[tuple[str, dict[str, Any], Any]] = []
     skipped_owner = 0
@@ -649,7 +655,7 @@ async def apply_bulk_artwork_manifest(
         except Exception:
             missing_in_db += 1
             continue
-        if getattr(entry, "archived", False) or str(getattr(entry.status, "value", entry.status)).lower() == "archived":
+        if cid in archived_ids:
             skipped_archived += 1
             continue
         if cid == "attack_on_titan_kiyomi" or (isinstance(entry.artwork, dict) and entry.artwork.get("owner_replaced")):
@@ -678,7 +684,14 @@ async def apply_bulk_artwork_manifest(
         src = str(info.get("image_url") or info.get("source_url") or info.get("url_or_ref") or "").strip()
         chk = str(info.get("checksum") or info.get("sha256") or "").strip()
         new_img = _replace(entry.image, url_or_ref=src, checksum=chk, status=ImageValidationStatus.VERIFIED)
-        new_art = _owner_artwork_fields(entry.artwork or {})
+        new_art = {
+            **dict(entry.artwork or {}),
+            "source_url": src,
+            "checksum": chk,
+            "technical_validation_status": "verified",
+            "owner_replaced": False,
+            "provenance": str(info.get("attribution") or info.get("provenance") or "manifest_replacement"),
+        }
         candidate = _replace(entry, image=new_img, artwork=new_art)
         if pipeline is not None:
             fid, _err = await pipeline.upload_character_media_detailed(
@@ -692,8 +705,11 @@ async def apply_bulk_artwork_manifest(
             if not fid:
                 failed += 1
                 continue
+        if hasattr(coordinator, "media_resolver") and hasattr(coordinator.media_resolver, "invalidate_character_cache"):
+            coordinator.media_resolver.invalidate_character_cache(entry)
+        if hasattr(coordinator, "invalidate_character_cache"):
+            coordinator.invalidate_character_cache(cid)
         coordinator.db.update_image_metadata(cid, new_img, artwork=new_art)
-        _persist_owner_artwork_override(coordinator.store, cid, src, checksum=chk)
         updated += 1
 
     return {

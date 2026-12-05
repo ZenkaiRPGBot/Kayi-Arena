@@ -85,8 +85,13 @@ def release_attack_on_titan_universe(
     artwork_verified = 0
     artwork_attached = 0
     artwork_missing = 0
+    archived_ids = (
+        set(store.list_archived_character_ids())
+        if store is not None and hasattr(store, "list_archived_character_ids")
+        else set()
+    )
     for c in db.list_characters(uid):
-        if c.character_id not in target_ids or getattr(c, "archived", False) or str(getattr(c.status, "value", c.status)).lower() == "archived":
+        if c.character_id not in target_ids or c.character_id in archived_ids:
             continue
         if c.character_id == "attack_on_titan_kiyomi" or (isinstance(c.artwork, dict) and c.artwork.get("owner_replaced")):
             artwork_verified += 1
