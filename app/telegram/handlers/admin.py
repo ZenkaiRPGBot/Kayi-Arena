@@ -1066,9 +1066,9 @@ async def _handle_admin_callback_inner(
             doc = RichDocument(
                 title=f"🔎 Bulk Art Failures ({len(failed_items)})",
                 blocks=(
-                    RichTable(headers=("Character ID", "Reason"), rows=rows)
+                    (RichTable(headers=("Character ID", "Reason"), rows=rows),)
                     if rows
-                    else RichParagraph("No failed items recorded.")
+                    else (RichParagraph("No failed items recorded."),)
                 ),
                 footer_buttons=((RichButton("« Back", callback_data="adm:artjob:refresh", style=STYLE_PRIMARY),),),
             )

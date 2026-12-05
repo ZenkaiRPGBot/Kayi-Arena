@@ -77,6 +77,8 @@ def _make_coordinator(store: SqliteMatchStore) -> SimpleNamespace:
         is_admin_group_allowed=lambda _cid: True,
         register_admin_dashboard_owner=lambda *a, **kw: None,
         record_admin_audit=lambda *a, **kw: None,
+        set_admin_last_chat=lambda *a, **kw: None,
+        get_effective_access=lambda uid: _owner_access(store, SimpleNamespace(config=config)),
     )
 
 
@@ -544,5 +546,12 @@ def test_color_replacement_manifest_recognizes_153_urls(tmp_path: Path) -> None:
         access = _owner_access(store, coord)
         asyncio.run(cmd_quick_artjob(_make_message("/artjob"), coord, access))
         coord.bot.send_message.assert_awaited()
+
+        from app.telegram.handlers.admin import handle_admin_callback
+
+        store.set_setting("bulk_art_job", json.dumps({**job_res, "failed": 1, "failed_items": {"c1": "HTTP 404"}}))
+        asyncio.run(handle_admin_callback(_make_query("adm:artjob:failures"), coord))
+        store.set_setting("bulk_art_job", json.dumps({**job_res, "failed": 0, "failed_items": {}}))
+        asyncio.run(handle_admin_callback(_make_query("adm:artjob:failures"), coord))
     finally:
         store.close()
