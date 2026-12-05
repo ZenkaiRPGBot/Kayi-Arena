@@ -1049,7 +1049,8 @@ async def _handle_admin_callback_inner(
                 mpath = Path("data/research/attack_on_titan/color_replacement_manifest.json")
                 if mpath.exists():
                     mdata = _json.loads(mpath.read_text(encoding="utf-8"))
-                    for cid, info in mdata.items():
+                    records = mdata.get("records") if isinstance(mdata.get("records"), dict) else mdata
+                    for cid, info in records.items():
                         if not isinstance(info, dict):
                             continue
                         rep_url = str(info.get("replacement_url") or "").strip()
@@ -1084,7 +1085,8 @@ async def _handle_admin_callback_inner(
             sub_manifest: dict[str, Any] = {}
             if mpath.exists():
                 mdata = _json.loads(mpath.read_text(encoding="utf-8"))
-                for cid, info in mdata.items():
+                records = mdata.get("records") if isinstance(mdata.get("records"), dict) else mdata
+                for cid, info in records.items():
                     if not isinstance(info, dict):
                         continue
                     rep_url = str(info.get("replacement_url") or "").strip()

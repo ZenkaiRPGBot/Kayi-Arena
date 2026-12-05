@@ -2100,3 +2100,20 @@ async def cmd_quick_reconcilemedia(
             f"• Pending sync: {res['pending_sync']} · Failed sync: {res['failed_sync']}"
         ),
     )
+
+
+async def cmd_quick_artjob(
+    message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
+) -> None:
+    if not access.is_owner:
+        await _reply(coordinator, message.chat.id, "⛔ Owner-only command.")
+        return
+    from app.telegram.media_maintenance import render_bulk_art_progress
+
+    raw = coordinator.store.get_setting("bulk_art_job", "{}") if coordinator.store else "{}"
+    job = json.loads(raw or "{}")
+    if not job:
+        await _reply(coordinator, message.chat.id, "ℹ️ No bulk artwork replacement job recorded yet.")
+        return
+    doc = render_bulk_art_progress(job)
+    await send_rich_message_safe(coordinator.bot, chat_id=message.chat.id, document=doc)
