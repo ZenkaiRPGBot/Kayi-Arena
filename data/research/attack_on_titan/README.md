@@ -29,6 +29,9 @@ drafts pending review.
 | `artwork_manifest.json` | Artwork provenance, checksums, validation, rights status. |
 | `audit_report.json` | Latest Goal-7 audit output. |
 | `images/` | Reference-only artwork; never uploaded or redistributed. |
+| `integration_manifest.json` | Machine-readable handover metadata (files, hashes, counts, config). |
+
+Production integration handover: `docs/ATTACK_ON_TITAN_RELEASE_HANDOVER.md`.
 
 ## Regeneration
 
