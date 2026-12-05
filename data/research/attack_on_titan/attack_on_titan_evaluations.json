@@ -1,0 +1,5641 @@
+{
+  "format_version": "KA-IMPORT-1.0",
+  "batch_type": "evaluation",
+  "universe_id": "attack_on_titan",
+  "evaluations": [
+    {
+      "character_id": "attack_on_titan_eren_yeager",
+      "universe_id": "attack_on_titan",
+      "name": "Eren Yeager",
+      "canonical_version": "Manga canon, final arc: Attack Titan, Founding Titan and War Hammer powers",
+      "rarity": "Legendary",
+      "power": 5,
+      "fit": {
+        "captain": 4,
+        "strategist": 3,
+        "attacker": 5,
+        "tank": 4,
+        "assassin": 3,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Eren Jaeger",
+        "Attack Titan",
+        "Founding Titan"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Battle of Trost (ch. 10-14); Female Titan arc (ch. 28-34); Return to Shiganshina (ch. 70-84); Marley arc (ch. 91-105); War for Paradis (ch. 106-139)",
+          "summary": "Power 5: inherits the Attack and Founding Titans and the War Hammer; defeats the Armored Titan and later controls millions of Colossal Titans. Attacker 5: sustained Titan offence and the Rumbling. Tank 4: regeneration and crystal hardening. Captain 4: leads the Survey Corps raid on Liberio and the Yeagerists. Strategist 3: plans the Liberio assault but is driven by future memories. Assassin 3: infiltrates Liberio and strikes without warning. Support 0, Healer 0: no dedicated support or medical role."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 10-14); Female Titan arc (ch. 28-34); Return to Shiganshina (ch. 70-84); Marley arc (ch. 91-105); War for Paradis (ch. 106-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_mikasa_ackerman",
+      "universe_id": "attack_on_titan",
+      "name": "Mikasa Ackerman",
+      "canonical_version": "Manga canon, final arc: awakened Ackerman bloodline",
+      "rarity": "Rare",
+      "power": 4,
+      "fit": {
+        "captain": 2,
+        "strategist": 1,
+        "attacker": 4,
+        "tank": 2,
+        "assassin": 4,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Mikasa Ackermann",
+        "Mikasa Azumabito"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Battle of Trost (ch. 10-14); Female Titan arc (ch. 28-34); Return to Shiganshina (ch. 70-84); final battle (ch. 130-139)",
+          "summary": "Power 4: Ackerman strength and speed place her among the strongest humans; repeated Grade A combat feats. Attacker 4: primary offensive blade fighter. Assassin 4: precision kills and rapid targeted strikes. Tank 2: durable but not a dedicated shield. Captain 2: leads small squads situationally. Strategist 1: follows squad plans rather than devising them. Support 2: rescues and covers allies. Healer 0: no treatment ability."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 10-14); Female Titan arc (ch. 28-34); Return to Shiganshina (ch. 70-84); final battle (ch. 130-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_armin_arlert",
+      "universe_id": "attack_on_titan",
+      "name": "Armin Arlert",
+      "canonical_version": "Manga canon, final arc: Colossal Titan inheritor and 15th Survey Corps commander",
+      "rarity": "Legendary",
+      "power": 5,
+      "fit": {
+        "captain": 4,
+        "strategist": 5,
+        "attacker": 4,
+        "tank": 2,
+        "assassin": 1,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Armin Arlelt",
+        "Colossal Titan"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Battle of Trost (ch. 10-14); Female Titan arc (ch. 28-34); Return to Shiganshina (ch. 82-84); final battle (ch. 130-139)",
+          "summary": "Power 5: Colossal Titan inherited from Bertolt. Strategist 5: devises the plans that capture the Female Titan, defeat the Colossal Titan and coordinate the alliance against Eren. Captain 4: becomes 15th commander and leads the final alliance. Attacker 4: Colossal scale and steam. Tank 2: human body is fragile; Titan form is large but slow. Assassin 1: no stealth method. Support 2: relays plans and coordinates allies in the field, separate from strategic planning."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 10-14); Female Titan arc (ch. 28-34); Return to Shiganshina (ch. 82-84); final battle (ch. 130-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_levi_ackerman",
+      "universe_id": "attack_on_titan",
+      "name": "Levi Ackerman",
+      "canonical_version": "Manga canon, final arc: Ackerman captain of the Survey Corps",
+      "rarity": "Rare",
+      "power": 4,
+      "fit": {
+        "captain": 4,
+        "strategist": 3,
+        "attacker": 4,
+        "tank": 2,
+        "assassin": 4,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Levi",
+        "Humanity's Strongest Soldier"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: No Regrets; Female Titan arc (ch. 28-34); Return to Shiganshina (ch. 81-84); final battle (ch. 130-139)",
+          "summary": "Power 4: acknowledged strongest soldier; defeats the Beast Titan and numerous Titans. Attacker 4: elite blade offence. Assassin 4: precise targeted kills and surprise attacks. Captain 4: commands Squads and the final alliance element. Strategist 3: sound tactical judgment in combat. Tank 2: fast but physically human. Support 1: minimal enabling role. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: No Regrets; Female Titan arc (ch. 28-34); Return to Shiganshina (ch. 81-84); final battle (ch. 130-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_erwin_smith",
+      "universe_id": "attack_on_titan",
+      "name": "Erwin Smith",
+      "canonical_version": "Manga canon, Return to Shiganshina: 13th Survey Corps commander",
+      "rarity": "Epic",
+      "power": 3,
+      "fit": {
+        "captain": 5,
+        "strategist": 5,
+        "attacker": 3,
+        "tank": 2,
+        "assassin": 2,
+        "support": 3,
+        "healer": 0
+      },
+      "aliases": [
+        "Erwin"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Battle of Trost (ch. 18); Female Titan arc (ch. 28-34); Uprising arc (ch. 51-70); Return to Shiganshina (ch. 70-84)",
+          "summary": "Captain 5: benchmark leadership; commands the Survey Corps through the coup and Shiganshina. Strategist 5: long-range scouting formation, Female Titan trap, coup plan. Attacker 3: capable blade fighter. Tank 2: loses an arm and is mortally wounded. Assassin 2: can lead decapitation operations but not a stealth specialist. Support 3: coordination and morale. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 18); Female Titan arc (ch. 28-34); Uprising arc (ch. 51-70); Return to Shiganshina (ch. 70-84)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_hange_zoe",
+      "universe_id": "attack_on_titan",
+      "name": "Hange Zoe",
+      "canonical_version": "Manga canon, final arc: 14th Survey Corps commander",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 4,
+        "strategist": 4,
+        "attacker": 3,
+        "tank": 1,
+        "assassin": 2,
+        "support": 3,
+        "healer": 0
+      },
+      "aliases": [
+        "Hange Zoë",
+        "Hanji Zoe"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Battle of Trost (ch. 20); Clash of the Titans (ch. 35-50); Return to Shiganshina (ch. 70-84); final battle (ch. 130-139)",
+          "summary": "Power 3: elite soldier and Squad leader. Captain 4: succeeds Erwin and leads the alliance. Strategist 4: Titan research, capture weapons, Thunder Spear development. Attacker 3: competent blade fighter. Tank 1: lightly built. Assassin 2: can ambush Titans but not a stealth specialist. Support 3: equipment and intelligence that improve allied effectiveness. Healer 0: research, not medicine."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 20); Clash of the Titans (ch. 35-50); Return to Shiganshina (ch. 70-84); final battle (ch. 130-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_zeke_yeager",
+      "universe_id": "attack_on_titan",
+      "name": "Zeke Yeager",
+      "canonical_version": "Manga canon, final arc: Beast Titan inheritor with royal blood",
+      "rarity": "Legendary",
+      "power": 5,
+      "fit": {
+        "captain": 4,
+        "strategist": 4,
+        "attacker": 5,
+        "tank": 3,
+        "assassin": 2,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Beast Titan",
+        "Zeke Jaeger"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Clash of the Titans (ch. 35-50); Return to Shiganshina (ch. 70-84); Marley arc (ch. 93-105); final battle (ch. 130-139)",
+          "summary": "Power 5: Beast Titan with royal blood; defeats Survey Corps squads and nearly kills Levi. Attacker 5: thrown boulders and hardened projectiles are campaign-level. Tank 3: large Titan regeneration. Captain 4: commands Warrior operations and the Volunteers. Strategist 4: plans the Shiganshina ambush and the euthanasia scheme. Assassin 2: artillery-like, not stealthy. Support 2: can direct Pure Titans. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Clash of the Titans (ch. 35-50); Return to Shiganshina (ch. 70-84); Marley arc (ch. 93-105); final battle (ch. 130-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_reiner_braun",
+      "universe_id": "attack_on_titan",
+      "name": "Reiner Braun",
+      "canonical_version": "Manga canon, final arc: Armored Titan inheritor",
+      "rarity": "Legendary",
+      "power": 5,
+      "fit": {
+        "captain": 3,
+        "strategist": 2,
+        "attacker": 4,
+        "tank": 5,
+        "assassin": 1,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Armored Titan"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Battle of Trost (ch. 42); Clash of the Titans (ch. 42-50); Return to Shiganshina (ch. 70-84); Marley arc (ch. 91-105); final battle (ch. 130-139)",
+          "summary": "Power 5: Armored Titan; survives repeated Titan-level engagements. Tank 5: hardened armor and demonstrated protection of allies; benchmark durability. Attacker 4: powerful charges and hardened strikes. Captain 3: leads the Warrior cadets situationally. Strategist 2: limited tactical planning. Assassin 1: not subtle. Support 2: can shield allies by taking hits. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 42); Clash of the Titans (ch. 42-50); Return to Shiganshina (ch. 70-84); Marley arc (ch. 91-105); final battle (ch. 130-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_bertolt_hoover",
+      "universe_id": "attack_on_titan",
+      "name": "Bertolt Hoover",
+      "canonical_version": "Manga canon, Return to Shiganshina: Colossal Titan inheritor",
+      "rarity": "Legendary",
+      "power": 5,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 5,
+        "tank": 3,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Bertholdt Hoover",
+        "Colossal Titan"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Fall of Wall Maria (ch. 1-2); Battle of Trost (ch. 42); Return to Shiganshina (ch. 78-84)",
+          "summary": "Power 5: Colossal Titan. Attacker 5: transformation explosions and steam are among the highest destructive feats shown. Tank 3: huge but slow; steam defence. Captain 2: follows rather than leads. Strategist 2: executes plans but rarely originates them. Assassin 1: cannot operate subtly. Support 1: minimal. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Fall of Wall Maria (ch. 1-2); Battle of Trost (ch. 42); Return to Shiganshina (ch. 78-84)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_annie_leonhart",
+      "universe_id": "attack_on_titan",
+      "name": "Annie Leonhart",
+      "canonical_version": "Manga canon, Female Titan arc: Female Titan inheritor",
+      "rarity": "Epic",
+      "power": 5,
+      "fit": {
+        "captain": 2,
+        "strategist": 3,
+        "attacker": 4,
+        "tank": 3,
+        "assassin": 3,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Female Titan"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Battle of Trost (ch. 10-14); Female Titan arc (ch. 28-34); Return to Shiganshina (ch. 70-84); final battle (ch. 130-139)",
+          "summary": "Power 5: Female Titan; defeats multiple Survey Corps squads and a Titan Eren. Attacker 4: hardened fists and kicks. Tank 3: selective regeneration and crystal. Assassin 3: infiltrates the 104th and kills targeted Scouts. Strategist 3: reads engagements and escapes traps. Captain 2: operates alone. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 10-14); Female Titan arc (ch. 28-34); Return to Shiganshina (ch. 70-84); final battle (ch. 130-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_lara_tybur",
+      "universe_id": "attack_on_titan",
+      "name": "Lara Tybur",
+      "canonical_version": "Manga canon, Marley arc: War Hammer Titan inheritor",
+      "rarity": "Legendary",
+      "power": 5,
+      "fit": {
+        "captain": 1,
+        "strategist": 2,
+        "attacker": 5,
+        "tank": 4,
+        "assassin": 2,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "War Hammer Titan"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Marley arc (ch. 97-105)",
+          "summary": "Power 5: War Hammer Titan; creates crossbows, spikes and hammers from hardened crystal. Attacker 5: versatile defence-breaking construct weaponry. Tank 4: remote crystal body and hardened armour. Strategist 2: limited independent planning. Assassin 2: can strike from unexpected angles. Captain 1: figurehead of the Tybur family. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 97-105)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_pieck_finger",
+      "universe_id": "attack_on_titan",
+      "name": "Pieck Finger",
+      "canonical_version": "Manga canon, final arc: Cart Titan inheritor",
+      "rarity": "Uncommon",
+      "power": 4,
+      "fit": {
+        "captain": 2,
+        "strategist": 3,
+        "attacker": 3,
+        "tank": 2,
+        "assassin": 2,
+        "support": 3,
+        "healer": 0
+      },
+      "aliases": [
+        "Cart Titan"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Return to Shiganshina (ch. 70-84); Marley arc (ch. 91-105); final battle (ch. 130-139)",
+          "summary": "Power 4: Cart Titan; weaker offensively but highly mobile and persistent. Support 3: transport and equipment carriage. Strategist 3: repeatedly reads situations and coordinates. Attacker 3: mounted guns and Titan strength. Tank 2: limited armour. Assassin 2: scouting and flanking. Captain 2: leads small units. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Return to Shiganshina (ch. 70-84); Marley arc (ch. 91-105); final battle (ch. 130-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_porco_galliard",
+      "universe_id": "attack_on_titan",
+      "name": "Porco Galliard",
+      "canonical_version": "Manga canon, final arc: Jaw Titan inheritor",
+      "rarity": "Rare",
+      "power": 4,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 4,
+        "tank": 2,
+        "assassin": 2,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Jaw Titan"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Marley arc (ch. 93-105); final battle (ch. 130-139)",
+          "summary": "Power 4: Jaw Titan; agile and armour-piercing. Attacker 4: claws and jaws defeat hardened targets. Tank 2: light build. Assassin 2: fast flanking but not stealth-focused. Captain 1: follows orders. Strategist 1: limited planning. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 93-105); final battle (ch. 130-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_falco_grice",
+      "universe_id": "attack_on_titan",
+      "name": "Falco Grice",
+      "canonical_version": "Manga canon, final arc: Jaw Titan inheritor",
+      "rarity": "Uncommon",
+      "power": 4,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 3,
+        "tank": 2,
+        "assassin": 1,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Jaw Titan"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Marley arc (ch. 91-105); final battle (ch. 130-139)",
+          "summary": "Power 4: Jaw Titan inherited from Porco. Attacker 3: claws and flight-capable Titan form shown late. Tank 2: limited durability. Support 2: carries and rescues allies. Captain 2: small-unit initiative. Strategist 2: situational judgment. Assassin 1: not stealth-focused. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 91-105); final battle (ch. 130-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_colt_grice",
+      "universe_id": "attack_on_titan",
+      "name": "Colt Grice",
+      "canonical_version": "Manga canon, Marley arc: senior Warrior candidate",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Colt"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Marley arc (ch. 91-105)",
+          "summary": "Power 2: trained Warrior candidate, no Titan demonstrated. Captain 2: leads the candidate cohort. Strategist 2: competent operational judgment. Attacker 2: military training. Tank 1: human. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 91-105)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_gabi_braun",
+      "universe_id": "attack_on_titan",
+      "name": "Gabi Braun",
+      "canonical_version": "Manga canon, final arc: Warrior candidate",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 3,
+        "tank": 1,
+        "assassin": 3,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Gabi"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Marley arc (ch. 91-105); War for Paradis (ch. 106-139)",
+          "summary": "Power 3: exceptional cadet; kills Sasha and disables armoured vehicles. Attacker 3: firearms and explosives. Assassin 3: infiltrates and lands decisive surprise shots. Strategist 2: clever but impulsive. Captain 2: leads peers briefly. Tank 1: small and fragile. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 91-105); War for Paradis (ch. 106-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_eren_kruger",
+      "universe_id": "attack_on_titan",
+      "name": "Eren Kruger",
+      "canonical_version": "Manga canon, Marley flashback: Attack Titan inheritor",
+      "rarity": "Rare",
+      "power": 4,
+      "fit": {
+        "captain": 3,
+        "strategist": 4,
+        "attacker": 4,
+        "tank": 3,
+        "assassin": 4,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "The Owl",
+        "Attack Titan"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Marley arc flashback (ch. 86-89)",
+          "summary": "Power 4: Attack Titan. Assassin 4: deep-cover infiltration of Marley's Public Security. Strategist 4: long-term covert planning. Attacker 4: Titan combat. Tank 3: regeneration. Captain 3: directs restorationists. Support 2. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc flashback (ch. 86-89)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_grisha_yeager",
+      "universe_id": "attack_on_titan",
+      "name": "Grisha Yeager",
+      "canonical_version": "Manga canon, pre-series: Attack Titan inheritor and physician",
+      "rarity": "Uncommon",
+      "power": 4,
+      "fit": {
+        "captain": 2,
+        "strategist": 3,
+        "attacker": 3,
+        "tank": 2,
+        "assassin": 2,
+        "support": 1,
+        "healer": 2
+      },
+      "aliases": [
+        "Grisha Jaeger"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Grisha flashback (ch. 86-89); Return to Shiganshina (ch. 70-84)",
+          "summary": "Power 4: Attack Titan and Founding Titan stolen from Frieda. Healer 2: practising doctor who treats patients. Strategist 3: Restorationist planning. Attacker 3: Titan combat. Tank 2: human fragility. Assassin 2: covert movement. Captain 2. Support 1."
+        }
+      ],
+      "source_references": [
+        "Manga: Grisha flashback (ch. 86-89); Return to Shiganshina (ch. 70-84)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_tom_ksaver",
+      "universe_id": "attack_on_titan",
+      "name": "Tom Ksaver",
+      "canonical_version": "Manga canon, Marley flashback: Beast Titan inheritor",
+      "rarity": "Uncommon",
+      "power": 4,
+      "fit": {
+        "captain": 1,
+        "strategist": 2,
+        "attacker": 3,
+        "tank": 2,
+        "assassin": 1,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Tom Xaver",
+        "Beast Titan"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Marley arc flashback (ch. 93-96)",
+          "summary": "Power 4: Beast Titan predecessor. Strategist 2: research insight rather than battlefield planning. Attacker 3: Titan strength. Tank 2. Support 2: mentorship and research. Captain 1. Assassin 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc flashback (ch. 93-96)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_frieda_reiss",
+      "universe_id": "attack_on_titan",
+      "name": "Frieda Reiss",
+      "canonical_version": "Manga canon, pre-series: Founding Titan inheritor",
+      "rarity": "Uncommon",
+      "power": 4,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 3,
+        "tank": 2,
+        "assassin": 1,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Founding Titan"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Uprising arc flashback (ch. 65-70)",
+          "summary": "Power 4: Founding Titan via royal blood. Attacker 3: Titan form. Tank 2. Support 2: can influence Subjects of Ymir in principle; the Vow renounces war. Captain 2. Strategist 2. Assassin 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc flashback (ch. 65-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_uri_reiss",
+      "universe_id": "attack_on_titan",
+      "name": "Uri Reiss",
+      "canonical_version": "Manga canon, pre-series: Founding Titan inheritor",
+      "rarity": "Uncommon",
+      "power": 4,
+      "fit": {
+        "captain": 3,
+        "strategist": 3,
+        "attacker": 3,
+        "tank": 2,
+        "assassin": 1,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Founding Titan"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Uprising arc flashback (ch. 65-70)",
+          "summary": "Power 4: Founding Titan. Captain 3: head of the Reiss family. Strategist 3: understands the Vow and the Walls' secret. Attacker 3: Titan form. Tank 2. Support 2. Assassin 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc flashback (ch. 65-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_karl_fritz",
+      "universe_id": "attack_on_titan",
+      "name": "Karl Fritz",
+      "canonical_version": "Manga canon, historical: 145th Eldian king",
+      "rarity": "Uncommon",
+      "power": 4,
+      "fit": {
+        "captain": 3,
+        "strategist": 3,
+        "attacker": 2,
+        "tank": 3,
+        "assassin": 1,
+        "support": 3,
+        "healer": 0
+      },
+      "aliases": [
+        "145th King",
+        "King Fritz"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Uprising arc (ch. 66-70); Marley arc (ch. 86-89)",
+          "summary": "Power 4: Founding Titan. Support 3: created the Walls and the memory alteration that shaped Paradis. Tank 3: Colossal Wall Titans. Captain 3: king. Strategist 3: long-term containment plan. Attacker 2: renounced war. Assassin 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc (ch. 66-70); Marley arc (ch. 86-89)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_ymir_fritz",
+      "universe_id": "attack_on_titan",
+      "name": "Ymir Fritz",
+      "canonical_version": "Manga canon, historical/Paths: first Titan and founder of the Subjects of Ymir",
+      "rarity": "Epic",
+      "power": 5,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 3,
+        "tank": 4,
+        "assassin": 1,
+        "support": 3,
+        "healer": 0
+      },
+      "aliases": [
+        "Founder Ymir",
+        "Ymir"
+      ],
+      "species": "non_human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: final battle (ch. 122); Paths and Rumbling (ch. 130-139)",
+          "summary": "Power 5: source of all Titan power; builds bodies from sand in the Paths. Tank 4: undying presence across two millennia. Support 3: constructs and restores Titan bodies. Attacker 3: Founding Titan power shown through others. Captain 1. Strategist 1. Assassin 1. Healer 0: body construction is not medical treatment of others."
+        }
+      ],
+      "source_references": [
+        "Manga: final battle (ch. 122); Paths and Rumbling (ch. 130-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_rod_reiss",
+      "universe_id": "attack_on_titan",
+      "name": "Rod Reiss",
+      "canonical_version": "Manga canon, Uprising arc: Pure Titan form",
+      "rarity": "Uncommon",
+      "power": 4,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 3,
+        "tank": 3,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Reiss Titan"
+      ],
+      "species": "non_human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Uprising arc (ch. 65-70)",
+          "summary": "Power 4: massive irregular Titan form. Attacker 3: destroys terrain with size. Tank 3: regeneration and bulk. Captain 0, Strategist 0, Assassin 0, Support 0, Healer 0: mindless Titan with no command, planning, stealth, support or healing shown."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc (ch. 65-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_dina_fritz",
+      "universe_id": "attack_on_titan",
+      "name": "Dina Fritz",
+      "canonical_version": "Manga canon, Pure Titan (Smiling Titan)",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 3,
+        "tank": 2,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Smiling Titan"
+      ],
+      "species": "non_human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Fall of Wall Maria (ch. 1-2); Grisha flashback (ch. 86-89)",
+          "summary": "Power 3: Pure Titan of unusual size and drive. Attacker 3: kills Carla Yeager and attacks soldiers. Tank 2: Titan regeneration. All other roles 0: no command, planning, stealth, support or healing shown."
+        }
+      ],
+      "source_references": [
+        "Manga: Fall of Wall Maria (ch. 1-2); Grisha flashback (ch. 86-89)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_historia_reiss",
+      "universe_id": "attack_on_titan",
+      "name": "Historia Reiss",
+      "canonical_version": "Manga canon, final arc: Queen of the Walls",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 3,
+        "strategist": 2,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 2,
+        "healer": 1
+      },
+      "aliases": [
+        "Krista Lenz",
+        "Christa Lenz",
+        "Queen Historia"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Clash of the Titans (ch. 35-50); Uprising arc (ch. 51-70); final arc (ch. 106-139)",
+          "summary": "Power 2: trained 104th graduate; limited direct combat feats. Captain 3: recognised monarch who leads the coup's political settlement. Strategist 2. Attacker 2. Tank 1. Assassin 1. Support 2: relief and morale. Healer 1: basic first aid only."
+        }
+      ],
+      "source_references": [
+        "Manga: Clash of the Titans (ch. 35-50); Uprising arc (ch. 51-70); final arc (ch. 106-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_willy_tybur",
+      "universe_id": "attack_on_titan",
+      "name": "Willy Tybur",
+      "canonical_version": "Manga canon, Marley arc: head of the Tybur family",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 3,
+        "strategist": 3,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Willy"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Marley arc (ch. 97-100)",
+          "summary": "Power 1: no combat demonstrated. Captain 3: commands the Tybur family and shapes Marleyan policy. Strategist 3: engineers the declaration of war. Support 2: diplomacy and coordination. Attacker 0, Tank 0, Assassin 0, Healer 0: no combat feats shown."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 97-100)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_theo_magath",
+      "universe_id": "attack_on_titan",
+      "name": "Theo Magath",
+      "canonical_version": "Manga canon, final arc: Marleyan general",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 4,
+        "strategist": 4,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Magath"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Marley arc (ch. 91-105); final battle (ch. 130-139)",
+          "summary": "Power 3: capable soldier. Captain 4: commands Marley's military and the Warriors. Strategist 4: plans the Paradis campaign. Attacker 2: military firearms. Tank 1. Assassin 1. Support 2: coordination. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 91-105); final battle (ch. 130-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_yelena",
+      "universe_id": "attack_on_titan",
+      "name": "Yelena",
+      "canonical_version": "Manga canon, final arc: Volunteer leader",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 3,
+        "strategist": 4,
+        "attacker": 2,
+        "tank": 2,
+        "assassin": 2,
+        "support": 3,
+        "healer": 0
+      },
+      "aliases": [
+        "Yelena"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Marley arc (ch. 93-105); War for Paradis (ch. 106-139)",
+          "summary": "Power 3: physically imposing and trained. Captain 3: leads the Volunteers. Strategist 4: orchestrates the Volunteers' long game. Support 3: logistics and coordination. Attacker 2. Tank 2. Assassin 2. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 93-105); War for Paradis (ch. 106-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_onyankopon",
+      "universe_id": "attack_on_titan",
+      "name": "Onyankopon",
+      "canonical_version": "Manga canon, final arc: Volunteer engineer and pilot",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 3,
+        "healer": 0
+      },
+      "aliases": [
+        "Onyankopon"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: War for Paradis (ch. 106-139)",
+          "summary": "Power 2: trained soldier. Support 3: piloting, mechanics and transport are decisive to the final mission. Captain 2: small crew leadership. Strategist 2. Attacker 2. Tank 1. Assassin 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: War for Paradis (ch. 106-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_kiyomi_azumabito",
+      "universe_id": "attack_on_titan",
+      "name": "Kiyomi Azumabito",
+      "canonical_version": "Manga canon, final arc: Hizuru envoy",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 3,
+        "strategist": 3,
+        "attacker": 1,
+        "tank": 0,
+        "assassin": 0,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Kiyomi"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Marley arc (ch. 106-124); final battle (ch. 130-139)",
+          "summary": "Power 2: disarms and subdues Floch during the final arc. Captain 3: heads the Hizuru delegation. Strategist 3: diplomacy and long-term negotiation. Support 2: resources and transport. Attacker 1: brief subduing feat. Tank 0, Assassin 0, Healer 0: no further combat feats."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 106-124); final battle (ch. 130-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_kenny_ackerman",
+      "universe_id": "attack_on_titan",
+      "name": "Kenny Ackerman",
+      "canonical_version": "Manga canon, Uprising arc: Ackerman assassin and Anti-Personnel Squad leader",
+      "rarity": "Epic",
+      "power": 4,
+      "fit": {
+        "captain": 3,
+        "strategist": 3,
+        "attacker": 4,
+        "tank": 2,
+        "assassin": 5,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Kenny",
+        "Kenny Ackermann"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Uprising arc (ch. 51-70)",
+          "summary": "Power 4: Ackerman strength; matches Levi. Assassin 5: benchmark infiltration and targeted elimination. Attacker 4: close-quarters lethality. Captain 3: commands the Interior Squad. Strategist 3: sets traps and reads pursuit. Tank 2: human durability. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc (ch. 51-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_jean_kirstein",
+      "universe_id": "attack_on_titan",
+      "name": "Jean Kirstein",
+      "canonical_version": "Manga canon, final arc: Survey Corps officer",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 3,
+        "strategist": 3,
+        "attacker": 3,
+        "tank": 1,
+        "assassin": 1,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Jean Kirschtein"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Battle of Trost (ch. 3-18); Return to Shiganshina (ch. 70-84); Marley arc (ch. 91-105); final battle (ch. 130-139)",
+          "summary": "Power 3: elite graduate and squad leader. Captain 3: leads ground operations at Liberio and in the final battle. Strategist 3: pragmatic battlefield judgment. Attacker 3. Tank 1. Assassin 1. Support 2: coordination. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 3-18); Return to Shiganshina (ch. 70-84); Marley arc (ch. 91-105); final battle (ch. 130-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_sasha_blouse",
+      "universe_id": "attack_on_titan",
+      "name": "Sasha Blouse",
+      "canonical_version": "Manga canon, Marley arc: Survey Corps soldier",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 1,
+        "strategist": 2,
+        "attacker": 3,
+        "tank": 1,
+        "assassin": 3,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Sasha Braus",
+        "Potato Girl"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Battle of Trost (ch. 3-18); Clash of the Titans (ch. 35-50); Marley arc (ch. 91-105)",
+          "summary": "Power 3: skilled soldier and hunter. Assassin 3: exceptional senses and precision. Attacker 3. Captain 1. Strategist 2. Tank 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 3-18); Clash of the Titans (ch. 35-50); Marley arc (ch. 91-105)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_connie_springer",
+      "universe_id": "attack_on_titan",
+      "name": "Connie Springer",
+      "canonical_version": "Manga canon, final arc: Survey Corps soldier",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 3,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Conny Springer"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Battle of Trost (ch. 3-18); Clash of the Titans (ch. 35-50); final battle (ch. 130-139)",
+          "summary": "Power 3: capable soldier with good balance. Attacker 3. Captain 2: small-unit initiative. Strategist 2. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 3-18); Clash of the Titans (ch. 35-50); final battle (ch. 130-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_marcel_galliard",
+      "universe_id": "attack_on_titan",
+      "name": "Marcel Galliard",
+      "canonical_version": "Manga canon, Marley flashback: Jaw Titan inheritor",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 3,
+        "tank": 2,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Jaw Titan"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Clash of the Titans (ch. 35-50); Marley flashback (ch. 86-89)",
+          "summary": "Power 3: Jaw Titan, but very limited shown combat. Attacker 3. Tank 2: Titan regeneration. Captain 1. Strategist 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Clash of the Titans (ch. 35-50); Marley flashback (ch. 86-89)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_darius_zackly",
+      "universe_id": "attack_on_titan",
+      "name": "Darius Zackly",
+      "canonical_version": "Manga canon, Uprising arc: military commander-in-chief",
+      "rarity": "Uncommon",
+      "power": 2,
+      "fit": {
+        "captain": 4,
+        "strategist": 3,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Dhalis Zachary",
+        "Darius Zackly"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Battle of Trost (ch. 18); Uprising arc (ch. 51-70)",
+          "summary": "Power 2: administrator, limited combat. Captain 4: commands the military and government. Strategist 3: political and military judgment. Attacker 2. Tank 1. Assassin 1. Support 2: coordination. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 18); Uprising arc (ch. 51-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_furlan_church",
+      "universe_id": "attack_on_titan",
+      "name": "Furlan Church",
+      "canonical_version": "Manga canon, No Regrets: Underground fighter and Survey Corps soldier",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 1,
+        "strategist": 2,
+        "attacker": 3,
+        "tank": 1,
+        "assassin": 3,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Furlan"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: No Regrets",
+          "summary": "Power 3: veteran Underground fighter. Attacker 3: blade combat against Titans. Assassin 3: ambush and knife work in the Underground. Strategist 2: plans the Underground jobs. Captain 1. Tank 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: No Regrets"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_isabel_magnolia",
+      "universe_id": "attack_on_titan",
+      "name": "Isabel Magnolia",
+      "canonical_version": "Manga canon, No Regrets: Underground fighter and Survey Corps soldier",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 3,
+        "tank": 1,
+        "assassin": 3,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Isabel"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: No Regrets",
+          "summary": "Power 3: capable Underground fighter. Attacker 3: blade combat against Titans. Assassin 3: quick ambush strikes. Captain 1. Strategist 1. Tank 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: No Regrets"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_mike_zacharias",
+      "universe_id": "attack_on_titan",
+      "name": "Mike Zacharias",
+      "canonical_version": "Manga canon, Clash of the Titans: Survey Corps squad leader",
+      "rarity": "Rare",
+      "power": 4,
+      "fit": {
+        "captain": 3,
+        "strategist": 3,
+        "attacker": 4,
+        "tank": 2,
+        "assassin": 3,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Miche Zacharias"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Clash of the Titans (ch. 35-50)",
+          "summary": "Power 4: second-strongest squad leader after Levi; kills five Titans while surrounded. Attacker 4. Assassin 3: tracking and ambush. Captain 3. Strategist 3: reads terrain and enemy movement. Tank 2. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Clash of the Titans (ch. 35-50)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_petra_ral",
+      "universe_id": "attack_on_titan",
+      "name": "Petra Ral",
+      "canonical_version": "Manga canon, Female Titan arc: Special Operations Squad",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 1,
+        "strategist": 2,
+        "attacker": 3,
+        "tank": 1,
+        "assassin": 2,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Petra"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Female Titan arc (ch. 28-34)",
+          "summary": "Power 3: elite squad member. Attacker 3. Assassin 2: precision strikes. Captain 1. Strategist 2. Tank 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Female Titan arc (ch. 28-34)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_oluo_bozado",
+      "universe_id": "attack_on_titan",
+      "name": "Oluo Bozado",
+      "canonical_version": "Manga canon, Female Titan arc: Special Operations Squad",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 1,
+        "strategist": 2,
+        "attacker": 3,
+        "tank": 1,
+        "assassin": 2,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Oluo"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Female Titan arc (ch. 28-34)",
+          "summary": "Power 3. Attacker 3: aggressive blade technique. Assassin 2. Captain 1. Strategist 2. Tank 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Female Titan arc (ch. 28-34)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_eld_jinn",
+      "universe_id": "attack_on_titan",
+      "name": "Eld Jinn",
+      "canonical_version": "Manga canon, Female Titan arc: Special Operations Squad leader",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 3,
+        "tank": 1,
+        "assassin": 2,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Eld"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Female Titan arc (ch. 28-34)",
+          "summary": "Power 3. Captain 2: leads the squad in the field. Attacker 3. Assassin 2. Strategist 2. Tank 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Female Titan arc (ch. 28-34)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_gunther_schultz",
+      "universe_id": "attack_on_titan",
+      "name": "Gunther Schultz",
+      "canonical_version": "Manga canon, Female Titan arc: Special Operations Squad",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 1,
+        "strategist": 2,
+        "attacker": 3,
+        "tank": 1,
+        "assassin": 2,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Gunther"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Female Titan arc (ch. 28-34)",
+          "summary": "Power 3: veteran Special Operations Squad member who cuts down Titans with coordinated blade strikes before the Female Titan kills him. Attacker 3: front-line blade offence. Assassin 2: precision strikes on Titan nape. Captain 1. Strategist 2: squad coordination. Tank 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Female Titan arc (ch. 28-34)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_gelgar",
+      "universe_id": "attack_on_titan",
+      "name": "Gelgar",
+      "canonical_version": "Manga canon, Clash of the Titans: Survey Corps squad leader",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 3,
+        "tank": 2,
+        "assassin": 2,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Gelgar"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Clash of the Titans (ch. 41-45)",
+          "summary": "Power 3. Captain 2: leads the castle defence. Attacker 3. Tank 2: holds a position under siege. Assassin 2. Strategist 2. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Clash of the Titans (ch. 41-45)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_nanaba",
+      "universe_id": "attack_on_titan",
+      "name": "Nanaba",
+      "canonical_version": "Manga canon, Clash of the Titans: Survey Corps squad leader",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 3,
+        "tank": 2,
+        "assassin": 2,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Nanaba"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Clash of the Titans (ch. 41-45)",
+          "summary": "Power 3. Captain 2. Attacker 3. Tank 2. Assassin 2. Strategist 2. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Clash of the Titans (ch. 41-45)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_henning",
+      "universe_id": "attack_on_titan",
+      "name": "Henning",
+      "canonical_version": "Manga canon, Clash of the Titans: Survey Corps soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Henning"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Clash of the Titans (ch. 41-45)",
+          "summary": "Power 2: trained soldier. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Clash of the Titans (ch. 41-45)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_lynne",
+      "universe_id": "attack_on_titan",
+      "name": "Lynne",
+      "canonical_version": "Manga canon, Clash of the Titans: Survey Corps soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 2,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Lynne"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Clash of the Titans (ch. 41-45)",
+          "summary": "Power 2. Attacker 2. Assassin 2: agile flanking. Captain 1. Strategist 1. Tank 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Clash of the Titans (ch. 41-45)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_nifa",
+      "universe_id": "attack_on_titan",
+      "name": "Nifa",
+      "canonical_version": "Manga canon, Uprising arc: Survey Corps soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Nifa"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Uprising arc (ch. 51-70)",
+          "summary": "Power 2: trained Survey Corps soldier; no combat shown before being killed in the Interior Squad ambush. All role fits 0: no demonstrated role."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc (ch. 51-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_keiji",
+      "universe_id": "attack_on_titan",
+      "name": "Keiji",
+      "canonical_version": "Manga canon, Uprising arc: Survey Corps soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Keiji"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Uprising arc (ch. 51-70)",
+          "summary": "Power 2: trained Survey Corps soldier; no combat shown before being killed in the Interior Squad ambush. All role fits 0: no demonstrated role."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc (ch. 51-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_abel",
+      "universe_id": "attack_on_titan",
+      "name": "Abel",
+      "canonical_version": "Manga canon, Uprising arc: Survey Corps soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Abel"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Uprising arc (ch. 51-70)",
+          "summary": "Power 2: trained Survey Corps soldier; no combat shown before being killed in the Interior Squad ambush. All role fits 0: no demonstrated role."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc (ch. 51-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_moblit_berner",
+      "universe_id": "attack_on_titan",
+      "name": "Moblit Berner",
+      "canonical_version": "Manga canon, Return to Shiganshina: Hange's vice captain",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 2,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Moblit"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Clash of the Titans (ch. 35-50); Return to Shiganshina (ch. 70-84)",
+          "summary": "Power 2: trained soldier. Support 2: coordination and rescue. Captain 1. Strategist 2: practical problem-solving. Attacker 2. Tank 1. Assassin 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Clash of the Titans (ch. 35-50); Return to Shiganshina (ch. 70-84)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_dita_ness",
+      "universe_id": "attack_on_titan",
+      "name": "Dita Ness",
+      "canonical_version": "Manga canon, Female Titan arc: Survey Corps soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Dita"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Female Titan arc (ch. 28-34)",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Female Titan arc (ch. 28-34)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_luke_siss",
+      "universe_id": "attack_on_titan",
+      "name": "Luke Siss",
+      "canonical_version": "Manga canon, Female Titan arc: Survey Corps soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Luke"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Female Titan arc (ch. 28-34)",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Female Titan arc (ch. 28-34)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_ilse_langnar",
+      "universe_id": "attack_on_titan",
+      "name": "Ilse Langnar",
+      "canonical_version": "Manga canon, side story: Survey Corps note-taker",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 2,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Ilse"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Ilse's Notebook (side story)",
+          "summary": "Power 2: trained soldier. Strategist 2: detailed reconnaissance and note-taking. Attacker 2. Captain 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Ilse's Notebook (side story)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_moses_braun",
+      "universe_id": "attack_on_titan",
+      "name": "Moses Braun",
+      "canonical_version": "Manga canon, pre-series: Survey Corps soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Moses"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: chapter 1",
+          "summary": "Power 2: trained soldier with limited shown feats. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: chapter 1"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_varis",
+      "universe_id": "attack_on_titan",
+      "name": "Varis",
+      "canonical_version": "Manga canon, Titan form: Survey Corps soldier turned Pure Titan",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 3,
+        "tank": 2,
+        "assassin": 1,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Varis (Titan)"
+      ],
+      "species": "non_human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Clash of the Titans (ch. 35-50)",
+          "summary": "Power 3: Pure Titan. Attacker 3. Tank 2: regeneration. Captain 0, Strategist 0, Assassin 1, Support 0, Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Clash of the Titans (ch. 35-50)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_darius_baer_varbrun",
+      "universe_id": "attack_on_titan",
+      "name": "Darius Baer-Varbrun",
+      "canonical_version": "Manga canon, pre-series: Survey Corps soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Darius Baer-Varbrun"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Survey Corps history (ch. 71)",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Survey Corps history (ch. 71)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_lima",
+      "universe_id": "attack_on_titan",
+      "name": "Lima",
+      "canonical_version": "Manga canon: Survey Corps soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Lima"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Survey Corps roster",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Survey Corps roster"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_lauda",
+      "universe_id": "attack_on_titan",
+      "name": "Lauda",
+      "canonical_version": "Manga canon: Survey Corps soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Lauda"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Survey Corps roster",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Survey Corps roster"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_rashad",
+      "universe_id": "attack_on_titan",
+      "name": "Rashad",
+      "canonical_version": "Manga canon: Survey Corps soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Rashad"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Survey Corps roster",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Survey Corps roster"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_thomas",
+      "universe_id": "attack_on_titan",
+      "name": "Thomas",
+      "canonical_version": "Manga canon: Survey Corps soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Thomas"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Survey Corps roster",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Survey Corps roster"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_sandra",
+      "universe_id": "attack_on_titan",
+      "name": "Sandra",
+      "canonical_version": "Manga canon, Return to Shiganshina: Survey Corps recruit",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Sandra"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Return to Shiganshina (ch. 70-84)",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Return to Shiganshina (ch. 70-84)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_gordon",
+      "universe_id": "attack_on_titan",
+      "name": "Gordon",
+      "canonical_version": "Manga canon, Return to Shiganshina: Survey Corps recruit",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Gordon"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Return to Shiganshina (ch. 70-84)",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Return to Shiganshina (ch. 70-84)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_klaus",
+      "universe_id": "attack_on_titan",
+      "name": "Klaus",
+      "canonical_version": "Manga canon, Return to Shiganshina: Survey Corps squad leader",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 2,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Klaus"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Return to Shiganshina (ch. 70-84)",
+          "summary": "Power 2. Captain 2: leads a squad. Attacker 2. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Return to Shiganshina (ch. 70-84)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_marlene",
+      "universe_id": "attack_on_titan",
+      "name": "Marlene",
+      "canonical_version": "Manga canon, Return to Shiganshina: Survey Corps soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Marlene"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Return to Shiganshina (ch. 70-84)",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Return to Shiganshina (ch. 70-84)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_dirk",
+      "universe_id": "attack_on_titan",
+      "name": "Dirk",
+      "canonical_version": "Manga canon, Return to Shiganshina: Survey Corps soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Dirk"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Return to Shiganshina (ch. 70-84)",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Return to Shiganshina (ch. 70-84)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_harold",
+      "universe_id": "attack_on_titan",
+      "name": "Harold",
+      "canonical_version": "Manga canon, Return to Shiganshina: Survey Corps soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Harold"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Return to Shiganshina (ch. 70-84)",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Return to Shiganshina (ch. 70-84)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_charlotte",
+      "universe_id": "attack_on_titan",
+      "name": "Charlotte",
+      "canonical_version": "Manga canon, Return to Shiganshina: Survey Corps soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Charlotte"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Return to Shiganshina (ch. 70-84)",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Return to Shiganshina (ch. 70-84)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_lobov",
+      "universe_id": "attack_on_titan",
+      "name": "Lobov",
+      "canonical_version": "Manga canon, Marley arc: former Garrison soldier who joins the Survey Corps",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Lobov"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Marley arc (ch. 91-105)",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 91-105)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_nile_dok",
+      "universe_id": "attack_on_titan",
+      "name": "Nile Dok",
+      "canonical_version": "Manga canon, Uprising arc: Military Police commander",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 3,
+        "strategist": 2,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Nile Dawk"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Battle of Trost (ch. 18); Uprising arc (ch. 51-70)",
+          "summary": "Power 3: trained officer. Captain 3: commands the Military Police. Strategist 2: competent administration. Attacker 2. Tank 1. Assassin 1. Support 2: coordination. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 18); Uprising arc (ch. 51-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_traute_caven",
+      "universe_id": "attack_on_titan",
+      "name": "Traute Caven",
+      "canonical_version": "Manga canon, Uprising arc: Anti-Personnel Control Squad officer",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 3,
+        "tank": 1,
+        "assassin": 3,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Traute Carven"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Uprising arc (ch. 51-70)",
+          "summary": "Power 3. Assassin 3: anti-personnel ambush specialist. Attacker 3. Captain 2. Strategist 2. Tank 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc (ch. 51-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_hitch_dreyse",
+      "universe_id": "attack_on_titan",
+      "name": "Hitch Dreyse",
+      "canonical_version": "Manga canon, final arc: Military Police officer",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 2,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Hitch"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Uprising arc (ch. 51-70); War for Paradis (ch. 106-139)",
+          "summary": "Power 2: trained soldier. Strategist 2: investigative work. Attacker 2. Captain 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc (ch. 51-70); War for Paradis (ch. 106-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_marlowe_freudenberg",
+      "universe_id": "attack_on_titan",
+      "name": "Marlowe Freudenberg",
+      "canonical_version": "Manga canon, Return to Shiganshina: Survey Corps recruit",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 2,
+        "strategist": 3,
+        "attacker": 3,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Marlowe",
+        "Marlo Freudenberg"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Uprising arc (ch. 51-70); Return to Shiganshina (ch. 70-84)",
+          "summary": "Power 3: capable soldier. Attacker 3. Captain 2. Strategist 3: principled analysis. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc (ch. 51-70); Return to Shiganshina (ch. 70-84)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_boris_feulner",
+      "universe_id": "attack_on_titan",
+      "name": "Boris Feulner",
+      "canonical_version": "Manga canon: Military Police officer",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Boris"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Uprising arc",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_dennis_aiblinger",
+      "universe_id": "attack_on_titan",
+      "name": "Dennis Aiblinger",
+      "canonical_version": "Manga canon: Military Police officer",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Dennis"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Uprising arc",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_roger",
+      "universe_id": "attack_on_titan",
+      "name": "Roger",
+      "canonical_version": "Manga canon: Military Police officer",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Roger"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Uprising arc",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_roeg",
+      "universe_id": "attack_on_titan",
+      "name": "Roeg",
+      "canonical_version": "Manga canon, Titan form: Military Police officer turned Pure Titan",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Roeg (Titan)"
+      ],
+      "species": "non_human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Uprising arc / Titan outbreak",
+          "summary": "Power 2: small Pure Titan. Attacker 2. Tank 1. Captain 0, Strategist 0, Assassin 1, Support 0, Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc / Titan outbreak"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_waltz",
+      "universe_id": "attack_on_titan",
+      "name": "Waltz",
+      "canonical_version": "Manga canon: Military Police officer",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Waltz"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Uprising arc",
+          "summary": "Power 1: no meaningful combat shown. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_duran",
+      "universe_id": "attack_on_titan",
+      "name": "Duran",
+      "canonical_version": "Manga canon: Military Police officer",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Duran"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Uprising arc",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_dot_pixis",
+      "universe_id": "attack_on_titan",
+      "name": "Dot Pixis",
+      "canonical_version": "Manga canon, Battle of Trost: Garrison commander",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 4,
+        "strategist": 4,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Dot Pyxis",
+        "Pixis"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Battle of Trost (ch. 11-14); Uprising arc (ch. 51-70)",
+          "summary": "Power 3: capable commander and soldier. Captain 4: commands the Garrison and the Trost defence. Strategist 4: plans the counterattack and the coup. Attacker 2. Tank 1. Assassin 1. Support 2: morale and coordination. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 11-14); Uprising arc (ch. 51-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_hannes",
+      "universe_id": "attack_on_titan",
+      "name": "Hannes",
+      "canonical_version": "Manga canon, Battle of Trost: Garrison soldier",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 3,
+        "tank": 2,
+        "assassin": 2,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Hannes"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Fall of Wall Maria (ch. 1-2); Battle of Trost (ch. 11-14)",
+          "summary": "Power 3: experienced soldier. Attacker 3. Tank 2. Assassin 2. Captain 2. Strategist 2. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Fall of Wall Maria (ch. 1-2); Battle of Trost (ch. 11-14)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_rico_brzenska",
+      "universe_id": "attack_on_titan",
+      "name": "Rico Brzenska",
+      "canonical_version": "Manga canon, Battle of Trost: Garrison squad leader",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 3,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Rico"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Battle of Trost (ch. 11-14); War for Paradis (ch. 106-139)",
+          "summary": "Power 3. Captain 2: leads a squad. Attacker 3: blade and gear. Strategist 2. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 11-14); War for Paradis (ch. 106-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_ian_dietrich",
+      "universe_id": "attack_on_titan",
+      "name": "Ian Dietrich",
+      "canonical_version": "Manga canon, Battle of Trost: Garrison squad leader",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 3,
+        "tank": 2,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Ian"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Battle of Trost (ch. 11-14)",
+          "summary": "Power 3. Captain 2. Attacker 3. Tank 2. Strategist 2. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 11-14)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_mitabi_jarnach",
+      "universe_id": "attack_on_titan",
+      "name": "Mitabi Jarnach",
+      "canonical_version": "Manga canon, Battle of Trost: Garrison soldier",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 1,
+        "strategist": 2,
+        "attacker": 3,
+        "tank": 2,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Mitabi"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Battle of Trost (ch. 11-14)",
+          "summary": "Power 3. Attacker 3. Tank 2. Captain 1. Strategist 2. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 11-14)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_kitz_weilman",
+      "universe_id": "attack_on_titan",
+      "name": "Kitz Weilman",
+      "canonical_version": "Manga canon, Battle of Trost: Garrison officer",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Kitz Woermann",
+        "Kitz"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Battle of Trost (ch. 11-14)",
+          "summary": "Power 2. Captain 2: commands a detachment. Strategist 2. Attacker 2. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 11-14)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_anka_rheinberger",
+      "universe_id": "attack_on_titan",
+      "name": "Anka Rheinberger",
+      "canonical_version": "Manga canon, Battle of Trost: Pixis's aide",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 2,
+        "attacker": 1,
+        "tank": 1,
+        "assassin": 1,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Anka"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Battle of Trost (ch. 11-14)",
+          "summary": "Power 2: trained soldier. Support 2: coordination and communication. Captain 1. Strategist 2. Attacker 1. Tank 1. Assassin 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 11-14)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_gustav",
+      "universe_id": "attack_on_titan",
+      "name": "Gustav",
+      "canonical_version": "Manga canon, Battle of Trost: Garrison soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Gustav"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Battle of Trost (ch. 11-14)",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 11-14)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_phil",
+      "universe_id": "attack_on_titan",
+      "name": "Phil",
+      "canonical_version": "Manga canon: Garrison soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Phil"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Garrison roster",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Garrison roster"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_fugo",
+      "universe_id": "attack_on_titan",
+      "name": "Fugo",
+      "canonical_version": "Manga canon: Garrison soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Fugo"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Garrison roster",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Garrison roster"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_keith_shadis",
+      "universe_id": "attack_on_titan",
+      "name": "Keith Shadis",
+      "canonical_version": "Manga canon, pre-series and 104th training: instructor and former Survey Corps commander",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 4,
+        "strategist": 2,
+        "attacker": 3,
+        "tank": 2,
+        "assassin": 1,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Keith Sadies",
+        "Shadis"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: 104th Training Corps arc (ch. 2-3); Uprising arc (ch. 71)",
+          "summary": "Power 3: experienced soldier. Captain 4: commands the Training Corps and previously the Survey Corps. Strategist 2: rigid rather than inventive. Attacker 3. Tank 2. Assassin 1. Support 2: training and morale. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: 104th Training Corps arc (ch. 2-3); Uprising arc (ch. 71)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_marco_bott",
+      "universe_id": "attack_on_titan",
+      "name": "Marco Bott",
+      "canonical_version": "Manga canon, Battle of Trost: 104th cadet",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Marco Bodt"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Battle of Trost (ch. 3-18)",
+          "summary": "Power 2: trained cadet. Captain 2: squad coordination. Strategist 2. Attacker 2. Tank 1. Assassin 1. Support 2: teamwork and morale. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 3-18)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_thomas_wagner",
+      "universe_id": "attack_on_titan",
+      "name": "Thomas Wagner",
+      "canonical_version": "Manga canon, Battle of Trost: 104th cadet",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Thomas"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Battle of Trost (ch. 3-14)",
+          "summary": "Power 2: trained cadet. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 3-14)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_mina_carolina",
+      "universe_id": "attack_on_titan",
+      "name": "Mina Carolina",
+      "canonical_version": "Manga canon, Battle of Trost: 104th cadet",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Mina"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Battle of Trost (ch. 3-14)",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 3-14)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_nac_tias",
+      "universe_id": "attack_on_titan",
+      "name": "Nac Tias",
+      "canonical_version": "Manga canon, Battle of Trost: 104th cadet",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Nac"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Battle of Trost (ch. 3-14)",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 3-14)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_mylius_zeramuski",
+      "universe_id": "attack_on_titan",
+      "name": "Mylius Zeramuski",
+      "canonical_version": "Manga canon, Battle of Trost: 104th cadet",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Mylius"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Battle of Trost (ch. 3-14)",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 3-14)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_hannah_diamant",
+      "universe_id": "attack_on_titan",
+      "name": "Hannah Diamant",
+      "canonical_version": "Manga canon, Battle of Trost: 104th cadet",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Hannah"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Battle of Trost (ch. 3-14)",
+          "summary": "Power 1: cadet with no meaningful combat demonstrated. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 3-14)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_franz_kefka",
+      "universe_id": "attack_on_titan",
+      "name": "Franz Kefka",
+      "canonical_version": "Manga canon, Battle of Trost: 104th cadet",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Franz"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Battle of Trost (ch. 3-14)",
+          "summary": "Power 1: no meaningful combat demonstrated. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 3-14)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_ruth_d_kline",
+      "universe_id": "attack_on_titan",
+      "name": "Ruth D. Kline",
+      "canonical_version": "Manga canon, Battle of Trost: 104th cadet",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Ruth"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Battle of Trost (ch. 3-14)",
+          "summary": "Power 1: no meaningful combat demonstrated. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 3-14)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_tom",
+      "universe_id": "attack_on_titan",
+      "name": "Tom",
+      "canonical_version": "Manga canon, Battle of Trost: 104th cadet",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Tom"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Battle of Trost (ch. 3-14)",
+          "summary": "Power 1: no meaningful combat demonstrated. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 3-14)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_claude_duvalier",
+      "universe_id": "attack_on_titan",
+      "name": "Claude Duvalier",
+      "canonical_version": "Manga canon, 104th Training Corps: cadet",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Claude"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: 104th Training Corps arc (ch. 2-3)",
+          "summary": "Power 2: trained cadet with limited shown feats. All role fits 0: no canon event or statement supports a role."
+        }
+      ],
+      "source_references": [
+        "Manga: 104th Training Corps arc (ch. 2-3)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_calvi",
+      "universe_id": "attack_on_titan",
+      "name": "Calvi",
+      "canonical_version": "Manga canon, Marley arc: Marleyan commander",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 3,
+        "strategist": 2,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Calvi"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Marley arc (ch. 91-105)",
+          "summary": "Power 2: officer. Captain 3: commands forces. Strategist 2. Attacker 2. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 91-105)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_koslow",
+      "universe_id": "attack_on_titan",
+      "name": "Koslow",
+      "canonical_version": "Manga canon, Marley arc: Marleyan officer",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Koslow"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Marley arc (ch. 91-105)",
+          "summary": "Power 2. Captain 2. Strategist 2. Attacker 2. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 91-105)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_carlo",
+      "universe_id": "attack_on_titan",
+      "name": "Carlo",
+      "canonical_version": "Manga canon, Marley arc: Marleyan soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Carlo"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Marley arc",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_muller",
+      "universe_id": "attack_on_titan",
+      "name": "Muller",
+      "canonical_version": "Manga canon, Marley arc: Marleyan officer",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Muller"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Marley arc",
+          "summary": "Power 2. Captain 2. Strategist 2. Attacker 2. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_gross",
+      "universe_id": "attack_on_titan",
+      "name": "Gross",
+      "canonical_version": "Manga canon, Marley flashback: Public Security officer",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 2,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Gross"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Grisha flashback (ch. 86-89)",
+          "summary": "Power 2: armed officer. Captain 2: commands guards. Strategist 2. Attacker 2. Assassin 2: targeted cruelty and disposal. Tank 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Grisha flashback (ch. 86-89)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_roderich",
+      "universe_id": "attack_on_titan",
+      "name": "Roderich",
+      "canonical_version": "Manga canon, Uprising arc: nobleman",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Roderich"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Uprising arc (ch. 51-70)",
+          "summary": "Power 1: no combat shown. Captain 2: noble influence. Strategist 2: court politics. Support 1. Attacker 0, Tank 0, Assassin 0, Healer 0: no combat evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc (ch. 51-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_urklyn_reiss",
+      "universe_id": "attack_on_titan",
+      "name": "Urklyn Reiss",
+      "canonical_version": "Manga canon, pre-series: Reiss child",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Urklyn"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Uprising arc flashback (ch. 65-70)",
+          "summary": "Power 1: a child, no combat. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc flashback (ch. 65-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_florian_reiss",
+      "universe_id": "attack_on_titan",
+      "name": "Florian Reiss",
+      "canonical_version": "Manga canon, pre-series: Reiss child",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Florian"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Uprising arc flashback (ch. 65-70)",
+          "summary": "Power 1: a child, no combat. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc flashback (ch. 65-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_abel_reiss",
+      "universe_id": "attack_on_titan",
+      "name": "Abel Reiss",
+      "canonical_version": "Manga canon, pre-series: Reiss child",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Abel"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Uprising arc flashback (ch. 65-70)",
+          "summary": "Power 1: a child, no combat. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc flashback (ch. 65-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_dirk_reiss",
+      "universe_id": "attack_on_titan",
+      "name": "Dirk Reiss",
+      "canonical_version": "Manga canon, pre-series: Reiss child",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Dirk"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Uprising arc flashback (ch. 65-70)",
+          "summary": "Power 1: a child, no combat. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc flashback (ch. 65-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_fine_tybur",
+      "universe_id": "attack_on_titan",
+      "name": "Fine Tybur",
+      "canonical_version": "Manga canon, Marley arc: Tybur family member",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Fine"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Marley arc (ch. 97-100)",
+          "summary": "Power 1: no combat shown. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 97-100)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_alois_tybur",
+      "universe_id": "attack_on_titan",
+      "name": "Alois Tybur",
+      "canonical_version": "Manga canon, Marley arc: Tybur family member",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Alois"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Marley arc (ch. 97-100)",
+          "summary": "Power 1: no combat shown. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 97-100)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_bruno_tybur",
+      "universe_id": "attack_on_titan",
+      "name": "Bruno Tybur",
+      "canonical_version": "Manga canon, Marley arc: Tybur family member",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Bruno"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Marley arc (ch. 97-100)",
+          "summary": "Power 1: no combat shown. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 97-100)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_rico_tybur",
+      "universe_id": "attack_on_titan",
+      "name": "Rico Tybur",
+      "canonical_version": "Manga canon, Marley arc: Tybur family member",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Rico Tybur"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Marley arc (ch. 97-100)",
+          "summary": "Power 1: no combat shown. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 97-100)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_sheena_fritz",
+      "universe_id": "attack_on_titan",
+      "name": "Sheena Fritz",
+      "canonical_version": "Manga canon, historical: daughter of Ymir Fritz and the ancient King Fritz",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Sheena"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: final battle (ch. 122)",
+          "summary": "Power 2: inherited Titan power by consuming Ymir's remains (ch. 122); no combat feats shown. All role fits 0: inheritance only, no demonstrated role."
+        }
+      ],
+      "source_references": [
+        "Manga: final battle (ch. 122)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_rose_fritz",
+      "universe_id": "attack_on_titan",
+      "name": "Rose Fritz",
+      "canonical_version": "Manga canon, historical: daughter of Ymir Fritz and the ancient King Fritz",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Rose"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: final battle (ch. 122)",
+          "summary": "Power 2: inherited Titan power by consuming Ymir's remains (ch. 122); no combat feats shown. All role fits 0: inheritance only, no demonstrated role."
+        }
+      ],
+      "source_references": [
+        "Manga: final battle (ch. 122)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_maria_fritz",
+      "universe_id": "attack_on_titan",
+      "name": "Maria Fritz",
+      "canonical_version": "Manga canon, historical: daughter of Ymir Fritz and the ancient King Fritz",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Maria"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: final battle (ch. 122)",
+          "summary": "Power 2: inherited Titan power by consuming Ymir's remains (ch. 122); no combat feats shown. All role fits 0: inheritance only, no demonstrated role."
+        }
+      ],
+      "source_references": [
+        "Manga: final battle (ch. 122)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_fritz_ancient",
+      "universe_id": "attack_on_titan",
+      "name": "Fritz",
+      "canonical_version": "Manga canon, historical: ancient Eldian king",
+      "rarity": "Common",
+      "power": 3,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 2,
+        "tank": 0,
+        "assassin": 0,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "King Fritz (ancient)"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Marley arc (ch. 86-89); final battle (ch. 130-139)",
+          "summary": "Power 3: commands the first Titans through Ymir; personal combat unshown. Captain 2: king. Strategist 2. Attacker 2: Titan forces. Support 1. Tank 0, Assassin 0, Healer 0: no personal combat evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 86-89); final battle (ch. 130-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_fritz_figurehead",
+      "universe_id": "attack_on_titan",
+      "name": "Fritz (Figurehead)",
+      "canonical_version": "Manga canon, Uprising arc: puppet king",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Fritz (Puppet King)"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Uprising arc (ch. 51-70)",
+          "summary": "Power 1: no combat shown. Captain 1: symbolic authority only. Strategist 1: ceremonial role. Attacker 0, Tank 0, Assassin 0, Support 0, Healer 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc (ch. 51-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_ellie",
+      "universe_id": "attack_on_titan",
+      "name": "Ellie",
+      "canonical_version": "Manga canon: Paradis civilian",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Ellie"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Paradis civilian scenes",
+          "summary": "Power 1: no combat shown. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Paradis civilian scenes"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_artur_blouse",
+      "universe_id": "attack_on_titan",
+      "name": "Artur Blouse",
+      "canonical_version": "Manga canon: Dauper hunter and Sasha's father",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 2,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Artur Braus",
+        "Sasha's father"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Clash of the Titans (ch. 36)",
+          "summary": "Power 2: experienced hunter. Attacker 2: bow hunting. Captain 2: community leadership. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Clash of the Titans (ch. 36)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_kaya",
+      "universe_id": "attack_on_titan",
+      "name": "Kaya",
+      "canonical_version": "Manga canon, Clash of the Titans: Blouse village child",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Kaya"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Clash of the Titans (ch. 36)",
+          "summary": "Power 1: a child, no combat. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Clash of the Titans (ch. 36)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_ralph",
+      "universe_id": "attack_on_titan",
+      "name": "Ralph",
+      "canonical_version": "Manga canon, Uprising arc: First Interior Squad soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 2,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Ralph"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Uprising arc (ch. 51-70)",
+          "summary": "Power 2: armed Interior Squad soldier. Attacker 2: participates in violence against prisoners. Assassin 2: involved in a targeted killing. Tank 1. Captain 1. Strategist 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc (ch. 51-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_djel_sannes",
+      "universe_id": "attack_on_titan",
+      "name": "Djel Sannes",
+      "canonical_version": "Manga canon, Uprising arc: Interior Squad interrogator",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 2,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Djel Sannes"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Uprising arc (ch. 51-70)",
+          "summary": "Power 2: armed officer. Assassin 2: targeted disposal. Captain 2. Strategist 2. Attacker 2. Tank 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc (ch. 51-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_gerald",
+      "universe_id": "attack_on_titan",
+      "name": "Gerald",
+      "canonical_version": "Manga canon: Paradis civilian",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Gerald"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Paradis civilian scenes",
+          "summary": "Power 1: no combat shown. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Paradis civilian scenes"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_aurille",
+      "universe_id": "attack_on_titan",
+      "name": "Aurille",
+      "canonical_version": "Manga canon: Paradis civilian",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Aurille"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Paradis civilian scenes",
+          "summary": "Power 1: no combat shown. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Paradis civilian scenes"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_deltoff",
+      "universe_id": "attack_on_titan",
+      "name": "Deltoff",
+      "canonical_version": "Manga canon: Paradis civilian",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Deltoff"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Paradis civilian scenes",
+          "summary": "Power 1: no combat shown. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Paradis civilian scenes"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_flegel_reeves",
+      "universe_id": "attack_on_titan",
+      "name": "Flegel Reeves",
+      "canonical_version": "Manga canon, Uprising arc: Reeves Company heir",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Flegel"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Uprising arc (ch. 51-70)",
+          "summary": "Power 1: no combat shown. Captain 2: company leadership. Strategist 2: logistics. Support 2: transport and supplies. Attacker 0, Tank 0, Assassin 0, Healer 0: no combat evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc (ch. 51-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_roy",
+      "universe_id": "attack_on_titan",
+      "name": "Roy",
+      "canonical_version": "Manga canon, Uprising arc: journalist",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Roy"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Uprising arc (ch. 51-70)",
+          "summary": "Power 1: no combat. Support 2: information and communication. Captain 1. Strategist 1. Attacker 0, Tank 0, Assassin 0, Healer 0: no combat evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc (ch. 51-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_peaure",
+      "universe_id": "attack_on_titan",
+      "name": "Peaure",
+      "canonical_version": "Manga canon, Uprising arc: journalist",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Peaure"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Uprising arc (ch. 51-70)",
+          "summary": "Power 1: no combat. Support 2: information. Captain 1. Strategist 1. Attacker 0, Tank 0, Assassin 0, Healer 0: no combat evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc (ch. 51-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_niccolo",
+      "universe_id": "attack_on_titan",
+      "name": "Niccolo",
+      "canonical_version": "Manga canon, final arc: Marleyan cook",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 2,
+        "healer": 1
+      },
+      "aliases": [
+        "Niccolo"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: War for Paradis (ch. 106-139)",
+          "summary": "Power 1: no combat. Support 2: morale and logistics through cooking. Healer 1: basic food care and first aid. Captain 1. Strategist 1. Attacker 0, Tank 0, Assassin 0: no combat evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: War for Paradis (ch. 106-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_lisa_blouse",
+      "universe_id": "attack_on_titan",
+      "name": "Lisa Blouse",
+      "canonical_version": "Manga canon: Sasha's mother",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Lisa Braus"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Clash of the Titans (ch. 36)",
+          "summary": "Power 1: no combat shown. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Clash of the Titans (ch. 36)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_marie_dok",
+      "universe_id": "attack_on_titan",
+      "name": "Marie Dok",
+      "canonical_version": "Manga canon: Nile Dok's wife",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Marie"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Uprising arc",
+          "summary": "Power 1: no combat shown. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_dimo_reeves",
+      "universe_id": "attack_on_titan",
+      "name": "Dimo Reeves",
+      "canonical_version": "Manga canon, Uprising arc: Reeves Company owner",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Dimo"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Uprising arc (ch. 51-70)",
+          "summary": "Power 1: no combat. Captain 2: business leadership. Strategist 2: logistics and negotiation. Support 2: transport. Attacker 0, Tank 0, Assassin 0, Healer 0: no combat evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc (ch. 51-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_dan",
+      "universe_id": "attack_on_titan",
+      "name": "Dan",
+      "canonical_version": "Manga canon: Paradis civilian",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Dan"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Paradis civilian scenes",
+          "summary": "Power 1: no combat shown. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Paradis civilian scenes"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_jim",
+      "universe_id": "attack_on_titan",
+      "name": "Jim",
+      "canonical_version": "Manga canon: Paradis civilian",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Jim"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Paradis civilian scenes",
+          "summary": "Power 1: no combat shown. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Paradis civilian scenes"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_nick",
+      "universe_id": "attack_on_titan",
+      "name": "Nick",
+      "canonical_version": "Manga canon, Uprising arc: Wall priest",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 2,
+        "strategist": 1,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Minister Nick",
+        "Nick"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Uprising arc (ch. 51-70)",
+          "summary": "Power 1: no combat. Captain 2: religious authority. Support 2: keeper of secrets and coordination. Strategist 1. Attacker 0, Tank 0, Assassin 0, Healer 0: no combat evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc (ch. 51-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_sunny_springer",
+      "universe_id": "attack_on_titan",
+      "name": "Sunny Springer",
+      "canonical_version": "Manga canon, Clash of the Titans: Connie's sibling",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Sunny"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Clash of the Titans (ch. 35-50)",
+          "summary": "Power 1: a child, no combat as a human. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Clash of the Titans (ch. 35-50)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_martin_springer",
+      "universe_id": "attack_on_titan",
+      "name": "Martin Springer",
+      "canonical_version": "Manga canon, Clash of the Titans: Connie's sibling",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Martin"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Clash of the Titans (ch. 35-50)",
+          "summary": "Power 1: a child, no combat as a human. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Clash of the Titans (ch. 35-50)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_alma",
+      "universe_id": "attack_on_titan",
+      "name": "Alma",
+      "canonical_version": "Manga canon: Historia's mother",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Alma"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Uprising arc flashback (ch. 65-70)",
+          "summary": "Power 1: no combat shown. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Uprising arc flashback (ch. 65-70)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_carla_yeager",
+      "universe_id": "attack_on_titan",
+      "name": "Carla Yeager",
+      "canonical_version": "Manga canon, Fall of Wall Maria: Eren's mother",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Carla"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Fall of Wall Maria (ch. 1-2)",
+          "summary": "Power 1: no combat shown. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Fall of Wall Maria (ch. 1-2)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_ackerman_father",
+      "universe_id": "attack_on_titan",
+      "name": "Ackerman",
+      "canonical_version": "Manga canon, pre-series: Mikasa's father",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Mikasa's father"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Mikasa flashback (ch. 6)",
+          "summary": "Power 1: no combat shown; stabbed immediately when traffickers attacked. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Mikasa flashback (ch. 6)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_kuchel_ackerman",
+      "universe_id": "attack_on_titan",
+      "name": "Kuchel Ackerman",
+      "canonical_version": "Manga canon, pre-series: Levi's mother",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Kuchel"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: No Regrets / Uprising flashback",
+          "summary": "Power 1: no combat shown. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: No Regrets / Uprising flashback"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_leonhart_father",
+      "universe_id": "attack_on_titan",
+      "name": "Leonhart",
+      "canonical_version": "Manga canon, Marley flashback: Annie's father",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Annie's father"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Marley arc flashback (ch. 97-105)",
+          "summary": "Power 2: trained martial artist. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc flashback (ch. 97-105)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_finger_father",
+      "universe_id": "attack_on_titan",
+      "name": "Finger",
+      "canonical_version": "Manga canon, Marley arc: Pieck's father",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Pieck's father"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Marley arc",
+          "summary": "Power 1: no combat shown. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_karina_braun",
+      "universe_id": "attack_on_titan",
+      "name": "Karina Braun",
+      "canonical_version": "Manga canon, Marley arc: Reiner's mother",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Karina"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Marley arc (ch. 91-105)",
+          "summary": "Power 1: no combat shown. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 91-105)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_yeager_grandfather",
+      "universe_id": "attack_on_titan",
+      "name": "Yeager",
+      "canonical_version": "Manga canon, Marley flashback: Grisha's father",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Grisha's father"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Grisha flashback (ch. 86-89)",
+          "summary": "Power 1: no combat shown. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Grisha flashback (ch. 86-89)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_ramzi",
+      "universe_id": "attack_on_titan",
+      "name": "Ramzi",
+      "canonical_version": "Manga canon, Marley arc: refugee child",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Ramzi"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Marley arc (ch. 91-105)",
+          "summary": "Power 1: a child, no combat. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 91-105)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_halil",
+      "universe_id": "attack_on_titan",
+      "name": "Halil",
+      "canonical_version": "Manga canon, Marley arc: refugee child",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Halil"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Marley arc (ch. 91-105)",
+          "summary": "Power 1: a child, no combat. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 91-105)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_ymir_jaw",
+      "universe_id": "attack_on_titan",
+      "name": "Ymir",
+      "canonical_version": "Manga canon, Clash of the Titans: Jaw Titan inheritor",
+      "rarity": "Uncommon",
+      "power": 4,
+      "fit": {
+        "captain": 2,
+        "strategist": 2,
+        "attacker": 3,
+        "tank": 3,
+        "assassin": 2,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Jaw Titan",
+        "Ymir (Jaw Titan)"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Clash of the Titans (ch. 35-50)",
+          "summary": "Power 4: Jaw Titan; kills multiple Titans at Utgard. Attacker 3: claws and speed. Tank 3: regeneration. Assassin 2: agile flanking. Captain 2. Strategist 2. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Clash of the Titans (ch. 35-50)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_grice",
+      "universe_id": "attack_on_titan",
+      "name": "Grice",
+      "canonical_version": "Manga canon, Grisha flashback: Eldian Restorationist",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 2,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Grice"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Grisha flashback (ch. 86-88)",
+          "summary": "Power 2: organizer in the Restorationists, no combat shown. Strategist 2: recruitment and covert planning. Support 2: connects Grisha to the movement. Captain 1. Attacker 0, Tank 0, Assassin 0, Healer 0: no combat evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Grisha flashback (ch. 86-88)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_faye_yeager",
+      "universe_id": "attack_on_titan",
+      "name": "Faye Yeager",
+      "canonical_version": "Manga canon, Marley flashback: Grisha's sister",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Faye"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Grisha flashback (ch. 86-89)",
+          "summary": "Power 1: a child, no combat. All role fits 0: no evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Grisha flashback (ch. 86-89)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_griez",
+      "universe_id": "attack_on_titan",
+      "name": "Griez",
+      "canonical_version": "Manga canon, Marley arc: Volunteer soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Griez"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Marley arc",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_ogweno",
+      "universe_id": "attack_on_titan",
+      "name": "Ogweno",
+      "canonical_version": "Manga canon, Marley arc: foreign ambassador",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 1,
+        "strategist": 2,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Ogweno"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Marley arc (ch. 97-100)",
+          "summary": "Power 1: no combat shown. Strategist 2: diplomatic negotiation. Support 2: international coordination. Captain 1. Attacker 0, Tank 0, Assassin 0, Healer 0: no combat evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 97-100)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_nambia",
+      "universe_id": "attack_on_titan",
+      "name": "Nambia",
+      "canonical_version": "Manga canon, Marley arc: foreign ambassador",
+      "rarity": "Common",
+      "power": 1,
+      "fit": {
+        "captain": 1,
+        "strategist": 2,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Nambia"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Marley arc (ch. 97-100)",
+          "summary": "Power 1: no combat shown. Strategist 2: diplomatic negotiation. Support 2: international coordination. Captain 1. Attacker 0, Tank 0, Assassin 0, Healer 0: no combat evidence."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 97-100)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_floch_forster",
+      "universe_id": "attack_on_titan",
+      "name": "Floch Forster",
+      "canonical_version": "Manga canon, final arc: Yeagerist leader",
+      "rarity": "Uncommon",
+      "power": 3,
+      "fit": {
+        "captain": 3,
+        "strategist": 2,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 2,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Floch"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "A",
+          "source_ref": "Manga: Return to Shiganshina (ch. 70-84); War for Paradis (ch. 106-139)",
+          "summary": "Power 3: trained soldier. Captain 3: leads the Yeagerists. Strategist 2: opportunistic rather than deep. Attacker 2. Tank 1. Assassin 2. Support 2: coordination. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Return to Shiganshina (ch. 70-84); War for Paradis (ch. 106-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_louise",
+      "universe_id": "attack_on_titan",
+      "name": "Louise",
+      "canonical_version": "Manga canon, final arc: Yeagerist soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Louise"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: War for Paradis (ch. 106-139)",
+          "summary": "Power 2: trained soldier. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: War for Paradis (ch. 106-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_wim",
+      "universe_id": "attack_on_titan",
+      "name": "Wim",
+      "canonical_version": "Manga canon, final arc: Yeagerist soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Wim"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: War for Paradis (ch. 106-139)",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: War for Paradis (ch. 106-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_holger",
+      "universe_id": "attack_on_titan",
+      "name": "Holger",
+      "canonical_version": "Manga canon, final arc: Yeagerist soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Holger"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: War for Paradis (ch. 106-139)",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: War for Paradis (ch. 106-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_surma",
+      "universe_id": "attack_on_titan",
+      "name": "Surma",
+      "canonical_version": "Manga canon, final arc: Yeagerist soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Surma"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: War for Paradis (ch. 106-139)",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: War for Paradis (ch. 106-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_samuel",
+      "universe_id": "attack_on_titan",
+      "name": "Samuel",
+      "canonical_version": "Manga canon, final arc: Yeagerist soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Samuel"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: War for Paradis (ch. 106-139)",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: War for Paradis (ch. 106-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_daz",
+      "universe_id": "attack_on_titan",
+      "name": "Daz",
+      "canonical_version": "Manga canon, final arc: Yeagerist soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Daz"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: War for Paradis (ch. 106-139)",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: War for Paradis (ch. 106-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_oliver",
+      "universe_id": "attack_on_titan",
+      "name": "Oliver",
+      "canonical_version": "Manga canon, final arc: Yeagerist soldier",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 1,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 1,
+        "healer": 0
+      },
+      "aliases": [
+        "Oliver"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: War for Paradis (ch. 106-139)",
+          "summary": "Power 2. Attacker 2. Captain 1. Strategist 1. Tank 1. Assassin 1. Support 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: War for Paradis (ch. 106-139)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_udo",
+      "universe_id": "attack_on_titan",
+      "name": "Udo",
+      "canonical_version": "Manga canon, Marley arc: Warrior candidate",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 1,
+        "strategist": 3,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 1,
+        "support": 2,
+        "healer": 0
+      },
+      "aliases": [
+        "Udo"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Marley arc (ch. 91-105)",
+          "summary": "Power 2: trained candidate, no Titan. Strategist 3: perceptive analysis and intelligence. Support 2: information relay. Attacker 2. Captain 1. Tank 1. Assassin 1. Healer 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 91-105)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_zofia",
+      "universe_id": "attack_on_titan",
+      "name": "Zofia",
+      "canonical_version": "Manga canon, Marley arc: Warrior candidate",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 0,
+        "tank": 0,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Zofia"
+      ],
+      "species": "human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Marley arc (ch. 91-105)",
+          "summary": "Power 2: trained Warrior candidate; no combat shown before being killed by debris in Liberio. All role fits 0: no demonstrated combat role."
+        }
+      ],
+      "source_references": [
+        "Manga: Marley arc (ch. 91-105)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_sonny",
+      "universe_id": "attack_on_titan",
+      "name": "Sonny",
+      "canonical_version": "Manga canon, Battle of Trost: captured Titan",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Sonny"
+      ],
+      "species": "non_human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Battle of Trost (ch. 18-20)",
+          "summary": "Power 2: small Pure Titan. Attacker 2. Tank 1: regeneration. All other roles 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 18-20)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_bean",
+      "universe_id": "attack_on_titan",
+      "name": "Bean",
+      "canonical_version": "Manga canon, Battle of Trost: captured Titan",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Bean"
+      ],
+      "species": "non_human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "B",
+          "source_ref": "Manga: Battle of Trost (ch. 18-20)",
+          "summary": "Power 2: small Pure Titan. Attacker 2. Tank 1: regeneration. All other roles 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Battle of Trost (ch. 18-20)"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_peering_titan",
+      "universe_id": "attack_on_titan",
+      "name": "Peering Titan",
+      "canonical_version": "Manga canon: identified Pure Titan",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Peering Titan"
+      ],
+      "species": "non_human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Titan encounters",
+          "summary": "Power 2: Pure Titan. Attacker 2. Tank 1: regeneration. All other roles 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Titan encounters"
+      ],
+      "revision_ref": "aot-import-1"
+    },
+    {
+      "character_id": "attack_on_titan_talking_titan",
+      "universe_id": "attack_on_titan",
+      "name": "Talking Titan",
+      "canonical_version": "Manga canon, Ilse's Notebook: Pure Titan that speaks",
+      "rarity": "Common",
+      "power": 2,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 2,
+        "tank": 1,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "aliases": [
+        "Talking Titan"
+      ],
+      "species": "non_human",
+      "evidence": [
+        {
+          "target": "power",
+          "grade": "C",
+          "source_ref": "Manga: Ilse's Notebook (side story)",
+          "summary": "Power 2: Pure Titan. Attacker 2. Tank 1: regeneration. All other roles 0."
+        }
+      ],
+      "source_references": [
+        "Manga: Ilse's Notebook (side story)"
+      ],
+      "revision_ref": "aot-import-1"
+    }
+  ]
+}

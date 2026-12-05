@@ -1,0 +1,1336 @@
+Below is a '''list of characters''' that appear originally in the ''[[Attack on Titan (Manga)|Attack on Titan]]'' manga.
+
+See also the [[Attack on Titan Character Encyclopedia/Survey Corps|list of minor characters]] from ''[[Attack on Titan Character Encyclopedia]]'', as well as [[Attack on Titan Character Encyclopedia FINAL/Survey Corps|the one]] from ''[[Attack on Titan Character Encyclopedia FINAL]]''.
+
+{{Characters Navigation
+| Color Guide =
+{{CharacterBox Main|
+{{CharacterBox
+| Name   = Survey Corps
+| Group  = Survey Corps
+| Nolink
+}}
+{{CharacterBox
+| Name   = Military Police
+| Group  = Military Police Brigade
+| Nolink
+}}
+{{CharacterBox
+| Name   = Garrison
+| Group  = Garrison
+| Nolink
+}}
+{{CharacterBox
+| Name   = Training Corps
+| Group  = Training Corps
+| Nolink
+}}
+{{CharacterBox
+| Name   = Marleyan military
+| Group  = Marley
+| Nolink
+}}
+{{CharacterBox
+| Name   = Military
+| Group  = Military
+| Nolink
+}}
+{{CharacterBox
+| Name   = Nobility
+| Group  = Nobility
+| Nolink
+}}
+{{CharacterBox
+| Name   = Civilians
+| Group  = Civilians
+| Nolink
+}}
+{{CharacterBox
+| Name   = Yeagerists
+| Group  = Yeagerists
+| Nolink
+}}
+{{CharacterBox
+| Name   = Titans
+| Group  = Titans
+| Nolink
+}}
+{{CharacterBox
+| Name   = Legends
+| Group  = Legends
+| Nolink
+}}
+}}
+|[[#Survey Corps|Survey Corps]] {{dot}} [[#Military Police Brigade|Military Police Brigade]] {{dot}} [[#Garrison|Garrison]] {{dot}} [[#Training Corps|Training Corps]] {{dot}} [[#Marleyan military|Marleyan military]] {{dot}} [[#Military|Military]] {{dot}} [[#Nobility|Nobility]] {{dot}} [[#Civilians|Civilians]] {{dot}}[[#Yeagerists|Yeagerists]]{{dot}} [[#Titans|Titans]] {{dot}} [[#Legends|Legends]] {{dot}} [[#Non-Canon|Non-Canon]]
+}}
+
+== [[Survey Corps]] ==
+{{CharacterBox Main|
+{{CharacterBox
+| Image  = 
+| Name   = Buchwald
+| Status = Alive
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = 
+| Name   = Lima
+| Status = Unknown
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Lauda character image.png
+| Name   = Lauda
+| Status = Unknown
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Rashad character image.png
+| Name   = Rashad
+| Status = Unknown
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Thomas character image.png
+| Name   = Thomas
+| Status = Unknown
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Hange Zoë character image.png
+| Name   = Hange Zoë
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Varis character image (Titan).png
+| Name   = Varis
+| Status = Deceased
+| Group  = Titans
+}}
+{{CharacterBox
+| Image  = Sasha Blouse character image.png
+| Name   = Sasha Blouse
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Lobov character image.png
+| Name   = Lobov
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Erwin Smith character image.png
+| Name   = Erwin Smith
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Sandra character image.png
+| Name   = Sandra
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Gordon character image.png
+| Name   = Gordon
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Marlowe Freudenberg character image.png
+| Name   = Marlowe Freudenberg
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Dirk character image.png
+| Name   = Dirk
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Marlene character image.png
+| Name   = Marlene
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Klaus character image.png
+| Name   = Klaus
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Harold character image.png
+| Name   = Harold
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Moblit Berner character image.png
+| Name   = Moblit Berner
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Abel character image.png
+| Name   = Abel
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Keiji character image.png
+| Name   = Keiji
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Nifa character image.png
+| Name   = Nifa
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Nanaba character image.png
+| Name   = Nanaba
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Gelgar character image.png
+| Name   = Gelgar
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Henning character image.png
+| Name   = Henning
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Lynne character image.png
+| Name   = Lynne
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Mike Zacharias character image.png
+| Name   = Mike Zacharias
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Charlotte character image.png
+| Name   = Charlotte
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Oluo Bozado character image.png
+| Name   = Oluo Bozado
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Petra Ral character image.png
+| Name   = Petra Ral
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Eld Jinn character image.png
+| Name   = Eld Jinn
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Gunther Schultz character image.png
+| Name   = Gunther Schultz
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Darius Baer-Varbrun character image.png
+| Name   = Darius Baer-Varbrun
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Dita Ness character image.png
+| Name   = Dita Ness
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Luke Siss character image.png
+| Name   = Luke Siss
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Ilse Langnar character image.png
+| Name   = Ilse Langnar
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Moses Braun character image.png
+| Name   = Moses Braun
+| Status = Deceased
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = 11th Commander character image.png
+| Name   = 11th Commander
+| Status = Deceased
+| Group  = Survey Corps
+| Noname
+}}
+}}
+
+== [[Military Police Brigade]] ==
+{{CharacterBox Main|
+{{CharacterBox
+| Image  = Waltz character image.png
+| Name   = Waltz
+| Status = Alive
+| Group  = Military Police Brigade
+}}
+{{CharacterBox
+| Image  = Boris Feulner character image.png
+| Name   = Boris Feulner
+| Status = Alive
+| Group  = Military Police Brigade
+}}
+{{CharacterBox
+| Image  = Dennis Aiblinger character image.png
+| Name   = Dennis Aiblinger
+| Status = Alive
+| Group  = Military Police Brigade
+}}
+{{CharacterBox
+| Image  = Roger character image.png
+| Name   = Roger
+| Status = Alive
+| Group  = Military Police Brigade
+}}
+{{CharacterBox
+| Image  = Roeg character image (Titan).png
+| Name   = Roeg
+| Status = Deceased
+| Group  = Titans
+}}
+{{CharacterBox
+| Image  = Nile Dok character image (Pure Titan).png
+| Name   = Nile Dok
+| Status = Deceased
+| Group  = Titans
+}}
+{{CharacterBox
+| Image  = Kenny Ackerman character image.png
+| Name   = Kenny Ackerman
+| Status = Deceased
+| Group  = Military Police Brigade
+}}
+{{CharacterBox
+| Image  = Traute Caven character image.png
+| Name   = Traute Caven
+| Status = Deceased
+| Group  = Military Police Brigade
+}}
+{{CharacterBox
+| Image  = Duran character image.png
+| Name   = Duran
+| Status = Deceased
+| Group  = Military Police Brigade
+}}
+}}
+
+== [[Garrison]] ==
+{{CharacterBox Main|
+{{CharacterBox
+| Image  = Kitz Weilman character image.png
+| Name   = Kitz Weilman
+| Status = Alive
+| Group  = Garrison
+}}
+{{CharacterBox
+| Image  = Anka Rheinberger character image.png
+| Name   = Anka Rheinberger
+| Status = Alive
+| Group  = Garrison
+}}
+{{CharacterBox
+| Image  = Gustav character image.png
+| Name   = Gustav
+| Status = Alive
+| Group  = Garrison
+}}
+{{CharacterBox
+| Image  = Orvud District Garrison commander character image.png
+| Name   = Orvud District Garrison commander
+| Name2  = Orvud commander
+| Status = Alive
+| Group  = Garrison
+| Noname
+}}
+{{CharacterBox
+| Image  = Phil character image.png
+| Name   = Phil
+| Status = Unknown
+| Group  = Garrison
+}}
+{{CharacterBox
+| Image  = Fugo character image.png
+| Name   = Fugo
+| Status = Unknown
+| Group  = Garrison
+}}
+{{CharacterBox
+| Image  = Dot Pixis character image (Titan).png
+| Name   = Dot Pixis
+| Status = Deceased
+| Group  = Titans
+}}
+{{CharacterBox
+| Image  = Hannes character image.png
+| Name   = Hannes
+| Status = Deceased
+| Group  = Garrison
+}}
+{{CharacterBox
+| Image  = Ian Dietrich character image.png
+| Name   = Ian Dietrich
+| Status = Deceased
+| Group  = Garrison
+}}
+{{CharacterBox
+| Image  = Mitabi Jarnach character image.png
+| Name   = Mitabi Jarnach
+| Status = Deceased
+| Group  = Garrison
+}}
+}}
+
+== [[Training Corps]] ==
+{{CharacterBox Main|
+{{CharacterBox
+| Image  = 
+| Name   = Claude Duvalier
+| Status = Alive
+| Group  = Training Corps
+}}
+{{CharacterBox
+| Image  = Keith Shadis character image.png
+| Name   = Keith Shadis
+| Status = Deceased
+| Group  = Training Corps
+}}
+{{CharacterBox
+| Image  = Hannah Diamant character image.png
+| Name   = Hannah Diamant
+| Status = Deceased
+| Group  = Training Corps
+}}
+{{CharacterBox
+| Image  = Ruth D. Kline character image.png
+| Name   = Ruth D. Kline
+| Status = Deceased
+| Group   = 104th Training Corps
+}}
+{{CharacterBox
+| Image  = Marco Bott character image.png
+| Name   = Marco Bott
+| Status = Deceased
+| Group  = Training Corps
+}}
+{{CharacterBox
+| Image  = Tom character image.png
+| Name   = Tom
+| Status = Deceased
+| Group  = Training Corps
+}}
+{{CharacterBox
+| Image  = Franz Kefka character image.png
+| Name   = Franz Kefka
+| Status = Deceased
+| Group  = Training Corps
+}}
+{{CharacterBox
+| Image  = Mina Carolina character image.png
+| Name   = Mina Carolina 
+| Status = Deceased
+| Group  = Training Corps
+}}
+{{CharacterBox
+| Image  = Nac Tias character image.png
+| Name   = Nac Tias
+| Status = Deceased
+| Group  = Training Corps
+}}
+{{CharacterBox
+| Image  = Mylius Zeramuski character image.png
+| Name   = Mylius Zeramuski
+| Status = Deceased
+| Group  = Training Corps
+}}
+{{CharacterBox
+| Image  = Thomas Wagner character image.png
+| Name   = Thomas Wagner
+| Status = Deceased 
+| Group  = Training Corps
+}}
+}}
+
+== [[Marleyan military]] ==
+{{CharacterBox Main|
+{{CharacterBox
+| Image  = Muller character image.png
+| Name   = Muller
+| Status = Alive
+| Group  = Marley
+}}
+{{CharacterBox
+| Image  = Koslow character image.png
+| Name   = Koslow
+| Status = Unknown
+| Group  = Marley
+}}
+{{CharacterBox
+| Image  = Theo Magath character image.png
+| Name   = Theo Magath
+| Status = Deceased
+| Group  = Marley
+}}
+{{CharacterBox
+| Image  = Carlo character image.png
+| Name   = Carlo
+| Status = Deceased
+| Group  = Marley
+}}
+{{CharacterBox
+| Image  = Calvi character image.png
+| Name   = Calvi
+| Status = Deceased
+| Group  = Marley
+}}
+}}
+
+=== [[Warrior Unit]] ===
+{{CharacterBox Main|
+{{CharacterBox
+| Image  = Porco Galliard character image.png
+| Name   = Porco Galliard
+| Status = Deceased
+| Group  = Marley
+}}
+{{CharacterBox
+| Image  = Colt Grice character image.png
+| Name   = Colt Grice
+| Status = Deceased
+| Group  = Marley
+}}
+{{CharacterBox
+| Image  = Udo character image.png
+| Name   = Udo
+| Status = Deceased
+| Group  = Marley
+}}
+{{CharacterBox
+| Image  = Zofia character image.png
+| Name   = Zofia
+| Status = Deceased
+| Group  = Marley
+}}
+{{CharacterBox
+| Image  = Bertolt Hoover character image.png
+| Name   = Bertolt  Hoover
+| Status = Deceased
+| Group  = Marley
+}}
+{{CharacterBox
+| Image  = Marcel Galliard character image.png
+| Name   = Marcel Galliard
+| Status = Deceased
+| Group  = Marley
+}}
+{{CharacterBox
+| Image  = Tom Ksaver character image.png
+| Name   = Tom Ksaver
+| Status = Deceased
+| Group  = Marley
+}}
+}}
+
+=== [[Public Security Authorities]] ===
+{{CharacterBox Main|
+{{CharacterBox
+| Image  = Eren Kruger character image.png
+| Name   = Eren Kruger
+| Status = Deceased
+| Group  = Marley
+}}
+{{CharacterBox
+| Image  = Gross character image.png
+| Name   = Gross
+| Status = Deceased
+| Group  = Marley
+}}
+}}
+
+== [[#Military|Military]] ==
+{{CharacterBox Main|
+{{CharacterBox
+| Image  = Darius Zackly character image.png
+| Name   = Darius Zackly
+| Status = Deceased
+| Group  = Military
+}}}}
+
+== [[:Category:Nobility|Nobility]] ==
+=== [[Paradis Island]] ===
+{{CharacterBox Main|
+{{CharacterBox
+| Image  = Historia Reiss character image.png
+| Name   = Historia Reiss
+| Status = Alive
+| Group  = Nobility
+}}
+{{CharacterBox
+| Image  = Roderich character image.png
+| Name   = Roderich
+| Status = Alive
+| Group  = Nobility
+}}
+{{CharacterBox
+| Image  = Rod Reiss character image (Titan).png
+| Name   = Rod Reiss
+| Status = Deceased
+| Group  = Titans
+}}
+{{CharacterBox
+| Image  = Urklyn Reiss character image.png
+| Name   = Urklyn Reiss
+| Status = Deceased
+| Group  = Nobility
+}}
+{{CharacterBox
+| Image  = Rod's wife character image.png
+| Name   = Rod's wife
+| Status = Deceased
+| Group  = Nobility
+| Noname
+}}
+{{CharacterBox
+| Image  = Florian Reiss character image.png
+| Name   = Florian Reiss
+| Status = Deceased
+| Group  = Nobility
+}}
+{{CharacterBox
+| Image  = Abel Reiss character image.png
+| Name   = Abel Reiss
+| Status = Deceased
+| Group  = Nobility
+}}
+{{CharacterBox
+| Image  = Dirk Reiss character image.png
+| Name   = Dirk Reiss
+| Status = Deceased
+| Group  = Nobility
+}}
+{{CharacterBox
+| Image  = Frieda Reiss character image.png
+| Name   = Frieda Reiss
+| Status = Deceased
+| Group  = Nobility
+}}
+{{CharacterBox
+| Image  = Uri Reiss character image.png
+| Name   = Uri Reiss
+| Status = Deceased
+| Group  = Nobility
+}}
+{{CharacterBox
+| Image  = Rod and Uri's father character image.png
+| Name   = Rod and Uri's father
+| Status = Deceased
+| Group  = Nobility
+| Noname
+}}
+{{CharacterBox
+| Image  = Karl Fritz character image.png
+| Name   = Karl Fritz
+| Status = Deceased
+| Group  = Nobility
+}}
+}}
+
+=== [[Marley]] ===
+{{CharacterBox Main|
+{{CharacterBox
+| Image  = 
+| Name   = Fine Tybur
+| Status = Unknown
+| Group  = Nobility
+}}
+{{CharacterBox
+| Image  = 
+| Name   = Alois Tybur
+| Status = Unknown
+| Group  = Nobility
+}}
+{{CharacterBox
+| Image  = 
+| Name   = Bruno Tybur
+| Status = Unknown
+| Group  = Nobility
+}}
+{{CharacterBox
+| Image  = 
+| Name   = Rico Tybur
+| Status = Unknown
+| Group  = Nobility
+}}
+{{CharacterBox
+| Image  = Lara Tybur character image.png
+| Name   = Lara Tybur
+| Status = Deceased
+| Group  = Nobility
+}}
+{{CharacterBox
+| Image  = Willy Tybur character image.png
+| Name   = Willy Tybur
+| Status = Deceased
+| Group  = Nobility
+}}
+}}
+
+=== [[Eldia]] ===
+{{CharacterBox Main|
+{{CharacterBox
+| Image  = 
+| Name   = Sheena Fritz
+| Status = Deceased
+| Group  = Nobility
+}}
+{{CharacterBox
+| Image  = 
+| Name   = Rose Fritz
+| Status = Deceased
+| Group  = Nobility
+}}
+{{CharacterBox
+| Image  = 
+| Name   = Maria Fritz
+| Status = Deceased
+| Group  = Nobility
+}}
+{{CharacterBox
+| Image  = Fritz character image.png
+| Name   = Fritz
+| Status = Deceased
+| Group  = Nobility
+}}
+{{CharacterBox
+| Image  = Ymir Fritz character image.png
+| Name   = Ymir Fritz
+| Status = Deceased
+| Group  = Nobility
+}}
+}}
+
+== [[:Category:Civilians|Civilians]] ==
+=== [[Paradis Island]] ===
+{{CharacterBox Main|
+{{CharacterBox
+| Image  = Mikasa Ackerman character image.png
+| Name   = Mikasa Ackerman
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Jean's mother character image.png
+| Name   = Jean's mother
+| Status = Alive
+| Group  = Civilians
+| Noname
+}}
+{{CharacterBox
+| Image  = Ellie character image.png
+| Name   = Ellie
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Petra's father character image.png
+| Name   = Petra's father
+| Status = Alive
+| Group  = Civilians
+| Noname
+}}
+{{CharacterBox
+| Image  = Stohess District Mayor character image.png
+| Name   = Stohess District Mayor
+| Name2  = Stohess Mayor
+| Status = Alive
+| Group  = Civilians
+| Noname
+}}
+{{CharacterBox
+| Image  = Artur Blouse character image.png
+| Name   = Artur Blouse
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Kaya character image.png
+| Name   = Kaya
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Ms. Springer character image.png
+| Name   = Ms. Springer
+| Status = Alive
+| Group  = Civilians
+| Noname
+}}
+{{CharacterBox
+| Image  = Ralph character image.png
+| Name   = Ralph
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Djel Sannes character image.png
+| Name   = Djel Sannes
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Gerald character image.png
+| Name   = Gerald
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Aurille character image.png
+| Name   = Aurille
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Fritz (Figurehead) character image.png
+| Name   = Fritz (Figurehead)
+| Name2  = Fritz
+| Status = Alive
+| Group  = Civilians
+| Noname
+}}
+{{CharacterBox
+| Image  = Deltoff character image.png
+| Name   = Deltoff
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Flegel Reeves character image.png
+| Name   = Flegel Reeves
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Roy character image.png
+| Name   = Roy
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Peaure character image.png
+| Name   = Peaure
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Kiyomi Azumabito character image.png
+| Name   = Kiyomi Azumabito
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Niccolo character image.png
+| Name   = Niccolo
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Lisa Blouse character image.png
+| Name   = Lisa Blouse
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = 
+| Name   = Marie Dok
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Survey Corpsman Braun's mother character image.png
+| Name   = Survey Corpsman Braun's mother
+| Name2  = Braun's mother
+| Status = Unknown
+| Group  = Civilians
+| Noname
+}}
+{{CharacterBox
+| Image  = Dimo Reeves character image.png
+| Name   = Dimo Reeves
+| Status = Deceased
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Dan and Jim character image.png
+| Name   = Dan
+| Status = Deceased
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Dan and Jim character image.png
+| Name   = Jim
+| Status = Deceased
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Nick character image.png
+| Name   = Nick
+| Status = Deceased
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Mr. Springer character image.png
+| Name   = Mr. Springer
+| Status = Deceased
+| Group  = Titans
+| Noname
+}}
+{{CharacterBox
+| Image  = Sunny Springer character image.png
+| Name   = Sunny Springer
+| Status = Deceased
+| Group  = Titans
+}}
+{{CharacterBox
+| Image  = Martin Springer character image.png
+| Name   = Martin Springer
+| Status = Deceased
+| Group  = Titans
+}}
+{{CharacterBox
+| Image  = 
+| Name   = Grandfather Arlert
+| Status = Deceased
+| Group  = Civilians
+| Noname
+}}
+{{CharacterBox
+| Image  = Mrs. Arlert character image.png
+| Name   = Mrs. Arlert
+| Status = Deceased
+| Group  = Civilians
+| Noname
+}}
+{{CharacterBox
+| Image  = Mr. Arlert character image.png
+| Name   = Mr. Arlert
+| Status = Deceased
+| Group  = Civilians
+| Noname
+}}
+{{CharacterBox
+| Image  = Alma character image.png
+| Name   = Alma
+| Status = Deceased
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Grisha Yeager character image.png
+| Name   = Grisha Yeager
+| Status = Deceased
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Carla Yeager character image.png
+| Name   = Carla Yeager
+| Status = Deceased
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = The three robbers character image.png
+| Name   = The three robbers
+| Status = Deceased
+| Group  = Civilians
+| Noname
+}}
+{{CharacterBox
+| Image  = Mikasa's mother character image.png
+| Name   = Mikasa's mother
+| Status = Deceased
+| Group  = Civilians
+| Noname
+}}
+{{CharacterBox
+| Image  = Ackerman character image.png
+| Name   = Ackerman
+| Status = Deceased
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Kuchel Ackerman character image.png
+| Name   = Kuchel Ackerman
+| Status = Deceased
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Kenny's grandfather character image.png
+| Name   = Kenny's grandfather
+| Status = Deceased
+| Group  = Civilians
+| Noname
+}}
+{{CharacterBox
+| Image  = Erwin's father character image.png
+| Name   = Erwin's father
+| Status = Deceased
+| Group  = Civilians
+| Noname
+}}
+}}
+
+=== [[Marley]] ===
+{{CharacterBox Main|
+{{CharacterBox
+| Image  = Armin Arlert character image.png
+| Name   = Armin Arlert
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Reiner Braun character image.png
+| Name   = Reiner Braun 
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Annie Leonhart character image.png
+| Name   = Annie Leonhart
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Jean Kirstein character image.png
+| Name   = Jean Kirstein
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Connie Springer character image.png
+| Name   = Connie Springer
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Levi Ackerman character image.png
+| Name   = Levi Ackerman
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Leonhart character image.png
+| Name   = Leonhart
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Pieck Finger character image.png
+| Name   = Pieck Finger
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Falco Grice character image.png
+| Name   = Falco Grice
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Gabi Braun character image.png
+| Name   = Gabi Braun
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Finger character image.png
+| Name   = Finger
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Karina Braun character image.png
+| Name   = Karina Braun
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Onyankopon character image.png
+| Name   = Onyankopon
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Mrs. Yeager character image.png
+| Name   = Mrs. Yeager
+| Status = Unknown
+| Group  = Civilians
+| Noname
+}}
+{{CharacterBox
+| Image  = Yeager character image.png
+| Name   = Yeager
+| Status = Unknown
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Reiner's father character image.png
+| Name   = Reiner's father
+| Status = Unknown
+| Group  = Civilians
+| Noname
+}}
+{{CharacterBox
+| Image  = Clown character image.png
+| Name   = Clown
+| Status = Unknown
+| Group  = Civilians
+| Noname
+}}
+{{CharacterBox
+| Image  = Ramzi character image.png
+| Name   = Ramzi
+| Status = Deceased
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Halil character image.png
+| Name   = Halil
+| Status = Deceased
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Ymir character image.png
+| Name   = Ymir
+| Status = Deceased
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Dina Fritz character image (Titan).png
+| Name   = Dina Fritz
+| Status = Deceased
+| Group  = Titans
+}}
+{{CharacterBox
+| Image  = Peering Titan character image (Titan).png
+| Name   = Peering Titan
+| Status = Deceased
+| Group  = Titans
+| Noname
+}}
+{{CharacterBox
+| Image  = Talking Titan character image (Titan).png
+| Name   = Talking Titan
+| Status = Deceased
+| Group  = Titans
+| Noname
+}}
+{{CharacterBox
+| Image  = Grice character image.png
+| Name   = Grice
+| Status = Deceased
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Faye Yeager character image.png
+| Name   = Faye Yeager
+| Status = Deceased
+| Group  = Civilians
+}}
+}}
+
+=== [[Anti-Marleyan Volunteers]] ===
+{{CharacterBox Main|
+{{CharacterBox
+| Image  = Yelena character image.png
+| Name   = Yelena
+| Status = Alive
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Zeke Yeager character image.png
+| Name   = Zeke Yeager
+| Status = Deceased
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Griez character image.png
+| Name   = Griez
+| Status = Deceased
+| Group  = Civilians
+}}
+}}
+
+=== Other ===
+{{CharacterBox Main|
+{{CharacterBox
+| Image  = Ogweno character image.png
+| Name   = Ogweno
+| Status = Unknown
+| Group  = Civilians
+}}
+{{CharacterBox
+| Image  = Nambia character image.png
+| Name   = Nambia
+| Status = Unknown
+| Group  = Civilians
+}}
+}}
+
+== [[Yeagerists]] ==
+{{CharacterBox Main|
+{{CharacterBox
+| Image  = Rico Brzenska character image.png
+| Name   = Rico Brzenska
+| Status = Alive
+| Group  = Yeagerists
+}}
+{{CharacterBox
+| Image  = Hitch Dreyse character image.png
+| Name   = Hitch Dreyse
+| Status = Alive
+| Group  = Yeagerists
+}}
+{{CharacterBox
+| Image  = Surma character image.png
+| Name   = Surma
+| Status = Alive
+| Group  = Yeagerists
+}}
+{{CharacterBox
+| Image  = Wim character image.png
+| Name   = Wim
+| Status = Unknown
+| Group  = Yeagerists 
+}}
+{{CharacterBox
+| Image  = Louise character image.png
+| Name   = Louise
+| Status = Unknown
+| Group  = Yeagerists 
+}}
+{{CharacterBox
+| Image  = Holger character image.png
+| Name   = Holger
+| Status = Unknown
+| Group  = Yeagerists 
+}}
+{{CharacterBox
+| Image  = Eren Yeager character image.png
+| Name   = Eren Yeager
+| Status = Deceased
+| Group  = Yeagerists 
+}}
+{{CharacterBox
+| Image  = Floch Forster character image.png
+| Name   = Floch Forster
+| Status = Deceased
+| Group  = Yeagerists 
+}}
+{{CharacterBox
+| Image  = Samuel character image.png
+| Name   = Samuel
+| Status = Deceased
+| Group  = Yeagerists
+}}
+{{CharacterBox
+| Image  = Daz character image.png
+| Name   = Daz
+| Status = Deceased
+| Group  = Yeagerists
+}}
+{{CharacterBox
+| Image  = Oliver character image.png
+| Name   = Oliver
+| Status = Deceased
+| Group  = Yeagerists
+}}
+}}
+
+== [[Titan]]s ==
+{{CharacterBox Main|
+{{CharacterBox
+| Image  = Sonny character image.png
+| Name   = Sonny
+| Status = Deceased
+| Group  = Titans
+| Noname
+}}
+{{CharacterBox
+| Image  = Bean character image.png
+| Name   = Bean
+| Status = Deceased
+| Group  = Titans
+| Noname
+}}
+}}
+
+== [[:Category:Legends|Legends]] ==
+{{CharacterBox Main|
+{{CharacterBox
+| Image  = Helos character image.png
+| Name   = Helos
+| Status = Deceased
+| Group  = Legends
+}}
+{{CharacterBox
+| Image  = Devil of All Earth character image.png
+| Name   = Devil of All Earth
+| Status = Deceased
+| Group  = Legends
+}}
+}}
+
+== Non-Canon ==
+{{CharacterBox Main|
+{{CharacterBox
+| Image  = Mikarin character image.png
+| Name   = Mikarin
+| Status = Alive
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Leon character image.png
+| Name   = Leon
+| Status = Alive
+| Group  = Survey Corps
+}}
+{{CharacterBox
+| Image  = Junichi character image.png
+| Name   = Junichi
+| Status = Deceased
+| Group  = Titans
+}}
+}}
+[[Category:Characters]]

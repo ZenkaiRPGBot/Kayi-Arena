@@ -1,0 +1,1642 @@
+[
+ {
+  "name": "Survey Corps",
+  "name2": "",
+  "image": "",
+  "status": "",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Military Police",
+  "name2": "",
+  "image": "",
+  "status": "",
+  "group": "Military Police Brigade",
+  "noname": false
+ },
+ {
+  "name": "Garrison",
+  "name2": "",
+  "image": "",
+  "status": "",
+  "group": "Garrison",
+  "noname": false
+ },
+ {
+  "name": "Training Corps",
+  "name2": "",
+  "image": "",
+  "status": "",
+  "group": "Training Corps",
+  "noname": false
+ },
+ {
+  "name": "Marleyan military",
+  "name2": "",
+  "image": "",
+  "status": "",
+  "group": "Marley",
+  "noname": false
+ },
+ {
+  "name": "Military",
+  "name2": "",
+  "image": "",
+  "status": "",
+  "group": "Military",
+  "noname": false
+ },
+ {
+  "name": "Nobility",
+  "name2": "",
+  "image": "",
+  "status": "",
+  "group": "Nobility",
+  "noname": false
+ },
+ {
+  "name": "Civilians",
+  "name2": "",
+  "image": "",
+  "status": "",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Yeagerists",
+  "name2": "",
+  "image": "",
+  "status": "",
+  "group": "Yeagerists",
+  "noname": false
+ },
+ {
+  "name": "Titans",
+  "name2": "",
+  "image": "",
+  "status": "",
+  "group": "Titans",
+  "noname": false
+ },
+ {
+  "name": "Legends",
+  "name2": "",
+  "image": "",
+  "status": "",
+  "group": "Legends",
+  "noname": false
+ },
+ {
+  "name": "Buchwald",
+  "name2": "",
+  "image": "",
+  "status": "Alive",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Lima",
+  "name2": "",
+  "image": "",
+  "status": "Unknown",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Lauda",
+  "name2": "",
+  "image": "Lauda character image.png",
+  "status": "Unknown",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Rashad",
+  "name2": "",
+  "image": "Rashad character image.png",
+  "status": "Unknown",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Thomas",
+  "name2": "",
+  "image": "Thomas character image.png",
+  "status": "Unknown",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Hange Zoë",
+  "name2": "",
+  "image": "Hange Zoë character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Varis",
+  "name2": "",
+  "image": "Varis character image (Titan).png",
+  "status": "Deceased",
+  "group": "Titans",
+  "noname": false
+ },
+ {
+  "name": "Sasha Blouse",
+  "name2": "",
+  "image": "Sasha Blouse character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Lobov",
+  "name2": "",
+  "image": "Lobov character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Erwin Smith",
+  "name2": "",
+  "image": "Erwin Smith character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Sandra",
+  "name2": "",
+  "image": "Sandra character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Gordon",
+  "name2": "",
+  "image": "Gordon character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Marlowe Freudenberg",
+  "name2": "",
+  "image": "Marlowe Freudenberg character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Dirk",
+  "name2": "",
+  "image": "Dirk character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Marlene",
+  "name2": "",
+  "image": "Marlene character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Klaus",
+  "name2": "",
+  "image": "Klaus character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Harold",
+  "name2": "",
+  "image": "Harold character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Moblit Berner",
+  "name2": "",
+  "image": "Moblit Berner character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Abel",
+  "name2": "",
+  "image": "Abel character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Keiji",
+  "name2": "",
+  "image": "Keiji character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Nifa",
+  "name2": "",
+  "image": "Nifa character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Nanaba",
+  "name2": "",
+  "image": "Nanaba character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Gelgar",
+  "name2": "",
+  "image": "Gelgar character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Henning",
+  "name2": "",
+  "image": "Henning character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Lynne",
+  "name2": "",
+  "image": "Lynne character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Mike Zacharias",
+  "name2": "",
+  "image": "Mike Zacharias character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Charlotte",
+  "name2": "",
+  "image": "Charlotte character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Oluo Bozado",
+  "name2": "",
+  "image": "Oluo Bozado character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Petra Ral",
+  "name2": "",
+  "image": "Petra Ral character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Eld Jinn",
+  "name2": "",
+  "image": "Eld Jinn character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Gunther Schultz",
+  "name2": "",
+  "image": "Gunther Schultz character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Darius Baer-Varbrun",
+  "name2": "",
+  "image": "Darius Baer-Varbrun character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Dita Ness",
+  "name2": "",
+  "image": "Dita Ness character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Luke Siss",
+  "name2": "",
+  "image": "Luke Siss character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Ilse Langnar",
+  "name2": "",
+  "image": "Ilse Langnar character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Moses Braun",
+  "name2": "",
+  "image": "Moses Braun character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "11th Commander",
+  "name2": "",
+  "image": "11th Commander character image.png",
+  "status": "Deceased",
+  "group": "Survey Corps",
+  "noname": true
+ },
+ {
+  "name": "Waltz",
+  "name2": "",
+  "image": "Waltz character image.png",
+  "status": "Alive",
+  "group": "Military Police Brigade",
+  "noname": false
+ },
+ {
+  "name": "Boris Feulner",
+  "name2": "",
+  "image": "Boris Feulner character image.png",
+  "status": "Alive",
+  "group": "Military Police Brigade",
+  "noname": false
+ },
+ {
+  "name": "Dennis Aiblinger",
+  "name2": "",
+  "image": "Dennis Aiblinger character image.png",
+  "status": "Alive",
+  "group": "Military Police Brigade",
+  "noname": false
+ },
+ {
+  "name": "Roger",
+  "name2": "",
+  "image": "Roger character image.png",
+  "status": "Alive",
+  "group": "Military Police Brigade",
+  "noname": false
+ },
+ {
+  "name": "Roeg",
+  "name2": "",
+  "image": "Roeg character image (Titan).png",
+  "status": "Deceased",
+  "group": "Titans",
+  "noname": false
+ },
+ {
+  "name": "Nile Dok",
+  "name2": "",
+  "image": "Nile Dok character image (Pure Titan).png",
+  "status": "Deceased",
+  "group": "Titans",
+  "noname": false
+ },
+ {
+  "name": "Kenny Ackerman",
+  "name2": "",
+  "image": "Kenny Ackerman character image.png",
+  "status": "Deceased",
+  "group": "Military Police Brigade",
+  "noname": false
+ },
+ {
+  "name": "Traute Caven",
+  "name2": "",
+  "image": "Traute Caven character image.png",
+  "status": "Deceased",
+  "group": "Military Police Brigade",
+  "noname": false
+ },
+ {
+  "name": "Duran",
+  "name2": "",
+  "image": "Duran character image.png",
+  "status": "Deceased",
+  "group": "Military Police Brigade",
+  "noname": false
+ },
+ {
+  "name": "Kitz Weilman",
+  "name2": "",
+  "image": "Kitz Weilman character image.png",
+  "status": "Alive",
+  "group": "Garrison",
+  "noname": false
+ },
+ {
+  "name": "Anka Rheinberger",
+  "name2": "",
+  "image": "Anka Rheinberger character image.png",
+  "status": "Alive",
+  "group": "Garrison",
+  "noname": false
+ },
+ {
+  "name": "Gustav",
+  "name2": "",
+  "image": "Gustav character image.png",
+  "status": "Alive",
+  "group": "Garrison",
+  "noname": false
+ },
+ {
+  "name": "Orvud District Garrison commander",
+  "name2": "Orvud commander",
+  "image": "Orvud District Garrison commander character image.png",
+  "status": "Alive",
+  "group": "Garrison",
+  "noname": true
+ },
+ {
+  "name": "Phil",
+  "name2": "",
+  "image": "Phil character image.png",
+  "status": "Unknown",
+  "group": "Garrison",
+  "noname": false
+ },
+ {
+  "name": "Fugo",
+  "name2": "",
+  "image": "Fugo character image.png",
+  "status": "Unknown",
+  "group": "Garrison",
+  "noname": false
+ },
+ {
+  "name": "Dot Pixis",
+  "name2": "",
+  "image": "Dot Pixis character image (Titan).png",
+  "status": "Deceased",
+  "group": "Titans",
+  "noname": false
+ },
+ {
+  "name": "Hannes",
+  "name2": "",
+  "image": "Hannes character image.png",
+  "status": "Deceased",
+  "group": "Garrison",
+  "noname": false
+ },
+ {
+  "name": "Ian Dietrich",
+  "name2": "",
+  "image": "Ian Dietrich character image.png",
+  "status": "Deceased",
+  "group": "Garrison",
+  "noname": false
+ },
+ {
+  "name": "Mitabi Jarnach",
+  "name2": "",
+  "image": "Mitabi Jarnach character image.png",
+  "status": "Deceased",
+  "group": "Garrison",
+  "noname": false
+ },
+ {
+  "name": "Claude Duvalier",
+  "name2": "",
+  "image": "",
+  "status": "Alive",
+  "group": "Training Corps",
+  "noname": false
+ },
+ {
+  "name": "Keith Shadis",
+  "name2": "",
+  "image": "Keith Shadis character image.png",
+  "status": "Deceased",
+  "group": "Training Corps",
+  "noname": false
+ },
+ {
+  "name": "Hannah Diamant",
+  "name2": "",
+  "image": "Hannah Diamant character image.png",
+  "status": "Deceased",
+  "group": "Training Corps",
+  "noname": false
+ },
+ {
+  "name": "Ruth D. Kline",
+  "name2": "",
+  "image": "Ruth D. Kline character image.png",
+  "status": "Deceased",
+  "group": "104th Training Corps",
+  "noname": false
+ },
+ {
+  "name": "Marco Bott",
+  "name2": "",
+  "image": "Marco Bott character image.png",
+  "status": "Deceased",
+  "group": "Training Corps",
+  "noname": false
+ },
+ {
+  "name": "Tom",
+  "name2": "",
+  "image": "Tom character image.png",
+  "status": "Deceased",
+  "group": "Training Corps",
+  "noname": false
+ },
+ {
+  "name": "Franz Kefka",
+  "name2": "",
+  "image": "Franz Kefka character image.png",
+  "status": "Deceased",
+  "group": "Training Corps",
+  "noname": false
+ },
+ {
+  "name": "Mina Carolina",
+  "name2": "",
+  "image": "Mina Carolina character image.png",
+  "status": "Deceased",
+  "group": "Training Corps",
+  "noname": false
+ },
+ {
+  "name": "Nac Tias",
+  "name2": "",
+  "image": "Nac Tias character image.png",
+  "status": "Deceased",
+  "group": "Training Corps",
+  "noname": false
+ },
+ {
+  "name": "Mylius Zeramuski",
+  "name2": "",
+  "image": "Mylius Zeramuski character image.png",
+  "status": "Deceased",
+  "group": "Training Corps",
+  "noname": false
+ },
+ {
+  "name": "Thomas Wagner",
+  "name2": "",
+  "image": "Thomas Wagner character image.png",
+  "status": "Deceased",
+  "group": "Training Corps",
+  "noname": false
+ },
+ {
+  "name": "Muller",
+  "name2": "",
+  "image": "Muller character image.png",
+  "status": "Alive",
+  "group": "Marley",
+  "noname": false
+ },
+ {
+  "name": "Koslow",
+  "name2": "",
+  "image": "Koslow character image.png",
+  "status": "Unknown",
+  "group": "Marley",
+  "noname": false
+ },
+ {
+  "name": "Theo Magath",
+  "name2": "",
+  "image": "Theo Magath character image.png",
+  "status": "Deceased",
+  "group": "Marley",
+  "noname": false
+ },
+ {
+  "name": "Carlo",
+  "name2": "",
+  "image": "Carlo character image.png",
+  "status": "Deceased",
+  "group": "Marley",
+  "noname": false
+ },
+ {
+  "name": "Calvi",
+  "name2": "",
+  "image": "Calvi character image.png",
+  "status": "Deceased",
+  "group": "Marley",
+  "noname": false
+ },
+ {
+  "name": "Porco Galliard",
+  "name2": "",
+  "image": "Porco Galliard character image.png",
+  "status": "Deceased",
+  "group": "Marley",
+  "noname": false
+ },
+ {
+  "name": "Colt Grice",
+  "name2": "",
+  "image": "Colt Grice character image.png",
+  "status": "Deceased",
+  "group": "Marley",
+  "noname": false
+ },
+ {
+  "name": "Udo",
+  "name2": "",
+  "image": "Udo character image.png",
+  "status": "Deceased",
+  "group": "Marley",
+  "noname": false
+ },
+ {
+  "name": "Zofia",
+  "name2": "",
+  "image": "Zofia character image.png",
+  "status": "Deceased",
+  "group": "Marley",
+  "noname": false
+ },
+ {
+  "name": "Bertolt  Hoover",
+  "name2": "",
+  "image": "Bertolt Hoover character image.png",
+  "status": "Deceased",
+  "group": "Marley",
+  "noname": false
+ },
+ {
+  "name": "Marcel Galliard",
+  "name2": "",
+  "image": "Marcel Galliard character image.png",
+  "status": "Deceased",
+  "group": "Marley",
+  "noname": false
+ },
+ {
+  "name": "Tom Ksaver",
+  "name2": "",
+  "image": "Tom Ksaver character image.png",
+  "status": "Deceased",
+  "group": "Marley",
+  "noname": false
+ },
+ {
+  "name": "Eren Kruger",
+  "name2": "",
+  "image": "Eren Kruger character image.png",
+  "status": "Deceased",
+  "group": "Marley",
+  "noname": false
+ },
+ {
+  "name": "Gross",
+  "name2": "",
+  "image": "Gross character image.png",
+  "status": "Deceased",
+  "group": "Marley",
+  "noname": false
+ },
+ {
+  "name": "Darius Zackly",
+  "name2": "",
+  "image": "Darius Zackly character image.png",
+  "status": "Deceased",
+  "group": "Military",
+  "noname": false
+ },
+ {
+  "name": "Historia Reiss",
+  "name2": "",
+  "image": "Historia Reiss character image.png",
+  "status": "Alive",
+  "group": "Nobility",
+  "noname": false
+ },
+ {
+  "name": "Roderich",
+  "name2": "",
+  "image": "Roderich character image.png",
+  "status": "Alive",
+  "group": "Nobility",
+  "noname": false
+ },
+ {
+  "name": "Rod Reiss",
+  "name2": "",
+  "image": "Rod Reiss character image (Titan).png",
+  "status": "Deceased",
+  "group": "Titans",
+  "noname": false
+ },
+ {
+  "name": "Urklyn Reiss",
+  "name2": "",
+  "image": "Urklyn Reiss character image.png",
+  "status": "Deceased",
+  "group": "Nobility",
+  "noname": false
+ },
+ {
+  "name": "Rod's wife",
+  "name2": "",
+  "image": "Rod's wife character image.png",
+  "status": "Deceased",
+  "group": "Nobility",
+  "noname": true
+ },
+ {
+  "name": "Florian Reiss",
+  "name2": "",
+  "image": "Florian Reiss character image.png",
+  "status": "Deceased",
+  "group": "Nobility",
+  "noname": false
+ },
+ {
+  "name": "Abel Reiss",
+  "name2": "",
+  "image": "Abel Reiss character image.png",
+  "status": "Deceased",
+  "group": "Nobility",
+  "noname": false
+ },
+ {
+  "name": "Dirk Reiss",
+  "name2": "",
+  "image": "Dirk Reiss character image.png",
+  "status": "Deceased",
+  "group": "Nobility",
+  "noname": false
+ },
+ {
+  "name": "Frieda Reiss",
+  "name2": "",
+  "image": "Frieda Reiss character image.png",
+  "status": "Deceased",
+  "group": "Nobility",
+  "noname": false
+ },
+ {
+  "name": "Uri Reiss",
+  "name2": "",
+  "image": "Uri Reiss character image.png",
+  "status": "Deceased",
+  "group": "Nobility",
+  "noname": false
+ },
+ {
+  "name": "Rod and Uri's father",
+  "name2": "",
+  "image": "Rod and Uri's father character image.png",
+  "status": "Deceased",
+  "group": "Nobility",
+  "noname": true
+ },
+ {
+  "name": "Karl Fritz",
+  "name2": "",
+  "image": "Karl Fritz character image.png",
+  "status": "Deceased",
+  "group": "Nobility",
+  "noname": false
+ },
+ {
+  "name": "Fine Tybur",
+  "name2": "",
+  "image": "",
+  "status": "Unknown",
+  "group": "Nobility",
+  "noname": false
+ },
+ {
+  "name": "Alois Tybur",
+  "name2": "",
+  "image": "",
+  "status": "Unknown",
+  "group": "Nobility",
+  "noname": false
+ },
+ {
+  "name": "Bruno Tybur",
+  "name2": "",
+  "image": "",
+  "status": "Unknown",
+  "group": "Nobility",
+  "noname": false
+ },
+ {
+  "name": "Rico Tybur",
+  "name2": "",
+  "image": "",
+  "status": "Unknown",
+  "group": "Nobility",
+  "noname": false
+ },
+ {
+  "name": "Lara Tybur",
+  "name2": "",
+  "image": "Lara Tybur character image.png",
+  "status": "Deceased",
+  "group": "Nobility",
+  "noname": false
+ },
+ {
+  "name": "Willy Tybur",
+  "name2": "",
+  "image": "Willy Tybur character image.png",
+  "status": "Deceased",
+  "group": "Nobility",
+  "noname": false
+ },
+ {
+  "name": "Sheena Fritz",
+  "name2": "",
+  "image": "",
+  "status": "Deceased",
+  "group": "Nobility",
+  "noname": false
+ },
+ {
+  "name": "Rose Fritz",
+  "name2": "",
+  "image": "",
+  "status": "Deceased",
+  "group": "Nobility",
+  "noname": false
+ },
+ {
+  "name": "Maria Fritz",
+  "name2": "",
+  "image": "",
+  "status": "Deceased",
+  "group": "Nobility",
+  "noname": false
+ },
+ {
+  "name": "Fritz",
+  "name2": "",
+  "image": "Fritz character image.png",
+  "status": "Deceased",
+  "group": "Nobility",
+  "noname": false
+ },
+ {
+  "name": "Ymir Fritz",
+  "name2": "",
+  "image": "Ymir Fritz character image.png",
+  "status": "Deceased",
+  "group": "Nobility",
+  "noname": false
+ },
+ {
+  "name": "Mikasa Ackerman",
+  "name2": "",
+  "image": "Mikasa Ackerman character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Jean's mother",
+  "name2": "",
+  "image": "Jean's mother character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": true
+ },
+ {
+  "name": "Ellie",
+  "name2": "",
+  "image": "Ellie character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Petra's father",
+  "name2": "",
+  "image": "Petra's father character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": true
+ },
+ {
+  "name": "Stohess District Mayor",
+  "name2": "Stohess Mayor",
+  "image": "Stohess District Mayor character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": true
+ },
+ {
+  "name": "Artur Blouse",
+  "name2": "",
+  "image": "Artur Blouse character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Kaya",
+  "name2": "",
+  "image": "Kaya character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Ms. Springer",
+  "name2": "",
+  "image": "Ms. Springer character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": true
+ },
+ {
+  "name": "Ralph",
+  "name2": "",
+  "image": "Ralph character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Djel Sannes",
+  "name2": "",
+  "image": "Djel Sannes character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Gerald",
+  "name2": "",
+  "image": "Gerald character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Aurille",
+  "name2": "",
+  "image": "Aurille character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Fritz (Figurehead)",
+  "name2": "Fritz",
+  "image": "Fritz (Figurehead) character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": true
+ },
+ {
+  "name": "Deltoff",
+  "name2": "",
+  "image": "Deltoff character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Flegel Reeves",
+  "name2": "",
+  "image": "Flegel Reeves character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Roy",
+  "name2": "",
+  "image": "Roy character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Peaure",
+  "name2": "",
+  "image": "Peaure character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Kiyomi Azumabito",
+  "name2": "",
+  "image": "Kiyomi Azumabito character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Niccolo",
+  "name2": "",
+  "image": "Niccolo character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Lisa Blouse",
+  "name2": "",
+  "image": "Lisa Blouse character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Marie Dok",
+  "name2": "",
+  "image": "",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Survey Corpsman Braun's mother",
+  "name2": "Braun's mother",
+  "image": "Survey Corpsman Braun's mother character image.png",
+  "status": "Unknown",
+  "group": "Civilians",
+  "noname": true
+ },
+ {
+  "name": "Dimo Reeves",
+  "name2": "",
+  "image": "Dimo Reeves character image.png",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Dan",
+  "name2": "",
+  "image": "Dan and Jim character image.png",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Jim",
+  "name2": "",
+  "image": "Dan and Jim character image.png",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Nick",
+  "name2": "",
+  "image": "Nick character image.png",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Mr. Springer",
+  "name2": "",
+  "image": "Mr. Springer character image.png",
+  "status": "Deceased",
+  "group": "Titans",
+  "noname": true
+ },
+ {
+  "name": "Sunny Springer",
+  "name2": "",
+  "image": "Sunny Springer character image.png",
+  "status": "Deceased",
+  "group": "Titans",
+  "noname": false
+ },
+ {
+  "name": "Martin Springer",
+  "name2": "",
+  "image": "Martin Springer character image.png",
+  "status": "Deceased",
+  "group": "Titans",
+  "noname": false
+ },
+ {
+  "name": "Grandfather Arlert",
+  "name2": "",
+  "image": "",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": true
+ },
+ {
+  "name": "Mrs. Arlert",
+  "name2": "",
+  "image": "Mrs. Arlert character image.png",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": true
+ },
+ {
+  "name": "Mr. Arlert",
+  "name2": "",
+  "image": "Mr. Arlert character image.png",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": true
+ },
+ {
+  "name": "Alma",
+  "name2": "",
+  "image": "Alma character image.png",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Grisha Yeager",
+  "name2": "",
+  "image": "Grisha Yeager character image.png",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Carla Yeager",
+  "name2": "",
+  "image": "Carla Yeager character image.png",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "The three robbers",
+  "name2": "",
+  "image": "The three robbers character image.png",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": true
+ },
+ {
+  "name": "Mikasa's mother",
+  "name2": "",
+  "image": "Mikasa's mother character image.png",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": true
+ },
+ {
+  "name": "Ackerman",
+  "name2": "",
+  "image": "Ackerman character image.png",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Kuchel Ackerman",
+  "name2": "",
+  "image": "Kuchel Ackerman character image.png",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Kenny's grandfather",
+  "name2": "",
+  "image": "Kenny's grandfather character image.png",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": true
+ },
+ {
+  "name": "Erwin's father",
+  "name2": "",
+  "image": "Erwin's father character image.png",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": true
+ },
+ {
+  "name": "Armin Arlert",
+  "name2": "",
+  "image": "Armin Arlert character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Reiner Braun",
+  "name2": "",
+  "image": "Reiner Braun character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Annie Leonhart",
+  "name2": "",
+  "image": "Annie Leonhart character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Jean Kirstein",
+  "name2": "",
+  "image": "Jean Kirstein character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Connie Springer",
+  "name2": "",
+  "image": "Connie Springer character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Levi Ackerman",
+  "name2": "",
+  "image": "Levi Ackerman character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Leonhart",
+  "name2": "",
+  "image": "Leonhart character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Pieck Finger",
+  "name2": "",
+  "image": "Pieck Finger character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Falco Grice",
+  "name2": "",
+  "image": "Falco Grice character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Gabi Braun",
+  "name2": "",
+  "image": "Gabi Braun character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Finger",
+  "name2": "",
+  "image": "Finger character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Karina Braun",
+  "name2": "",
+  "image": "Karina Braun character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Onyankopon",
+  "name2": "",
+  "image": "Onyankopon character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Mrs. Yeager",
+  "name2": "",
+  "image": "Mrs. Yeager character image.png",
+  "status": "Unknown",
+  "group": "Civilians",
+  "noname": true
+ },
+ {
+  "name": "Yeager",
+  "name2": "",
+  "image": "Yeager character image.png",
+  "status": "Unknown",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Reiner's father",
+  "name2": "",
+  "image": "Reiner's father character image.png",
+  "status": "Unknown",
+  "group": "Civilians",
+  "noname": true
+ },
+ {
+  "name": "Clown",
+  "name2": "",
+  "image": "Clown character image.png",
+  "status": "Unknown",
+  "group": "Civilians",
+  "noname": true
+ },
+ {
+  "name": "Ramzi",
+  "name2": "",
+  "image": "Ramzi character image.png",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Halil",
+  "name2": "",
+  "image": "Halil character image.png",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Ymir",
+  "name2": "",
+  "image": "Ymir character image.png",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Dina Fritz",
+  "name2": "",
+  "image": "Dina Fritz character image (Titan).png",
+  "status": "Deceased",
+  "group": "Titans",
+  "noname": false
+ },
+ {
+  "name": "Peering Titan",
+  "name2": "",
+  "image": "Peering Titan character image (Titan).png",
+  "status": "Deceased",
+  "group": "Titans",
+  "noname": true
+ },
+ {
+  "name": "Talking Titan",
+  "name2": "",
+  "image": "Talking Titan character image (Titan).png",
+  "status": "Deceased",
+  "group": "Titans",
+  "noname": true
+ },
+ {
+  "name": "Grice",
+  "name2": "",
+  "image": "Grice character image.png",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Faye Yeager",
+  "name2": "",
+  "image": "Faye Yeager character image.png",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Yelena",
+  "name2": "",
+  "image": "Yelena character image.png",
+  "status": "Alive",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Zeke Yeager",
+  "name2": "",
+  "image": "Zeke Yeager character image.png",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Griez",
+  "name2": "",
+  "image": "Griez character image.png",
+  "status": "Deceased",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Ogweno",
+  "name2": "",
+  "image": "Ogweno character image.png",
+  "status": "Unknown",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Nambia",
+  "name2": "",
+  "image": "Nambia character image.png",
+  "status": "Unknown",
+  "group": "Civilians",
+  "noname": false
+ },
+ {
+  "name": "Rico Brzenska",
+  "name2": "",
+  "image": "Rico Brzenska character image.png",
+  "status": "Alive",
+  "group": "Yeagerists",
+  "noname": false
+ },
+ {
+  "name": "Hitch Dreyse",
+  "name2": "",
+  "image": "Hitch Dreyse character image.png",
+  "status": "Alive",
+  "group": "Yeagerists",
+  "noname": false
+ },
+ {
+  "name": "Surma",
+  "name2": "",
+  "image": "Surma character image.png",
+  "status": "Alive",
+  "group": "Yeagerists",
+  "noname": false
+ },
+ {
+  "name": "Wim",
+  "name2": "",
+  "image": "Wim character image.png",
+  "status": "Unknown",
+  "group": "Yeagerists",
+  "noname": false
+ },
+ {
+  "name": "Louise",
+  "name2": "",
+  "image": "Louise character image.png",
+  "status": "Unknown",
+  "group": "Yeagerists",
+  "noname": false
+ },
+ {
+  "name": "Holger",
+  "name2": "",
+  "image": "Holger character image.png",
+  "status": "Unknown",
+  "group": "Yeagerists",
+  "noname": false
+ },
+ {
+  "name": "Eren Yeager",
+  "name2": "",
+  "image": "Eren Yeager character image.png",
+  "status": "Deceased",
+  "group": "Yeagerists",
+  "noname": false
+ },
+ {
+  "name": "Floch Forster",
+  "name2": "",
+  "image": "Floch Forster character image.png",
+  "status": "Deceased",
+  "group": "Yeagerists",
+  "noname": false
+ },
+ {
+  "name": "Samuel",
+  "name2": "",
+  "image": "Samuel character image.png",
+  "status": "Deceased",
+  "group": "Yeagerists",
+  "noname": false
+ },
+ {
+  "name": "Daz",
+  "name2": "",
+  "image": "Daz character image.png",
+  "status": "Deceased",
+  "group": "Yeagerists",
+  "noname": false
+ },
+ {
+  "name": "Oliver",
+  "name2": "",
+  "image": "Oliver character image.png",
+  "status": "Deceased",
+  "group": "Yeagerists",
+  "noname": false
+ },
+ {
+  "name": "Sonny",
+  "name2": "",
+  "image": "Sonny character image.png",
+  "status": "Deceased",
+  "group": "Titans",
+  "noname": true
+ },
+ {
+  "name": "Bean",
+  "name2": "",
+  "image": "Bean character image.png",
+  "status": "Deceased",
+  "group": "Titans",
+  "noname": true
+ },
+ {
+  "name": "Helos",
+  "name2": "",
+  "image": "Helos character image.png",
+  "status": "Deceased",
+  "group": "Legends",
+  "noname": false
+ },
+ {
+  "name": "Devil of All Earth",
+  "name2": "",
+  "image": "Devil of All Earth character image.png",
+  "status": "Deceased",
+  "group": "Legends",
+  "noname": false
+ },
+ {
+  "name": "Mikarin",
+  "name2": "",
+  "image": "Mikarin character image.png",
+  "status": "Alive",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Leon",
+  "name2": "",
+  "image": "Leon character image.png",
+  "status": "Alive",
+  "group": "Survey Corps",
+  "noname": false
+ },
+ {
+  "name": "Junichi",
+  "name2": "",
+  "image": "Junichi character image.png",
+  "status": "Deceased",
+  "group": "Titans",
+  "noname": false
+ }
+]

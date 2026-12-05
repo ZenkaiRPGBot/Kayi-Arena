@@ -1,0 +1,52 @@
+{
+  "universe_id": "attack_on_titan",
+  "inputs_sha256": "4adf75b34183e60321f224e75737c127b1d9db139ab36c361bbd3407bc893465",
+  "policy": "docs/ATTACK_ON_TITAN_UNIVERSE_POLICY.md",
+  "scoring": "SCORE-1.0",
+  "rarity": "RARITY-0.2",
+  "counts": {
+    "discovered": 196,
+    "eligible": 172,
+    "evaluated": 170,
+    "held": 2,
+    "excluded": 24,
+    "catalogue_records": 170,
+    "evaluation_records": 170
+  },
+  "gaps": {
+    "held_without_ratings": [
+      "Helos",
+      "Devil of All Earth"
+    ],
+    "records_with_problems": [],
+    "descriptions_out_of_range": [],
+    "missing_evidence": []
+  },
+  "artwork": {
+    "available": 162,
+    "missing": 8,
+    "missing_names": [
+      "Furlan Church",
+      "Isabel Magnolia",
+      "Lima",
+      "Claude Duvalier",
+      "Alois Tybur",
+      "Bruno Tybur",
+      "Rico Tybur",
+      "Marie Dok"
+    ],
+    "invalid": [],
+    "policy": "copyrighted-reference-only-not-for-redistribution"
+  },
+  "rarity_distribution": {
+    "Legendary": 6,
+    "Rare": 5,
+    "Epic": 4,
+    "Uncommon": 38,
+    "Common": 117
+  },
+  "min_pool_size": 14,
+  "publication_ready": false,
+  "structural_ready": true,
+  "ok": true
+}

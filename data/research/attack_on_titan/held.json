@@ -1,0 +1,24 @@
+[
+  {
+    "name": "Helos",
+    "slug": "helos",
+    "species": "human",
+    "affiliation": "Myth / Eldian legend",
+    "reason": "In-universe legendary hero said to have defeated the Titans; the story is presented as myth/propaganda and no canonical feats are demonstrated. Rating would be fabricated.",
+    "references": [
+      "Manga: Marley arc (ch. 86-89)",
+      "Attack on Titan Character Encyclopedia"
+    ]
+  },
+  {
+    "name": "Devil of All Earth",
+    "slug": "devil_of_all_earth",
+    "species": "non_human",
+    "affiliation": "Myth / origin of the Titans",
+    "reason": "Mythological entity shown only in the origin legend making a pact with Ymir Fritz. Its nature, abilities and agency are not directly demonstrated, so combat ratings cannot be evidenced.",
+    "references": [
+      "Manga: Marley arc (ch. 86-89)",
+      "Manga: final battle (ch. 130-139)"
+    ]
+  }
+]

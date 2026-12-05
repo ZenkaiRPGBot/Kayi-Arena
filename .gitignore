@@ -30,6 +30,10 @@ Thumbs.db
 temp/
 data/naruto_images/
 
+# Attack on Titan research: downloaded copyrighted artwork is reference-only,
+# never redistributed. Only the provenance manifest is committed.
+data/research/attack_on_titan/images/
+
 # Kayi Character Studio local config, secrets, and job cache
 tools/character_studio/studio_config.json
 tools/character_studio/.env.local
