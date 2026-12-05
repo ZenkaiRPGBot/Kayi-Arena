@@ -277,8 +277,9 @@ class RestartNotifier:
                     curr_idx = idx
                     break
         if curr_idx is None and releases:
-            # Tip release in manifest has empty `build` while awaiting commit hash
-            if not releases[-1].build:
+            # Tip release at index 0 (newest-first) may have empty or 'pending' `build`
+            tip_build = (releases[0].build or "").strip().lower()
+            if tip_build in {"", "pending"}:
                 if (
                     prev_state.last_announced_build
                     and current_build
@@ -287,7 +288,7 @@ class RestartNotifier:
                 ):
                     curr_idx = None
                 else:
-                    curr_idx = len(releases) - 1
+                    curr_idx = 0
         return prev_idx, curr_idx
 
     def _resolve_whats_new(
@@ -314,9 +315,9 @@ class RestartNotifier:
 
         prev_idx, curr_idx = self._resolve_release_indices(releases, prev_state, current_build)
 
-        # 2. Deployment rollback detection (manifest order or git ancestry)
+        # 2. Deployment rollback detection (newest-first: larger index = older release)
         is_rollback = False
-        if prev_idx is not None and curr_idx is not None and curr_idx < prev_idx:
+        if prev_idx is not None and curr_idx is not None and curr_idx > prev_idx:
             is_rollback = True
         elif (
             prev_build

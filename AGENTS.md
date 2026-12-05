@@ -37,3 +37,7 @@ Before pushing to `origin/main`, run:
 ```bash
 python scripts/pre_push_check.py
 ```
+
+## Release Notes Convention
+- `data/release_notes.json` is ordered **newest-first** (index `0` is always the latest release).
+- Always insert new release entries at index `0` of `"releases"` (never append at the end).

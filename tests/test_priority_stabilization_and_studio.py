@@ -465,3 +465,29 @@ def test_bulk_artwork_manifest_protects_kiyomi_and_archived(tmp_path: Path) -> N
         coord.bot.send_message.assert_awaited()
     finally:
         store.close()
+
+
+def test_restart_notifier_selects_newest_release_and_same_build(tmp_path: Path) -> None:
+    from app.telegram.restart_notify import RestartNotifier, RestartState
+
+    notifier = RestartNotifier(
+        bot=MagicMock(),
+        manifest_path=Path("data/release_notes.json"),
+        state_path=tmp_path / "restart_state.json",
+    )
+    items, rid = notifier._resolve_whats_new(
+        prev_state=RestartState(),
+        current_build="409172c",
+        manual_note="",
+    )
+    assert rid == "2026.12.05-media-reconciliation"
+    joined = " ".join(items)
+    assert "Character Studio" not in joined
+    assert "/importstudio" not in joined
+
+    same_items, _ = notifier._resolve_whats_new(
+        prev_state=RestartState(last_announced_build="409172c", last_announced_release_id=rid),
+        current_build="409172c",
+        manual_note="",
+    )
+    assert same_items == ["No new updates in this restart."]
