@@ -1890,10 +1890,16 @@ async def cmd_quick_healthcheck(
     if not access.is_owner:
         await _reply(coordinator, message.chat.id, "⛔ Owner-only Health Center command.")
         return
-    from app.telegram.handlers.admin_system import render_diagnostics_center
+    from app.telegram.health_center import run_health_checks
 
-    doc = render_diagnostics_center(coordinator, access)
-    await send_rich_message_safe(coordinator.bot, chat_id=message.chat.id, document=doc)
+    report = run_health_checks(coordinator)
+    lines = [
+        f"🩺 <b>Health Check</b> · {report['passed']} passed · {report['warnings']} warn · {report['errors']} err"
+    ]
+    for c in report["checks"]:
+        icon = "✅" if c["status"] == "ok" else ("⚠️" if c["status"] == "warn" else "❌")
+        lines.append(f"{icon} <b>{esc_html(c['name'])}:</b> {esc_html(c['detail'])}")
+    await _reply(coordinator, message.chat.id, "\n".join(lines))
 
 
 async def cmd_quick_healthreport(
@@ -1929,8 +1935,11 @@ async def cmd_quick_healthfix(
     if not access.is_owner:
         await _reply(coordinator, message.chat.id, "⛔ Owner-only Health Center command.")
         return
-    await _reply(
-        coordinator,
-        message.chat.id,
-        "🛠️ Safe health check complete: no destructive automatic repairs performed.",
-    )
+    from app.telegram.health_center import apply_safe_health_repairs
+
+    res = apply_safe_health_repairs(coordinator)
+    if res["repaired_count"] == 0:
+        await _reply(coordinator, message.chat.id, "🛠️ Health fix: 0 repairs needed.")
+        return
+    details = "\n".join(f"• {esc_html(r)}" for r in res["repairs"])
+    await _reply(coordinator, message.chat.id, f"🛠️ <b>Applied {res['repaired_count']} safe repair(s):</b>\n{details}")

@@ -25,7 +25,27 @@ MODULES_TO_IMPORT = (
 )
 
 
+def _check_deleted_module_refs() -> list[str]:
+    bad: list[str] = []
+    patterns = (
+        "from app.telegram.handlers.admin_studio",
+        "import app.telegram.handlers.admin_studio",
+        "from tools.character_studio",
+        "import tools.character_studio",
+    )
+    for base in (ROOT / "app", ROOT / "tests"):
+        for py_file in base.rglob("*.py"):
+            txt = py_file.read_text(encoding="utf-8", errors="ignore")
+            if any(p in txt for p in patterns):
+                bad.append(str(py_file.relative_to(ROOT)))
+    return bad
+
+
 def main() -> int:
+    bad_refs = _check_deleted_module_refs()
+    if bad_refs:
+        print(f"Found references to retired Studio modules: {bad_refs}")
+        return 1
     for mod in MODULES_TO_IMPORT:
         importlib.import_module(mod)
     print(f"Imported {len(MODULES_TO_IMPORT)} core modules cleanly.")

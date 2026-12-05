@@ -183,6 +183,7 @@ async def safe_retest_error(coordinator: Any, error_id: str) -> dict[str, Any]:
             or "providers" in str(err.get("module") or "")
             or cb.startswith("adm:studio:")
             or cmd.startswith("/studio")
+            or "display_name" in str(err.get("message") or "")
         ):
             method = "retired_studio_check"
             status = "Not Reproducible"
@@ -210,35 +211,6 @@ async def safe_retest_error(coordinator: Any, error_id: str) -> dict[str, Any]:
                 matches, suggestions = resolve_character_query(coordinator, q)
                 status = "Passed" if (matches or suggestions) else "Partial"
                 detail = f"Resolver exercised for {q!r}: matches={len(matches)}, suggestions={len(suggestions)}."
-        elif cb.startswith("adm:studio:new:") or "display_name" in str(err.get("message") or ""):
-            method = "studio_universe_picker_render"
-            from app.telegram.handlers.admin_studio import render_studio_universe_picker
-
-            mode = cb.split(":")[3] if len(cb.split(":")) > 3 else "discover_missing"
-            doc = render_studio_universe_picker(coordinator, mode)
-            doc.render_conventional()
-            status = "Passed"
-            detail = f"Studio universe picker rendered and serialized cleanly for mode={mode}."
-        elif cb.startswith("adm:studio:home") or cmd == "/studio":
-            method = "studio_screen_render"
-            from app.telegram.handlers.admin_studio import render_studio_home
-            from app.telegram.permissions import resolve_effective_access
-
-            access = resolve_effective_access(store, coordinator.config, coordinator.config.owner_id)
-            doc = render_studio_home(coordinator, access)
-            doc.render_conventional()
-            status = "Passed"
-            detail = "Studio home screen rendered and serialized cleanly."
-        elif cb.startswith("adm:studio:"):
-            method = "studio_screen_render"
-            from app.telegram.handlers.admin_studio import render_studio_home
-            from app.telegram.permissions import resolve_effective_access
-
-            access = resolve_effective_access(store, coordinator.config, coordinator.config.owner_id)
-            doc = render_studio_home(coordinator, access)
-            doc.render_conventional()
-            status = "Partial"
-            detail = "Studio home rendered, but specific Studio sub-callback was not replayed."
         elif cmd.startswith("/version"):
             method = "version_manifest_load"
             from pathlib import Path

@@ -31,3 +31,9 @@ For every future development assignment in this repository, follow this exact se
 - **Gameplay Decoupling:** Presentation asset failures (missing, pending, or failed artwork) must never disable otherwise valid gameplay or hide active universes; provide clear readiness diagnostics for genuine gameplay blockers.
 - **Immediate Owner Changes:** Owner-authorized cosmetic changes (artwork replacements, description edits) should apply immediately after successful validation and survive restarts/redeployments, minimizing unnecessary approval stages.
 - **Admin Parity:** Every administrative feature must be accessible through both direct commands and the `/admin` dashboard while preserving RBAC, owner-only restrictions, and confidential DM delivery.
+
+## Pre-Push Verification
+Before pushing to `origin/main`, run:
+```bash
+python scripts/pre_push_check.py
+```

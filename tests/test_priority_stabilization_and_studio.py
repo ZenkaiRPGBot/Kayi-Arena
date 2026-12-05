@@ -234,3 +234,63 @@ def test_media_cache_requires_channel_post_and_sync_overlap_guard(tmp_path: Path
         assert res["status"] == "already_running"
     finally:
         store.close()
+
+
+def test_health_center_repairs_stale_job(tmp_path: Path) -> None:
+    from app.telegram.health_center import apply_safe_health_repairs, run_health_checks
+
+    store = SqliteMatchStore(tmp_path / "health_stale.db")
+    try:
+        coord = _make_coordinator(store)
+        store.set_setting(
+            "media_sync_job",
+            json.dumps({"status": "running", "pid": 99999999, "universe_id": "naruto"}),
+        )
+        report = run_health_checks(coord)
+        assert report["warnings"] >= 1
+        repair = apply_safe_health_repairs(coord)
+        assert repair["repaired_count"] == 1
+        assert json.loads(store.get_setting("media_sync_job", "{}"))["status"] == "interrupted"
+    finally:
+        store.close()
+
+
+def test_new_universe_aot_lifecycle_isolated(tmp_path: Path) -> None:
+    from app.database import CharacterDatabase
+    from app.database.io import import_catalogue_batch
+    from app.scoring import DatasetKind
+
+    db = CharacterDatabase(tmp_path / "aot_test.db")
+    try:
+        db.create_universe("aot", "Attack on Titan", active=False)
+        batch = {
+            "format_version": "KA-IMPORT-1.0",
+            "batch_type": "catalogue",
+            "universe_id": "aot",
+            "characters": [
+                {
+                    "character_id": f"aot:char_{i}",
+                    "name": f"Scout {i}",
+                    "canonical_version": "Season 4",
+                    "species": "human",
+                    "power": 3,
+                    "rarity": "Rare",
+                    "fit": {r: 3 for r in SCORING_ROLES},
+                    "evidence": [{"target": "combat", "grade": "B", "source_ref": "https://example.com", "summary": "Test"}],
+                    "source_references": ["https://example.com"],
+                    "image": {"url_or_ref": "https://example.com/a.png", "checksum": "abc"},
+                }
+                for i in range(24)
+            ],
+        }
+        import_catalogue_batch(db, batch)
+        for i in range(24):
+            cid = f"aot:char_{i}"
+            db.submit_for_review(cid)
+            db.approve_character(cid)
+        db.set_universe_active("aot", True)
+        manifest, _ = db.publish_dataset("aot", "aot-v1", kind=DatasetKind.PRODUCTION, character_ids=[f"aot:char_{i}" for i in range(24)])
+        assert manifest.dataset_version == "aot-v1"
+        assert db.get_universe("aot").active is True
+    finally:
+        db.close()
