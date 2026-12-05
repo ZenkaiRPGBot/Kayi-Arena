@@ -1525,6 +1525,8 @@ def compute_universe_readiness(coordinator: ArenaTelegramCoordinator, universe_i
             counts["disabled"] += 1
         if c.power is None or c.fit is None:
             incomplete_evals += 1
+        if st == "archived":
+            continue
         rarity_dist[c.rarity] = rarity_dist.get(c.rarity, 0) + 1
         info = coordinator.public_info_map.get(c.character_id) if hasattr(coordinator, "public_info_map") else None
         if info is not None and str(getattr(info, "description", "") or "").strip():
