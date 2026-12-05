@@ -2,6 +2,26 @@
   "schema_version": 1,
   "releases": [
     {
+      "release_id": "2026.12.05-aot-media-stabilization",
+      "date": "2026-12-05",
+      "build": "c92dc4c",
+      "commits": [
+        "e390ef2",
+        "ed3504d",
+        "13b6312",
+        "50a8f80",
+        "5392013",
+        "c92dc4c"
+      ],
+      "title": "Attack on Titan Universe Integration & Media Stabilization",
+      "notes": [
+        "Added Attack on Titan (170 characters, 170 descriptions, 162 verified artworks) and /releaseuniverse attack_on_titan",
+        "Added bulk artwork manifest replacement (/replaceartmanifest) protecting attack_on_titan_kiyomi and archived characters",
+        "Added /readiness, /healthcheck, /healthreport, /retestall, /healthfix, and post-deploy owner DM health summary",
+        "Retired Character Studio cleanly and enforced Ruff F821 + pre-push verification"
+      ]
+    },
+    {
       "release_id": "2026.12.04-diagnostics-studio",
       "date": "2026-12-04",
       "build": "pending",
