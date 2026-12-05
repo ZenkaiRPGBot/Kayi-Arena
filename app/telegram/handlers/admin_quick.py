@@ -437,6 +437,7 @@ QUICK_COMMAND_HANDLERS: dict[str, QuickHandler] = {
     "healthreport": ops.cmd_quick_healthreport,
     "retestall": ops.cmd_quick_retestall,
     "healthfix": ops.cmd_quick_healthfix,
+    "readiness": ops.cmd_quick_readiness,
 }
 
 

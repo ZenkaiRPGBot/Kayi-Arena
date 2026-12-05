@@ -296,3 +296,33 @@ def test_new_universe_aot_lifecycle_isolated(tmp_path: Path) -> None:
         assert len(approved) == 24
     finally:
         db.close()
+
+
+def test_universe_readiness_and_elo_baseline(tmp_path: Path) -> None:
+    from app.competitive.simulation import ConfigurableEloFormula, EloConfig, SyntheticMatch, run_offline_simulation
+    from app.telegram.handlers.admin_chars import compute_universe_readiness
+    from app.telegram.health_center import send_post_deploy_health_summary
+
+    store = SqliteMatchStore(tmp_path / "readiness.db")
+    try:
+        coord = _make_coordinator(store)
+        coord.db.get_universe.return_value = coord.db.list_universes()[0]
+        coord.db.list_characters.return_value = []
+        coord.public_info_map = {}
+        r = compute_universe_readiness(coord, "naruto")
+        assert r["gameplay_ready"] is False
+        assert r["gameplay_blockers"]
+
+        ok = asyncio.run(send_post_deploy_health_summary(coord, commit_id="ad8c928"))
+        assert ok is True
+
+        formula = ConfigurableEloFormula(EloConfig(initial_rating=1000.0, k_factor=32.0))
+        res = run_offline_simulation(
+            [SyntheticMatch(match_id="m1", player_1_id="p1", player_2_id="p2", winner_id="p1", completed_at=1700000000.0)],
+            formula=formula,
+            player_ids=("p1", "p2"),
+        )
+        assert res.final_state["ratings"]["p1"] > 1000.0
+        assert res.final_state["ratings"]["p2"] < 1000.0
+    finally:
+        store.close()

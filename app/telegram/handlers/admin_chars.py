@@ -1499,3 +1499,72 @@ async def import_studio_bundle(
         "media_failed": media_failed,
         "published_version": pub_ver,
     }
+
+
+def compute_universe_readiness(coordinator: ArenaTelegramCoordinator, universe_id: str) -> dict[str, Any]:
+    """Compute gameplay vs cosmetic release readiness for a universe."""
+    uid = universe_id.strip().lower()
+    univ = coordinator.db.get_universe(uid)
+    chars = coordinator.db.list_characters(uid)
+    counts = {"draft": 0, "review": 0, "approved": 0, "disabled": 0, "archived": 0}
+    rarity_dist: dict[str, int] = {}
+    with_desc = 0
+    verified_art = 0
+    for c in chars:
+        st = c.status.value if hasattr(c.status, "value") else str(c.status)
+        if st in counts:
+            counts[st] += 1
+        rarity_dist[c.rarity] = rarity_dist.get(c.rarity, 0) + 1
+        info = coordinator.public_info_map.get(c.character_id) if hasattr(coordinator, "public_info_map") else None
+        if info is not None and str(getattr(info, "description", "") or "").strip():
+            with_desc += 1
+        if str(getattr(c.image, "status", "")).lower().endswith("verified") or getattr(c.image, "status", None) == ImageValidationStatus.VERIFIED:
+            verified_art += 1
+
+    gameplay_blockers: list[str] = []
+    if counts["approved"] < univ.min_pool_size:
+        gameplay_blockers.append(f"Approved pool {counts['approved']}/{univ.min_pool_size} below minimum.")
+    cosmetic_deficiencies: list[str] = []
+    if with_desc < len(chars):
+        cosmetic_deficiencies.append(f"Missing descriptions: {len(chars) - with_desc}/{len(chars)}")
+    if verified_art < len(chars):
+        cosmetic_deficiencies.append(f"Unverified artwork: {len(chars) - verified_art}/{len(chars)}")
+
+    return {
+        "universe_id": uid,
+        "universe_name": univ.name,
+        "active": univ.active,
+        "total": len(chars),
+        "counts": counts,
+        "rarity_distribution": rarity_dist,
+        "min_pool_size": univ.min_pool_size,
+        "gameplay_ready": not gameplay_blockers,
+        "gameplay_blockers": gameplay_blockers,
+        "cosmetic_deficiencies": cosmetic_deficiencies,
+        "description_coverage": f"{with_desc}/{len(chars)}",
+        "artwork_readiness": f"{verified_art}/{len(chars)}",
+    }
+
+
+def render_universe_readiness(coordinator: ArenaTelegramCoordinator, universe_id: str) -> RichDocument:
+    r = compute_universe_readiness(coordinator, universe_id)
+    c = r["counts"]
+    rows = (
+        ("Active", "Yes" if r["active"] else "No"),
+        ("Total Characters", str(r["total"])),
+        ("Draft / Review / Approved", f"{c['draft']} / {c['review']} / {c['approved']}"),
+        ("Disabled / Archived", f"{c['disabled']} / {c['archived']}"),
+        ("Gameplay Pool", f"{c['approved']}/{r['min_pool_size']} ({'READY' if r['gameplay_ready'] else 'BLOCKED'})"),
+        ("Descriptions", r["description_coverage"]),
+        ("Verified Artwork", r["artwork_readiness"]),
+    )
+    blocks: list[Any] = [RichTable(headers=("Metric", "Value"), rows=rows)]
+    if r["gameplay_blockers"]:
+        blocks.append(RichParagraph("\n".join(r["gameplay_blockers"]), bold_label="Gameplay Blockers"))
+    if r["cosmetic_deficiencies"]:
+        blocks.append(RichParagraph("\n".join(r["cosmetic_deficiencies"]), bold_label="Cosmetic Deficiencies (Non-blocking)"))
+    return RichDocument(
+        title=f"📋 Universe Readiness · {r['universe_name']}",
+        blocks=tuple(blocks),
+        footer_buttons=((RichButton("« Back to Admin", callback_data="adm:dash", style=STYLE_PRIMARY),),),
+    )

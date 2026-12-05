@@ -1943,3 +1943,23 @@ async def cmd_quick_healthfix(
         return
     details = "\n".join(f"• {esc_html(r)}" for r in res["repairs"])
     await _reply(coordinator, message.chat.id, f"🛠️ <b>Applied {res['repaired_count']} safe repair(s):</b>\n{details}")
+
+
+async def cmd_quick_readiness(
+    message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
+) -> None:
+    if not access.has("datasets.view"):
+        await _reply(coordinator, message.chat.id, "⛔ Permission denied (datasets.view).")
+        return
+    args = split_command_args(message.text or "")
+    uid = args[0].strip().lower() if args else ""
+    if not uid:
+        await _reply(coordinator, message.chat.id, "Usage: <code>/readiness &lt;universe_id&gt;</code>")
+        return
+    if not access.can_access_universe(uid):
+        await _reply(coordinator, message.chat.id, "⛔ Universe access denied.")
+        return
+    from app.telegram.handlers.admin_chars import render_universe_readiness
+
+    doc = render_universe_readiness(coordinator, uid)
+    await send_rich_message_safe(coordinator.bot, chat_id=message.chat.id, document=doc)

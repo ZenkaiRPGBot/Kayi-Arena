@@ -72,3 +72,24 @@ def apply_safe_health_repairs(coordinator: Any, *, actor_id: str = "system") -> 
     is reliably established; operators should inspect and resume/cancel explicitly.
     """
     return {"repaired_count": 0, "repairs": [], "errors": []}
+
+
+async def send_post_deploy_health_summary(coordinator: Any, *, commit_id: str = "") -> bool:
+    """Send a concise post-deployment health summary DM to the owner."""
+    owner_id = getattr(getattr(coordinator, "config", None), "owner_id", 0)
+    bot = getattr(coordinator, "bot", None)
+    if not owner_id or bot is None:
+        return False
+    report = run_health_checks(coordinator)
+    lines = [
+        f"🩺 <b>Post-Deploy Health Summary</b>" + (f" (<code>{commit_id[:7]}</code>)" if commit_id else ""),
+        f"• Passed: {report['passed']} · Warnings: {report['warnings']} · Errors: {report['errors']}",
+    ]
+    for c in report["checks"]:
+        if c["status"] != "ok":
+            lines.append(f"• {c['name']}: {c['detail']}")
+    try:
+        await bot.send_message(chat_id=owner_id, text="\n".join(lines), parse_mode="HTML")
+        return True
+    except Exception:
+        return False
