@@ -1,0 +1,96 @@
+{
+  "format_version": "KA-AOT-HANDOVER-1.0",
+  "generated_from_commit": "b7158c3",
+  "branch": "research/character-expansion",
+  "universe": {
+    "universe_id": "attack_on_titan",
+    "name": "Attack on Titan",
+    "policy_version": "UP-1.0",
+    "scoring": "SCORE-1.0",
+    "rarity": "RARITY-0.2",
+    "min_pool_size": 14,
+    "rarity_weights": {
+      "Common": 30.0,
+      "Uncommon": 30.0,
+      "Rare": 22.0,
+      "Epic": 13.0,
+      "Legendary": 5.0
+    }
+  },
+  "imports": {
+    "catalogue": {
+      "path": "data/research/attack_on_titan/attack_on_titan_catalogue.json",
+      "format_version": "KA-IMPORT-1.0",
+      "batch_type": "catalogue",
+      "record_count": 170,
+      "sha256": "8681fb91c121c09184e3165346f36c028c231d8c76886da7f9abd41130c59b72"
+    },
+    "evaluations": {
+      "path": "data/research/attack_on_titan/attack_on_titan_evaluations.json",
+      "format_version": "KA-IMPORT-1.0",
+      "batch_type": "evaluation",
+      "record_count": 170,
+      "sha256": "0effc191808a4381a8d27b20a952922f4018412bc3fb1231feebe55d2587809a"
+    }
+  },
+  "census": {
+    "path": "data/research/attack_on_titan/census.json",
+    "sha256": "aee73ee6d95d7b502b7a27657d0a2a1de2bf735e19919b144cc0648af3deb6a0",
+    "discovered": 196,
+    "evaluated": 170,
+    "held": 2,
+    "excluded": 24
+  },
+  "descriptions": {
+    "source_field": "description",
+    "present": 170,
+    "min_length": 80,
+    "max_length": 150,
+    "persistence": "character_descriptions store via the existing description workflow",
+    "bulk_command": "/approvedescs attack_on_titan"
+  },
+  "artwork": {
+    "manifest_path": "data/research/attack_on_titan/artwork_manifest.json",
+    "manifest_sha256": "91ca0a1d3ef72bd55481dedd887a2d806d18e7807cd52f3ae87b9a6791b3aaf2",
+    "local_directory": "data/research/attack_on_titan/images",
+    "local_directory_committed": false,
+    "verified_records": 162,
+    "missing_records": 8,
+    "missing_character_ids": [
+      "attack_on_titan_furlan_church",
+      "attack_on_titan_isabel_magnolia",
+      "attack_on_titan_lima",
+      "attack_on_titan_claude_duvalier",
+      "attack_on_titan_alois_tybur",
+      "attack_on_titan_bruno_tybur",
+      "attack_on_titan_rico_tybur",
+      "attack_on_titan_marie_dok"
+    ],
+    "rights_status": "copyrighted-reference-only-not-for-redistribution",
+    "attribution": "Attack on Titan Wiki (Fandom) / Hajime Isayama, Kodansha",
+    "replacement": "Existing /setart and Admin UI path via replace_character_artwork"
+  },
+  "validation": {
+    "status_path": "data/research/attack_on_titan/validation_status.json",
+    "audit_path": "data/research/attack_on_titan/audit_report.json",
+    "inputs_sha256": "4adf75b34183e60321f224e75737c127b1d9db139ab36c361bbd3407bc893465",
+    "catalogue_imported": 170,
+    "evaluations_imported": 170,
+    "missing_scores": 0,
+    "rarity_mismatches": 0,
+    "structural_ready": true,
+    "publication_ready": false,
+    "all_records_draft": true
+  },
+  "held": {
+    "path": "data/research/attack_on_titan/held.json",
+    "names": [
+      "Helos",
+      "Devil of All Earth"
+    ]
+  },
+  "excluded": {
+    "path": "data/research/attack_on_titan/excluded.json",
+    "count": 24
+  }
+}

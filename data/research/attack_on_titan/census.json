@@ -1,0 +1,3118 @@
+[
+  {
+    "character_id": "attack_on_titan_eren_yeager",
+    "name": "Eren Yeager",
+    "slug": "eren_yeager",
+    "aliases": [
+      "Eren Jaeger",
+      "Attack Titan",
+      "Founding Titan"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps / Yeagerists",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, final arc: Attack Titan, Founding Titan and War Hammer powers",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 0,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_mikasa_ackerman",
+    "name": "Mikasa Ackerman",
+    "slug": "mikasa_ackerman",
+    "aliases": [
+      "Mikasa Ackermann",
+      "Mikasa Azumabito"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, final arc: awakened Ackerman bloodline",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 1,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_armin_arlert",
+    "name": "Armin Arlert",
+    "slug": "armin_arlert",
+    "aliases": [
+      "Armin Arlelt",
+      "Colossal Titan"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, final arc: Colossal Titan inheritor and 15th Survey Corps commander",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 2,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_levi_ackerman",
+    "name": "Levi Ackerman",
+    "slug": "levi_ackerman",
+    "aliases": [
+      "Levi",
+      "Humanity's Strongest Soldier"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, final arc: Ackerman captain of the Survey Corps",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 3,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_erwin_smith",
+    "name": "Erwin Smith",
+    "slug": "erwin_smith",
+    "aliases": [
+      "Erwin"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Return to Shiganshina: 13th Survey Corps commander",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 4,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_hange_zoe",
+    "name": "Hange Zoe",
+    "slug": "hange_zoe",
+    "aliases": [
+      "Hange Zoë",
+      "Hanji Zoe"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, final arc: 14th Survey Corps commander",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 5,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_zeke_yeager",
+    "name": "Zeke Yeager",
+    "slug": "zeke_yeager",
+    "aliases": [
+      "Beast Titan",
+      "Zeke Jaeger"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan Warriors / Anti-Marleyan Volunteers",
+    "category": "volunteers",
+    "canonical_version": "Manga canon, final arc: Beast Titan inheritor with royal blood",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 6,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_reiner_braun",
+    "name": "Reiner Braun",
+    "slug": "reiner_braun",
+    "aliases": [
+      "Armored Titan"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan Warriors",
+    "category": "marley",
+    "canonical_version": "Manga canon, final arc: Armored Titan inheritor",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 7,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_bertolt_hoover",
+    "name": "Bertolt Hoover",
+    "slug": "bertolt_hoover",
+    "aliases": [
+      "Bertholdt Hoover",
+      "Colossal Titan"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan Warriors",
+    "category": "marley",
+    "canonical_version": "Manga canon, Return to Shiganshina: Colossal Titan inheritor",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 8,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_annie_leonhart",
+    "name": "Annie Leonhart",
+    "slug": "annie_leonhart",
+    "aliases": [
+      "Female Titan"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan Warriors",
+    "category": "marley",
+    "canonical_version": "Manga canon, Female Titan arc: Female Titan inheritor",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 9,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_lara_tybur",
+    "name": "Lara Tybur",
+    "slug": "lara_tybur",
+    "aliases": [
+      "War Hammer Titan"
+    ],
+    "species": "human",
+    "affiliation": "Tybur family / Marley",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley arc: War Hammer Titan inheritor",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 10,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_pieck_finger",
+    "name": "Pieck Finger",
+    "slug": "pieck_finger",
+    "aliases": [
+      "Cart Titan"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan Warriors",
+    "category": "marley",
+    "canonical_version": "Manga canon, final arc: Cart Titan inheritor",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 11,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_porco_galliard",
+    "name": "Porco Galliard",
+    "slug": "porco_galliard",
+    "aliases": [
+      "Jaw Titan"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan Warriors",
+    "category": "marley",
+    "canonical_version": "Manga canon, final arc: Jaw Titan inheritor",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 12,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_falco_grice",
+    "name": "Falco Grice",
+    "slug": "falco_grice",
+    "aliases": [
+      "Jaw Titan"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan Warriors",
+    "category": "marley",
+    "canonical_version": "Manga canon, final arc: Jaw Titan inheritor",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 13,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_colt_grice",
+    "name": "Colt Grice",
+    "slug": "colt_grice",
+    "aliases": [
+      "Colt"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan Warriors",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley arc: senior Warrior candidate",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 14,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_gabi_braun",
+    "name": "Gabi Braun",
+    "slug": "gabi_braun",
+    "aliases": [
+      "Gabi"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan Warriors",
+    "category": "marley",
+    "canonical_version": "Manga canon, final arc: Warrior candidate",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 15,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_eren_kruger",
+    "name": "Eren Kruger",
+    "slug": "eren_kruger",
+    "aliases": [
+      "The Owl",
+      "Attack Titan"
+    ],
+    "species": "human",
+    "affiliation": "Eldian Restorationists / Marley Public Security",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley flashback: Attack Titan inheritor",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 16,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_grisha_yeager",
+    "name": "Grisha Yeager",
+    "slug": "grisha_yeager",
+    "aliases": [
+      "Grisha Jaeger"
+    ],
+    "species": "human",
+    "affiliation": "Eldian Restorationists / Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, pre-series: Attack Titan inheritor and physician",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 17,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_tom_ksaver",
+    "name": "Tom Ksaver",
+    "slug": "tom_ksaver",
+    "aliases": [
+      "Tom Xaver",
+      "Beast Titan"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan Warriors",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley flashback: Beast Titan inheritor",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 18,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_frieda_reiss",
+    "name": "Frieda Reiss",
+    "slug": "frieda_reiss",
+    "aliases": [
+      "Founding Titan"
+    ],
+    "species": "human",
+    "affiliation": "Reiss family",
+    "category": "nobility",
+    "canonical_version": "Manga canon, pre-series: Founding Titan inheritor",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 19,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_uri_reiss",
+    "name": "Uri Reiss",
+    "slug": "uri_reiss",
+    "aliases": [
+      "Founding Titan"
+    ],
+    "species": "human",
+    "affiliation": "Reiss family",
+    "category": "nobility",
+    "canonical_version": "Manga canon, pre-series: Founding Titan inheritor",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 20,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_karl_fritz",
+    "name": "Karl Fritz",
+    "slug": "karl_fritz",
+    "aliases": [
+      "145th King",
+      "King Fritz"
+    ],
+    "species": "human",
+    "affiliation": "Eldian royal family",
+    "category": "nobility",
+    "canonical_version": "Manga canon, historical: 145th Eldian king",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 21,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_ymir_fritz",
+    "name": "Ymir Fritz",
+    "slug": "ymir_fritz",
+    "aliases": [
+      "Founder Ymir",
+      "Ymir"
+    ],
+    "species": "non_human",
+    "affiliation": "Eldia",
+    "category": "other",
+    "canonical_version": "Manga canon, historical/Paths: first Titan and founder of the Subjects of Ymir",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 22,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_rod_reiss",
+    "name": "Rod Reiss",
+    "slug": "rod_reiss",
+    "aliases": [
+      "Reiss Titan"
+    ],
+    "species": "non_human",
+    "affiliation": "Reiss family",
+    "category": "nobility",
+    "canonical_version": "Manga canon, Uprising arc: Pure Titan form",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 23,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_dina_fritz",
+    "name": "Dina Fritz",
+    "slug": "dina_fritz",
+    "aliases": [
+      "Smiling Titan"
+    ],
+    "species": "non_human",
+    "affiliation": "Eldian Restorationists",
+    "category": "other",
+    "canonical_version": "Manga canon, Pure Titan (Smiling Titan)",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 24,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_historia_reiss",
+    "name": "Historia Reiss",
+    "slug": "historia_reiss",
+    "aliases": [
+      "Krista Lenz",
+      "Christa Lenz",
+      "Queen Historia"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps / Queen of the Walls",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, final arc: Queen of the Walls",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 25,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_willy_tybur",
+    "name": "Willy Tybur",
+    "slug": "willy_tybur",
+    "aliases": [
+      "Willy"
+    ],
+    "species": "human",
+    "affiliation": "Tybur family / Marley",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley arc: head of the Tybur family",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 26,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_theo_magath",
+    "name": "Theo Magath",
+    "slug": "theo_magath",
+    "aliases": [
+      "Magath"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan military",
+    "category": "marley",
+    "canonical_version": "Manga canon, final arc: Marleyan general",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 27,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_yelena",
+    "name": "Yelena",
+    "slug": "yelena",
+    "aliases": [
+      "Yelena"
+    ],
+    "species": "human",
+    "affiliation": "Anti-Marleyan Volunteers",
+    "category": "volunteers",
+    "canonical_version": "Manga canon, final arc: Volunteer leader",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 28,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_onyankopon",
+    "name": "Onyankopon",
+    "slug": "onyankopon",
+    "aliases": [
+      "Onyankopon"
+    ],
+    "species": "human",
+    "affiliation": "Anti-Marleyan Volunteers",
+    "category": "volunteers",
+    "canonical_version": "Manga canon, final arc: Volunteer engineer and pilot",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 29,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_kiyomi_azumabito",
+    "name": "Kiyomi Azumabito",
+    "slug": "kiyomi_azumabito",
+    "aliases": [
+      "Kiyomi"
+    ],
+    "species": "human",
+    "affiliation": "Hizuru",
+    "category": "volunteers",
+    "canonical_version": "Manga canon, final arc: Hizuru envoy",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 30,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_kenny_ackerman",
+    "name": "Kenny Ackerman",
+    "slug": "kenny_ackerman",
+    "aliases": [
+      "Kenny",
+      "Kenny Ackermann"
+    ],
+    "species": "human",
+    "affiliation": "Military Police Brigade / Ackerman clan",
+    "category": "military_police",
+    "canonical_version": "Manga canon, Uprising arc: Ackerman assassin and Anti-Personnel Squad leader",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 31,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_jean_kirstein",
+    "name": "Jean Kirstein",
+    "slug": "jean_kirstein",
+    "aliases": [
+      "Jean Kirschtein"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, final arc: Survey Corps officer",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 32,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_sasha_blouse",
+    "name": "Sasha Blouse",
+    "slug": "sasha_blouse",
+    "aliases": [
+      "Sasha Braus",
+      "Potato Girl"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Marley arc: Survey Corps soldier",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 33,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_connie_springer",
+    "name": "Connie Springer",
+    "slug": "connie_springer",
+    "aliases": [
+      "Conny Springer"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, final arc: Survey Corps soldier",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 34,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_marcel_galliard",
+    "name": "Marcel Galliard",
+    "slug": "marcel_galliard",
+    "aliases": [
+      "Jaw Titan"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan Warriors",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley flashback: Jaw Titan inheritor",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 35,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_darius_zackly",
+    "name": "Darius Zackly",
+    "slug": "darius_zackly",
+    "aliases": [
+      "Dhalis Zachary",
+      "Darius Zackly"
+    ],
+    "species": "human",
+    "affiliation": "Paradis military",
+    "category": "other",
+    "canonical_version": "Manga canon, Uprising arc: military commander-in-chief",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 36,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_furlan_church",
+    "name": "Furlan Church",
+    "slug": "furlan_church",
+    "aliases": [
+      "Furlan"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, No Regrets: Underground fighter and Survey Corps soldier",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 37,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_isabel_magnolia",
+    "name": "Isabel Magnolia",
+    "slug": "isabel_magnolia",
+    "aliases": [
+      "Isabel"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, No Regrets: Underground fighter and Survey Corps soldier",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 38,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_mike_zacharias",
+    "name": "Mike Zacharias",
+    "slug": "mike_zacharias",
+    "aliases": [
+      "Miche Zacharias"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Clash of the Titans: Survey Corps squad leader",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 39,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_petra_ral",
+    "name": "Petra Ral",
+    "slug": "petra_ral",
+    "aliases": [
+      "Petra"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Female Titan arc: Special Operations Squad",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 40,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_oluo_bozado",
+    "name": "Oluo Bozado",
+    "slug": "oluo_bozado",
+    "aliases": [
+      "Oluo"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Female Titan arc: Special Operations Squad",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 41,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_eld_jinn",
+    "name": "Eld Jinn",
+    "slug": "eld_jinn",
+    "aliases": [
+      "Eld"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Female Titan arc: Special Operations Squad leader",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 42,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_gunther_schultz",
+    "name": "Gunther Schultz",
+    "slug": "gunther_schultz",
+    "aliases": [
+      "Gunther"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Female Titan arc: Special Operations Squad",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 43,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_gelgar",
+    "name": "Gelgar",
+    "slug": "gelgar",
+    "aliases": [
+      "Gelgar"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Clash of the Titans: Survey Corps squad leader",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 44,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_nanaba",
+    "name": "Nanaba",
+    "slug": "nanaba",
+    "aliases": [
+      "Nanaba"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Clash of the Titans: Survey Corps squad leader",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 45,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_henning",
+    "name": "Henning",
+    "slug": "henning",
+    "aliases": [
+      "Henning"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Clash of the Titans: Survey Corps soldier",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 46,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_lynne",
+    "name": "Lynne",
+    "slug": "lynne",
+    "aliases": [
+      "Lynne"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Clash of the Titans: Survey Corps soldier",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 47,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_nifa",
+    "name": "Nifa",
+    "slug": "nifa",
+    "aliases": [
+      "Nifa"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Uprising arc: Survey Corps soldier",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 48,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_keiji",
+    "name": "Keiji",
+    "slug": "keiji",
+    "aliases": [
+      "Keiji"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Uprising arc: Survey Corps soldier",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 49,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_abel",
+    "name": "Abel",
+    "slug": "abel",
+    "aliases": [
+      "Abel"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Uprising arc: Survey Corps soldier",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 50,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_moblit_berner",
+    "name": "Moblit Berner",
+    "slug": "moblit_berner",
+    "aliases": [
+      "Moblit"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Return to Shiganshina: Hange's vice captain",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 51,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_dita_ness",
+    "name": "Dita Ness",
+    "slug": "dita_ness",
+    "aliases": [
+      "Dita"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Female Titan arc: Survey Corps soldier",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 52,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_luke_siss",
+    "name": "Luke Siss",
+    "slug": "luke_siss",
+    "aliases": [
+      "Luke"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Female Titan arc: Survey Corps soldier",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 53,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_ilse_langnar",
+    "name": "Ilse Langnar",
+    "slug": "ilse_langnar",
+    "aliases": [
+      "Ilse"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, side story: Survey Corps note-taker",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 54,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_moses_braun",
+    "name": "Moses Braun",
+    "slug": "moses_braun",
+    "aliases": [
+      "Moses"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, pre-series: Survey Corps soldier",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 55,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_varis",
+    "name": "Varis",
+    "slug": "varis",
+    "aliases": [
+      "Varis (Titan)"
+    ],
+    "species": "non_human",
+    "affiliation": "Survey Corps / Titans",
+    "category": "titans",
+    "canonical_version": "Manga canon, Titan form: Survey Corps soldier turned Pure Titan",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 56,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_darius_baer_varbrun",
+    "name": "Darius Baer-Varbrun",
+    "slug": "darius_baer_varbrun",
+    "aliases": [
+      "Darius Baer-Varbrun"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, pre-series: Survey Corps soldier",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 57,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_lima",
+    "name": "Lima",
+    "slug": "lima",
+    "aliases": [
+      "Lima"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon: Survey Corps soldier",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 58,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_lauda",
+    "name": "Lauda",
+    "slug": "lauda",
+    "aliases": [
+      "Lauda"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon: Survey Corps soldier",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 59,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_rashad",
+    "name": "Rashad",
+    "slug": "rashad",
+    "aliases": [
+      "Rashad"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon: Survey Corps soldier",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 60,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_thomas",
+    "name": "Thomas",
+    "slug": "thomas",
+    "aliases": [
+      "Thomas"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon: Survey Corps soldier",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 61,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_sandra",
+    "name": "Sandra",
+    "slug": "sandra",
+    "aliases": [
+      "Sandra"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Return to Shiganshina: Survey Corps recruit",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 62,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_gordon",
+    "name": "Gordon",
+    "slug": "gordon",
+    "aliases": [
+      "Gordon"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Return to Shiganshina: Survey Corps recruit",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 63,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_klaus",
+    "name": "Klaus",
+    "slug": "klaus",
+    "aliases": [
+      "Klaus"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Return to Shiganshina: Survey Corps squad leader",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 64,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_marlene",
+    "name": "Marlene",
+    "slug": "marlene",
+    "aliases": [
+      "Marlene"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Return to Shiganshina: Survey Corps soldier",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 65,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_dirk",
+    "name": "Dirk",
+    "slug": "dirk",
+    "aliases": [
+      "Dirk"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Return to Shiganshina: Survey Corps soldier",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 66,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_harold",
+    "name": "Harold",
+    "slug": "harold",
+    "aliases": [
+      "Harold"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Return to Shiganshina: Survey Corps soldier",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 67,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_charlotte",
+    "name": "Charlotte",
+    "slug": "charlotte",
+    "aliases": [
+      "Charlotte"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Return to Shiganshina: Survey Corps soldier",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 68,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_lobov",
+    "name": "Lobov",
+    "slug": "lobov",
+    "aliases": [
+      "Lobov"
+    ],
+    "species": "human",
+    "affiliation": "Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Marley arc: former Garrison soldier who joins the Survey Corps",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 69,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_nile_dok",
+    "name": "Nile Dok",
+    "slug": "nile_dok",
+    "aliases": [
+      "Nile Dawk"
+    ],
+    "species": "human",
+    "affiliation": "Military Police Brigade",
+    "category": "military_police",
+    "canonical_version": "Manga canon, Uprising arc: Military Police commander",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 70,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_traute_caven",
+    "name": "Traute Caven",
+    "slug": "traute_caven",
+    "aliases": [
+      "Traute Carven"
+    ],
+    "species": "human",
+    "affiliation": "Military Police Brigade / Anti-Personnel Squad",
+    "category": "military_police",
+    "canonical_version": "Manga canon, Uprising arc: Anti-Personnel Control Squad officer",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 71,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_hitch_dreyse",
+    "name": "Hitch Dreyse",
+    "slug": "hitch_dreyse",
+    "aliases": [
+      "Hitch"
+    ],
+    "species": "human",
+    "affiliation": "Military Police Brigade / Yeagerists",
+    "category": "military_police",
+    "canonical_version": "Manga canon, final arc: Military Police officer",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 72,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_marlowe_freudenberg",
+    "name": "Marlowe Freudenberg",
+    "slug": "marlowe_freudenberg",
+    "aliases": [
+      "Marlowe",
+      "Marlo Freudenberg"
+    ],
+    "species": "human",
+    "affiliation": "Military Police Brigade / Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Return to Shiganshina: Survey Corps recruit",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 73,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_boris_feulner",
+    "name": "Boris Feulner",
+    "slug": "boris_feulner",
+    "aliases": [
+      "Boris"
+    ],
+    "species": "human",
+    "affiliation": "Military Police Brigade",
+    "category": "military_police",
+    "canonical_version": "Manga canon: Military Police officer",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 74,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_dennis_aiblinger",
+    "name": "Dennis Aiblinger",
+    "slug": "dennis_aiblinger",
+    "aliases": [
+      "Dennis"
+    ],
+    "species": "human",
+    "affiliation": "Military Police Brigade",
+    "category": "military_police",
+    "canonical_version": "Manga canon: Military Police officer",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 75,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_roger",
+    "name": "Roger",
+    "slug": "roger",
+    "aliases": [
+      "Roger"
+    ],
+    "species": "human",
+    "affiliation": "Military Police Brigade",
+    "category": "military_police",
+    "canonical_version": "Manga canon: Military Police officer",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 76,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_roeg",
+    "name": "Roeg",
+    "slug": "roeg",
+    "aliases": [
+      "Roeg (Titan)"
+    ],
+    "species": "non_human",
+    "affiliation": "Military Police Brigade / Titans",
+    "category": "military_police",
+    "canonical_version": "Manga canon, Titan form: Military Police officer turned Pure Titan",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 77,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_waltz",
+    "name": "Waltz",
+    "slug": "waltz",
+    "aliases": [
+      "Waltz"
+    ],
+    "species": "human",
+    "affiliation": "Military Police Brigade",
+    "category": "military_police",
+    "canonical_version": "Manga canon: Military Police officer",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 78,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_duran",
+    "name": "Duran",
+    "slug": "duran",
+    "aliases": [
+      "Duran"
+    ],
+    "species": "human",
+    "affiliation": "Military Police Brigade",
+    "category": "military_police",
+    "canonical_version": "Manga canon: Military Police officer",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 79,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_dot_pixis",
+    "name": "Dot Pixis",
+    "slug": "dot_pixis",
+    "aliases": [
+      "Dot Pyxis",
+      "Pixis"
+    ],
+    "species": "human",
+    "affiliation": "Garrison Regiment",
+    "category": "garrison",
+    "canonical_version": "Manga canon, Battle of Trost: Garrison commander",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 80,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_hannes",
+    "name": "Hannes",
+    "slug": "hannes",
+    "aliases": [
+      "Hannes"
+    ],
+    "species": "human",
+    "affiliation": "Garrison Regiment",
+    "category": "garrison",
+    "canonical_version": "Manga canon, Battle of Trost: Garrison soldier",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 81,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_rico_brzenska",
+    "name": "Rico Brzenska",
+    "slug": "rico_brzenska",
+    "aliases": [
+      "Rico"
+    ],
+    "species": "human",
+    "affiliation": "Garrison Regiment / Yeagerists",
+    "category": "garrison",
+    "canonical_version": "Manga canon, Battle of Trost: Garrison squad leader",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 82,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_ian_dietrich",
+    "name": "Ian Dietrich",
+    "slug": "ian_dietrich",
+    "aliases": [
+      "Ian"
+    ],
+    "species": "human",
+    "affiliation": "Garrison Regiment",
+    "category": "garrison",
+    "canonical_version": "Manga canon, Battle of Trost: Garrison squad leader",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 83,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_mitabi_jarnach",
+    "name": "Mitabi Jarnach",
+    "slug": "mitabi_jarnach",
+    "aliases": [
+      "Mitabi"
+    ],
+    "species": "human",
+    "affiliation": "Garrison Regiment",
+    "category": "garrison",
+    "canonical_version": "Manga canon, Battle of Trost: Garrison soldier",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 84,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_kitz_weilman",
+    "name": "Kitz Weilman",
+    "slug": "kitz_weilman",
+    "aliases": [
+      "Kitz Woermann",
+      "Kitz"
+    ],
+    "species": "human",
+    "affiliation": "Garrison Regiment",
+    "category": "garrison",
+    "canonical_version": "Manga canon, Battle of Trost: Garrison officer",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 85,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_anka_rheinberger",
+    "name": "Anka Rheinberger",
+    "slug": "anka_rheinberger",
+    "aliases": [
+      "Anka"
+    ],
+    "species": "human",
+    "affiliation": "Garrison Regiment",
+    "category": "garrison",
+    "canonical_version": "Manga canon, Battle of Trost: Pixis's aide",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 86,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_gustav",
+    "name": "Gustav",
+    "slug": "gustav",
+    "aliases": [
+      "Gustav"
+    ],
+    "species": "human",
+    "affiliation": "Garrison Regiment",
+    "category": "garrison",
+    "canonical_version": "Manga canon, Battle of Trost: Garrison soldier",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 87,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_phil",
+    "name": "Phil",
+    "slug": "phil",
+    "aliases": [
+      "Phil"
+    ],
+    "species": "human",
+    "affiliation": "Garrison Regiment",
+    "category": "garrison",
+    "canonical_version": "Manga canon: Garrison soldier",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 88,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_fugo",
+    "name": "Fugo",
+    "slug": "fugo",
+    "aliases": [
+      "Fugo"
+    ],
+    "species": "human",
+    "affiliation": "Garrison Regiment",
+    "category": "garrison",
+    "canonical_version": "Manga canon: Garrison soldier",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 89,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_keith_shadis",
+    "name": "Keith Shadis",
+    "slug": "keith_shadis",
+    "aliases": [
+      "Keith Sadies",
+      "Shadis"
+    ],
+    "species": "human",
+    "affiliation": "Training Corps / Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, pre-series and 104th training: instructor and former Survey Corps commander",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 90,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_marco_bott",
+    "name": "Marco Bott",
+    "slug": "marco_bott",
+    "aliases": [
+      "Marco Bodt"
+    ],
+    "species": "human",
+    "affiliation": "Training Corps",
+    "category": "training_corps",
+    "canonical_version": "Manga canon, Battle of Trost: 104th cadet",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 91,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_thomas_wagner",
+    "name": "Thomas Wagner",
+    "slug": "thomas_wagner",
+    "aliases": [
+      "Thomas"
+    ],
+    "species": "human",
+    "affiliation": "Training Corps",
+    "category": "training_corps",
+    "canonical_version": "Manga canon, Battle of Trost: 104th cadet",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 92,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_mina_carolina",
+    "name": "Mina Carolina",
+    "slug": "mina_carolina",
+    "aliases": [
+      "Mina"
+    ],
+    "species": "human",
+    "affiliation": "Training Corps",
+    "category": "training_corps",
+    "canonical_version": "Manga canon, Battle of Trost: 104th cadet",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 93,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_nac_tias",
+    "name": "Nac Tias",
+    "slug": "nac_tias",
+    "aliases": [
+      "Nac"
+    ],
+    "species": "human",
+    "affiliation": "Training Corps",
+    "category": "training_corps",
+    "canonical_version": "Manga canon, Battle of Trost: 104th cadet",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 94,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_mylius_zeramuski",
+    "name": "Mylius Zeramuski",
+    "slug": "mylius_zeramuski",
+    "aliases": [
+      "Mylius"
+    ],
+    "species": "human",
+    "affiliation": "Training Corps",
+    "category": "training_corps",
+    "canonical_version": "Manga canon, Battle of Trost: 104th cadet",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 95,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_hannah_diamant",
+    "name": "Hannah Diamant",
+    "slug": "hannah_diamant",
+    "aliases": [
+      "Hannah"
+    ],
+    "species": "human",
+    "affiliation": "Training Corps",
+    "category": "training_corps",
+    "canonical_version": "Manga canon, Battle of Trost: 104th cadet",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 96,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_franz_kefka",
+    "name": "Franz Kefka",
+    "slug": "franz_kefka",
+    "aliases": [
+      "Franz"
+    ],
+    "species": "human",
+    "affiliation": "Training Corps",
+    "category": "training_corps",
+    "canonical_version": "Manga canon, Battle of Trost: 104th cadet",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 97,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_ruth_d_kline",
+    "name": "Ruth D. Kline",
+    "slug": "ruth_d_kline",
+    "aliases": [
+      "Ruth"
+    ],
+    "species": "human",
+    "affiliation": "Training Corps",
+    "category": "training_corps",
+    "canonical_version": "Manga canon, Battle of Trost: 104th cadet",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 98,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_tom",
+    "name": "Tom",
+    "slug": "tom",
+    "aliases": [
+      "Tom"
+    ],
+    "species": "human",
+    "affiliation": "Training Corps",
+    "category": "training_corps",
+    "canonical_version": "Manga canon, Battle of Trost: 104th cadet",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 99,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_claude_duvalier",
+    "name": "Claude Duvalier",
+    "slug": "claude_duvalier",
+    "aliases": [
+      "Claude"
+    ],
+    "species": "human",
+    "affiliation": "Training Corps",
+    "category": "training_corps",
+    "canonical_version": "Manga canon, 104th Training Corps: cadet",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 100,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_calvi",
+    "name": "Calvi",
+    "slug": "calvi",
+    "aliases": [
+      "Calvi"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan military",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley arc: Marleyan commander",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 101,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_koslow",
+    "name": "Koslow",
+    "slug": "koslow",
+    "aliases": [
+      "Koslow"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan military",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley arc: Marleyan officer",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 102,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_carlo",
+    "name": "Carlo",
+    "slug": "carlo",
+    "aliases": [
+      "Carlo"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan military",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley arc: Marleyan soldier",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 103,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_muller",
+    "name": "Muller",
+    "slug": "muller",
+    "aliases": [
+      "Muller"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan military",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley arc: Marleyan officer",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 104,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_gross",
+    "name": "Gross",
+    "slug": "gross",
+    "aliases": [
+      "Gross"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan Public Security Authorities",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley flashback: Public Security officer",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 105,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_roderich",
+    "name": "Roderich",
+    "slug": "roderich",
+    "aliases": [
+      "Roderich"
+    ],
+    "species": "human",
+    "affiliation": "Paradis nobility",
+    "category": "nobility",
+    "canonical_version": "Manga canon, Uprising arc: nobleman",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 106,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_urklyn_reiss",
+    "name": "Urklyn Reiss",
+    "slug": "urklyn_reiss",
+    "aliases": [
+      "Urklyn"
+    ],
+    "species": "human",
+    "affiliation": "Reiss family",
+    "category": "nobility",
+    "canonical_version": "Manga canon, pre-series: Reiss child",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 107,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_florian_reiss",
+    "name": "Florian Reiss",
+    "slug": "florian_reiss",
+    "aliases": [
+      "Florian"
+    ],
+    "species": "human",
+    "affiliation": "Reiss family",
+    "category": "nobility",
+    "canonical_version": "Manga canon, pre-series: Reiss child",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 108,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_abel_reiss",
+    "name": "Abel Reiss",
+    "slug": "abel_reiss",
+    "aliases": [
+      "Abel"
+    ],
+    "species": "human",
+    "affiliation": "Reiss family",
+    "category": "nobility",
+    "canonical_version": "Manga canon, pre-series: Reiss child",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 109,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_dirk_reiss",
+    "name": "Dirk Reiss",
+    "slug": "dirk_reiss",
+    "aliases": [
+      "Dirk"
+    ],
+    "species": "human",
+    "affiliation": "Reiss family",
+    "category": "nobility",
+    "canonical_version": "Manga canon, pre-series: Reiss child",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 110,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_fine_tybur",
+    "name": "Fine Tybur",
+    "slug": "fine_tybur",
+    "aliases": [
+      "Fine"
+    ],
+    "species": "human",
+    "affiliation": "Tybur family",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley arc: Tybur family member",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 111,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_alois_tybur",
+    "name": "Alois Tybur",
+    "slug": "alois_tybur",
+    "aliases": [
+      "Alois"
+    ],
+    "species": "human",
+    "affiliation": "Tybur family",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley arc: Tybur family member",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 112,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_bruno_tybur",
+    "name": "Bruno Tybur",
+    "slug": "bruno_tybur",
+    "aliases": [
+      "Bruno"
+    ],
+    "species": "human",
+    "affiliation": "Tybur family",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley arc: Tybur family member",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 113,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_rico_tybur",
+    "name": "Rico Tybur",
+    "slug": "rico_tybur",
+    "aliases": [
+      "Rico Tybur"
+    ],
+    "species": "human",
+    "affiliation": "Tybur family",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley arc: Tybur family member",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 114,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_sheena_fritz",
+    "name": "Sheena Fritz",
+    "slug": "sheena_fritz",
+    "aliases": [
+      "Sheena"
+    ],
+    "species": "human",
+    "affiliation": "Eldian royal family",
+    "category": "nobility",
+    "canonical_version": "Manga canon, historical: daughter of Ymir Fritz and the ancient King Fritz",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 115,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_rose_fritz",
+    "name": "Rose Fritz",
+    "slug": "rose_fritz",
+    "aliases": [
+      "Rose"
+    ],
+    "species": "human",
+    "affiliation": "Eldian royal family",
+    "category": "nobility",
+    "canonical_version": "Manga canon, historical: daughter of Ymir Fritz and the ancient King Fritz",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 116,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_maria_fritz",
+    "name": "Maria Fritz",
+    "slug": "maria_fritz",
+    "aliases": [
+      "Maria"
+    ],
+    "species": "human",
+    "affiliation": "Eldian royal family",
+    "category": "nobility",
+    "canonical_version": "Manga canon, historical: daughter of Ymir Fritz and the ancient King Fritz",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 117,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_fritz_ancient",
+    "name": "Fritz",
+    "slug": "fritz_ancient",
+    "aliases": [
+      "King Fritz (ancient)"
+    ],
+    "species": "human",
+    "affiliation": "Eldian royal family",
+    "category": "nobility",
+    "canonical_version": "Manga canon, historical: ancient Eldian king",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 118,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_fritz_figurehead",
+    "name": "Fritz (Figurehead)",
+    "slug": "fritz_figurehead",
+    "aliases": [
+      "Fritz (Puppet King)"
+    ],
+    "species": "human",
+    "affiliation": "Paradis nobility",
+    "category": "nobility",
+    "canonical_version": "Manga canon, Uprising arc: puppet king",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 119,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_ellie",
+    "name": "Ellie",
+    "slug": "ellie",
+    "aliases": [
+      "Ellie"
+    ],
+    "species": "human",
+    "affiliation": "Paradis civilian",
+    "category": "civilians",
+    "canonical_version": "Manga canon: Paradis civilian",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 120,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_artur_blouse",
+    "name": "Artur Blouse",
+    "slug": "artur_blouse",
+    "aliases": [
+      "Artur Braus",
+      "Sasha's father"
+    ],
+    "species": "human",
+    "affiliation": "Paradis civilian",
+    "category": "civilians",
+    "canonical_version": "Manga canon: Dauper hunter and Sasha's father",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 121,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_kaya",
+    "name": "Kaya",
+    "slug": "kaya",
+    "aliases": [
+      "Kaya"
+    ],
+    "species": "human",
+    "affiliation": "Paradis civilian",
+    "category": "civilians",
+    "canonical_version": "Manga canon, Clash of the Titans: Blouse village child",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 122,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_ralph",
+    "name": "Ralph",
+    "slug": "ralph",
+    "aliases": [
+      "Ralph"
+    ],
+    "species": "human",
+    "affiliation": "Military Police Brigade / Interior Squad",
+    "category": "military_police",
+    "canonical_version": "Manga canon, Uprising arc: First Interior Squad soldier",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 123,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_djel_sannes",
+    "name": "Djel Sannes",
+    "slug": "djel_sannes",
+    "aliases": [
+      "Djel Sannes"
+    ],
+    "species": "human",
+    "affiliation": "Military Police Brigade",
+    "category": "military_police",
+    "canonical_version": "Manga canon, Uprising arc: Interior Squad interrogator",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 124,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_gerald",
+    "name": "Gerald",
+    "slug": "gerald",
+    "aliases": [
+      "Gerald"
+    ],
+    "species": "human",
+    "affiliation": "Paradis civilian",
+    "category": "civilians",
+    "canonical_version": "Manga canon: Paradis civilian",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 125,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_aurille",
+    "name": "Aurille",
+    "slug": "aurille",
+    "aliases": [
+      "Aurille"
+    ],
+    "species": "human",
+    "affiliation": "Paradis civilian",
+    "category": "civilians",
+    "canonical_version": "Manga canon: Paradis civilian",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 126,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_deltoff",
+    "name": "Deltoff",
+    "slug": "deltoff",
+    "aliases": [
+      "Deltoff"
+    ],
+    "species": "human",
+    "affiliation": "Paradis civilian",
+    "category": "civilians",
+    "canonical_version": "Manga canon: Paradis civilian",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 127,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_flegel_reeves",
+    "name": "Flegel Reeves",
+    "slug": "flegel_reeves",
+    "aliases": [
+      "Flegel"
+    ],
+    "species": "human",
+    "affiliation": "Reeves Company",
+    "category": "civilians",
+    "canonical_version": "Manga canon, Uprising arc: Reeves Company heir",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 128,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_roy",
+    "name": "Roy",
+    "slug": "roy",
+    "aliases": [
+      "Roy"
+    ],
+    "species": "human",
+    "affiliation": "Paradis press",
+    "category": "civilians",
+    "canonical_version": "Manga canon, Uprising arc: journalist",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 129,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_peaure",
+    "name": "Peaure",
+    "slug": "peaure",
+    "aliases": [
+      "Peaure"
+    ],
+    "species": "human",
+    "affiliation": "Paradis press",
+    "category": "civilians",
+    "canonical_version": "Manga canon, Uprising arc: journalist",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 130,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_niccolo",
+    "name": "Niccolo",
+    "slug": "niccolo",
+    "aliases": [
+      "Niccolo"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan prisoner / Paradis chef",
+    "category": "marley",
+    "canonical_version": "Manga canon, final arc: Marleyan cook",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 131,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_lisa_blouse",
+    "name": "Lisa Blouse",
+    "slug": "lisa_blouse",
+    "aliases": [
+      "Lisa Braus"
+    ],
+    "species": "human",
+    "affiliation": "Paradis civilian",
+    "category": "civilians",
+    "canonical_version": "Manga canon: Sasha's mother",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 132,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_marie_dok",
+    "name": "Marie Dok",
+    "slug": "marie_dok",
+    "aliases": [
+      "Marie"
+    ],
+    "species": "human",
+    "affiliation": "Paradis civilian",
+    "category": "civilians",
+    "canonical_version": "Manga canon: Nile Dok's wife",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 133,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_dimo_reeves",
+    "name": "Dimo Reeves",
+    "slug": "dimo_reeves",
+    "aliases": [
+      "Dimo"
+    ],
+    "species": "human",
+    "affiliation": "Reeves Company",
+    "category": "civilians",
+    "canonical_version": "Manga canon, Uprising arc: Reeves Company owner",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 134,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_dan",
+    "name": "Dan",
+    "slug": "dan",
+    "aliases": [
+      "Dan"
+    ],
+    "species": "human",
+    "affiliation": "Paradis civilian",
+    "category": "civilians",
+    "canonical_version": "Manga canon: Paradis civilian",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 135,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_jim",
+    "name": "Jim",
+    "slug": "jim",
+    "aliases": [
+      "Jim"
+    ],
+    "species": "human",
+    "affiliation": "Paradis civilian",
+    "category": "civilians",
+    "canonical_version": "Manga canon: Paradis civilian",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 136,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_nick",
+    "name": "Nick",
+    "slug": "nick",
+    "aliases": [
+      "Minister Nick",
+      "Nick"
+    ],
+    "species": "human",
+    "affiliation": "Order of the Walls",
+    "category": "civilians",
+    "canonical_version": "Manga canon, Uprising arc: Wall priest",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 137,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_sunny_springer",
+    "name": "Sunny Springer",
+    "slug": "sunny_springer",
+    "aliases": [
+      "Sunny"
+    ],
+    "species": "human",
+    "affiliation": "Ragako civilian",
+    "category": "civilians",
+    "canonical_version": "Manga canon, Clash of the Titans: Connie's sibling",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 138,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_martin_springer",
+    "name": "Martin Springer",
+    "slug": "martin_springer",
+    "aliases": [
+      "Martin"
+    ],
+    "species": "human",
+    "affiliation": "Ragako civilian",
+    "category": "civilians",
+    "canonical_version": "Manga canon, Clash of the Titans: Connie's sibling",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 139,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_alma",
+    "name": "Alma",
+    "slug": "alma",
+    "aliases": [
+      "Alma"
+    ],
+    "species": "human",
+    "affiliation": "Reiss household",
+    "category": "nobility",
+    "canonical_version": "Manga canon: Historia's mother",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 140,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_carla_yeager",
+    "name": "Carla Yeager",
+    "slug": "carla_yeager",
+    "aliases": [
+      "Carla"
+    ],
+    "species": "human",
+    "affiliation": "Paradis civilian",
+    "category": "civilians",
+    "canonical_version": "Manga canon, Fall of Wall Maria: Eren's mother",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 141,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_ackerman_father",
+    "name": "Ackerman",
+    "slug": "ackerman_father",
+    "aliases": [
+      "Mikasa's father"
+    ],
+    "species": "human",
+    "affiliation": "Ackerman clan",
+    "category": "other",
+    "canonical_version": "Manga canon, pre-series: Mikasa's father",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 142,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_kuchel_ackerman",
+    "name": "Kuchel Ackerman",
+    "slug": "kuchel_ackerman",
+    "aliases": [
+      "Kuchel"
+    ],
+    "species": "human",
+    "affiliation": "Ackerman clan",
+    "category": "other",
+    "canonical_version": "Manga canon, pre-series: Levi's mother",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 143,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_leonhart_father",
+    "name": "Leonhart",
+    "slug": "leonhart_father",
+    "aliases": [
+      "Annie's father"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan Eldian",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley flashback: Annie's father",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 144,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_finger_father",
+    "name": "Finger",
+    "slug": "finger_father",
+    "aliases": [
+      "Pieck's father"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan Eldian",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley arc: Pieck's father",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 145,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_karina_braun",
+    "name": "Karina Braun",
+    "slug": "karina_braun",
+    "aliases": [
+      "Karina"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan Eldian",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley arc: Reiner's mother",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 146,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_yeager_grandfather",
+    "name": "Yeager",
+    "slug": "yeager_grandfather",
+    "aliases": [
+      "Grisha's father"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan Eldian",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley flashback: Grisha's father",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 147,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_ramzi",
+    "name": "Ramzi",
+    "slug": "ramzi",
+    "aliases": [
+      "Ramzi"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan civilian",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley arc: refugee child",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 148,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_halil",
+    "name": "Halil",
+    "slug": "halil",
+    "aliases": [
+      "Halil"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan civilian",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley arc: refugee child",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 149,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_ymir_jaw",
+    "name": "Ymir",
+    "slug": "ymir_jaw",
+    "aliases": [
+      "Jaw Titan",
+      "Ymir (Jaw Titan)"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan Eldian / Survey Corps",
+    "category": "survey_corps",
+    "canonical_version": "Manga canon, Clash of the Titans: Jaw Titan inheritor",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 150,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_grice",
+    "name": "Grice",
+    "slug": "grice",
+    "aliases": [
+      "Grice"
+    ],
+    "species": "human",
+    "affiliation": "Eldian Restorationists",
+    "category": "other",
+    "canonical_version": "Manga canon, Grisha flashback: Eldian Restorationist",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 151,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_faye_yeager",
+    "name": "Faye Yeager",
+    "slug": "faye_yeager",
+    "aliases": [
+      "Faye"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan Eldian",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley flashback: Grisha's sister",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 152,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_griez",
+    "name": "Griez",
+    "slug": "griez",
+    "aliases": [
+      "Griez"
+    ],
+    "species": "human",
+    "affiliation": "Anti-Marleyan Volunteers",
+    "category": "volunteers",
+    "canonical_version": "Manga canon, Marley arc: Volunteer soldier",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 153,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_ogweno",
+    "name": "Ogweno",
+    "slug": "ogweno",
+    "aliases": [
+      "Ogweno"
+    ],
+    "species": "human",
+    "affiliation": "Foreign dignitaries",
+    "category": "other",
+    "canonical_version": "Manga canon, Marley arc: foreign ambassador",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 154,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_nambia",
+    "name": "Nambia",
+    "slug": "nambia",
+    "aliases": [
+      "Nambia"
+    ],
+    "species": "human",
+    "affiliation": "Foreign dignitaries",
+    "category": "other",
+    "canonical_version": "Manga canon, Marley arc: foreign ambassador",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 155,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_floch_forster",
+    "name": "Floch Forster",
+    "slug": "floch_forster",
+    "aliases": [
+      "Floch"
+    ],
+    "species": "human",
+    "affiliation": "Yeagerists",
+    "category": "yeagerists",
+    "canonical_version": "Manga canon, final arc: Yeagerist leader",
+    "disposition": "evaluated",
+    "confidence": "high",
+    "order": 156,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_louise",
+    "name": "Louise",
+    "slug": "louise",
+    "aliases": [
+      "Louise"
+    ],
+    "species": "human",
+    "affiliation": "Yeagerists",
+    "category": "yeagerists",
+    "canonical_version": "Manga canon, final arc: Yeagerist soldier",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 157,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_wim",
+    "name": "Wim",
+    "slug": "wim",
+    "aliases": [
+      "Wim"
+    ],
+    "species": "human",
+    "affiliation": "Yeagerists",
+    "category": "yeagerists",
+    "canonical_version": "Manga canon, final arc: Yeagerist soldier",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 158,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_holger",
+    "name": "Holger",
+    "slug": "holger",
+    "aliases": [
+      "Holger"
+    ],
+    "species": "human",
+    "affiliation": "Yeagerists",
+    "category": "yeagerists",
+    "canonical_version": "Manga canon, final arc: Yeagerist soldier",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 159,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_surma",
+    "name": "Surma",
+    "slug": "surma",
+    "aliases": [
+      "Surma"
+    ],
+    "species": "human",
+    "affiliation": "Yeagerists",
+    "category": "yeagerists",
+    "canonical_version": "Manga canon, final arc: Yeagerist soldier",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 160,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_samuel",
+    "name": "Samuel",
+    "slug": "samuel",
+    "aliases": [
+      "Samuel"
+    ],
+    "species": "human",
+    "affiliation": "Yeagerists",
+    "category": "yeagerists",
+    "canonical_version": "Manga canon, final arc: Yeagerist soldier",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 161,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_daz",
+    "name": "Daz",
+    "slug": "daz",
+    "aliases": [
+      "Daz"
+    ],
+    "species": "human",
+    "affiliation": "Yeagerists",
+    "category": "yeagerists",
+    "canonical_version": "Manga canon, final arc: Yeagerist soldier",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 162,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_oliver",
+    "name": "Oliver",
+    "slug": "oliver",
+    "aliases": [
+      "Oliver"
+    ],
+    "species": "human",
+    "affiliation": "Yeagerists",
+    "category": "yeagerists",
+    "canonical_version": "Manga canon, final arc: Yeagerist soldier",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 163,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_udo",
+    "name": "Udo",
+    "slug": "udo",
+    "aliases": [
+      "Udo"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan Warriors",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley arc: Warrior candidate",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 164,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_zofia",
+    "name": "Zofia",
+    "slug": "zofia",
+    "aliases": [
+      "Zofia"
+    ],
+    "species": "human",
+    "affiliation": "Marleyan Warriors",
+    "category": "marley",
+    "canonical_version": "Manga canon, Marley arc: Warrior candidate",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 165,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_sonny",
+    "name": "Sonny",
+    "slug": "sonny",
+    "aliases": [
+      "Sonny"
+    ],
+    "species": "non_human",
+    "affiliation": "Captive Pure Titan",
+    "category": "titans",
+    "canonical_version": "Manga canon, Battle of Trost: captured Titan",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 166,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_bean",
+    "name": "Bean",
+    "slug": "bean",
+    "aliases": [
+      "Bean"
+    ],
+    "species": "non_human",
+    "affiliation": "Captive Pure Titan",
+    "category": "titans",
+    "canonical_version": "Manga canon, Battle of Trost: captured Titan",
+    "disposition": "evaluated",
+    "confidence": "medium",
+    "order": 167,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_peering_titan",
+    "name": "Peering Titan",
+    "slug": "peering_titan",
+    "aliases": [
+      "Peering Titan"
+    ],
+    "species": "non_human",
+    "affiliation": "Pure Titan",
+    "category": "titans",
+    "canonical_version": "Manga canon: identified Pure Titan",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 168,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_talking_titan",
+    "name": "Talking Titan",
+    "slug": "talking_titan",
+    "aliases": [
+      "Talking Titan"
+    ],
+    "species": "non_human",
+    "affiliation": "Pure Titan",
+    "category": "titans",
+    "canonical_version": "Manga canon, Ilse's Notebook: Pure Titan that speaks",
+    "disposition": "evaluated",
+    "confidence": "low",
+    "order": 169,
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_helos",
+    "name": "Helos",
+    "slug": "helos",
+    "aliases": [],
+    "species": "human",
+    "affiliation": "Myth / Eldian legend",
+    "category": "other",
+    "canonical_version": "held",
+    "disposition": "held",
+    "confidence": "unrated",
+    "reason": "In-universe legendary hero said to have defeated the Titans; the story is presented as myth/propaganda and no canonical feats are demonstrated. Rating would be fabricated.",
+    "references": [
+      "Manga: Marley arc (ch. 86-89)",
+      "Attack on Titan Character Encyclopedia"
+    ],
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "attack_on_titan_devil_of_all_earth",
+    "name": "Devil of All Earth",
+    "slug": "devil_of_all_earth",
+    "aliases": [],
+    "species": "non_human",
+    "affiliation": "Myth / origin of the Titans",
+    "category": "titans",
+    "canonical_version": "held",
+    "disposition": "held",
+    "confidence": "unrated",
+    "reason": "Mythological entity shown only in the origin legend making a pact with Ymir Fritz. Its nature, abilities and agency are not directly demonstrated, so combat ratings cannot be evidenced.",
+    "references": [
+      "Manga: Marley arc (ch. 86-89)",
+      "Manga: final battle (ch. 130-139)"
+    ],
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "Buchwald",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "Jean Kirstein's horse; an animal companion, not a playable character",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "11th Commander",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "unnamed historical Survey Corps commander; no personal identity or feats",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "Orvud District Garrison commander",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "unnamed role-only background officer",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "Rod's wife",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "unnamed Reiss consort; no personal identity",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "Rod and Uri's father",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "unnamed Reiss patriarch; no personal identity",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "Jean's mother",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "unnamed relative; no independent identity",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "Petra's father",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "unnamed relative; no independent identity",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "Stohess District Mayor",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "unnamed role-only official",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "Ms. Springer",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "unnamed relative; no independent identity",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "Survey Corpsman Braun's mother",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "unnamed relative; no independent identity",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "Grandfather Arlert",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "unnamed relative; no independent identity",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "Mrs. Arlert",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "unnamed relative; no independent identity",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "Mr. Arlert",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "unnamed relative; no independent identity",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "The three robbers",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "generic unnamed group; not individually identified",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "Mikasa's mother",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "unnamed relative; no independent identity",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "Kenny's grandfather",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "unnamed relative; no independent identity",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "Erwin's father",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "unnamed relative; no independent identity",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "Mrs. Yeager",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "unnamed relative; no independent identity",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "Reiner's father",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "unnamed relative; no independent identity",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "Clown",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "unnamed background performer; no identity or feats",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "Mr. Springer",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "unnamed relative; no independent identity",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "Mikarin",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "non-canon Junior High character",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "Leon",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "non-canon Junior High character",
+    "source_dir": "data/research/attack_on_titan"
+  },
+  {
+    "character_id": "",
+    "name": "Junichi",
+    "slug": "",
+    "aliases": [],
+    "species": "",
+    "affiliation": "",
+    "category": "excluded",
+    "canonical_version": "excluded",
+    "disposition": "excluded",
+    "confidence": "n/a",
+    "reason": "non-canon Junior High character",
+    "source_dir": "data/research/attack_on_titan"
+  }
+]

@@ -335,3 +335,35 @@ def test_universe_readiness_and_elo_baseline(tmp_path: Path) -> None:
         assert metrics["players"] == 2 and metrics["matches_processed"] == 1
     finally:
         store.close()
+
+
+def test_attack_on_titan_full_170_release_isolated(tmp_path: Path) -> None:
+    from collections import Counter
+    from app.database import CharacterDatabase
+    from app.database.aot_loader import release_attack_on_titan_universe
+
+    db = CharacterDatabase(tmp_path / "aot_full.db")
+    store = SqliteMatchStore(tmp_path / "aot_full_store.db")
+    try:
+        res = release_attack_on_titan_universe(db, store=store, activate=True)
+        assert res["universe_id"] == "attack_on_titan"
+        assert res["total_characters"] == 170
+        assert res["descriptions_published"] == 170
+        assert res["active"] is True
+        assert res["published_version"] == "attack_on_titan-v1"
+
+        chars = db.list_characters("attack_on_titan", status=EvaluationStatus.APPROVED)
+        assert len(chars) == 170
+        dist = Counter(c.rarity for c in chars)
+        assert dist["Legendary"] == 6
+        assert dist["Epic"] == 4
+        assert dist["Rare"] == 5
+        assert dist["Uncommon"] == 38
+        assert dist["Common"] == 117
+
+        # Idempotent retry
+        res2 = release_attack_on_titan_universe(db, store=store, activate=True)
+        assert res2["total_characters"] == 170
+    finally:
+        db.close()
+        store.close()

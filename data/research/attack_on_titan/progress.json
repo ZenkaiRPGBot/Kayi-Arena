@@ -1,0 +1,36 @@
+{
+  "universe_id": "attack_on_titan",
+  "status": "census-complete",
+  "summary": {
+    "discovered": 196,
+    "evaluated": 170,
+    "held": 2,
+    "excluded": 24
+  },
+  "rarity_distribution": {
+    "Legendary": 6,
+    "Rare": 5,
+    "Epic": 4,
+    "Uncommon": 38,
+    "Common": 117
+  },
+  "artwork": {
+    "verified_records": 162,
+    "missing": 8,
+    "unrecorded": 0,
+    "local_note": "reference images are gitignored; verify locally with fetch_artwork.py"
+  },
+  "finished": [
+    "Repository/architecture inspection",
+    "Canon census reconciliation (Fandom list + Wikipedia)",
+    "Core/elite evaluations",
+    "Support/military evaluations",
+    "Minor/nobility/civilian/Titan evaluations",
+    "Import-ready catalogue and evaluation batches generated",
+    "Artwork validation run (162 verified, 8 recorded missing)"
+  ],
+  "pending": [
+    "Local database import validation",
+    "Goal-7 completeness audit"
+  ]
+}
