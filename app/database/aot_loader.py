@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from app.database.io import import_catalogue_batch, import_evaluation_batch
-from app.database.models import EvaluationStatus
+from app.database.models import EvaluationStatus, ImageMetadata, ImageValidationStatus
 from app.scoring import DatasetKind
 
 _AOT_DIR = Path("data/research/attack_on_titan")
@@ -82,6 +82,43 @@ def release_attack_on_titan_universe(
             )
             desc_count += 1
 
+    artwork_verified = 0
+    artwork_attached = 0
+    artwork_missing = 0
+    for c in db.list_characters(uid):
+        if c.character_id not in target_ids:
+            continue
+        art_info = art_records.get(c.character_id)
+        if not isinstance(art_info, dict):
+            artwork_missing += 1
+            continue
+        src_url = str(art_info.get("image_url") or art_info.get("source_url") or art_info.get("url_or_ref") or "").strip()
+        chk = str(art_info.get("checksum") or art_info.get("sha256") or "").strip()
+        is_verified = bool(src_url and (art_info.get("status") == "verified" or art_info.get("technical_validation_status") == "verified" or chk))
+        if not is_verified:
+            artwork_missing += 1
+            continue
+        artwork_verified += 1
+        if isinstance(c.artwork, dict) and c.artwork.get("owner_replaced"):
+            continue
+        new_img = ImageMetadata(
+            url_or_ref=src_url,
+            checksum=chk,
+            status=ImageValidationStatus.VERIFIED,
+            mime_type=str(art_info.get("mime_type") or ""),
+            width=int(art_info["width"]) if art_info.get("width") else None,
+            height=int(art_info["height"]) if art_info.get("height") else None,
+        )
+        new_art = {
+            **dict(c.artwork or {}),
+            "source_url": src_url,
+            "checksum": chk,
+            "technical_validation_status": "verified",
+            "provenance": str(art_info.get("attribution") or art_info.get("provenance") or ""),
+        }
+        db.update_image_metadata(c.character_id, new_img, artwork=new_art)
+        artwork_attached += 1
+
     approved_ids: list[str] = []
     for c in db.list_characters(uid):
         if c.character_id not in target_ids:
@@ -126,6 +163,9 @@ def release_attack_on_titan_universe(
         "total_characters": len(approved_ids),
         "descriptions_published": desc_count,
         "artwork_records": len(art_records),
+        "artwork_verified": artwork_verified,
+        "artwork_attached": artwork_attached,
+        "artwork_missing": artwork_missing,
         "published_version": pub_version,
         "active": bool(db.get_universe(uid).active),
     }
