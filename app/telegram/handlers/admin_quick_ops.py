@@ -1992,6 +1992,14 @@ async def cmd_quick_releaseuniverse(
         target_id=uid,
         details=res,
     )
+    media_note = "Skipped (MEDIA_CHANNEL_ID not configured)"
+    if getattr(coordinator.config, "media_channel_id", ""):
+        import asyncio
+
+        asyncio.create_task(
+            _run_universe_media_sync(coordinator, universe_id=uid, mode="sync", actor_id=actor)
+        )
+        media_note = "Background media sync started"
     await _reply(
         coordinator,
         message.chat.id,
@@ -1999,6 +2007,8 @@ async def cmd_quick_releaseuniverse(
             f"🚀 <b>Released {esc_html(uid)}</b>\n"
             f"• Characters: {res['total_characters']}\n"
             f"• Descriptions: {res['descriptions_published']}\n"
+            f"• Artwork records: {res.get('artwork_records', 0)}\n"
+            f"• Media sync: {esc_html(media_note)}\n"
             f"• Dataset: <code>{esc_html(str(res['published_version']))}</code>\n"
             f"• Active: {'Yes' if res['active'] else 'No'}"
         ),

@@ -41,7 +41,8 @@ def release_attack_on_titan_universe(
     cat_payload = json.loads((base_dir / "attack_on_titan_catalogue.json").read_text(encoding="utf-8"))
     eval_payload = json.loads((base_dir / "attack_on_titan_evaluations.json").read_text(encoding="utf-8"))
     art_path = base_dir / "artwork_manifest.json"
-    art_records = json.loads(art_path.read_text(encoding="utf-8")).get("records", []) if art_path.exists() else []
+    art_raw = json.loads(art_path.read_text(encoding="utf-8")) if art_path.exists() else {}
+    art_records = art_raw if isinstance(art_raw, dict) else {}
     target_ids = {str(c["character_id"]) for c in cat_payload["characters"]}
 
     existing_chars = {c.character_id: c for c in db.list_characters(uid)}
@@ -110,6 +111,10 @@ def release_attack_on_titan_universe(
             pub_version = pub_manifest.dataset_version
         except Exception as exc:
             if "VERSION_EXISTS" in str(exc) or "already exists" in str(exc).lower():
+                if hasattr(db, "list_published_datasets"):
+                    pubs = db.list_published_datasets(uid)
+                    if not any(getattr(p, "dataset_version", "") == dataset_version for p in pubs):
+                        raise
                 pub_version = dataset_version
             else:
                 if not was_active:

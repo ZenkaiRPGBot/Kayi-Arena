@@ -349,6 +349,7 @@ def test_attack_on_titan_full_170_release_isolated(tmp_path: Path) -> None:
         assert res["universe_id"] == "attack_on_titan"
         assert res["total_characters"] == 170
         assert res["descriptions_published"] == 170
+        assert res["artwork_records"] >= 162
         assert res["active"] is True
         assert res["published_version"] == "attack_on_titan-v1"
 
