@@ -1,0 +1,910 @@
+{
+  "universe_id": "naruto",
+  "canonical_policy": "NARUTO-CANON-0.1",
+  "roster_size": 236,
+  "evaluated": 236,
+  "described": 236,
+  "artwork": 236,
+  "held_in_roster": 0,
+  "missing_evaluation": [],
+  "missing_description": [],
+  "missing_artwork": [],
+  "duplicate_names": [],
+  "duplicate_evaluation_names": [],
+  "evaluation_issue_counts": {
+    "evidence_missing": 44
+  },
+  "candidate_universe_size": 1429,
+  "absent_candidates": 1193,
+  "absent_by_debut_series": {
+    "naruto": 317,
+    "boruto": 48,
+    "no_manga_debut": 828
+  },
+  "eligible_non_boruto_absent_count": 263,
+  "absent_without_unresolved_triage_scope": "Eligible, non-sequel-era candidates absent from the roster with no preserved unresolved-triage record and no recorded exclusion note.",
+  "absent_without_unresolved_triage": [
+    {
+      "character_id": "dattebayo:739",
+      "name": "Rock Lee",
+      "manga_debut": "Naruto Chapter #36"
+    },
+    {
+      "character_id": "dattebayo:1306",
+      "name": "Sarada Uchiha",
+      "manga_debut": "Naruto Chapter #700"
+    },
+    {
+      "character_id": "dattebayo:1368",
+      "name": "Inojin Yamanaka",
+      "manga_debut": "Naruto Chapter #700"
+    },
+    {
+      "character_id": "dattebayo:876",
+      "name": "Shikadai Nara",
+      "manga_debut": "Naruto Chapter #700"
+    },
+    {
+      "character_id": "dattebayo:1",
+      "name": "Ten-Tails",
+      "manga_debut": "Naruto Chapter #467"
+    },
+    {
+      "character_id": "dattebayo:1038",
+      "name": "Mirai Sarutobi",
+      "manga_debut": "Naruto Chapter #533"
+    },
+    {
+      "character_id": "dattebayo:845",
+      "name": "Mubi",
+      "manga_debut": "Naruto Chapter #61"
+    },
+    {
+      "character_id": "dattebayo:1166",
+      "name": "Namida Suzumeno",
+      "manga_debut": "Konoha Shinden Chapter #1"
+    },
+    {
+      "character_id": "dattebayo:1427",
+      "name": "Zō",
+      "manga_debut": "Naruto Chapter #99"
+    },
+    {
+      "character_id": "dattebayo:435",
+      "name": "Hanabi Hyūga",
+      "manga_debut": "Naruto Chapter #78"
+    },
+    {
+      "character_id": "dattebayo:512",
+      "name": "Jiji",
+      "manga_debut": "Sasuke Retsuden Chapter #2"
+    },
+    {
+      "character_id": "dattebayo:1296",
+      "name": "Izuna Uchiha",
+      "manga_debut": "Naruto Chapter #386"
+    },
+    {
+      "character_id": "dattebayo:99",
+      "name": "Asura Path (character)",
+      "manga_debut": "Naruto Chapter #379"
+    },
+    {
+      "character_id": "dattebayo:39",
+      "name": "Chōchō Akimichi",
+      "manga_debut": "Naruto Chapter #700"
+    },
+    {
+      "character_id": "dattebayo:377",
+      "name": "Sakumo Hatake",
+      "manga_debut": "Naruto Chapter #425"
+    },
+    {
+      "character_id": "dattebayo:479",
+      "name": "Ishikawa",
+      "manga_debut": "Naruto Chapter #575"
+    },
+    {
+      "character_id": "dattebayo:499",
+      "name": "Wasabi Izuno",
+      "manga_debut": "Konoha Shinden Chapter #1"
+    },
+    {
+      "character_id": "dattebayo:526",
+      "name": "Kagari",
+      "manga_debut": "Naruto Chapter #61"
+    },
+    {
+      "character_id": "dattebayo:738",
+      "name": "Metal Lee",
+      "manga_debut": "Naruto Chapter #700"
+    },
+    {
+      "character_id": "dattebayo:998",
+      "name": "Ryūki",
+      "manga_debut": "Konoha Shinden Chapter #6"
+    },
+    {
+      "character_id": "dattebayo:1338",
+      "name": "Ashina Uzumaki",
+      "manga_debut": "Naruto Chapter #500"
+    },
+    {
+      "character_id": "dattebayo:1340",
+      "name": "Himawari Uzumaki",
+      "manga_debut": "Naruto Chapter #700"
+    },
+    {
+      "character_id": "dattebayo:31",
+      "name": "Akane",
+      "manga_debut": "Naruto Chapter #20"
+    },
+    {
+      "character_id": "dattebayo:78",
+      "name": "First Animal Path (character)",
+      "manga_debut": "Naruto Chapter #371"
+    },
+    {
+      "character_id": "dattebayo:431",
+      "name": "Human Path (character)",
+      "manga_debut": "Naruto Chapter #376"
+    },
+    {
+      "character_id": "dattebayo:458",
+      "name": "Inari",
+      "manga_debut": "Naruto Chapter #17"
+    },
+    {
+      "character_id": "dattebayo:663",
+      "name": "Kohada",
+      "manga_debut": "Naruto Chapter #140"
+    },
+    {
+      "character_id": "dattebayo:881",
+      "name": "Naraka Path (character)",
+      "manga_debut": "Naruto Chapter #379"
+    },
+    {
+      "character_id": "dattebayo:956",
+      "name": "Preta Path (character)",
+      "manga_debut": "Naruto Chapter #376"
+    },
+    {
+      "character_id": "dattebayo:1183",
+      "name": "Tamaki",
+      "manga_debut": "Naruto Chapter #354"
+    },
+    {
+      "character_id": "dattebayo:3",
+      "name": "A (First Raikage)",
+      "manga_debut": "Naruto Chapter #648"
+    },
+    {
+      "character_id": "dattebayo:4",
+      "name": "A (Second Raikage)",
+      "manga_debut": "Naruto Chapter #527"
+    },
+    {
+      "character_id": "dattebayo:19",
+      "name": "Agari",
+      "manga_debut": "Naruto Chapter #31"
+    },
+    {
+      "character_id": "dattebayo:20",
+      "name": "Ageha",
+      "manga_debut": "Naruto Chapter #19"
+    },
+    {
+      "character_id": "dattebayo:21",
+      "name": "Ahiko",
+      "manga_debut": "Naruto Chapter #350"
+    },
+    {
+      "character_id": "dattebayo:101",
+      "name": "Ayame",
+      "manga_debut": "Databook #1"
+    },
+    {
+      "character_id": "dattebayo:105",
+      "name": "Baiu",
+      "manga_debut": "Naruto Chapter #58"
+    },
+    {
+      "character_id": "dattebayo:110",
+      "name": "Bakuto",
+      "manga_debut": "Naruto Chapter #348"
+    },
+    {
+      "character_id": "dattebayo:115",
+      "name": "Bansai",
+      "manga_debut": "Naruto Chapter #320"
+    },
+    {
+      "character_id": "dattebayo:130",
+      "name": "Buna",
+      "manga_debut": "Naruto Chapter #144"
+    },
+    {
+      "character_id": "dattebayo:134",
+      "name": "Byakuren",
+      "manga_debut": "Naruto Chapter #648"
+    },
+    {
+      "character_id": "dattebayo:151",
+      "name": "Chōhan",
+      "manga_debut": "Naruto Chapter #149"
+    },
+    {
+      "character_id": "dattebayo:173",
+      "name": "Earth Daimyō",
+      "manga_debut": "Naruto Chapter #488"
+    },
+    {
+      "character_id": "dattebayo:175",
+      "name": "Fire Daimyō (Part I-II)",
+      "manga_debut": "Naruto Chapter #450"
+    },
+    {
+      "character_id": "dattebayo:176",
+      "name": "Frost Daimyō",
+      "manga_debut": "Naruto Chapter #517"
+    },
+    {
+      "character_id": "dattebayo:177",
+      "name": "Hot Water Daimyō",
+      "manga_debut": "Naruto Chapter #517"
+    },
+    {
+      "character_id": "dattebayo:178",
+      "name": "Lightning Daimyō",
+      "manga_debut": "Naruto Chapter #488"
+    },
+    {
+      "character_id": "dattebayo:184",
+      "name": "Water Daimyō",
+      "manga_debut": "Naruto Chapter #488"
+    },
+    {
+      "character_id": "dattebayo:185",
+      "name": "Wind Daimyō (Part I)",
+      "manga_debut": "Naruto Chapter #95"
+    },
+    {
+      "character_id": "dattebayo:186",
+      "name": "Wind Daimyō (Part II)",
+      "manga_debut": "Naruto Chapter #488"
+    },
+    {
+      "character_id": "dattebayo:188",
+      "name": "Dangō",
+      "manga_debut": "Naruto Chapter #450"
+    },
+    {
+      "character_id": "dattebayo:196",
+      "name": "Dengaku",
+      "manga_debut": "Naruto Chapter #159"
+    },
+    {
+      "character_id": "dattebayo:214",
+      "name": "Emi",
+      "manga_debut": "Naruto Chapter #144"
+    },
+    {
+      "character_id": "dattebayo:216",
+      "name": "Emiru",
+      "manga_debut": "Naruto Chapter #286"
+    },
+    {
+      "character_id": "dattebayo:219",
+      "name": "F",
+      "manga_debut": "Naruto Chapter #545"
+    },
+    {
+      "character_id": "dattebayo:241",
+      "name": "Funari",
+      "manga_debut": "Naruto Chapter #355"
+    },
+    {
+      "character_id": "dattebayo:248",
+      "name": "Fundaru",
+      "manga_debut": "Sasuke Retsuden Chapter #5"
+    },
+    {
+      "character_id": "dattebayo:252",
+      "name": "Fusō",
+      "manga_debut": "Naruto Chapter #444"
+    },
+    {
+      "character_id": "dattebayo:275",
+      "name": "Ganno",
+      "manga_debut": "Sasuke Retsuden Chapter #2"
+    },
+    {
+      "character_id": "dattebayo:289",
+      "name": "Gatō",
+      "manga_debut": "Naruto Chapter #10"
+    },
+    {
+      "character_id": "dattebayo:299",
+      "name": "Genji",
+      "manga_debut": "Naruto Chapter #454"
+    },
+    {
+      "character_id": "dattebayo:304",
+      "name": "Gen'yūmaru",
+      "manga_debut": "Naruto Chapter #199"
+    },
+    {
+      "character_id": "dattebayo:324",
+      "name": "Giichi",
+      "manga_debut": "Naruto Chapter #19"
+    },
+    {
+      "character_id": "dattebayo:325",
+      "name": "Ginji",
+      "manga_debut": "Naruto Chapter #355"
+    },
+    {
+      "character_id": "dattebayo:332",
+      "name": "Gonbee",
+      "manga_debut": "Naruto Chapter #454"
+    },
+    {
+      "character_id": "dattebayo:333",
+      "name": "Goshiki",
+      "manga_debut": "Naruto Chapter #157"
+    },
+    {
+      "character_id": "dattebayo:342",
+      "name": "Guren (prisoner)",
+      "manga_debut": "Naruto Chapter #349"
+    },
+    {
+      "character_id": "dattebayo:370",
+      "name": "Harine",
+      "manga_debut": "Naruto Chapter #582"
+    },
+    {
+      "character_id": "dattebayo:434",
+      "name": "Hyūga Elder",
+      "manga_debut": "Naruto Chapter #105"
+    },
+    {
+      "character_id": "dattebayo:447",
+      "name": "Ibara",
+      "manga_debut": "Naruto Chapter #1"
+    },
+    {
+      "character_id": "dattebayo:460",
+      "name": "Inomatsu",
+      "manga_debut": "Naruto Chapter #330"
+    },
+    {
+      "character_id": "dattebayo:476",
+      "name": "Ise",
+      "manga_debut": "Naruto Chapter #444"
+    },
+    {
+      "character_id": "dattebayo:501",
+      "name": "J",
+      "manga_debut": "Naruto Chapter #414"
+    },
+    {
+      "character_id": "dattebayo:505",
+      "name": "Janmāru-Tataru",
+      "manga_debut": "Sasuke Retsuden Chapter #5 (Mentioned)"
+    },
+    {
+      "character_id": "dattebayo:506",
+      "name": "Jantō",
+      "manga_debut": "Naruto Chapter #149"
+    },
+    {
+      "character_id": "dattebayo:513",
+      "name": "Jimei",
+      "manga_debut": "Naruto Chapter #42"
+    },
+    {
+      "character_id": "dattebayo:524",
+      "name": "K",
+      "manga_debut": "Naruto Chapter #414"
+    },
+    {
+      "character_id": "dattebayo:528",
+      "name": "Kage (Anbu)",
+      "manga_debut": "Naruto Chapter #301"
+    },
+    {
+      "character_id": "dattebayo:541",
+      "name": "Kail",
+      "manga_debut": "Sasuke Retsuden Chapter #1"
+    },
+    {
+      "character_id": "dattebayo:584",
+      "name": "Kanpu",
+      "manga_debut": "Naruto Chapter #582"
+    },
+    {
+      "character_id": "dattebayo:586",
+      "name": "Kaori",
+      "manga_debut": "Naruto Chapter #93"
+    },
+    {
+      "character_id": "dattebayo:597",
+      "name": "Karura",
+      "manga_debut": "Naruto Chapter #547"
+    },
+    {
+      "character_id": "dattebayo:614",
+      "name": "Kazabune",
+      "manga_debut": "Naruto Chapter #150"
+    },
+    {
+      "character_id": "dattebayo:625",
+      "name": "Keiri",
+      "manga_debut": "Naruto Chapter #582"
+    },
+    {
+      "character_id": "dattebayo:627",
+      "name": "Kie",
+      "manga_debut": "Naruto Chapter #509"
+    },
+    {
+      "character_id": "dattebayo:640",
+      "name": "King of Hell",
+      "manga_debut": "Naruto Chapter #422"
+    },
+    {
+      "character_id": "dattebayo:708",
+      "name": "Head Ninja of Kumogakure",
+      "manga_debut": "Naruto Chapter #102"
+    },
+    {
+      "character_id": "dattebayo:730",
+      "name": "Kusuma",
+      "manga_debut": "Naruto Chapter #150"
+    },
+    {
+      "character_id": "dattebayo:735",
+      "name": "Kyōya",
+      "manga_debut": "Naruto Chapter #355"
+    },
+    {
+      "character_id": "dattebayo:745",
+      "name": "Lyla",
+      "manga_debut": "Sasuke Retsuden Chapter #1"
+    },
+    {
+      "character_id": "dattebayo:760",
+      "name": "Manari",
+      "manga_debut": "Sasuke Retsuden Chapter #5 (Mentioned)"
+    },
+    {
+      "character_id": "dattebayo:772",
+      "name": "Matsu",
+      "manga_debut": "Naruto Chapter #320"
+    },
+    {
+      "character_id": "dattebayo:785",
+      "name": "Mezu (missing-nin)",
+      "manga_debut": "Konoha Shinden Chapter #1"
+    },
+    {
+      "character_id": "dattebayo:790",
+      "name": "Midare",
+      "manga_debut": "Naruto Chapter #58"
+    },
+    {
+      "character_id": "dattebayo:801",
+      "name": "Hamaki Mimura",
+      "manga_debut": "Naruto Chapter #242"
+    },
+    {
+      "character_id": "dattebayo:807",
+      "name": "Miru",
+      "manga_debut": "Naruto Chapter #507"
+    },
+    {
+      "character_id": "dattebayo:827",
+      "name": "Momiji (Tanzaku)",
+      "manga_debut": "Naruto Chapter #150"
+    },
+    {
+      "character_id": "dattebayo:837",
+      "name": "Morio",
+      "manga_debut": "Naruto Chapter #539"
+    },
+    {
+      "character_id": "dattebayo:838",
+      "name": "Moroi",
+      "manga_debut": "Naruto Chapter #536"
+    },
+    {
+      "character_id": "dattebayo:859",
+      "name": "Nae",
+      "manga_debut": "Naruto Chapter #286"
+    },
+    {
+      "character_id": "dattebayo:869",
+      "name": "Nanara",
+      "manga_debut": "Sasuke Retsuden Chapter #6 (Mentioned)"
+    },
+    {
+      "character_id": "dattebayo:886",
+      "name": "Nawaki",
+      "manga_debut": "Naruto Chapter #160"
+    },
+    {
+      "character_id": "dattebayo:889",
+      "name": "Nekobaa",
+      "manga_debut": "Naruto Chapter #354"
+    },
+    {
+      "character_id": "dattebayo:900",
+      "name": "Nishi",
+      "manga_debut": "Naruto Chapter #320"
+    },
+    {
+      "character_id": "dattebayo:902",
+      "name": "Nobori",
+      "manga_debut": "Naruto Chapter #94"
+    },
+    {
+      "character_id": "dattebayo:915",
+      "name": "Ōkei",
+      "manga_debut": "Naruto Chapter #41"
+    },
+    {
+      "character_id": "dattebayo:918",
+      "name": "Okyō",
+      "manga_debut": "Naruto Chapter #92"
+    },
+    {
+      "character_id": "dattebayo:930",
+      "name": "Otoha",
+      "manga_debut": "Naruto Chapter #90"
+    },
+    {
+      "character_id": "dattebayo:931",
+      "name": "Otokaze",
+      "manga_debut": "Naruto Chapter #140"
+    },
+    {
+      "character_id": "dattebayo:932",
+      "name": "Ōtora",
+      "manga_debut": "Naruto Chapter #130"
+    },
+    {
+      "character_id": "dattebayo:951",
+      "name": "Penjira",
+      "manga_debut": "Sasuke Retsuden Chapter #2"
+    },
+    {
+      "character_id": "dattebayo:957",
+      "name": "Prime Minister",
+      "manga_debut": "Sasuke Retsuden Chapter #5 (Mentioned)"
+    },
+    {
+      "character_id": "dattebayo:971",
+      "name": "Reto",
+      "manga_debut": "Naruto Chapter #648"
+    },
+    {
+      "character_id": "dattebayo:972",
+      "name": "Riichi",
+      "manga_debut": "Naruto Chapter #144"
+    },
+    {
+      "character_id": "dattebayo:993",
+      "name": "Yatogo Ryūgen",
+      "manga_debut": "Naruto Chapter #581"
+    },
+    {
+      "character_id": "dattebayo:1011",
+      "name": "Sajin",
+      "manga_debut": "Naruto Chapter #137"
+    },
+    {
+      "character_id": "dattebayo:1032",
+      "name": "Sari",
+      "manga_debut": "Naruto Chapter #280"
+    },
+    {
+      "character_id": "dattebayo:1043",
+      "name": "Sasori's Father",
+      "manga_debut": "Naruto Chapter #261"
+    },
+    {
+      "character_id": "dattebayo:1044",
+      "name": "Sasori's Mother",
+      "manga_debut": "Naruto Chapter #261"
+    },
+    {
+      "character_id": "dattebayo:1062",
+      "name": "Butsuma Senju",
+      "manga_debut": "Naruto Chapter #622"
+    },
+    {
+      "character_id": "dattebayo:1064",
+      "name": "Itama Senju",
+      "manga_debut": "Naruto Chapter #622"
+    },
+    {
+      "character_id": "dattebayo:1065",
+      "name": "Kawarama Senju",
+      "manga_debut": "Naruto Chapter #624"
+    },
+    {
+      "character_id": "dattebayo:1072",
+      "name": "Sentoki",
+      "manga_debut": "Naruto Chapter #314"
+    },
+    {
+      "character_id": "dattebayo:1081",
+      "name": "Shibire",
+      "manga_debut": "Naruto Chapter #60"
+    },
+    {
+      "character_id": "dattebayo:1089",
+      "name": "Madam Shijimi",
+      "manga_debut": "Naruto Chapter #9"
+    },
+    {
+      "character_id": "dattebayo:1092",
+      "name": "Shimeji",
+      "manga_debut": "Naruto Chapter #144"
+    },
+    {
+      "character_id": "dattebayo:1102",
+      "name": "Shinta",
+      "manga_debut": "Naruto Chapter #190"
+    },
+    {
+      "character_id": "dattebayo:1105",
+      "name": "Shiore",
+      "manga_debut": "Naruto Chapter #45"
+    },
+    {
+      "character_id": "dattebayo:1138",
+      "name": "Sōzu",
+      "manga_debut": "Naruto Chapter #149"
+    },
+    {
+      "character_id": "dattebayo:1151",
+      "name": "Sukima",
+      "manga_debut": "Naruto Chapter #41"
+    },
+    {
+      "character_id": "dattebayo:1156",
+      "name": "Sumire (citizen)",
+      "manga_debut": "Naruto Chapter #286"
+    },
+    {
+      "character_id": "dattebayo:1159",
+      "name": "Suname",
+      "manga_debut": "Naruto Chapter #248"
+    },
+    {
+      "character_id": "dattebayo:1160",
+      "name": "Susuki",
+      "manga_debut": "Naruto Chapter #150"
+    },
+    {
+      "character_id": "dattebayo:1164",
+      "name": "Suzume",
+      "manga_debut": "Naruto Chapter #71"
+    },
+    {
+      "character_id": "dattebayo:1180",
+      "name": "Takishi",
+      "manga_debut": "Naruto Chapter #351"
+    },
+    {
+      "character_id": "dattebayo:1182",
+      "name": "Tamae",
+      "manga_debut": "Naruto Chapter #421"
+    },
+    {
+      "character_id": "dattebayo:1185",
+      "name": "Tami",
+      "manga_debut": "Naruto Chapter #421"
+    },
+    {
+      "character_id": "dattebayo:1186",
+      "name": "Tango",
+      "manga_debut": "Naruto Chapter #515"
+    },
+    {
+      "character_id": "dattebayo:1188",
+      "name": "Tanzō",
+      "manga_debut": "Naruto Chapter #60"
+    },
+    {
+      "character_id": "dattebayo:1204",
+      "name": "Tazuna",
+      "manga_debut": "Naruto Chapter #9"
+    },
+    {
+      "character_id": "dattebayo:1206",
+      "name": "Teguse",
+      "manga_debut": "Naruto Chapter #19"
+    },
+    {
+      "character_id": "dattebayo:1209",
+      "name": "Temui",
+      "manga_debut": "Naruto Chapter #534"
+    },
+    {
+      "character_id": "dattebayo:1212",
+      "name": "Tenga",
+      "manga_debut": "Naruto Chapter #488"
+    },
+    {
+      "character_id": "dattebayo:1222",
+      "name": "Terubō",
+      "manga_debut": "Naruto Chapter #582"
+    },
+    {
+      "character_id": "dattebayo:1224",
+      "name": "Tessa",
+      "manga_debut": "Naruto Chapter #516"
+    },
+    {
+      "character_id": "dattebayo:1225",
+      "name": "Tetsu",
+      "manga_debut": "Naruto Chapter #540"
+    },
+    {
+      "character_id": "dattebayo:1226",
+      "name": "Tetsuru",
+      "manga_debut": "Naruto Chapter #348"
+    },
+    {
+      "character_id": "dattebayo:1227",
+      "name": "Teuchi",
+      "manga_debut": "Databook #1"
+    },
+    {
+      "character_id": "dattebayo:1231",
+      "name": "Tobio",
+      "manga_debut": "Naruto Chapter #3"
+    },
+    {
+      "character_id": "dattebayo:1238",
+      "name": "Tokara",
+      "manga_debut": "Naruto Chapter #599"
+    },
+    {
+      "character_id": "dattebayo:1241",
+      "name": "Kabure Tokisuki",
+      "manga_debut": "Naruto Chapter #491"
+    },
+    {
+      "character_id": "dattebayo:1243",
+      "name": "Tomari",
+      "manga_debut": "Naruto Chapter #129"
+    },
+    {
+      "character_id": "dattebayo:1250",
+      "name": "Tonton",
+      "manga_debut": "Naruto Chapter #148"
+    },
+    {
+      "character_id": "dattebayo:1253",
+      "name": "Kumade Toriichi",
+      "manga_debut": "Naruto Chapter #12"
+    },
+    {
+      "character_id": "dattebayo:1254",
+      "name": "Takajō Torikai",
+      "manga_debut": "Naruto Chapter #451"
+    },
+    {
+      "character_id": "dattebayo:1261",
+      "name": "Tsubaki (parent)",
+      "manga_debut": "Naruto Chapter #1"
+    },
+    {
+      "character_id": "dattebayo:1267",
+      "name": "Tsuchino",
+      "manga_debut": "Naruto Chapter #129"
+    },
+    {
+      "character_id": "dattebayo:1278",
+      "name": "Tsukushi",
+      "manga_debut": "Naruto Chapter #350"
+    },
+    {
+      "character_id": "dattebayo:1281",
+      "name": "Tsunami",
+      "manga_debut": "Naruto Chapter #16"
+    },
+    {
+      "character_id": "dattebayo:1291",
+      "name": "Hikaku Uchiha",
+      "manga_debut": "Naruto Chapter #398"
+    },
+    {
+      "character_id": "dattebayo:1312",
+      "name": "Tajima Uchiha",
+      "manga_debut": "Naruto Chapter #623"
+    },
+    {
+      "character_id": "dattebayo:1314",
+      "name": "Teyaki Uchiha",
+      "manga_debut": "Naruto Chapter #225"
+    },
+    {
+      "character_id": "dattebayo:1315",
+      "name": "Uruchi Uchiha",
+      "manga_debut": "Naruto Chapter #225"
+    },
+    {
+      "character_id": "dattebayo:1324",
+      "name": "Ikkaku Umino",
+      "manga_debut": "Naruto Chapter #503"
+    },
+    {
+      "character_id": "dattebayo:1326",
+      "name": "Kohari Umino",
+      "manga_debut": "Naruto Chapter #503"
+    },
+    {
+      "character_id": "dattebayo:1357",
+      "name": "Yajirobee",
+      "manga_debut": "Naruto Chapter #1"
+    },
+    {
+      "character_id": "dattebayo:1358",
+      "name": "Yakku",
+      "manga_debut": "Naruto Chapter #253"
+    },
+    {
+      "character_id": "dattebayo:1399",
+      "name": "Yui",
+      "manga_debut": "Naruto Chapter #286"
+    },
+    {
+      "character_id": "dattebayo:1420",
+      "name": "Zangei",
+      "manga_debut": "Naruto Chapter #320"
+    },
+    {
+      "character_id": "dattebayo:1421",
+      "name": "Zansūru",
+      "manga_debut": "Sasuke Retsuden Chapter #1"
+    },
+    {
+      "character_id": "dattebayo:1423",
+      "name": "Zenza",
+      "manga_debut": "Naruto Chapter #320"
+    },
+    {
+      "character_id": "dattebayo:1039",
+      "name": "Sasuke Sarutobi",
+      "manga_debut": "Naruto Chapter #500 (Mentioned)"
+    },
+    {
+      "character_id": "dattebayo:1219",
+      "name": "Tera",
+      "manga_debut": "Naruto Chapter #454 (Mentioned)"
+    }
+  ],
+  "triaged_unresolved_absent_count": 94,
+  "triaged_unresolved_absent_scope": "All absent candidates with a preserved unresolved triage record, regardless of canonical eligibility or debut series. This is not a subset of eligible_non_boruto_absent_count.",
+  "absence_classification": {
+    "boruto_era": 48,
+    "naruto_chapter_700_epilogue": 7,
+    "curated_ready_for_evaluation": 11,
+    "curated_canon_or_eligibility_disputed": 302,
+    "curated_filler_exclusive": 375,
+    "adaptation_only_no_manga_debut": 198,
+    "curated_image_requires_review": 140,
+    "preserved_unresolved_triage": 94,
+    "novel_spin_off_only": 13,
+    "curated_duplicate_or_alternate_version": 3,
+    "curated_insufficient_canonical_evidence": 2
+  },
+  "unclassified_absent": [],
+  "notes": "Every roster character has an evaluation shell, a description and a valid artwork candidate. Records without evidence arrays: 44. The initial 60-character batch predates the evidence-array requirement; their Power/Fit ratings are unchanged and no evidence has been invented. Candidates absent from the roster are counted separately; only those with a research-ready triage record would justify new work."
+}

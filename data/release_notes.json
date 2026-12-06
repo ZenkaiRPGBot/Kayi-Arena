@@ -189,6 +189,22 @@
         "Added KA-IMPORT-1.0 catalogue and evaluation batches plus an artwork provenance manifest with checksums",
         "Dataset stays draft and off production universes pending review; missing artwork never blocks playability"
       ]
+    },
+    {
+      "release_id": "2026.12.05-naruto-held-resolution",
+      "date": "2026-12-05",
+      "build": "",
+      "commits": [],
+      "title": "Naruto Held-Character Resolution (Research)",
+      "notes": [
+        "Reviewed the seven held Naruto records and cited manga chapter locators for every accepted feat",
+        "Lifted six holds to draft (Rock Lee, Izuna, Asura, Indra, Hagoromo, Hamura); unsupported provisional Fit roles were corrected to 0 with documented reasons and scores recomputed",
+        "Retained Sakumo Hatake's hold: on-panel limbo dialogue is Grade B evidence, but none of it demonstrates the combat capability needed to support the provisional Power 4 rating",
+        "Added an integration overlay and regression tests; dataset stays draft and off production universes",
+  "Audited Naruto (236) and One Piece (178) rosters: every roster record has an evaluation, a description and a valid artwork candidate",
+  "Added a draft description/content package for the six lifted characters, reusing their existing validated artwork; no new artwork research was needed",
+  "Documented the 44 initial-batch records that predate evidence arrays and classified every absent catalogue candidate by policy reason"
+      ]
     }
   ]
 }

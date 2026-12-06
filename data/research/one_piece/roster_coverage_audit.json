@@ -1,0 +1,16 @@
+{
+  "universe_id": "one_piece",
+  "canonical_policy": "ONE-PIECE-CANON (audited 178-character candidate set)",
+  "roster_size": 178,
+  "evaluated": 178,
+  "described": 178,
+  "artwork": 178,
+  "missing_evaluation": [],
+  "missing_description": [],
+  "missing_artwork": [],
+  "duplicate_names": [],
+  "evaluation_issue_counts": {},
+  "evaluations_without_public_candidate": [],
+  "absent_candidates": 0,
+  "notes": "The audited One Piece candidate set is the roster of record; no separate canon census exists in this repository, so no additional absent-candidate enumeration is claimed."
+}

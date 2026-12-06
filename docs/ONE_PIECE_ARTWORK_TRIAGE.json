@@ -1,0 +1,3284 @@
+{
+  "universe_id": "one_piece",
+  "source_manifest": "docs/ONE_PIECE_ARTWORK_MANIFEST.json",
+  "reviewed_on": "2026-12-05",
+  "method": "Re-fetched each candidate, verified SHA-256, then measured colour fraction and mean saturation on a 256px downscale.",
+  "rights_status": "copyrighted-reference-only-not-for-redistribution",
+  "summary": {
+    "total": 178,
+    "colour_status": {
+      "colour": 163,
+      "fetch_failed": 11,
+      "low_colour": 4
+    },
+    "flags": {
+      "manifest_field_uses_naruto_key": 167,
+      "rights_unresolved": 167,
+      "low_resolution": 4,
+      "low_colour": 4
+    },
+    "suitable": 0,
+    "needs_review": 167,
+    "fetch_failed": 11
+  },
+  "entries": [
+    {
+      "character_id": "one_piece_absalom",
+      "name": "Absalom",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/5/56/Absalom_Anime_Infobox.png/revision/latest?cb=20230101154942",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Absalom",
+      "checksum_verified": true,
+      "sha256": "a950bdf076eed539232c26e09f12de0076276729ce95665c419ffa7f5180ea07",
+      "width": 921,
+      "height": 1080,
+      "mode": "RGB",
+      "mean_saturation": 0.3183,
+      "colour_fraction": 0.8259,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_aisa",
+      "name": "Aisa",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/4/4e/Aisa_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20251207162352",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Aisa",
+      "checksum_verified": true,
+      "sha256": "49c729ab2a10216ed477505381dc49895da5a3ef9c37ebf085045d3a3ace1e31",
+      "width": 742,
+      "height": 1068,
+      "mode": "RGB",
+      "mean_saturation": 0.2971,
+      "colour_fraction": 0.7122,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_alvida",
+      "name": "Alvida",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/c/cd/Alvida_Anime_Infobox.png/revision/latest?cb=20221116234952",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Alvida",
+      "checksum_verified": true,
+      "sha256": "fc45524100c7032f8d5d88429e23d1b617ea3b74f4f97701a17e0206b5188941",
+      "width": 1783,
+      "height": 3091,
+      "mode": "RGB",
+      "mean_saturation": 0.4671,
+      "colour_fraction": 0.9282,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_aramaki",
+      "name": "Aramaki",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/0/05/Aramaki_Anime_Infobox.png/revision/latest?cb=20240930142146",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Aramaki",
+      "checksum_verified": true,
+      "sha256": "f35da6a0bdf02580f3607676427bdd72a3d0af5d947bc1b0f8397a4e76c5dc26",
+      "width": 578,
+      "height": 991,
+      "mode": "RGB",
+      "mean_saturation": 0.5096,
+      "colour_fraction": 0.679,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_arlong",
+      "name": "Arlong",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/0/01/Arlong_Anime_Infobox.png/revision/latest?cb=20230403145629",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Arlong",
+      "checksum_verified": true,
+      "sha256": "54c9a5c52e6e4a78f3986b32e5e4d31c57c1ef32ad4d4b25c9f405bd8945abb0",
+      "width": 815,
+      "height": 1080,
+      "mode": "RGB",
+      "mean_saturation": 0.3632,
+      "colour_fraction": 0.8667,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_ashura_doji",
+      "name": "Ashura Doji",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/4/44/Ashura_Doji_Anime_Infobox.png/revision/latest?cb=20191201102956",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Ashura_Doji",
+      "checksum_verified": true,
+      "sha256": "5b63aa9d7485c69174637fa37896ccc58a2030c1e7b234fdb91001daf008e978",
+      "width": 1126,
+      "height": 946,
+      "mode": "RGB",
+      "mean_saturation": 0.4484,
+      "colour_fraction": 0.9254,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_avalo_pizarro",
+      "name": "Avalo Pizarro",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/e/ef/Avalo_Pizarro_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20200112042123",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Avalo_Pizarro",
+      "checksum_verified": true,
+      "sha256": "2d09d97cfc42bab125c317e5a849ea11b0f309d14f92c99c556d9c6ef4278e87",
+      "width": 1920,
+      "height": 2082,
+      "mode": "RGB",
+      "mean_saturation": 0.2765,
+      "colour_fraction": 0.7532,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_bartholomew_kuma",
+      "name": "Bartholomew Kuma",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/8/8d/Bartholomew_Kuma_Anime_Infobox.png/revision/latest?cb=20221012030835",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Bartholomew_Kuma",
+      "checksum_verified": true,
+      "sha256": "948d27eaa1f0e1319fd1fbb8b7f39bbb7d126bc56b2f65a78a0f71cf5bab0522",
+      "width": 636,
+      "height": 1069,
+      "mode": "RGB",
+      "mean_saturation": 0.2478,
+      "colour_fraction": 0.7488,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_bartolomeo",
+      "name": "Bartolomeo",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/e/eb/Bartolomeo_Anime_Infobox.png/revision/latest?cb=20221027202808",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Bartolomeo",
+      "checksum_verified": true,
+      "sha256": "f72c176c10d547ecbda895b559341a3994a9c807070e39876089014be573178d",
+      "width": 948,
+      "height": 2155,
+      "mode": "RGB",
+      "mean_saturation": 0.4609,
+      "colour_fraction": 0.7985,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_basil_hawkins",
+      "name": "Basil Hawkins",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/f/f8/Basil_Hawkins_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20230906163534",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Basil_Hawkins",
+      "checksum_verified": true,
+      "sha256": "a7c09f90a03cd2a104bb50ff85a1cad1f8b72bdd9748e3df9c555044fc073c37",
+      "width": 1870,
+      "height": 1588,
+      "mode": "RGB",
+      "mean_saturation": 0.354,
+      "colour_fraction": 0.9088,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_bellamy",
+      "name": "Bellamy",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/2/27/Bellamy_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20230116235201",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Bellamy",
+      "checksum_verified": true,
+      "sha256": "074441d8aded3ccbd95a47a590f29e5e6b0e342c495b9bd46aaba88b10dc045c",
+      "width": 1116,
+      "height": 3212,
+      "mode": "RGB",
+      "mean_saturation": 0.3165,
+      "colour_fraction": 0.9124,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_bentham",
+      "name": "Bentham",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/0/0e/Bentham_Anime_Infobox.png/revision/latest?cb=20160929070742",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Bentham",
+      "checksum_verified": true,
+      "sha256": "1f40d902b79eec5750d59bbe37208cae754fc5da9db21157bf33df53983b0cfe",
+      "width": 1640,
+      "height": 2920,
+      "mode": "RGB",
+      "mean_saturation": 0.3261,
+      "colour_fraction": 0.8598,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_bepo",
+      "name": "Bepo",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/5/5f/Bepo_Anime_Infobox.png/revision/latest?cb=20231210123641",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Bepo",
+      "checksum_verified": true,
+      "sha256": "b4cd5f5971535d21bd0b6e9eb4b7b09ba50655836b5d6a28a22130c45bffb691",
+      "width": 698,
+      "height": 1066,
+      "mode": "RGB",
+      "mean_saturation": 0.5721,
+      "colour_fraction": 0.8399,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_black_maria",
+      "name": "Black Maria",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/e/e2/Black_Maria_Anime_Infobox.png/revision/latest?cb=20210808144206",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Black_Maria",
+      "checksum_verified": true,
+      "sha256": "f64be6817486eec83d8f3cb3ce74cc0f6e248ed86290f1992b66f8eca8b181e7",
+      "width": 963,
+      "height": 1080,
+      "mode": "RGB",
+      "mean_saturation": 0.6231,
+      "colour_fraction": 0.7035,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_blueno",
+      "name": "Blueno",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/2/2b/Blueno_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20240915021752",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Blueno",
+      "checksum_verified": true,
+      "sha256": "17418a2ba3bb387659f0d9a1c05eb67b1e6d5d403f42498c38bbb2912c40e85e",
+      "width": 1450,
+      "height": 1080,
+      "mode": "RGB",
+      "mean_saturation": 0.2589,
+      "colour_fraction": 0.5613,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_boa_hancock",
+      "name": "Boa Hancock",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/f/f0/Boa_Hancock_Anime_Infobox.png/revision/latest?cb=20230126022456",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Boa_Hancock",
+      "checksum_verified": true,
+      "sha256": "0ebcf4362110c73b5ca67bfbb8e3bb0c6e0d40a4d6dbad54dc1a3a1f0076e409",
+      "width": 1000,
+      "height": 2062,
+      "mode": "RGB",
+      "mean_saturation": 0.3255,
+      "colour_fraction": 0.7757,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_borsalino",
+      "name": "Borsalino",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/1/14/Borsalino_Anime_Infobox.png/revision/latest?cb=20190603023753",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Borsalino",
+      "checksum_verified": true,
+      "sha256": "f3d0747449c2e96118738d0c6dbab2f9f5765c880f85e01ef023e45c32eacb92",
+      "width": 1187,
+      "height": 2395,
+      "mode": "RGB",
+      "mean_saturation": 0.3176,
+      "colour_fraction": 0.7179,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_brook",
+      "name": "Brook",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/4/41/Brook_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20261011171752",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Brook",
+      "checksum_verified": true,
+      "sha256": "1a63eafa046198bd934dc6ee5a27342971236b3ee27627506633e2e797108951",
+      "width": 898,
+      "height": 2095,
+      "mode": "RGB",
+      "mean_saturation": 0.5283,
+      "colour_fraction": 0.8802,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_buggy",
+      "name": "Buggy",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/f/f7/Buggy_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20240813025900",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Buggy",
+      "checksum_verified": true,
+      "sha256": "86f2fa29ea5f61ee7a18a8f3f60ae95af1970e2c4af01d0658f2581116599fbf",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "mean_saturation": 0.6679,
+      "colour_fraction": 0.9813,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_cabaji",
+      "name": "Cabaji",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/6/6c/Cabaji_Anime_Infobox.png/revision/latest?cb=20220921023133",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Cabaji",
+      "checksum_verified": true,
+      "sha256": "65ea166d6de2f490774edd15ba26ba1662ade76ced0432d2beb727681909068d",
+      "width": 531,
+      "height": 1076,
+      "mode": "RGB",
+      "mean_saturation": 0.2031,
+      "colour_fraction": 0.5431,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_caesar_clown",
+      "name": "Caesar Clown",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/a/a6/Caesar_Clown_Anime_Infobox.png/revision/latest?cb=20221101011307",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Caesar_Clown",
+      "checksum_verified": true,
+      "sha256": "9cf701b8e34ccff4e5132cc7fdf41efeb03723fb508d3c026cb4e0a5d9efe66a",
+      "width": 1633,
+      "height": 2002,
+      "mode": "RGB",
+      "mean_saturation": 0.1892,
+      "colour_fraction": 0.566,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_capone_bege",
+      "name": "Capone Bege",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/9/99/Capone_Bege_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20160911163015",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Capone_Bege",
+      "checksum_verified": true,
+      "sha256": "997704b61c071edae4103a599579a277052873d999fe5b9bfeac0e80e22f9a24",
+      "width": 1280,
+      "height": 2092,
+      "mode": "RGB",
+      "mean_saturation": 0.222,
+      "colour_fraction": 0.5819,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_caribou",
+      "name": "Caribou",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/7/76/Caribou_Anime_Infobox.png/revision/latest?cb=20221124030700",
+      "error": "ReadTimeout: HTTPSConnectionPool(host='static.wikia.nocookie.net', port=443): Read timed out. (read timeout=45)",
+      "suitability": "fetch_failed"
+    },
+    {
+      "character_id": "one_piece_carrot",
+      "name": "Carrot",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/e/e2/Carrot_Anime_Infobox.png/revision/latest?cb=20180826142459",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Carrot",
+      "checksum_verified": true,
+      "sha256": "e8ba3befbee50f19f70ed0cc28edaef2fcb6bf20f49e65f69f04a175470d67e6",
+      "width": 331,
+      "height": 878,
+      "mode": "RGB",
+      "mean_saturation": 0.3274,
+      "colour_fraction": 0.8131,
+      "colour_status": "colour",
+      "flags": [
+        "low_resolution",
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_catarina_devon",
+      "name": "Catarina Devon",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/4/4a/Catarina_Devon_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20200112041332",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Catarina_Devon",
+      "checksum_verified": true,
+      "sha256": "37a84005547a0e843df967b75dacefa531da7aade86ec66bf5f0c9774a4eb729",
+      "width": 1920,
+      "height": 2141,
+      "mode": "RGB",
+      "mean_saturation": 0.4135,
+      "colour_fraction": 0.7915,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_cavendish",
+      "name": "Cavendish",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/a/a1/Cavendish_Anime_Infobox.png/revision/latest?cb=20140224010824",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Cavendish",
+      "checksum_verified": true,
+      "sha256": "e1624b85b93eb201164db85742254acb22ec5e7668b8741777e141c25e2dab1d",
+      "width": 1280,
+      "height": 2485,
+      "mode": "RGB",
+      "mean_saturation": 0.338,
+      "colour_fraction": 0.7161,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_chaka",
+      "name": "Chaka",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/7/73/Chaka_Anime_Infobox.png/revision/latest?cb=20240922030609",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Chaka",
+      "checksum_verified": true,
+      "sha256": "ed9a481661d3a1cbdf84b08908dcc1d34b24345197e70926346504ed72a34c1a",
+      "width": 915,
+      "height": 924,
+      "mode": "RGB",
+      "mean_saturation": 0.2779,
+      "colour_fraction": 0.6496,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_charlotte_amande",
+      "name": "Charlotte Amande",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/b/b9/Charlotte_Amande_Anime_Infobox.png/revision/latest?cb=20171016155845",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Charlotte_Amande",
+      "checksum_verified": true,
+      "sha256": "9740ee4881435f02f88839c4e138157cb0811ae1382a00742df90b328621d770",
+      "width": 1485,
+      "height": 1604,
+      "mode": "RGB",
+      "mean_saturation": 0.3031,
+      "colour_fraction": 0.8546,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_charlotte_br_l_e",
+      "name": "Charlotte Brûlée",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/d/d9/Charlotte_Br%C3%BBl%C3%A9e_Anime_Infobox.png/revision/latest?cb=20170611174235",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Charlotte_Br%C3%BBl%C3%A9e",
+      "checksum_verified": true,
+      "sha256": "2dbe4eb5b6988284fe9f9c632bf3417ba793f2df292e776d7c2105bc6a7b0a31",
+      "width": 1280,
+      "height": 2452,
+      "mode": "RGB",
+      "mean_saturation": 0.2485,
+      "colour_fraction": 0.5875,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_charlotte_cadenza",
+      "name": "Charlotte Cadenza",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/f/f2/Charlotte_Cadenza_Anime_Infobox.png/revision/latest?cb=20181023140810",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Charlotte_Cadenza",
+      "checksum_verified": true,
+      "sha256": "67f03f8fc21bee85d6ecbf5e322fb2e2f12529f28edc773b471a5cc710752b17",
+      "width": 1281,
+      "height": 1064,
+      "mode": "RGB",
+      "mean_saturation": 0.3619,
+      "colour_fraction": 0.8206,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_charlotte_cracker",
+      "name": "Charlotte Cracker",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/6/64/Charlotte_Cracker_Anime_Infobox.png/revision/latest?cb=20170730021804",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Charlotte_Cracker",
+      "checksum_verified": true,
+      "sha256": "291a1d9d4f70ae50be4bdef165b4f48f52cfe1bd4b9beeb9b7f949b7077c46a5",
+      "width": 1920,
+      "height": 3220,
+      "mode": "RGB",
+      "mean_saturation": 0.3922,
+      "colour_fraction": 0.8864,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_charlotte_daifuku",
+      "name": "Charlotte Daifuku",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/c/cd/Charlotte_Daifuku_Anime_Infobox.png/revision/latest?cb=20230215154338",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Charlotte_Daifuku",
+      "checksum_verified": true,
+      "sha256": "f6f7312b50802fb63307fb25ce09d04dd009df681ae018e20b191a71497b79f3",
+      "width": 848,
+      "height": 1065,
+      "mode": "RGB",
+      "mean_saturation": 0.3239,
+      "colour_fraction": 0.8689,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_charlotte_galette",
+      "name": "Charlotte Galette",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/7/71/Charlotte_Galette_Anime_Infobox.png/revision/latest?cb=20180721222625",
+      "error": "ConnectionError: HTTPSConnectionPool(host='static.wikia.nocookie.net', port=443): Max retries exceeded with url: /onepiece/images/7/71/Charlotte_Galette_Anime_Infobox.png/revision/latest?cb=20180721222625 (Caused by NameResolutionError(\"HTTPSConnection(host='static.wikia.nocookie.net', port=443): Failed to resolve 'static.wikia.nocookie.net' ([Errno 11001] getaddrinfo failed)\"))",
+      "suitability": "fetch_failed"
+    },
+    {
+      "character_id": "one_piece_charlotte_katakuri",
+      "name": "Charlotte Katakuri",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/2/2e/Charlotte_Katakuri_Anime_Infobox.png/revision/latest?cb=20230204155539",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Charlotte_Katakuri",
+      "checksum_verified": true,
+      "sha256": "777bb818e29fa931474e47509df241f03cb8fc83d17b3d8d2b2bcee28abc1de4",
+      "width": 649,
+      "height": 973,
+      "mode": "RGB",
+      "mean_saturation": 0.2789,
+      "colour_fraction": 0.8712,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_charlotte_linlin",
+      "name": "Charlotte Linlin",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/d/d8/Charlotte_Linlin_Anime_Infobox.png/revision/latest?cb=20180423150804",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Charlotte_Linlin",
+      "checksum_verified": true,
+      "sha256": "53fe1737b94f6380f5eec59d3494e5e53f1c1205ebde008bcd673cc2ce85539a",
+      "width": 1153,
+      "height": 1080,
+      "mode": "RGB",
+      "mean_saturation": 0.3796,
+      "colour_fraction": 0.8598,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_charlotte_oven",
+      "name": "Charlotte Oven",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/f/f0/Charlotte_Oven_Anime_Infobox.png/revision/latest?cb=20181028111159",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Charlotte_Oven",
+      "checksum_verified": true,
+      "sha256": "140474ef0442aefd89f6cdd0e8152498cbf56dca057719de972a4f5bf3d684aa",
+      "width": 402,
+      "height": 769,
+      "mode": "RGB",
+      "mean_saturation": 0.4965,
+      "colour_fraction": 0.9568,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_charlotte_perospero",
+      "name": "Charlotte Perospero",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/7/7e/Charlotte_Perospero_Anime_Infobox.png/revision/latest?cb=20211101122146",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Charlotte_Perospero",
+      "checksum_verified": true,
+      "sha256": "9897738545b82f14a27657e855d0ddf8d74dbfdfb32e8a4c3b6c53e65056345c",
+      "width": 832,
+      "height": 1078,
+      "mode": "RGB",
+      "mean_saturation": 0.505,
+      "colour_fraction": 0.928,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_charlotte_pudding",
+      "name": "Charlotte Pudding",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/6/60/Charlotte_Pudding_Anime_Infobox.png/revision/latest?cb=20250106015531",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Charlotte_Pudding",
+      "checksum_verified": true,
+      "sha256": "6a069c4e97e0b11c5ef3c54a5e8bc608b2d1b98a4f9402952c2ff03025137410",
+      "width": 522,
+      "height": 1001,
+      "mode": "RGB",
+      "mean_saturation": 0.2525,
+      "colour_fraction": 0.7957,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_charlotte_smoothie",
+      "name": "Charlotte Smoothie",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/c/c5/Charlotte_Smoothie_Anime_Infobox.png/revision/latest?cb=20180423150946",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Charlotte_Smoothie",
+      "checksum_verified": true,
+      "sha256": "3e94a5b64a75dcdca6543d2f641e298ef760839656b35ec41269a72ce6c63412",
+      "width": 798,
+      "height": 1866,
+      "mode": "RGB",
+      "mean_saturation": 0.4393,
+      "colour_fraction": 0.8045,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_chew",
+      "name": "Chew",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/0/05/Chew_Anime_Infobox.png/revision/latest?cb=20240518182217",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Chew",
+      "checksum_verified": true,
+      "sha256": "b4828c3e13d7ec6b677f908c767e49ddbe583741a146e943893b36a26aadc076",
+      "width": 476,
+      "height": 1002,
+      "mode": "RGB",
+      "mean_saturation": 0.298,
+      "colour_fraction": 0.9658,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_chinjao",
+      "name": "Chinjao",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/b/b0/Chinjao_Anime_Infobox.png/revision/latest?cb=20180508221950",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Chinjao",
+      "checksum_verified": true,
+      "sha256": "7715fe58225e733d7438e6b10aadd29b7f3db1e57da30247baa8bec0e8bf7add",
+      "width": 893,
+      "height": 720,
+      "mode": "RGB",
+      "mean_saturation": 0.2986,
+      "colour_fraction": 0.8346,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_crocodile",
+      "name": "Crocodile",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/f/fd/Crocodile_Anime_Infobox.png/revision/latest?cb=20230125235528",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Crocodile",
+      "checksum_verified": true,
+      "sha256": "90fdf0b19b0bbc132c912a8a41648e3ae7405df3256e5b2653919111250c61a5",
+      "width": 1635,
+      "height": 2055,
+      "mode": "RGB",
+      "mean_saturation": 0.1402,
+      "colour_fraction": 0.3826,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_daz_bonez",
+      "name": "Daz Bonez",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/e/e9/Daz_Bonez_Anime_Infobox.png/revision/latest?cb=20221102004113",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Daz_Bonez",
+      "checksum_verified": true,
+      "sha256": "82f728380f44c6231d1bb2ce54c8779e4e5a3ffc7e46fb2520a809b556089518",
+      "width": 684,
+      "height": 1467,
+      "mode": "RGB",
+      "mean_saturation": 0.2284,
+      "colour_fraction": 0.5583,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_diamante",
+      "name": "Diamante",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/7/72/Diamante_Anime_Infobox.png/revision/latest?cb=20151011043134",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Diamante",
+      "checksum_verified": true,
+      "sha256": "ea061b88af4cefc78844a422e82c310c74a2675a0b4c3d92e7d3dd127231caa2",
+      "width": 1636,
+      "height": 2124,
+      "mode": "RGB",
+      "mean_saturation": 0.3233,
+      "colour_fraction": 0.9168,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_doberman",
+      "name": "Doberman",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/e/e2/Doberman_Anime_Infobox.png/revision/latest?cb=20221101021412",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Doberman",
+      "checksum_verified": true,
+      "sha256": "b4eddb49b0c150de30a3e787d9433f2e267c114a11bfb6ecc75b5fa0a5a72a82",
+      "width": 1920,
+      "height": 2490,
+      "mode": "RGB",
+      "mean_saturation": 0.2407,
+      "colour_fraction": 0.6064,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_donquixote_doflamingo",
+      "name": "Donquixote Doflamingo",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/7/7e/Donquixote_Doflamingo_Anime_Infobox.png/revision/latest?cb=20231017082245",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Donquixote_Doflamingo",
+      "checksum_verified": true,
+      "sha256": "e7e2134b0d72a10e68f906ea66fefa07ad05fc24966d8c5642fb2a1720227f2d",
+      "width": 930,
+      "height": 1080,
+      "mode": "RGB",
+      "mean_saturation": 0.2679,
+      "colour_fraction": 0.8841,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_dracule_mihawk",
+      "name": "Dracule Mihawk",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/b/bf/Dracule_Mihawk_Anime_Infobox.png/revision/latest?cb=20151222105910",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Dracule_Mihawk",
+      "checksum_verified": true,
+      "sha256": "80758f23038d27494e8a0fefb486ee4731d68af3deca896655058595039a8c6b",
+      "width": 1328,
+      "height": 2064,
+      "mode": "RGB",
+      "mean_saturation": 0.3768,
+      "colour_fraction": 0.7326,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_edward_newgate",
+      "name": "Edward Newgate",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/b/b7/Edward_Newgate_Anime_Infobox.png/revision/latest?cb=20220926165737",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Edward_Newgate",
+      "checksum_verified": true,
+      "sha256": "02d6253f21cd04fd302a7146d5dcf82db36fdb5b18f968f221790a7bc6a08824",
+      "width": 1920,
+      "height": 1900,
+      "mode": "RGB",
+      "mean_saturation": 0.3761,
+      "colour_fraction": 0.8976,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_emporio_ivankov",
+      "name": "Emporio Ivankov",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/d/de/Emporio_Ivankov_Anime_Infobox.png/revision/latest?cb=20261017230714",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Emporio_Ivankov",
+      "checksum_verified": true,
+      "sha256": "0ca9b52715aa98037f3b580139c9040ff0205e44765a52110a02fe69cf4d367c",
+      "width": 792,
+      "height": 1035,
+      "mode": "RGB",
+      "mean_saturation": 0.2468,
+      "colour_fraction": 0.6631,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_enel",
+      "name": "Enel",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/a/ad/Enel_Anime_Infobox.png/revision/latest?cb=20230520213625",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Enel",
+      "checksum_verified": true,
+      "sha256": "1733d35af2b4425e7b832907882086eadc1b6d951561b43e72f6f501771ba7e7",
+      "width": 1125,
+      "height": 1051,
+      "mode": "RGB",
+      "mean_saturation": 0.32,
+      "colour_fraction": 0.6421,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_eustass_kid",
+      "name": "Eustass Kid",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/4/47/Eustass_Kid_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20240505021859",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Eustass_Kid",
+      "checksum_verified": true,
+      "sha256": "b18a91a8964963210d63447ac6e71c579af98b09d7dce4dd2fae5dd600a23349",
+      "width": 844,
+      "height": 1004,
+      "mode": "RGB",
+      "mean_saturation": 0.4688,
+      "colour_fraction": 0.8249,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_foxy",
+      "name": "Foxy",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/7/7d/Foxy_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20251102162706",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Foxy",
+      "checksum_verified": true,
+      "sha256": "3532e591a5ed79bfeab4485eec08e1c7524a89e3119f1fdb0a1ab99723b9a9df",
+      "width": 1092,
+      "height": 1080,
+      "mode": "RGB",
+      "mean_saturation": 0.4564,
+      "colour_fraction": 0.8817,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_franky",
+      "name": "Franky",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/8/8c/Franky_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20241110020715",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Franky",
+      "checksum_verified": true,
+      "sha256": "d80e8d60e92c4e59291a0eea7adcd436612f697f610e578e87697571d9b55d02",
+      "width": 1039,
+      "height": 1028,
+      "mode": "RGB",
+      "mean_saturation": 0.3529,
+      "colour_fraction": 0.907,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_fukaboshi",
+      "name": "Fukaboshi",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/2/29/Fukaboshi_Anime_Infobox.png/revision/latest?cb=20140107021229",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Fukaboshi",
+      "checksum_verified": true,
+      "sha256": "7dfa5d7eb7d4d47966803e31a71b08c272fd18328583923cb255a229725a9d18",
+      "width": 1176,
+      "height": 1371,
+      "mode": "RGB",
+      "mean_saturation": 0.2794,
+      "colour_fraction": 0.7934,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_gecko_moria",
+      "name": "Gecko Moria",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/b/be/Gecko_Moria_Anime_Infobox.png/revision/latest?cb=20181127062446",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Gecko_Moria",
+      "checksum_verified": true,
+      "sha256": "ad58567e3e4d2c2ef2d86ce51773c3b99f80d26f04814fa2f352f0acd447a015",
+      "width": 1359,
+      "height": 1304,
+      "mode": "RGB",
+      "mean_saturation": 0.2718,
+      "colour_fraction": 0.8438,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_gedatsu",
+      "name": "Gedatsu",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/4/43/Gedatsu_Anime_Infobox.png/revision/latest?cb=20230806232042",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Gedatsu",
+      "checksum_verified": true,
+      "sha256": "2d4a9e4ef9f30ad7092d1c07b59c2227d4b34fc0925cdb3421352ab7fa8ca849",
+      "width": 620,
+      "height": 1109,
+      "mode": "RGB",
+      "mean_saturation": 0.4565,
+      "colour_fraction": 0.9547,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_gin",
+      "name": "Gin",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/4/49/Gin_Anime_Infobox.png/revision/latest?cb=20220920031419",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Gin",
+      "checksum_verified": true,
+      "sha256": "5dc5ae297091b8bf683034189f2d638cd19062fea66641f69e9a873df9a2dafe",
+      "width": 849,
+      "height": 979,
+      "mode": "RGB",
+      "mean_saturation": 0.3009,
+      "colour_fraction": 0.5533,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_gol_d_roger",
+      "name": "Gol D. Roger",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/2/24/Gol_D._Roger_Anime_Infobox.png/revision/latest?cb=20230612100153",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Gol_D._Roger",
+      "checksum_verified": true,
+      "sha256": "ac92b24560a9da36637e04aee4b67be64e248e76dd2b298b0c0720ac104be909",
+      "width": 1188,
+      "height": 1080,
+      "mode": "RGB",
+      "mean_saturation": 0.5037,
+      "colour_fraction": 0.9215,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_hack",
+      "name": "Hack",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/4/43/Hack_Anime_Infobox.png/revision/latest?cb=20230214000914",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Hack",
+      "checksum_verified": true,
+      "sha256": "7080bac65041d1d8a2bf32cdfd84adabdb4d3293ef7d9fa759265b88f86b942d",
+      "width": 894,
+      "height": 1080,
+      "mode": "RGB",
+      "mean_saturation": 0.2338,
+      "colour_fraction": 0.5311,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_hannyabal",
+      "name": "Hannyabal",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/c/c2/Hannyabal_Anime_Pre_Timeskip_Infobox.png/revision/latest?cb=20230919150326",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Hannyabal",
+      "checksum_verified": true,
+      "sha256": "fbfc726a6e5330d307377db19215b5280c1130de1b3455940785fe1fedeff0f4",
+      "width": 478,
+      "height": 1010,
+      "mode": "RGB",
+      "mean_saturation": 0.2908,
+      "colour_fraction": 0.8532,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_hatchan",
+      "name": "Hatchan",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/3/3d/Hatchan_Anime_Infobox.png/revision/latest?cb=20221003174139",
+      "error": "ConnectionError: HTTPSConnectionPool(host='static.wikia.nocookie.net', port=443): Max retries exceeded with url: /onepiece/images/3/3d/Hatchan_Anime_Infobox.png/revision/latest?cb=20221003174139 (Caused by NameResolutionError(\"HTTPSConnection(host='static.wikia.nocookie.net', port=443): Failed to resolve 'static.wikia.nocookie.net' ([Errno 11001] getaddrinfo failed)\"))",
+      "suitability": "fetch_failed"
+    },
+    {
+      "character_id": "one_piece_helmeppo",
+      "name": "Helmeppo",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/a/a3/Helmeppo_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20230723204723",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Helmeppo",
+      "checksum_verified": true,
+      "sha256": "439958a985c9a6421703bfa90cf4849f988341a19b60bc074d6dc062b978359a",
+      "width": 828,
+      "height": 1560,
+      "mode": "RGB",
+      "mean_saturation": 0.2575,
+      "colour_fraction": 0.6527,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_hina",
+      "name": "Hina",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/0/0d/Hina_Anime_Infobox.png/revision/latest?cb=20231125233601",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Hina",
+      "checksum_verified": true,
+      "sha256": "bb35a7c422384b190de494e470e320464383c9f9598e3e1f4fc119e3f2580bb8",
+      "width": 909,
+      "height": 1090,
+      "mode": "RGB",
+      "mean_saturation": 0.3069,
+      "colour_fraction": 0.7242,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_hiriluk",
+      "name": "Hiriluk",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/c/c0/Hiriluk_Anime_Infobox.png/revision/latest?cb=20190519083444",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Hiriluk",
+      "checksum_verified": true,
+      "sha256": "9a82a58bd872a9f98d1a8dbeab693a69fd71ef4707022c35606eebf259f44dcc",
+      "width": 1584,
+      "height": 2936,
+      "mode": "RGB",
+      "mean_saturation": 0.3361,
+      "colour_fraction": 0.8839,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_hody_jones",
+      "name": "Hody Jones",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/f/f3/Hody_Jones_Anime_Infobox.png/revision/latest?cb=20230609234039",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Hody_Jones",
+      "checksum_verified": true,
+      "sha256": "01656daf70b1fb5a3ef1729aeacde6019b825143815f321fa2f0fc35190190ac",
+      "width": 984,
+      "height": 1047,
+      "mode": "RGB",
+      "mean_saturation": 0.2338,
+      "colour_fraction": 0.6518,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_hogback",
+      "name": "Hogback",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/4/4a/Hogback_Anime_Infobox.png/revision/latest?cb=20240720150902",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Hogback",
+      "checksum_verified": true,
+      "sha256": "ae77fe5faac6f2aba22430f4949c0a7f8d05026e060777942fd4e809f712b9de",
+      "width": 969,
+      "height": 930,
+      "mode": "RGB",
+      "mean_saturation": 0.2668,
+      "colour_fraction": 0.7106,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_ikaros_much",
+      "name": "Ikaros Much",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/4/45/Ikaros_Much_Anime_Infobox.png/revision/latest?cb=20250408181415",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Ikaros_Much",
+      "checksum_verified": true,
+      "sha256": "9d4ccfffb506bce102def915acea9cb04d047ef94d861df4393b42f913c8abcf",
+      "width": 800,
+      "height": 671,
+      "mode": "RGB",
+      "mean_saturation": 0.0772,
+      "colour_fraction": 0.1355,
+      "colour_status": "low_colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved",
+        "low_colour"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_inazuma",
+      "name": "Inazuma",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/d/d8/Inazuma_Anime_Infobox.png/revision/latest?cb=20221031183404",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Inazuma",
+      "checksum_verified": true,
+      "sha256": "9d0b4d9051e817c0c202e33d7a361d9be3ae6843941c31f854d9d97d0e1eff8a",
+      "width": 1293,
+      "height": 3046,
+      "mode": "RGB",
+      "mean_saturation": 0.3853,
+      "colour_fraction": 0.7052,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_inuarashi",
+      "name": "Inuarashi",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/9/9f/Inuarashi_Anime_Infobox.png/revision/latest?cb=20250516022630",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Inuarashi",
+      "checksum_verified": true,
+      "sha256": "b994b6b165b74cd3145fb0a6d92a7cd4df1370e999c8a18a032b314d99569262",
+      "width": 1920,
+      "height": 3036,
+      "mode": "RGBA",
+      "mean_saturation": 0.4623,
+      "colour_fraction": 0.7989,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_issho",
+      "name": "Issho",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/e/e8/Issho_Anime_Infobox.png/revision/latest?cb=20220718140829",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Issho",
+      "checksum_verified": true,
+      "sha256": "8b9d8b6a34ae7efa36db77fe56fbcba88340926f40bf986f104bda45b1e37604",
+      "width": 1210,
+      "height": 1966,
+      "mode": "RGB",
+      "mean_saturation": 0.2931,
+      "colour_fraction": 0.7163,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_izou",
+      "name": "Izou",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/8/81/Izou_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20210919035558",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Izou",
+      "checksum_verified": true,
+      "sha256": "f3858d8d11ab9143eb0091f2d2d5133b8be5956cbf704230a70b658a935e8825",
+      "width": 830,
+      "height": 1305,
+      "mode": "RGB",
+      "mean_saturation": 0.4331,
+      "colour_fraction": 0.8293,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_jabra",
+      "name": "Jabra",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/1/12/Jabra_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20240915021445",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Jabra",
+      "checksum_verified": true,
+      "sha256": "bd38087f57b61d9110522d829a5a9eb9400eec965ece95bdaf2dbf2b79babfc7",
+      "width": 584,
+      "height": 742,
+      "mode": "RGB",
+      "mean_saturation": 0.2001,
+      "colour_fraction": 0.5128,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_jack",
+      "name": "Jack",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/3/3f/Jack_Anime_Infobox.png/revision/latest?cb=20161009223938",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Jack",
+      "checksum_verified": true,
+      "sha256": "7ee9cc43a0fdf0f739d8cab0355f6a92e9cd1be21f6fc16600cf7534f9e8d513",
+      "width": 1280,
+      "height": 1622,
+      "mode": "RGB",
+      "mean_saturation": 0.3268,
+      "colour_fraction": 0.9298,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_jewelry_bonney",
+      "name": "Jewelry Bonney",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/6/62/Jewelry_Bonney_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20230123001318",
+      "error": "ConnectionError: HTTPSConnectionPool(host='static.wikia.nocookie.net', port=443): Max retries exceeded with url: /onepiece/images/6/62/Jewelry_Bonney_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20230123001318 (Caused by NameResolutionError(\"HTTPSConnection(host='static.wikia.nocookie.net', port=443): Failed to resolve 'static.wikia.nocookie.net' ([Errno 11001] getaddrinfo failed)\"))",
+      "suitability": "fetch_failed"
+    },
+    {
+      "character_id": "one_piece_jinbe",
+      "name": "Jinbe",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/8/81/Jinbe_Anime_Infobox.png/revision/latest?cb=20170521201349",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Jinbe",
+      "checksum_verified": true,
+      "sha256": "12044bcffd291cdd5739feb7ce16ebb9a2d78db22a57fede8849bb48efa1f123",
+      "width": 994,
+      "height": 1268,
+      "mode": "RGB",
+      "mean_saturation": 0.4629,
+      "colour_fraction": 0.8014,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_jozu",
+      "name": "Jozu",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/6/61/Jozu_Anime_Infobox.png/revision/latest?cb=20220702104233",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Jozu",
+      "checksum_verified": true,
+      "sha256": "ae965cf4e04b58806bce585fdde60084bd77828c3452c69e264ade86f1cf098e",
+      "width": 1178,
+      "height": 1030,
+      "mode": "RGB",
+      "mean_saturation": 0.4885,
+      "colour_fraction": 0.9771,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_kaidou",
+      "name": "Kaidou",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/2/2d/Kaidou_Anime_Infobox.png/revision/latest?cb=20231102015517",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Kaidou",
+      "checksum_verified": true,
+      "sha256": "5dfce6a41304aaa2cf027b3c5fdef43c471fa7e1cd49c7f81743619eef01aa60",
+      "width": 985,
+      "height": 1020,
+      "mode": "RGB",
+      "mean_saturation": 0.3557,
+      "colour_fraction": 0.8574,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_kaku",
+      "name": "Kaku",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/0/09/Kaku_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20221127204534",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Kaku",
+      "checksum_verified": true,
+      "sha256": "4f7b34b607867ddd673363c92b23370898aa68883a4be0bef0450b8c9a5301f5",
+      "width": 1520,
+      "height": 2273,
+      "mode": "RGB",
+      "mean_saturation": 0.1092,
+      "colour_fraction": 0.4269,
+      "colour_status": "low_colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved",
+        "low_colour"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_kalifa",
+      "name": "Kalifa",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/b/b3/Kalifa_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20240915021516",
+      "error": "ConnectionError: HTTPSConnectionPool(host='static.wikia.nocookie.net', port=443): Max retries exceeded with url: /onepiece/images/b/b3/Kalifa_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20240915021516 (Caused by NameResolutionError(\"HTTPSConnection(host='static.wikia.nocookie.net', port=443): Failed to resolve 'static.wikia.nocookie.net' ([Errno 11001] getaddrinfo failed)\"))",
+      "suitability": "fetch_failed"
+    },
+    {
+      "character_id": "one_piece_kawamatsu",
+      "name": "Kawamatsu",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/5/5e/Kawamatsu_Anime_Infobox.png/revision/latest?cb=20201215013006",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Kawamatsu",
+      "checksum_verified": true,
+      "sha256": "624471b575d76ada0a7750776a8358d0140de9481c4d121f2cd846499ffcdeaf",
+      "width": 1730,
+      "height": 1440,
+      "mode": "RGB",
+      "mean_saturation": 0.4016,
+      "colour_fraction": 0.9664,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_kikunojo",
+      "name": "Kikunojo",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/1/12/Kikunojo_Anime_Infobox.png/revision/latest?cb=20200620104530",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Kikunojo",
+      "checksum_verified": true,
+      "sha256": "fad7fd8f2a50861d8b82e44f06695c14c655da71e4aa9c0d83ea60c7178673db",
+      "width": 941,
+      "height": 1080,
+      "mode": "RGB",
+      "mean_saturation": 0.3872,
+      "colour_fraction": 0.9345,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_killer",
+      "name": "Killer",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/7/70/Killer_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20210815025653",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Killer",
+      "checksum_verified": true,
+      "sha256": "75246cf08afd9e934164032d20885a4c55a40c2c7fb2ff7d0e05feeb004545e6",
+      "width": 727,
+      "height": 768,
+      "mode": "RGB",
+      "mean_saturation": 0.5027,
+      "colour_fraction": 0.9698,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_kinemon",
+      "name": "Kin'emon",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/e/ec/Kin%27emon_Anime_Infobox.png/revision/latest?cb=20191124100115",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Kin%27emon",
+      "checksum_verified": true,
+      "sha256": "3d18b3dc256024d9a4aea54245c68e73a94c5010fe6188f6e61794159ab46a83",
+      "width": 583,
+      "height": 1080,
+      "mode": "RGB",
+      "mean_saturation": 0.428,
+      "colour_fraction": 0.699,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_king",
+      "name": "King",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/8/8f/King_Anime_Infobox.png/revision/latest?cb=20230423142631",
+      "source_attribution": "https://onepiece.fandom.com/wiki/King",
+      "checksum_verified": true,
+      "sha256": "2072847de7ca40f09f43e327fee423a1831340381674511eda504819f7af5a76",
+      "width": 541,
+      "height": 901,
+      "mode": "RGB",
+      "mean_saturation": 0.4364,
+      "colour_fraction": 0.9117,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_koala",
+      "name": "Koala",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/3/3d/Koala_Anime_Infobox.png/revision/latest?cb=20140928211728",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Koala",
+      "checksum_verified": true,
+      "sha256": "7d64fa79e5db356a3f79de322cf3c5a510ad8d327857af25b15f98eca479c1ef",
+      "width": 1248,
+      "height": 2022,
+      "mode": "RGB",
+      "mean_saturation": 0.3541,
+      "colour_fraction": 0.8204,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_koby",
+      "name": "Koby",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/b/b8/Koby_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20241114130518",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Koby",
+      "checksum_verified": true,
+      "sha256": "03a79d133afc1bbb42eed10d70784a26d9a658a07533051189cb296fa035ddb7",
+      "width": 1585,
+      "height": 2113,
+      "mode": "RGB",
+      "mean_saturation": 0.2863,
+      "colour_fraction": 0.4595,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_kouzuki_hiyori",
+      "name": "Kouzuki Hiyori",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/9/97/Kouzuki_Hiyori_Anime_Infobox.png/revision/latest?cb=20200811195812",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Kouzuki_Hiyori",
+      "checksum_verified": true,
+      "sha256": "de271c00d3016c48e9675b42afb3a1482bc7cb362ba7eb6825bd568a99bd4616",
+      "width": 1632,
+      "height": 2084,
+      "mode": "RGB",
+      "mean_saturation": 0.4208,
+      "colour_fraction": 0.8817,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_kouzuki_momonosuke",
+      "name": "Kouzuki Momonosuke",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/8/8b/Kouzuki_Momonosuke_Anime_Infobox.png/revision/latest?cb=20240904123638",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Kouzuki_Momonosuke",
+      "checksum_verified": true,
+      "sha256": "21fc0ef90d40b8da72c551b33a50e6c9dd3b412797788e037f5df81fc1a47cef",
+      "width": 828,
+      "height": 1080,
+      "mode": "RGB",
+      "mean_saturation": 0.3187,
+      "colour_fraction": 0.7056,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_kouzuki_oden",
+      "name": "Kouzuki Oden",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/7/7a/Kouzuki_Oden_Anime_Infobox.png/revision/latest?cb=20210425071747",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Kouzuki_Oden",
+      "checksum_verified": true,
+      "sha256": "4af2dface77cfd3b418e4dba41b9d80af6bd1c37239ac57183e88dd507270c13",
+      "width": 1060,
+      "height": 1044,
+      "mode": "RGB",
+      "mean_saturation": 0.434,
+      "colour_fraction": 0.9322,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_kouzuki_sukiyaki",
+      "name": "Kouzuki Sukiyaki",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/0/06/Kouzuki_Sukiyaki_Anime_Infobox.png/revision/latest?cb=20231110021918",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Kouzuki_Sukiyaki",
+      "checksum_verified": true,
+      "sha256": "7cad4528382d691a6086605fd706851a8211d5e02308b56f5b7ab895219164dc",
+      "width": 682,
+      "height": 676,
+      "mode": "RGB",
+      "mean_saturation": 0.3675,
+      "colour_fraction": 0.7066,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_krieg",
+      "name": "Krieg",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/b/bb/Krieg_Anime_Infobox.png/revision/latest?cb=20230123170612",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Krieg",
+      "checksum_verified": true,
+      "sha256": "b86ca3941d60b5e309fd381e42d860eaaa2532b2ed251025899b054551c2b544",
+      "width": 1610,
+      "height": 2021,
+      "mode": "RGB",
+      "mean_saturation": 0.2917,
+      "colour_fraction": 0.7796,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_kureha",
+      "name": "Kureha",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/1/1b/Kureha_Anime_Infobox.png/revision/latest?cb=20150819163116",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Kureha",
+      "checksum_verified": true,
+      "sha256": "0b3dd573e3b80bfbe4d90455d66c24e42debe1c725fcc5639b29de017036bbcb",
+      "width": 758,
+      "height": 1524,
+      "mode": "RGB",
+      "mean_saturation": 0.5209,
+      "colour_fraction": 0.6909,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_kuro",
+      "name": "Kuro",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/7/7e/Kuro_Anime_Infobox.png/revision/latest?cb=20231006042805",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Kuro",
+      "checksum_verified": true,
+      "sha256": "89694886e666ec2912c473d1082e9d6e87d0dcbdb020bf61effac32295249bda",
+      "width": 333,
+      "height": 528,
+      "mode": "RGB",
+      "mean_saturation": 0.1324,
+      "colour_fraction": 0.1379,
+      "colour_status": "low_colour",
+      "flags": [
+        "low_resolution",
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved",
+        "low_colour"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_kuroobi",
+      "name": "Kuroobi",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/1/17/Kuroobi_Anime_Infobox.png/revision/latest?cb=20121220133817",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Kuroobi",
+      "checksum_verified": true,
+      "sha256": "6d83c055d001b99b0cb90fc32d5c8671a93f2064acb5b38b78ee54b875727b79",
+      "width": 406,
+      "height": 631,
+      "mode": "RGB",
+      "mean_saturation": 0.2254,
+      "colour_fraction": 0.5676,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_kurozumi_higurashi",
+      "name": "Kurozumi Higurashi",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/d/d6/Kurozumi_Higurashi_Anime_Infobox.png/revision/latest?cb=20210418042139",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Kurozumi_Higurashi",
+      "checksum_verified": true,
+      "sha256": "1e912852f3cacf684a75a67781474db2459904ed6b7e747ad73d6780ab61b3f9",
+      "width": 2560,
+      "height": 1440,
+      "mode": "RGB",
+      "mean_saturation": 0.308,
+      "colour_fraction": 0.6681,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_kurozumi_kanjuro",
+      "name": "Kurozumi Kanjuro",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/a/ad/Kurozumi_Kanjuro_Anime_Infobox.png/revision/latest?cb=20150503144042",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Kurozumi_Kanjuro",
+      "checksum_verified": true,
+      "sha256": "b796d4b6d0859d0974cfac8be7a2b4724d2043d6047b569a5bc0c346bf1119ca",
+      "width": 1179,
+      "height": 1060,
+      "mode": "RGB",
+      "mean_saturation": 0.5073,
+      "colour_fraction": 0.9298,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_kurozumi_orochi",
+      "name": "Kurozumi Orochi",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/4/49/Kurozumi_Orochi_Anime_Infobox.png/revision/latest?cb=20230911061118",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Kurozumi_Orochi",
+      "checksum_verified": true,
+      "sha256": "edfa67b850a98de6648e820193db2107f416a2331ada4b5b3d11e63f40207961",
+      "width": 1785,
+      "height": 1080,
+      "mode": "RGB",
+      "mean_saturation": 0.6643,
+      "colour_fraction": 0.9134,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_kuzan",
+      "name": "Kuzan",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/d/d6/Kuzan_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20240811021341",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Kuzan",
+      "checksum_verified": true,
+      "sha256": "b90077013cae99618229fc0b0965bf4cde5f56d84ef12c89f27476560a258e62",
+      "width": 762,
+      "height": 935,
+      "mode": "RGB",
+      "mean_saturation": 0.1956,
+      "colour_fraction": 0.6149,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_kyros",
+      "name": "Kyros",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/c/c4/Kyros_Anime_Infobox.png/revision/latest?cb=20221018190117",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Kyros",
+      "checksum_verified": true,
+      "sha256": "8d1475aaabb2d7b056c11aced599303f3864af22931c40b7a7c7696e363c6e8e",
+      "width": 1920,
+      "height": 4196,
+      "mode": "RGB",
+      "mean_saturation": 0.4997,
+      "colour_fraction": 0.9519,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_laffitte",
+      "name": "Laffitte",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/0/00/Laffitte_Anime_Infobox.png/revision/latest?cb=20161029211833",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Laffitte",
+      "checksum_verified": true,
+      "sha256": "5e808c926d20e37650e0a27f4f86a3375b5e96f17985c1e3df42fd17d7f3b2c5",
+      "width": 1421,
+      "height": 3151,
+      "mode": "RGB",
+      "mean_saturation": 0.2995,
+      "colour_fraction": 0.5429,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_magellan",
+      "name": "Magellan",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/9/9e/Magellan_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20251102163212",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Magellan",
+      "checksum_verified": true,
+      "sha256": "0b642de46079c3b479b621fdfaededa2a7fafdb525d0c772c7d30942655283bc",
+      "width": 1272,
+      "height": 1080,
+      "mode": "RGB",
+      "mean_saturation": 0.3368,
+      "colour_fraction": 0.3373,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_mansherry",
+      "name": "Mansherry",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/5/54/Mansherry_Anime_Infobox.png/revision/latest?cb=20161221094836",
+      "error": "ConnectionError: HTTPSConnectionPool(host='static.wikia.nocookie.net', port=443): Max retries exceeded with url: /onepiece/images/5/54/Mansherry_Anime_Infobox.png/revision/latest?cb=20161221094836 (Caused by NameResolutionError(\"HTTPSConnection(host='static.wikia.nocookie.net', port=443): Failed to resolve 'static.wikia.nocookie.net' ([Errno 11001] getaddrinfo failed)\"))",
+      "suitability": "fetch_failed"
+    },
+    {
+      "character_id": "one_piece_marshall_d_teach",
+      "name": "Marshall D. Teach",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/f/ff/Marshall_D._Teach_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20240128044952",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Marshall_D._Teach",
+      "checksum_verified": true,
+      "sha256": "8ed2d6a3c46963629698f3d96f0797683922cf6eead0ff7daf86a5457eda4e2c",
+      "width": 1920,
+      "height": 2185,
+      "mode": "RGB",
+      "mean_saturation": 0.3493,
+      "colour_fraction": 0.6273,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_mikita",
+      "name": "Mikita",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/b/bc/Mikita_Anime_Infobox.png/revision/latest?cb=20230417164634",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Mikita",
+      "checksum_verified": true,
+      "sha256": "441b99e2cf88cb356fcb0f2fc6f7404a326118fe45cc0da713104f31be6dcf91",
+      "width": 174,
+      "height": 413,
+      "mode": "RGB",
+      "mean_saturation": 0.2395,
+      "colour_fraction": 0.7399,
+      "colour_status": "colour",
+      "flags": [
+        "low_resolution",
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_minotaurus",
+      "name": "Minotaurus",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/1/15/Minotaurus_Anime_Infobox.png/revision/latest?cb=20240229081420",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Minotaurus",
+      "checksum_verified": true,
+      "sha256": "df5e37be69e44ae347737a3ec3dcb8994c1437f987407db81409d4860d16b416",
+      "width": 852,
+      "height": 1080,
+      "mode": "RGB",
+      "mean_saturation": 0.0932,
+      "colour_fraction": 0.2677,
+      "colour_status": "low_colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved",
+        "low_colour"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_momonga",
+      "name": "Momonga",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/e/e8/Momonga_Anime_Infobox.png/revision/latest?cb=20221101021448",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Momonga",
+      "checksum_verified": true,
+      "sha256": "dcadbffd1b2620f8bc872a81420b6f5e71064ec29098485da16edfc42f27ef9e",
+      "width": 1920,
+      "height": 2259,
+      "mode": "RGB",
+      "mean_saturation": 0.1518,
+      "colour_fraction": 0.4862,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_monet",
+      "name": "Monet",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/9/98/Monet_Anime_Infobox.png/revision/latest?cb=20140616000310",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Monet",
+      "checksum_verified": true,
+      "sha256": "e4ad9065698f5183603f106ac5be1e9b88cf11feb4d64a992b5b10e2e9d9b7bd",
+      "width": 1280,
+      "height": 1993,
+      "mode": "RGB",
+      "mean_saturation": 0.181,
+      "colour_fraction": 0.7637,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_monkey_d_garp",
+      "name": "Monkey D. Garp",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/e/e1/Monkey_D._Garp_Anime_Infobox.png/revision/latest?cb=20230207160645",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Monkey_D._Garp",
+      "checksum_verified": true,
+      "sha256": "48c4a6f7d5d8aa146c55b62bb092370524cfe2a3f960de98ed46387880c7b4b5",
+      "width": 1060,
+      "height": 1029,
+      "mode": "RGB",
+      "mean_saturation": 0.2319,
+      "colour_fraction": 0.5357,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_monkey_d_luffy",
+      "name": "Monkey D. Luffy",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/6/6d/Monkey_D._Luffy_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20260611004637",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Monkey_D._Luffy",
+      "checksum_verified": true,
+      "sha256": "fdfb2767435acfb57853cec3a7cfbe85cf6b8296224831db09ae8a12a9275918",
+      "width": 686,
+      "height": 1435,
+      "mode": "RGB",
+      "mean_saturation": 0.4652,
+      "colour_fraction": 0.941,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_mr_9",
+      "name": "Mr. 9",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/d/d4/Mr._9_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20251130161817",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Mr._9",
+      "checksum_verified": true,
+      "sha256": "ff1e20e9078c423a532cb3a9ff3bc3d529cf927037a47c72fe333016a4eb3353",
+      "width": 434,
+      "height": 614,
+      "mode": "RGB",
+      "mean_saturation": 0.3501,
+      "colour_fraction": 0.8706,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_nami",
+      "name": "Nami",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/6/68/Nami_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20260315214841",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Nami",
+      "checksum_verified": true,
+      "sha256": "1c7ea984ea87b943bbee85ae03909b47a94c6faa50f27c932b97b33fb997341c",
+      "width": 1146,
+      "height": 1920,
+      "mode": "RGB",
+      "mean_saturation": 0.2214,
+      "colour_fraction": 0.5627,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_nefertari_vivi",
+      "name": "Nefertari Vivi",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/0/09/Nefertari_Vivi_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20190505023647",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Nefertari_Vivi",
+      "checksum_verified": true,
+      "sha256": "c63bb4956c9b1c483d4539f102e68db28b40133e0705efde9685fc27cf92a54b",
+      "width": 736,
+      "height": 2016,
+      "mode": "RGB",
+      "mean_saturation": 0.3603,
+      "colour_fraction": 0.9371,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_nekomamushi",
+      "name": "Nekomamushi",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/a/a2/Nekomamushi_Anime_Infobox.png/revision/latest?cb=20220419121421",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Nekomamushi",
+      "checksum_verified": true,
+      "sha256": "623699ea8f7dcff17f4eee975d2b46a937d8a642d7013ce728aad0be6645ec39",
+      "width": 786,
+      "height": 726,
+      "mode": "RGB",
+      "mean_saturation": 0.5771,
+      "colour_fraction": 0.8684,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_neptune",
+      "name": "Neptune",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/4/40/Neptune_Anime_Infobox.png/revision/latest?cb=20131206042454",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Neptune",
+      "checksum_verified": true,
+      "sha256": "7d7eeb5efd4a589992a69688fcff4b9a4cb9d612cc4aaa86bb3ec45a12162e3a",
+      "width": 1182,
+      "height": 1420,
+      "mode": "RGB",
+      "mean_saturation": 0.4513,
+      "colour_fraction": 0.9867,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_nico_robin",
+      "name": "Nico Robin",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/b/bc/Nico_Robin_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20260913163501",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Nico_Robin",
+      "checksum_verified": true,
+      "sha256": "8c1d1dfb71c19dfc3b491b56a83f46ba7910441c2a076caf47523bd9f6b3394f",
+      "width": 588,
+      "height": 1055,
+      "mode": "RGB",
+      "mean_saturation": 0.4247,
+      "colour_fraction": 0.9569,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_ohm",
+      "name": "Ohm",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/4/4b/Ohm_Anime_Infobox.png/revision/latest?cb=20221110020611",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Ohm",
+      "checksum_verified": true,
+      "sha256": "257ef529ad2ffd5370f8f540e9aa83c340fc00d179a16b84e3bd9cab2cd90d48",
+      "width": 705,
+      "height": 1212,
+      "mode": "RGBA",
+      "mean_saturation": 0.2967,
+      "colour_fraction": 0.6907,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_onimaru",
+      "name": "Onimaru",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/b/b5/Onimaru_Anime_Infobox.png/revision/latest?cb=20201217200806",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Onimaru",
+      "checksum_verified": true,
+      "sha256": "4bd430aa00567cb15f0cd5a7fb9276a4123d2a5b978db44de7bfba3196edfcde",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "mean_saturation": 0.4055,
+      "colour_fraction": 0.7357,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_orlumbus",
+      "name": "Orlumbus",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/1/1b/Orlumbus_Anime_Infobox.png/revision/latest?cb=20141013213403",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Orlumbus",
+      "checksum_verified": true,
+      "sha256": "aa07979a05930861525798291934b8b5414193a2c91f5227f96cb942f757291d",
+      "width": 1187,
+      "height": 2457,
+      "mode": "RGB",
+      "mean_saturation": 0.4726,
+      "colour_fraction": 0.6834,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_otohime",
+      "name": "Otohime",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/c/c7/Otohime_Anime_Infobox.png/revision/latest?cb=20130427195608",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Otohime",
+      "checksum_verified": true,
+      "sha256": "ec881892820367a165df767a531e366f0188caf9350617ae4e066970a40eceb8",
+      "width": 878,
+      "height": 719,
+      "mode": "RGB",
+      "mean_saturation": 0.3279,
+      "colour_fraction": 0.8051,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_page_one",
+      "name": "Page One",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/4/46/Page_One_Anime_Infobox.png/revision/latest?cb=20211128115519",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Page_One",
+      "checksum_verified": true,
+      "sha256": "1b6b4fe6983a72c44c23cefb283a439b4f159e1c4c5fa4fbca22a0634451fb5c",
+      "width": 595,
+      "height": 783,
+      "mode": "RGB",
+      "mean_saturation": 0.3705,
+      "colour_fraction": 0.8168,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_pedro",
+      "name": "Pedro",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/c/c8/Pedro_Anime_Infobox.png/revision/latest?cb=20170423080015",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Pedro",
+      "checksum_verified": true,
+      "sha256": "137a490fa15faf16e30732ae85904ee562d30c7f4f85d289575d98388c61047a",
+      "width": 580,
+      "height": 720,
+      "mode": "RGB",
+      "mean_saturation": 0.4334,
+      "colour_fraction": 0.8723,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_pell",
+      "name": "Pell",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/b/be/Pell_Anime_Infobox.png/revision/latest?cb=20240903112506",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Pell",
+      "checksum_verified": true,
+      "sha256": "c806ddb7c56b53b2428a24bd67fb004a76608255f562e4739f3182a170ab2dde",
+      "width": 836,
+      "height": 998,
+      "mode": "RGB",
+      "mean_saturation": 0.2179,
+      "colour_fraction": 0.7171,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_perona",
+      "name": "Perona",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/4/4a/Perona_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20260921004558",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Perona",
+      "checksum_verified": true,
+      "sha256": "c63a2089b523787ff046ea81143f08d389aac2045aa4ddac13e2c86c58b793d1",
+      "width": 1077,
+      "height": 2285,
+      "mode": "RGBA",
+      "mean_saturation": 0.2953,
+      "colour_fraction": 0.6686,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_pica",
+      "name": "Pica",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/a/a4/Pica_Anime_Infobox.png/revision/latest?cb=20221117040111",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Pica",
+      "checksum_verified": true,
+      "sha256": "8c67301b04fd40de6856819da30048679a1c5ef707a8f216c3fdc1262127f54b",
+      "width": 1920,
+      "height": 2067,
+      "mode": "RGB",
+      "mean_saturation": 0.5367,
+      "colour_fraction": 0.9755,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_polo_marco",
+      "name": "Polo Marco",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/4/4a/Polo_Marco_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20221010015200",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Polo_Marco",
+      "checksum_verified": true,
+      "sha256": "11a1e909cfa2938a6b903c855ea7adef4419042b50f2d6492eccfc6b19f2edac",
+      "width": 1141,
+      "height": 3186,
+      "mode": "RGB",
+      "mean_saturation": 0.3821,
+      "colour_fraction": 0.9493,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_portgas_d_ace",
+      "name": "Portgas D. Ace",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/4/4f/Portgas_D._Ace_Anime_Infobox.png/revision/latest?cb=20240629132600",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Portgas_D._Ace",
+      "checksum_verified": true,
+      "sha256": "4b5c20d622fc21345f2da07b09add3042bfb7304ecb840ebb55899e73bec1356",
+      "width": 678,
+      "height": 1132,
+      "mode": "RGB",
+      "mean_saturation": 0.3231,
+      "colour_fraction": 0.8291,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_queen",
+      "name": "Queen",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/5/52/Queen_Anime_Infobox.png/revision/latest?cb=20200920174728",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Queen",
+      "checksum_verified": true,
+      "sha256": "4798f943b3fbd1e3c38b8ef5b8fd5d648891dcdc34096d5d8536435c3c09790a",
+      "width": 826,
+      "height": 754,
+      "mode": "RGB",
+      "mean_saturation": 0.1771,
+      "colour_fraction": 0.479,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_raizo",
+      "name": "Raizo",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/2/23/Raizo_Anime_Infobox.png/revision/latest?cb=20161218152812",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Raizo",
+      "checksum_verified": true,
+      "sha256": "576b5973325fa739dbe9492355ba0a70d328a71726eeceffeee4e32b84fb651d",
+      "width": 1920,
+      "height": 2339,
+      "mode": "RGB",
+      "mean_saturation": 0.4562,
+      "colour_fraction": 0.8934,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_rebecca",
+      "name": "Rebecca",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/f/f6/Rebecca_Anime_Infobox.png/revision/latest?cb=20190519094508",
+      "error": "ConnectionError: HTTPSConnectionPool(host='static.wikia.nocookie.net', port=443): Max retries exceeded with url: /onepiece/images/f/f6/Rebecca_Anime_Infobox.png/revision/latest?cb=20190519094508 (Caused by NameResolutionError(\"HTTPSConnection(host='static.wikia.nocookie.net', port=443): Failed to resolve 'static.wikia.nocookie.net' ([Errno 11001] getaddrinfo failed)\"))",
+      "suitability": "fetch_failed"
+    },
+    {
+      "character_id": "one_piece_riku_doldo_iii",
+      "name": "Riku Doldo III",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/4/48/Riku_Doldo_III_Anime_Infobox.png/revision/latest?cb=20230114034249",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Riku_Doldo_III",
+      "checksum_verified": true,
+      "sha256": "8c6a7140b5adc614a5f47f3cd6bab8c0ef7e5ff4a5bc460c9f90d835c4ba5eb6",
+      "width": 927,
+      "height": 1765,
+      "mode": "RGB",
+      "mean_saturation": 0.4161,
+      "colour_fraction": 0.8713,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_rob_lucci",
+      "name": "Rob Lucci",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/d/d7/Rob_Lucci_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20230102052113",
+      "error": "ConnectionError: HTTPSConnectionPool(host='static.wikia.nocookie.net', port=443): Max retries exceeded with url: /onepiece/images/d/d7/Rob_Lucci_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20230102052113 (Caused by NameResolutionError(\"HTTPSConnection(host='static.wikia.nocookie.net', port=443): Failed to resolve 'static.wikia.nocookie.net' ([Errno 11001] getaddrinfo failed)\"))",
+      "suitability": "fetch_failed"
+    },
+    {
+      "character_id": "one_piece_roronoa_zoro",
+      "name": "Roronoa Zoro",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/5/52/Roronoa_Zoro_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20241029161719",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Roronoa_Zoro",
+      "checksum_verified": true,
+      "sha256": "5796ce1ae25c71af302d0dc8e8679e2b5b3ea237a327b060ba1ea7f0a793092d",
+      "width": 901,
+      "height": 2397,
+      "mode": "RGB",
+      "mean_saturation": 0.3848,
+      "colour_fraction": 0.9333,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_sabo",
+      "name": "Sabo",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/c/c2/Sabo_Anime_Infobox.png/revision/latest?cb=20230804035141",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Sabo",
+      "checksum_verified": true,
+      "sha256": "951dd7df31146652b2a5752c48bdfa2252b361f145a68fde7e7679e7dadcf848",
+      "width": 1390,
+      "height": 2102,
+      "mode": "RGB",
+      "mean_saturation": 0.2395,
+      "colour_fraction": 0.6946,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_sadi",
+      "name": "Sadi",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/3/38/Sadi_Anime_Infobox.png/revision/latest?cb=20221023232535",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Sadi",
+      "checksum_verified": true,
+      "sha256": "85b61dc6748cc5c4deedf357ceb207cd8fabfc6cdeeaeb5130eff440231ba65d",
+      "width": 682,
+      "height": 1080,
+      "mode": "RGB",
+      "mean_saturation": 0.4066,
+      "colour_fraction": 0.8738,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_sakazuki",
+      "name": "Sakazuki",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/d/d7/Sakazuki_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20220829052511",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Sakazuki",
+      "checksum_verified": true,
+      "sha256": "cbb3d69ea92706db0340aa04d8739315f6715fb9055fe87c252f871798558b71",
+      "width": 1920,
+      "height": 3204,
+      "mode": "RGBA",
+      "mean_saturation": 0.1686,
+      "colour_fraction": 0.4776,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_sanji",
+      "name": "Sanji",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/b/b6/Sanji_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20240122012744",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Sanji",
+      "checksum_verified": true,
+      "sha256": "488ad41ec051188c240abd05cbd5d4e4ac2c4938f3f4ee84f445852841a7eaab",
+      "width": 968,
+      "height": 2898,
+      "mode": "RGB",
+      "mean_saturation": 0.208,
+      "colour_fraction": 0.5511,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_sanjuan_wolf",
+      "name": "Sanjuan Wolf",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/c/c8/Sanjuan_Wolf_Anime_Infobox.png/revision/latest?cb=20241006021549",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Sanjuan_Wolf",
+      "checksum_verified": true,
+      "sha256": "3af2e9cd7ee2d31d8abe10ecc49bfc028fb1fc908849b5082e60c795e1edb035",
+      "width": 1158,
+      "height": 944,
+      "mode": "RGB",
+      "mean_saturation": 0.3987,
+      "colour_fraction": 0.8889,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_sasaki",
+      "name": "Sasaki",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/d/d7/Sasaki_Anime_Infobox.png/revision/latest?cb=20211205140441",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Sasaki",
+      "checksum_verified": true,
+      "sha256": "4c3dece689a3a0af1d0c77365c7c05f03592032091d96d75d741f8a45349fe0e",
+      "width": 565,
+      "height": 740,
+      "mode": "RGB",
+      "mean_saturation": 0.2821,
+      "colour_fraction": 0.8502,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_satori",
+      "name": "Satori",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/1/11/Satori_Anime_Infobox.png/revision/latest?cb=20180908093921",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Satori",
+      "checksum_verified": true,
+      "sha256": "b88d11f7f02e4f9f5ec7fcdad13a7a743b4a69f73e86262cb17db6ed2635594c",
+      "width": 992,
+      "height": 936,
+      "mode": "RGB",
+      "mean_saturation": 0.2804,
+      "colour_fraction": 0.4053,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_scratchmen_apoo",
+      "name": "Scratchmen Apoo",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/d/d0/Scratchmen_Apoo_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20210426143015",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Scratchmen_Apoo",
+      "checksum_verified": true,
+      "sha256": "c6fc5d673d330373b413b6aa8d33170b61198ac961ad8d79d57122f6c5b9aab2",
+      "width": 992,
+      "height": 1080,
+      "mode": "RGB",
+      "mean_saturation": 0.4631,
+      "colour_fraction": 0.8225,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_sengoku",
+      "name": "Sengoku",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/2/24/Sengoku_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20210208064630",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Sengoku",
+      "checksum_verified": true,
+      "sha256": "b52beae7f7d2861330e11fd94840ca2515ada4f9db477366cfb8e0a429bcc84c",
+      "width": 770,
+      "height": 1063,
+      "mode": "RGB",
+      "mean_saturation": 0.3176,
+      "colour_fraction": 0.7652,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_senor_pink",
+      "name": "Senor Pink",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/4/48/Senor_Pink_Anime_Infobox.png/revision/latest?cb=20241014120619",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Senor_Pink",
+      "checksum_verified": true,
+      "sha256": "57f6e13aa9e218e159e4bf8818b07cbe4a8785870c68bea83fcfbd27af03fe03",
+      "width": 916,
+      "height": 1066,
+      "mode": "RGB",
+      "mean_saturation": 0.4149,
+      "colour_fraction": 0.9167,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_shanks",
+      "name": "Shanks",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/6/66/Shanks_Anime_Infobox.png/revision/latest?cb=20240829145447",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Shanks",
+      "checksum_verified": true,
+      "sha256": "0c6142fda8bbec9f9e4598262dd705175fc5b0050b99ed48d8ac4f4978638ee9",
+      "width": 586,
+      "height": 841,
+      "mode": "RGB",
+      "mean_saturation": 0.2485,
+      "colour_fraction": 0.7046,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_shiki",
+      "name": "Shiki",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/3/32/Shiki_Anime_Infobox.png/revision/latest?cb=20230826192523",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Shiki",
+      "checksum_verified": true,
+      "sha256": "9b50d8e4b01a48c897a331a7a7a2f100053658b08ce145dc0fbcac1c2e812408",
+      "width": 1916,
+      "height": 1076,
+      "mode": "RGB",
+      "mean_saturation": 0.4603,
+      "colour_fraction": 0.7956,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_shirahoshi",
+      "name": "Shirahoshi",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/c/c1/Shirahoshi_Anime_Infobox.png/revision/latest?cb=20240814220909",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Shirahoshi",
+      "checksum_verified": true,
+      "sha256": "0167f4e7f2ff821dc5cadf00ff6d1d63d14b22b4dcc12c9798e33dc3e98519e2",
+      "width": 1879,
+      "height": 1756,
+      "mode": "RGB",
+      "mean_saturation": 0.2705,
+      "colour_fraction": 0.7311,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_shiryu",
+      "name": "Shiryu",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/4/4a/Shiryu_Anime_Infobox.png/revision/latest?cb=20240728020909",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Shiryu",
+      "checksum_verified": true,
+      "sha256": "1442ae072120af2688695aa32fba49e8fbf6b29a58813f2eb2716747a5bfe617",
+      "width": 974,
+      "height": 1041,
+      "mode": "RGB",
+      "mean_saturation": 0.4398,
+      "colour_fraction": 0.7514,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_shishilian",
+      "name": "Shishilian",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/7/77/Shishilian_Anime_Infobox.png/revision/latest?cb=20161002183431",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Shishilian",
+      "checksum_verified": true,
+      "sha256": "f92ec290d633c76ff056d39a6e259eaa5e8db497b53ae8a5c5806c55ddb49a00",
+      "width": 1280,
+      "height": 1693,
+      "mode": "RGB",
+      "mean_saturation": 0.5123,
+      "colour_fraction": 0.9042,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_shura",
+      "name": "Shura",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/4/47/Shura_Anime_Infobox.png/revision/latest?cb=20221124151120",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Shura",
+      "checksum_verified": true,
+      "sha256": "71a59eaa996715b5398f15dc5fb017f475a903111d2c4e1e575426ae66a49008",
+      "width": 664,
+      "height": 1076,
+      "mode": "RGB",
+      "mean_saturation": 0.3184,
+      "colour_fraction": 0.8791,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_silvers_rayleigh",
+      "name": "Silvers Rayleigh",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/b/b1/Silvers_Rayleigh_Anime_Infobox.png/revision/latest?cb=20230601221758",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Silvers_Rayleigh",
+      "checksum_verified": true,
+      "sha256": "438dca4d4b8becbd7377449abd405574818d18a9c663046ef32bb4d3309ea183",
+      "width": 824,
+      "height": 1573,
+      "mode": "RGB",
+      "mean_saturation": 0.2223,
+      "colour_fraction": 0.7327,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_smoker",
+      "name": "Smoker",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/c/c4/Smoker_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20221101011905",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Smoker",
+      "checksum_verified": true,
+      "sha256": "a348ccdd70c5a7248c17d3521f3eff55f71c9a4f2ad4cb4ee6d44e21f0029a24",
+      "width": 1650,
+      "height": 2158,
+      "mode": "RGB",
+      "mean_saturation": 0.3604,
+      "colour_fraction": 0.7652,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_stussy",
+      "name": "Stussy",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/e/ee/Stussy_Anime_Infobox.png/revision/latest?cb=20240512081047",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Stussy",
+      "checksum_verified": true,
+      "sha256": "016c32a3a27b6fe1e0af2b443d252a9225c7d4f430aaa7b09b09acfdf6dfb90d",
+      "width": 908,
+      "height": 1080,
+      "mode": "RGB",
+      "mean_saturation": 0.2205,
+      "colour_fraction": 0.5916,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_suleiman",
+      "name": "Suleiman",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/0/06/Suleiman_Anime_Infobox.png/revision/latest?cb=20141012155032",
+      "error": "ConnectionError: HTTPSConnectionPool(host='static.wikia.nocookie.net', port=443): Max retries exceeded with url: /onepiece/images/0/06/Suleiman_Anime_Infobox.png/revision/latest?cb=20141012155032 (Caused by NameResolutionError(\"HTTPSConnection(host='static.wikia.nocookie.net', port=443): Failed to resolve 'static.wikia.nocookie.net' ([Errno 11001] getaddrinfo failed)\"))",
+      "suitability": "fetch_failed"
+    },
+    {
+      "character_id": "one_piece_t_bone",
+      "name": "T Bone",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/0/08/T_Bone_Anime_Infobox.png/revision/latest?cb=20230427165456",
+      "error": "ConnectionError: HTTPSConnectionPool(host='static.wikia.nocookie.net', port=443): Max retries exceeded with url: /onepiece/images/0/08/T_Bone_Anime_Infobox.png/revision/latest?cb=20230427165456 (Caused by NameResolutionError(\"HTTPSConnection(host='static.wikia.nocookie.net', port=443): Failed to resolve 'static.wikia.nocookie.net' ([Errno 11001] getaddrinfo failed)\"))",
+      "suitability": "fetch_failed"
+    },
+    {
+      "character_id": "one_piece_tashigi",
+      "name": "Tashigi",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/1/1e/Tashigi_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20251127120726",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Tashigi",
+      "checksum_verified": true,
+      "sha256": "14d6699579de6155c098a6e070fa8964f909fd5fa8e9fb5fa4614766d6ea69d3",
+      "width": 1210,
+      "height": 1851,
+      "mode": "RGB",
+      "mean_saturation": 0.3729,
+      "colour_fraction": 0.6564,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_tony_tony_chopper",
+      "name": "Tony Tony Chopper",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/a/af/Tony_Tony_Chopper_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20240720150824",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Tony_Tony_Chopper",
+      "checksum_verified": true,
+      "sha256": "22c3d2485046eefb456755242860c29fe873bfa9c1394fc495c9a645557e0e14",
+      "width": 544,
+      "height": 697,
+      "mode": "RGB",
+      "mean_saturation": 0.2692,
+      "colour_fraction": 0.5372,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_trafalgar_d_water_law",
+      "name": "Trafalgar D. Water Law",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/4/4d/Trafalgar_D._Water_Law_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20230124163510",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Trafalgar_D._Water_Law",
+      "checksum_verified": true,
+      "sha256": "4e499ef9544bbdb6b593d3cf30e31a172c4bb41ec680a1804aedb8b4dd05eda5",
+      "width": 752,
+      "height": 1694,
+      "mode": "RGB",
+      "mean_saturation": 0.4184,
+      "colour_fraction": 0.8993,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_trebol",
+      "name": "Trebol",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/f/f5/Trebol_Anime_Infobox.png/revision/latest?cb=20221117040446",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Trebol",
+      "checksum_verified": true,
+      "sha256": "1590ba50a3a14addf4b828d3f8cba97051c6396cc0f9d52ae61fafa3a7ef7336",
+      "width": 1566,
+      "height": 1061,
+      "mode": "RGB",
+      "mean_saturation": 0.3142,
+      "colour_fraction": 0.7558,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_tsuru",
+      "name": "Tsuru",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/9/91/Tsuru_Anime_Infobox.png/revision/latest?cb=20240730231455",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Tsuru",
+      "checksum_verified": true,
+      "sha256": "09ddaaf615d8587cc29ed0944b5833639df2c7eb13bdf8fd962c632348a3ed09",
+      "width": 633,
+      "height": 909,
+      "mode": "RGB",
+      "mean_saturation": 0.2892,
+      "colour_fraction": 0.5032,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_ulti",
+      "name": "Ulti",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/d/dc/Ulti_Anime_Infobox.png/revision/latest?cb=20240831170217",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Ulti",
+      "checksum_verified": true,
+      "sha256": "c7b1b806a3c0ac3c1583e8a3823331df88c8d0429cac5cc0e4dd12cb4149cd71",
+      "width": 432,
+      "height": 896,
+      "mode": "RGB",
+      "mean_saturation": 0.4315,
+      "colour_fraction": 0.9307,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_urouge",
+      "name": "Urouge",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/f/fb/Urouge_Anime_Infobox.png/revision/latest?cb=20230126223235",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Urouge",
+      "checksum_verified": true,
+      "sha256": "13e66eee73cd5b330fbf34e5edc5cd0fe693f1eb0c323d87dc0439d45014c683",
+      "width": 1237,
+      "height": 1692,
+      "mode": "RGB",
+      "mean_saturation": 0.2128,
+      "colour_fraction": 0.8205,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_usopp",
+      "name": "Usopp",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/3/35/Usopp_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20221127233827",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Usopp",
+      "checksum_verified": true,
+      "sha256": "d2c78dd23736ac5a49eeefec0dadb417f4cbb768f2b35409fed36c1264379a63",
+      "width": 1704,
+      "height": 3168,
+      "mode": "RGB",
+      "mean_saturation": 0.3658,
+      "colour_fraction": 0.7821,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_vasco_shot",
+      "name": "Vasco Shot",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/6/66/Vasco_Shot_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20240728020838",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Vasco_Shot",
+      "checksum_verified": true,
+      "sha256": "05c9981f3a97ca815bbf1e1e1dd6abafa687fdc3b2e1a79b9d19a7ce6e56cc92",
+      "width": 1068,
+      "height": 1003,
+      "mode": "RGB",
+      "mean_saturation": 0.4654,
+      "colour_fraction": 0.8455,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_vegapunk",
+      "name": "Vegapunk",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/b/b9/Vegapunk_Anime_Infobox.png/revision/latest?cb=20240428020834",
+      "error": "ConnectionError: HTTPSConnectionPool(host='static.wikia.nocookie.net', port=443): Max retries exceeded with url: /onepiece/images/b/b9/Vegapunk_Anime_Infobox.png/revision/latest?cb=20240428020834 (Caused by NameResolutionError(\"HTTPSConnection(host='static.wikia.nocookie.net', port=443): Failed to resolve 'static.wikia.nocookie.net' ([Errno 11001] getaddrinfo failed)\"))",
+      "suitability": "fetch_failed"
+    },
+    {
+      "character_id": "one_piece_vergo",
+      "name": "Vergo",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/c/cf/Vergo_Anime_Infobox.png/revision/latest?cb=20230101232239",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Vergo",
+      "checksum_verified": true,
+      "sha256": "15c0762c644acc34726a8ad592c79efb330b37a5ee5fb621d92aef587b5a34c5",
+      "width": 1185,
+      "height": 2695,
+      "mode": "RGB",
+      "mean_saturation": 0.3106,
+      "colour_fraction": 0.8571,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_vinsmoke_ichiji",
+      "name": "Vinsmoke Ichiji",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/7/7c/Vinsmoke_Ichiji_Anime_Infobox.png/revision/latest?cb=20260923024233",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Vinsmoke_Ichiji",
+      "checksum_verified": true,
+      "sha256": "d45a5c76f79b455503339fb3427b6eff232f32206f97fb5f4b14548c86bfab27",
+      "width": 1410,
+      "height": 2591,
+      "mode": "RGB",
+      "mean_saturation": 0.343,
+      "colour_fraction": 0.6113,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_vinsmoke_judge",
+      "name": "Vinsmoke Judge",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/6/6f/Vinsmoke_Judge_Anime_Infobox.png/revision/latest?cb=20170626124958",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Vinsmoke_Judge",
+      "checksum_verified": true,
+      "sha256": "a6a820897e0c957679b5aa359d46990cafd0b9012f863c81899631dfd2cddbfd",
+      "width": 1920,
+      "height": 3074,
+      "mode": "RGB",
+      "mean_saturation": 0.3638,
+      "colour_fraction": 0.6372,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_vinsmoke_niji",
+      "name": "Vinsmoke Niji",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/d/d6/Vinsmoke_Niji_Anime_Infobox.png/revision/latest?cb=20180618054009",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Vinsmoke_Niji",
+      "checksum_verified": true,
+      "sha256": "77596351e171e2df86b6081fb75d958c631a4ea9e9e8ac97f8546f96af55c768",
+      "width": 793,
+      "height": 1079,
+      "mode": "RGB",
+      "mean_saturation": 0.5668,
+      "colour_fraction": 0.812,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_vinsmoke_reiju",
+      "name": "Vinsmoke Reiju",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/a/a3/Vinsmoke_Reiju_Anime_Infobox.png/revision/latest?cb=20231211104854",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Vinsmoke_Reiju",
+      "checksum_verified": true,
+      "sha256": "9d65a3a314639a3c0f0aac60078f5b8b93c3eddaecfa85af8be47e77882bbbf0",
+      "width": 1054,
+      "height": 2514,
+      "mode": "RGB",
+      "mean_saturation": 0.4382,
+      "colour_fraction": 0.9324,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_vinsmoke_yonji",
+      "name": "Vinsmoke Yonji",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/e/e7/Vinsmoke_Yonji_Anime_Infobox.png/revision/latest?cb=20170416175856",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Vinsmoke_Yonji",
+      "checksum_verified": true,
+      "sha256": "8ec27c5ec941243f7aa4640682f3e65e9e9573386e6bcf1b2efe85aef74ad920",
+      "width": 1113,
+      "height": 2096,
+      "mode": "RGB",
+      "mean_saturation": 0.4121,
+      "colour_fraction": 0.8571,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_viola",
+      "name": "Viola",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/d/d7/Viola_Anime_Infobox.png/revision/latest?cb=20221027021751",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Viola",
+      "checksum_verified": true,
+      "sha256": "b73c9533fca00c1251cbee65bd3b425b803b6117b1a0b99ee7e390b59819b92b",
+      "width": 1914,
+      "height": 3059,
+      "mode": "RGB",
+      "mean_saturation": 0.4315,
+      "colour_fraction": 0.9285,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_vista",
+      "name": "Vista",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/7/78/Vista_Anime_Infobox.png/revision/latest?cb=20180131180522",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Vista",
+      "checksum_verified": true,
+      "sha256": "0ca7723906bbe4acffa712143af8a71e3439588b28c37579ac0c21e62d578d7a",
+      "width": 1280,
+      "height": 1886,
+      "mode": "RGB",
+      "mean_saturation": 0.3344,
+      "colour_fraction": 0.8324,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_wanda",
+      "name": "Wanda",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/7/75/Wanda_Anime_Infobox.png/revision/latest?cb=20160829034647",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Wanda",
+      "checksum_verified": true,
+      "sha256": "85cc4d8f9648b50445fe61e5b552fa7712eb847ffd44a586dcf902c6e9219dad",
+      "width": 373,
+      "height": 720,
+      "mode": "RGB",
+      "mean_saturation": 0.3754,
+      "colour_fraction": 0.953,
+      "colour_status": "colour",
+      "flags": [
+        "low_resolution",
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_whos_who",
+      "name": "Who's-Who",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/9/94/Who%27s-Who_Anime_Infobox.png/revision/latest?cb=20211201215156",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Who%27s-Who",
+      "checksum_verified": true,
+      "sha256": "0fad8ecee6a870088f536ad20ea9d323fe4e16a88508b754d623ee0b99a76439",
+      "width": 714,
+      "height": 1060,
+      "mode": "RGB",
+      "mean_saturation": 0.5293,
+      "colour_fraction": 0.947,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_wyper",
+      "name": "Wyper",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/a/a6/Wyper_Anime_Pre_Timeskip_Infobox.png/revision/latest?cb=20221123062252",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Wyper",
+      "checksum_verified": true,
+      "sha256": "a0b74062c18e67a9bf67a4be83bd6005e148a252487724de282722ee62696c3d",
+      "width": 1175,
+      "height": 2001,
+      "mode": "RGB",
+      "mean_saturation": 0.3568,
+      "colour_fraction": 0.9286,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_x_drake",
+      "name": "X Drake",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/0/04/X_Drake_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20200209080003",
+      "source_attribution": "https://onepiece.fandom.com/wiki/X_Drake",
+      "checksum_verified": true,
+      "sha256": "69d4d84f3b670d82e8c36476c9d7c5e807cd4cd26380d6e658e5b418ecd69535",
+      "width": 640,
+      "height": 1080,
+      "mode": "RGB",
+      "mean_saturation": 0.3671,
+      "colour_fraction": 0.7477,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_yamato",
+      "name": "Yamato",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/b/bd/Yamato_Anime_Infobox.png/revision/latest?cb=20260126165014",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Yamato",
+      "checksum_verified": true,
+      "sha256": "9019b3796a74952f105e56a0de31cf9d08e9aac4a64611079c67bcc5568220f4",
+      "width": 1059,
+      "height": 1575,
+      "mode": "RGB",
+      "mean_saturation": 0.5303,
+      "colour_fraction": 0.8717,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_zala",
+      "name": "Zala",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/6/60/Zala_Anime_Infobox.png/revision/latest?cb=20221003164424",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Zala",
+      "checksum_verified": true,
+      "sha256": "b50f47522ba4fa9d53963a4e8c9aad3c72bd4b587972930494562c4997d22bd9",
+      "width": 682,
+      "height": 1380,
+      "mode": "RGB",
+      "mean_saturation": 0.3333,
+      "colour_fraction": 0.9042,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    },
+    {
+      "character_id": "one_piece_zeo",
+      "name": "Zeo",
+      "candidate_image_url": "https://static.wikia.nocookie.net/onepiece/images/1/12/Zeo_Anime_Infobox.png/revision/latest?cb=20230403211507",
+      "source_attribution": "https://onepiece.fandom.com/wiki/Zeo",
+      "checksum_verified": true,
+      "sha256": "1dc0ef807b3796e02ccb51e6c81b55e2d300d27304c2d99702bb44fb923db4a6",
+      "width": 711,
+      "height": 2042,
+      "mode": "RGB",
+      "mean_saturation": 0.2654,
+      "colour_fraction": 0.518,
+      "colour_status": "colour",
+      "flags": [
+        "manifest_field_uses_naruto_key",
+        "rights_unresolved"
+      ],
+      "suitability": "needs_review"
+    }
+  ]
+}

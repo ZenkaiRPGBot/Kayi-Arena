@@ -36,6 +36,12 @@ data/research/attack_on_titan/images/
 data/research/attack_on_titan/images_candidates/
 data/research/attack_on_titan/replacements/
 
+# One Piece research: downloaded copyrighted artwork is reference-only, never
+# redistributed. Only the provenance manifest and triage record are committed.
+data/research/one_piece/artwork_cache/
+data/research/one_piece/candidates/
+data/research/one_piece/replacements/
+
 # Kayi Character Studio local config, secrets, and job cache
 tools/character_studio/studio_config.json
 tools/character_studio/.env.local
