@@ -1973,12 +1973,34 @@ async def cmd_quick_releaseuniverse(
         return
     args = split_command_args(message.text or "")
     uid = args[0].strip().lower() if args else ""
+    actor = str(message.from_user.id) if message.from_user else "owner"
+    if uid == "naruto":
+        from app.database.naruto_loader import apply_naruto_resolved_overlay
+
+        res = apply_naruto_resolved_overlay(coordinator.db, store=coordinator.store, actor_id=actor)
+        ts = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+        approved_ids = [
+            c.character_id
+            for c in coordinator.db.list_characters("naruto", status=EvaluationStatus.APPROVED)
+        ]
+        pub_ver = ""
+        if approved_ids:
+            manifest, _ = coordinator.db.publish_dataset(
+                "naruto", f"naruto-overlay-{ts}", kind=DatasetKind.PRODUCTION, character_ids=approved_ids
+            )
+            pub_ver = manifest.dataset_version
+        coordinator.record_admin_audit(actor, "release_universe", target_type="universe", target_id="naruto", details={**res, "published_version": pub_ver})
+        await _reply(
+            coordinator,
+            message.chat.id,
+            f"🚀 <b>Released naruto overlay</b>\n• Approved: {res['approved']}/{res['target_count']}\n• Descriptions: {res['descriptions_published']}\n• Dataset: <code>{esc_html(pub_ver)}</code>",
+        )
+        return
     if uid != "attack_on_titan":
-        await _reply(coordinator, message.chat.id, "Usage: <code>/releaseuniverse attack_on_titan</code>")
+        await _reply(coordinator, message.chat.id, "Usage: <code>/releaseuniverse &lt;attack_on_titan|naruto&gt;</code>")
         return
     from app.database.aot_loader import release_attack_on_titan_universe
 
-    actor = str(message.from_user.id) if message.from_user else "owner"
     res = release_attack_on_titan_universe(
         coordinator.db,
         store=coordinator.store,

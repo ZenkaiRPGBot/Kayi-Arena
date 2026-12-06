@@ -420,6 +420,13 @@ def apply_naruto_resolved_overlay(
     for cid, rec in records.items():
         if not isinstance(rec, dict) or rec.get("held") or cid in archived_ids:
             continue
+        target_ids.append(cid)
+        try:
+            existing_ch = db.get_character_entry(cid)
+            if existing_ch.status is EvaluationStatus.APPROVED:
+                continue
+        except Exception:
+            pass
         norm_ev = [
             {
                 "target": str(e.get("target") or e.get("evidence_id") or "canon"),
@@ -438,7 +445,6 @@ def apply_naruto_resolved_overlay(
             "evidence": norm_ev,
             "source_references": rec.get("source_references", []),
         })
-        target_ids.append(cid)
 
     if evals:
         import_evaluation_batch(
@@ -454,10 +460,19 @@ def apply_naruto_resolved_overlay(
     desc_count = 0
     if store is not None and hasattr(store, "save_character_description_state") and content_path.exists():
         content_raw = _json.loads(content_path.read_text(encoding="utf-8"))
-        content_map = content_raw.get("records") if isinstance(content_raw.get("records"), dict) else content_raw
+        if isinstance(content_raw.get("entries"), list):
+            content_map = {
+                str(e["character_id"]): e
+                for e in content_raw["entries"]
+                if isinstance(e, dict) and e.get("character_id")
+            }
+        elif isinstance(content_raw.get("records"), dict):
+            content_map = content_raw["records"]
+        else:
+            content_map = content_raw if isinstance(content_raw, dict) else {}
         for cid in target_ids:
-            cinfo = content_map.get(cid) if isinstance(content_map, dict) else None
-            desc = str((cinfo or {}).get("description") or "").strip()
+            cinfo = content_map.get(cid)
+            desc = str((cinfo or {}).get("proposed_description") or (cinfo or {}).get("description") or "").strip()
             if not desc:
                 continue
             existing = (

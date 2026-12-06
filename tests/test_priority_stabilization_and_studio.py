@@ -611,6 +611,20 @@ def test_naruto_resolved_overlay_six_characters(tmp_path: Path) -> None:
         res = apply_naruto_resolved_overlay(db, store=store)
         assert res["target_count"] == 6
         assert res["approved"] == 6
+        assert res["descriptions_published"] == 6
+        assert store.get_character_description_state("dattebayo:739")["published_text"]
+
+        # Preserve owner edit on repeated execution
+        store.save_character_description_state(
+            "dattebayo:739",
+            draft_text="Owner Lee",
+            published_text="Owner Lee",
+            approved=True,
+            updated_by="1",
+        )
+        res2 = apply_naruto_resolved_overlay(db, store=store)
+        assert res2["approved"] == 6
+        assert store.get_character_description_state("dattebayo:739")["published_text"] == "Owner Lee"
     finally:
         db.close()
         store.close()
