@@ -1,0 +1,261 @@
+{
+  "universe_id": "naruto",
+  "batch_id": "naruto-desc-resolved-001",
+  "generated": "2026-12-06",
+  "canonical_policy": "NARUTO-CANON-0.1",
+  "scoring_version": "SCORE-1.0",
+  "source_dataset": "data/naruto_evaluated_60_dataset.resolved.json",
+  "source_image_manifest": "data/naruto_initial_60_image_manifest.json",
+  "notes": "Content package for the six characters whose holds were lifted to draft. Each description is 15-30 words, uses only manga-canon material, and reuses the already validated artwork candidate; no new artwork research was required. Sakumo Hatake is excluded because his hold was retained.",
+  "entries": [
+    {
+      "character_id": "dattebayo:739",
+      "name": "Rock Lee",
+      "evaluation_status": "draft",
+      "power": 3,
+      "fit": {
+        "captain": 1,
+        "strategist": 0,
+        "attacker": 4,
+        "tank": 2,
+        "assassin": 0,
+        "support": 1,
+        "healer": 0
+      },
+      "rarity": "Uncommon",
+      "scores": {
+        "captain": 36,
+        "strategist": 9,
+        "attacker": 70,
+        "tank": 50,
+        "assassin": 21,
+        "support": 26,
+        "healer": 9
+      },
+      "canonical_version": "Part II / Fourth Shinobi World War Rock Lee (manga through ch. 700): taijutsu-only specialist, five of the Eight Gates at age 12 and the Sixth Gate at 17. Eighth Gate and anime-only extensions excluded.",
+      "proposed_description": "A taijutsu specialist who overwhelms opponents with speed, Drunken Fist and the Eight Gates, but never uses ninjutsu or genjutsu.",
+      "supporting_references": [
+        "Defeats Sasuke in taijutsu pressure — ch. 36-38",
+        "Bypasses Gaara's Shield of Sand after removing weights — ch. 82",
+        "Five Gates and Reverse Lotus — ch. 85-86",
+        "Drunken Fist overwhelms Kimimaro — ch. 210-211",
+        "Sixth Gate rescue of Guy — ch. 669"
+      ],
+      "verification_status": "draft",
+      "artwork": {
+        "source_url": "https://static.wikia.nocookie.net/naruto/images/9/97/Rock_Lee_Part_I.png",
+        "sha256": "da518440143b9838a4fc9d3bff3d3b900f046008d01dfe2bef7b2dea7d8d2767",
+        "width": 1440,
+        "height": 1076,
+        "status": "existing_valid_candidate",
+        "reused_existing_artwork": true
+      }
+    },
+    {
+      "character_id": "dattebayo:1296",
+      "name": "Izuna Uchiha",
+      "evaluation_status": "draft",
+      "power": 4,
+      "fit": {
+        "captain": 3,
+        "strategist": 0,
+        "attacker": 4,
+        "tank": 2,
+        "assassin": 0,
+        "support": 2,
+        "healer": 0
+      },
+      "rarity": "Rare",
+      "scores": {
+        "captain": 68,
+        "strategist": 12,
+        "attacker": 80,
+        "tank": 60,
+        "assassin": 28,
+        "support": 46,
+        "healer": 12
+      },
+      "canonical_version": "Warring States period Izuna Uchiha (manga flashback, ch. 386/399/622-624): Mangekyō Sharingan wielder and Madara's near-equal before the Eternal Mangekyō. Mangekyō techniques are never shown in battle.",
+      "proposed_description": "A Warring States Uchiha who fights Tobirama Senju evenly with a sword and awakened the Mangekyō Sharingan.",
+      "supporting_references": [
+        "Fights Tobirama on equal ground — ch. 622-624",
+        "Awakens the Mangekyō and cedes his eyes for the Eternal Mangekyō — ch. 386, 399",
+        "Sword use in battle — ch. 624"
+      ],
+      "verification_status": "draft",
+      "artwork": {
+        "source_url": "https://static.wikia.nocookie.net/naruto/images/8/83/Izuna_Uchiha.png",
+        "sha256": "c815878c9d4d183c2daf1feff83d89990117e1418d9afe0e3d5ec617e817bab9",
+        "width": 2960,
+        "height": 2154,
+        "status": "existing_valid_candidate",
+        "reused_existing_artwork": true
+      }
+    },
+    {
+      "character_id": "dattebayo:934",
+      "name": "Asura Ōtsutsuki",
+      "evaluation_status": "draft",
+      "power": 4,
+      "fit": {
+        "captain": 3,
+        "strategist": 0,
+        "attacker": 3,
+        "tank": 0,
+        "assassin": 0,
+        "support": 3,
+        "healer": 0
+      },
+      "rarity": "Uncommon",
+      "scores": {
+        "captain": 68,
+        "strategist": 12,
+        "attacker": 70,
+        "tank": 40,
+        "assassin": 28,
+        "support": 63,
+        "healer": 12
+      },
+      "canonical_version": "Asura Ōtsutsuki, Hagoromo's successor (manga ch. 462/670): late bloomer who awakened bodily chakra equal to Indra and defeated him after inheriting Hagoromo's power. Wood Release and avatar detail is anime-only.",
+      "proposed_description": "Hagoromo's successor who awakens bodily chakra to match Indra, fights with Truth-Seeking Balls and unites followers through Ninshū.",
+      "supporting_references": [
+        "Awakens bodily chakra equal to Indra — ch. 670",
+        "Manifests five Truth-Seeking Balls and battles Indra's Susanoo — ch. 670",
+        "Defeats Indra after inheriting Hagoromo's power — ch. 670",
+        "Chosen successor for cooperative Ninshū — ch. 462"
+      ],
+      "verification_status": "draft",
+      "artwork": {
+        "source_url": "https://static.wikia.nocookie.net/naruto/images/5/56/Asura_%C5%8Ctsutsuki.png",
+        "sha256": "a7d46752ff03490d01d7e843094dd67fe94089243e94863c8471b217307cf059",
+        "width": 1440,
+        "height": 1080,
+        "status": "existing_valid_candidate",
+        "reused_existing_artwork": true
+      }
+    },
+    {
+      "character_id": "dattebayo:938",
+      "name": "Indra Ōtsutsuki",
+      "evaluation_status": "draft",
+      "power": 4,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 4,
+        "tank": 3,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "rarity": "Rare",
+      "scores": {
+        "captain": 32,
+        "strategist": 12,
+        "attacker": 80,
+        "tank": 70,
+        "assassin": 28,
+        "support": 12,
+        "healer": 12
+      },
+      "canonical_version": "Indra Ōtsutsuki, Hagoromo's eldest son (manga ch. 462/670/671/681): prodigy with Sharingan, Mangekyō and Complete Body Susanoo. Hand-seal invention and Hinokagutsuchi detail is anime-only.",
+      "proposed_description": "Hagoromo's eldest son and a prodigy who wields the Sharingan, Mangekyō and a Complete Body Susanoo in battle.",
+      "supporting_references": [
+        "Inherits Hagoromo's chakra, talent and eyes — ch. 670",
+        "Deploys a Complete Body Susanoo — ch. 670, p. 17"
+      ],
+      "verification_status": "draft",
+      "artwork": {
+        "source_url": "https://static.wikia.nocookie.net/naruto/images/b/bd/Indra_%C5%8Ctsutsuki.png",
+        "sha256": "c32be0948691c19486b222327bbcd93bfa8171e4cb7899d009f80e4423e1186c",
+        "width": 1440,
+        "height": 1076,
+        "status": "existing_valid_candidate",
+        "reused_existing_artwork": true
+      }
+    },
+    {
+      "character_id": "dattebayo:935",
+      "name": "Hagoromo Ōtsutsuki",
+      "evaluation_status": "draft",
+      "power": 5,
+      "fit": {
+        "captain": 0,
+        "strategist": 3,
+        "attacker": 4,
+        "tank": 4,
+        "assassin": 0,
+        "support": 5,
+        "healer": 0
+      },
+      "rarity": "Legendary",
+      "scores": {
+        "captain": 40,
+        "strategist": 66,
+        "attacker": 90,
+        "tank": 90,
+        "assassin": 35,
+        "support": 100,
+        "healer": 15
+      },
+      "canonical_version": "Hagoromo Ōtsutsuki, Sage of Six Paths prime (manga ch. 467/510/670-692): Rinnegan, Six Paths Senjutsu, Ten-Tails jinchūriki and creator of the nine tailed beasts. Spirit-state abilities excluded.",
+      "proposed_description": "The Sage of Six Paths who wields the Rinnegan and Truth-Seeking Balls and divided the Ten-Tails' chakra into the nine tailed beasts.",
+      "supporting_references": [
+        "Creation of All Things splits the Ten-Tails into nine tailed beasts — ch. 510",
+        "Ten Truth-Seeking Balls — ch. 670, 690",
+        "Rinnegan — ch. 467",
+        "Joint seal of Kaguya with Hamura — ch. 681, 689-690"
+      ],
+      "verification_status": "draft",
+      "artwork": {
+        "source_url": "https://static.wikia.nocookie.net/naruto/images/6/62/Hagoromo.png",
+        "sha256": "da28729b798ad064497d0407e2e91ac3e8196c76d2b8581da9c914a5ee91cd7f",
+        "width": 1440,
+        "height": 1080,
+        "status": "existing_valid_candidate",
+        "reused_existing_artwork": true
+      }
+    },
+    {
+      "character_id": "dattebayo:936",
+      "name": "Hamura Ōtsutsuki",
+      "evaluation_status": "draft",
+      "power": 3,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 3,
+        "tank": 2,
+        "assassin": 0,
+        "support": 2,
+        "healer": 0
+      },
+      "rarity": "Uncommon",
+      "scores": {
+        "captain": 24,
+        "strategist": 9,
+        "attacker": 60,
+        "tank": 50,
+        "assassin": 21,
+        "support": 43,
+        "healer": 9
+      },
+      "canonical_version": "Hamura Ōtsutsuki, Kaguya's younger twin son (manga ch. 670/681/689/690): Byakugan, Six Paths Senjutsu and nine Truth-Seeking Balls; co-sealed Kaguya/Ten-Tails. Tenseigan lore is movie/databook.",
+      "proposed_description": "Hagoromo's twin who inherits the Byakugan, manifests nine Truth-Seeking Balls and wields a black shakujō.",
+      "supporting_references": [
+        "Nine Truth-Seeking Balls — ch. 689-690",
+        "Inherits Kaguya's chakra and the Byakugan — ch. 670",
+        "Participates in the Six Paths Chibaku Tensei that seals Kaguya — ch. 681, 689-690"
+      ],
+      "verification_status": "draft",
+      "artwork": {
+        "source_url": "https://static.wikia.nocookie.net/naruto/images/e/e8/Hamura.png",
+        "sha256": "c2734ebd244a7e384a59212e5d69311921cd34b5e54a3fdc1cc7812649b150e8",
+        "width": 1440,
+        "height": 1080,
+        "status": "existing_valid_candidate",
+        "reused_existing_artwork": true
+      }
+    }
+  ]
+}

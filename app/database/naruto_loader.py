@@ -392,3 +392,107 @@ def bootstrap_naruto_database(
         published_production_version=db.get_latest_published_version("naruto", kind=DatasetKind.PRODUCTION),
         expansion_loaded=exp_loaded,
     )
+
+
+def apply_naruto_resolved_overlay(
+    db: Any,
+    *,
+    store: Any = None,
+    actor_id: str = "system",
+    overlay_path: Path = Path("data/research/naruto/resolved_evaluations_overlay.json"),
+    content_path: Path = Path("data/research/naruto/resolved_character_content_package.json"),
+) -> dict[str, Any]:
+    """Apply the targeted 6-character Naruto resolved overlay without overwriting unrelated records."""
+    import json as _json
+    from app.database.io import import_evaluation_batch
+    from app.database.models import EvaluationStatus
+
+    overlay = _json.loads(overlay_path.read_text(encoding="utf-8"))
+    records = overlay.get("records") or {}
+    archived_ids = (
+        set(store.list_archived_character_ids())
+        if store is not None and hasattr(store, "list_archived_character_ids")
+        else set()
+    )
+
+    evals: list[dict[str, Any]] = []
+    target_ids: list[str] = []
+    for cid, rec in records.items():
+        if not isinstance(rec, dict) or rec.get("held") or cid in archived_ids:
+            continue
+        norm_ev = [
+            {
+                "target": str(e.get("target") or e.get("evidence_id") or "canon"),
+                "grade": str(e.get("grade") or f"T{e.get('source_tier', 1)}"),
+                "source_ref": str(e.get("source_ref") or e.get("source_locator") or ""),
+                "summary": str(e.get("summary") or e.get("claim") or e.get("source_title") or ""),
+            }
+            for e in (rec.get("evidence") or [])
+            if isinstance(e, dict)
+        ]
+        evals.append({
+            "character_id": cid,
+            "canonical_version": rec.get("canonical_version", ""),
+            "power": rec["power"],
+            "fit": rec["fit"],
+            "evidence": norm_ev,
+            "source_references": rec.get("source_references", []),
+        })
+        target_ids.append(cid)
+
+    if evals:
+        import_evaluation_batch(
+            db,
+            {
+                "format_version": "KA-IMPORT-1.0",
+                "batch_type": "evaluation",
+                "universe_id": "naruto",
+                "evaluations": evals,
+            },
+        )
+
+    desc_count = 0
+    if store is not None and hasattr(store, "save_character_description_state") and content_path.exists():
+        content_raw = _json.loads(content_path.read_text(encoding="utf-8"))
+        content_map = content_raw.get("records") if isinstance(content_raw.get("records"), dict) else content_raw
+        for cid in target_ids:
+            cinfo = content_map.get(cid) if isinstance(content_map, dict) else None
+            desc = str((cinfo or {}).get("description") or "").strip()
+            if not desc:
+                continue
+            existing = (
+                store.get_character_description_state(cid)
+                if hasattr(store, "get_character_description_state")
+                else None
+            )
+            if existing and (existing.get("published_text") or existing.get("draft_text")):
+                desc_count += 1
+                continue
+            store.save_character_description_state(
+                cid,
+                draft_text=desc,
+                published_text=desc,
+                approved=True,
+                updated_by=actor_id,
+            )
+            desc_count += 1
+
+    approved = 0
+    for cid in target_ids:
+        ch = db.get_character_entry(cid)
+        if ch.status is EvaluationStatus.DRAFT:
+            db.submit_for_review(cid)
+            db.approve_character(cid)
+            approved += 1
+        elif ch.status is EvaluationStatus.REVIEW:
+            db.approve_character(cid)
+            approved += 1
+        elif ch.status is EvaluationStatus.APPROVED:
+            approved += 1
+
+    return {
+        "universe_id": "naruto",
+        "target_count": len(target_ids),
+        "approved": approved,
+        "descriptions_published": desc_count,
+    }

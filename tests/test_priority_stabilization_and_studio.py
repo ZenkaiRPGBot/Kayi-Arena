@@ -566,3 +566,51 @@ def test_color_replacement_manifest_recognizes_153_urls(tmp_path: Path) -> None:
             asyncio.run(handle_admin_callback(_make_query("adm:artjob:fixchecksums"), coord))
     finally:
         store.close()
+
+
+def test_naruto_resolved_overlay_six_characters(tmp_path: Path) -> None:
+    from app.database import CharacterDatabase
+    from app.database.io import import_catalogue_batch
+    from app.database.naruto_loader import apply_naruto_resolved_overlay
+
+    db = CharacterDatabase(tmp_path / "naruto_overlay.db")
+    store = SqliteMatchStore(tmp_path / "naruto_overlay_store.db")
+    try:
+        db.create_universe("naruto", "Naruto", active=True)
+        six_ids = [
+            ("dattebayo:739", "Rock Lee"),
+            ("dattebayo:1296", "Izuna Uchiha"),
+            ("dattebayo:934", "Asura Otsutsuki"),
+            ("dattebayo:938", "Indra Otsutsuki"),
+            ("dattebayo:935", "Hagoromo Otsutsuki"),
+            ("dattebayo:936", "Hamura Otsutsuki"),
+        ]
+        import_catalogue_batch(
+            db,
+            {
+                "format_version": "KA-IMPORT-1.0",
+                "batch_type": "catalogue",
+                "universe_id": "naruto",
+                "characters": [
+                    {
+                        "character_id": cid,
+                        "name": name,
+                        "canonical_version": "Draft",
+                        "species": "human",
+                        "power": 3,
+                        "rarity": "Rare",
+                        "fit": {r: 3 for r in SCORING_ROLES},
+                        "evidence": [],
+                        "source_references": [],
+                        "image": {"url_or_ref": "https://example.com/a.png", "checksum": "abc"},
+                    }
+                    for cid, name in six_ids
+                ],
+            },
+        )
+        res = apply_naruto_resolved_overlay(db, store=store)
+        assert res["target_count"] == 6
+        assert res["approved"] == 6
+    finally:
+        db.close()
+        store.close()

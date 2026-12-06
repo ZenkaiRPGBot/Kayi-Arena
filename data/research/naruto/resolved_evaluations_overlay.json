@@ -1,0 +1,1483 @@
+{
+  "universe_id": "naruto",
+  "generated": "2026-12-05",
+  "canonical_policy": "NARUTO-CANON-0.1",
+  "scoring_version": "SCORE-1.0",
+  "rarity_version": "RARITY-0.2",
+  "apply_to": "data/naruto_evaluated_60_dataset.json characters[] keyed by character_id",
+  "records": {
+    "dattebayo:739": {
+      "character_id": "dattebayo:739",
+      "name": "Rock Lee",
+      "previous_status": "held",
+      "evaluation_status": "draft",
+      "held": false,
+      "canonical_version": "Part II / Fourth Shinobi World War Rock Lee (manga through ch. 700): taijutsu-only specialist, five of the Eight Gates at age 12 and the Sixth Gate at 17. Eighth Gate and anime-only extensions excluded.",
+      "canonical_policy_version": "NARUTO-CANON-0.1",
+      "confidence": {
+        "power": "medium",
+        "captain": "low",
+        "strategist": "low",
+        "attacker": "high",
+        "tank": "low",
+        "assassin": "low",
+        "support": "low",
+        "healer": "high"
+      },
+      "review_flags": [
+        "EIGHTH_GATE_EXCLUDED",
+        "ANIME_ONLY_EXTENSIONS_EXCLUDED",
+        "CHAPTER_LOCATORS_VERIFIED"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "LEE-1",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapters 36-38 (Chūnin Exams: Lee vs Sasuke)",
+          "source_tier": 1,
+          "evidence_grade": "A",
+          "summary": "Defeats Sasuke in taijutsu pressure; Sasuke's Sharingan can read Lee's moves but his body cannot keep up. Front Lotus is interrupted by Guy.",
+          "supports": [
+            "power:3",
+            "attacker:4"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "LEE-2",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 82, page 18 (Lee vs Gaara)",
+          "source_tier": 1,
+          "evidence_grade": "A",
+          "summary": "Removes his ankle weights and becomes the first person shown to bypass Gaara's Shield of Sand and land hits.",
+          "supports": [
+            "attacker:4"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "LEE-3",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapters 85-86 (Lee vs Gaara)",
+          "source_tier": 1,
+          "evidence_grade": "A",
+          "summary": "Opens five of the Eight Gates at age 12 (ch. 85, p. 6) and uses the Reverse Lotus (ch. 86); the technique leaves him badly injured.",
+          "supports": [
+            "power:3",
+            "attacker:4",
+            "tank:2"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "LEE-4",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapters 210 pp. 10-11, 16-19 and 211 pp. 4-6 (Lee vs Kimimaro)",
+          "source_tier": 1,
+          "evidence_grade": "A",
+          "summary": "Drunken Fist overwhelms Kimimaro, who states the attack patterns are too unpredictable to follow.",
+          "supports": [
+            "attacker:4"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "LEE-5",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 669, page 8 (Fourth Shinobi World War)",
+          "source_tier": 1,
+          "evidence_grade": "A",
+          "summary": "Opens the Sixth Gate at age 17 and moves fast enough to save Guy from Madara's Truth-Seeking Ball.",
+          "supports": [
+            "power:3",
+            "attacker:4",
+            "support:1"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "LEE-6",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapters 82-85 and 669",
+          "source_tier": 1,
+          "evidence_grade": "B",
+          "summary": "Relies exclusively on taijutsu; no ninjutsu, genjutsu, medical ninjutsu or chakra-based healing of others is demonstrated.",
+          "supports": [
+            "healer:0"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "LEE-7",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Fourth Shinobi World War chapters 613, 615 and 669",
+          "source_tier": 1,
+          "evidence_grade": "B",
+          "summary": "Fights inside larger formations but is never shown directing allied forces or designing the plan.",
+          "supports": [
+            "captain:1"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "LEE-8",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapters 82-85, 210-211 and 669",
+          "source_tier": 1,
+          "evidence_grade": "B",
+          "summary": "All decisive showings are open taijutsu engagements; no stealth, infiltration or covert targeted elimination is demonstrated. Speed alone does not establish Assassin suitability.",
+          "supports": [],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        }
+      ],
+      "alternative_ratings": [
+        {
+          "rating": "power",
+          "current": 3,
+          "alternative": 4,
+          "would_change_if": "A war-arc feat at Eighth Gate level, or an equivalent direct demonstration, is verified."
+        },
+        {
+          "rating": "tank",
+          "current": 2,
+          "alternative": 3,
+          "would_change_if": "Sustained durability or threat-absorption for allies is verified beyond self-damaging Gate use."
+        }
+      ],
+      "power": 3,
+      "fit": {
+        "captain": 1,
+        "strategist": 0,
+        "attacker": 4,
+        "tank": 2,
+        "assassin": 0,
+        "support": 1,
+        "healer": 0
+      },
+      "scores": {
+        "captain": 36,
+        "strategist": 9,
+        "attacker": 70,
+        "tank": 50,
+        "assassin": 21,
+        "support": 26,
+        "healer": 9
+      },
+      "rarity": "Uncommon",
+      "rarity_detail": {
+        "version": "RARITY-0.2",
+        "rarity_points": 70,
+        "base_rarity": "Uncommon",
+        "final_rarity": "Uncommon",
+        "highest_role_score": 70,
+        "combat_bonus": 0,
+        "specialist_bonus": 0,
+        "versatility_bonus": 0,
+        "floor_applied": null
+      },
+      "rarity_rule_trace": {
+        "rubric_rule": "rarity_points >= 60",
+        "scarcity_floor_applied": false,
+        "scarcity_floor_rule": null
+      },
+      "hold_reason": null,
+      "rating_changes": {
+        "fit": {
+          "before": {
+            "captain": 1,
+            "strategist": 1,
+            "attacker": 4,
+            "tank": 2,
+            "assassin": 2,
+            "support": 1,
+            "healer": 0
+          },
+          "after": {
+            "captain": 1,
+            "strategist": 0,
+            "attacker": 4,
+            "tank": 2,
+            "assassin": 0,
+            "support": 1,
+            "healer": 0
+          }
+        },
+        "scores": {
+          "before": {
+            "captain": 36,
+            "strategist": 26,
+            "attacker": 70,
+            "tank": 50,
+            "assassin": 47,
+            "support": 26,
+            "healer": 9
+          },
+          "after": {
+            "captain": 36,
+            "strategist": 9,
+            "attacker": 70,
+            "tank": 50,
+            "assassin": 21,
+            "support": 26,
+            "healer": 9
+          }
+        }
+      },
+      "rating_changes_reason": {
+        "fit.strategist": "Corrected from the provisional 1 to 0: no accepted Tier-1 manga evidence supports this role (EVAL-FRAMEWORK-1.0 unevidenced-zero rule).",
+        "fit.assassin": "Corrected from the provisional 2 to 0: no accepted Tier-1 manga evidence supports this role (EVAL-FRAMEWORK-1.0 unevidenced-zero rule)."
+      },
+      "reviewed_from": {
+        "state_sha256": "364551531d3452f1ec44ae7dfcee0c18b0a9b32be14da6701d7f5e908b9e8f2d",
+        "evaluation_status": "held",
+        "held": true
+      }
+    },
+    "dattebayo:377": {
+      "character_id": "dattebayo:377",
+      "name": "Sakumo Hatake",
+      "previous_status": "held",
+      "evaluation_status": "held",
+      "held": true,
+      "canonical_version": "Sakumo Hatake (manga backstory and limbo appearance)",
+      "canonical_policy_version": "NARUTO-CANON-0.1",
+      "confidence": {
+        "power": "low",
+        "captain": "low",
+        "strategist": "low",
+        "attacker": "low",
+        "tank": "low",
+        "assassin": "low",
+        "support": "low",
+        "healer": "low"
+      },
+      "review_flags": [
+        "REPUTATION_ONLY",
+        "NO_COMBAT_DEMONSTRATION",
+        "POWER_4_UNSUPPORTED_BY_EVIDENCE_GRADE",
+        "FLASHBACK_ONLY"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "SAK-1",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 240, page 17 (Kakashi Gaiden)",
+          "source_tier": 1,
+          "evidence_grade": "C",
+          "summary": "Described as a genius whose skill and fame were said to overshadow the Sannin and who was praised by Minato. Reputation statement, not a demonstrated capability.",
+          "supports": [],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "SAK-2",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 242, page 12 (Kakashi Gaiden)",
+          "source_tier": 1,
+          "evidence_grade": "C",
+          "summary": "Proficient with the White Light Chakra Sabre; reputation as Konoha's White Fang. No on-panel combat exchange is shown.",
+          "supports": [],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "SAK-3",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 253, page 11",
+          "source_tier": 1,
+          "evidence_grade": "B",
+          "summary": "Backstory states Sakumo killed Sasori's parents, earning Chiyo's hatred. The act occurs off-panel and shows no mechanism, defence or scale.",
+          "supports": [],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "SAK-4",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 425 page 3 and chapter 449 pages 6-9",
+          "source_tier": 1,
+          "evidence_grade": "B",
+          "summary": "Appears to Kakashi in limbo after death and reconciles with him. No combat capability is displayed.",
+          "supports": [],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "SAK-5",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapters 240-242 and 425-449",
+          "source_tier": 1,
+          "evidence_grade": "C",
+          "summary": "No on-panel strength, speed, durability, tactical, leadership or medical showing exists to support any role fit above low confidence.",
+          "supports": [],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        }
+      ],
+      "alternative_ratings": [],
+      "power": 4,
+      "fit": {
+        "captain": 3,
+        "strategist": 3,
+        "attacker": 4,
+        "tank": 2,
+        "assassin": 3,
+        "support": 1,
+        "healer": 0
+      },
+      "scores": {
+        "captain": 68,
+        "strategist": 63,
+        "attacker": 80,
+        "tank": 60,
+        "assassin": 67,
+        "support": 29,
+        "healer": 12
+      },
+      "rarity": "Rare",
+      "rarity_detail": {
+        "version": "RARITY-0.2",
+        "rarity_points": 83,
+        "base_rarity": "Rare",
+        "final_rarity": "Rare",
+        "highest_role_score": 80,
+        "combat_bonus": 3,
+        "specialist_bonus": 0,
+        "versatility_bonus": 0,
+        "floor_applied": null
+      },
+      "rarity_rule_trace": {
+        "rubric_rule": "rarity_points >= 80",
+        "scarcity_floor_applied": false,
+        "scarcity_floor_rule": null
+      },
+      "hold_reason": "All available manga material is reputation (Grade C) or off-panel backstory; the only on-panel appearance is limbo dialogue (Grade B) with no combat. Grade C evidence caps Power at 2 and cannot support the provisional Power 4 / Rare record, so the hold is retained rather than inflating or deflating the rating.",
+      "rating_changes": {},
+      "rating_changes_reason": null,
+      "reviewed_from": {
+        "state_sha256": "224a75f2bdd83b29570cb5950bd7f29ed30c1294faa12f24b7f3237e0e982449",
+        "evaluation_status": "held",
+        "held": true
+      }
+    },
+    "dattebayo:1296": {
+      "character_id": "dattebayo:1296",
+      "name": "Izuna Uchiha",
+      "previous_status": "held",
+      "evaluation_status": "draft",
+      "held": false,
+      "canonical_version": "Warring States period Izuna Uchiha (manga flashback, ch. 386/399/622-624): Mangekyō Sharingan wielder and Madara's near-equal before the Eternal Mangekyō. Mangekyō techniques are never shown in battle.",
+      "canonical_policy_version": "NARUTO-CANON-0.1",
+      "confidence": {
+        "power": "medium",
+        "captain": "low",
+        "strategist": "low",
+        "attacker": "medium",
+        "tank": "low",
+        "assassin": "low",
+        "support": "low",
+        "healer": "high"
+      },
+      "review_flags": [
+        "MANGEKYO_TECHNIQUES_UNSHOWN",
+        "ANIME_ONLY_FIRE_RELEASE",
+        "FLASHBACK_ONLY",
+        "CHAPTER_LOCATORS_VERIFIED"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "IZU-1",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapters 622-624 (Warring States flashback)",
+          "source_tier": 1,
+          "evidence_grade": "A",
+          "summary": "Fights Tobirama Senju on equal ground and is only mortally wounded when Tobirama's technique connects.",
+          "supports": [
+            "power:4",
+            "attacker:4",
+            "tank:2"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "IZU-2",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 386, page 5",
+          "source_tier": 1,
+          "evidence_grade": "B",
+          "summary": "Possesses exceptionally strong chakra even by Uchiha standards.",
+          "supports": [
+            "power:4"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "IZU-3",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapters 386 pp. 7-8 and 399 pp. 3-4",
+          "source_tier": 1,
+          "evidence_grade": "A",
+          "summary": "Awakened the Mangekyō Sharingan alongside Madara; overuse caused blindness, and he ceded his eyes to Madara for the Eternal Mangekyō.",
+          "supports": [
+            "power:4",
+            "support:2"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "IZU-4",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 624 (Warring States flashback)",
+          "source_tier": 1,
+          "evidence_grade": "A",
+          "summary": "Wields a sword proficiently in battle, attacking with both normal and backhanded grips.",
+          "supports": [
+            "attacker:4"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "IZU-5",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapters 622-624",
+          "source_tier": 1,
+          "evidence_grade": "B",
+          "summary": "Rose with Madara to joint leadership of the Uchiha clan after both awakened the Mangekyō.",
+          "supports": [
+            "captain:3"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "IZU-6",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapters 386, 399 and 624",
+          "source_tier": 1,
+          "evidence_grade": "B",
+          "summary": "Mangekyō abilities are never used on-panel; no genjutsu, stealth, medical or large-scale command feats are demonstrated.",
+          "supports": [
+            "healer:0"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "IZU-7",
+          "source_title": "Naruto: Shippūden (anime)",
+          "source_locator": "Naruto: Shippūden episode 368",
+          "source_tier": 2,
+          "evidence_grade": "C",
+          "summary": "Fire Release: Great Fireball is shown only in the anime and is excluded from the manga rating.",
+          "supports": [],
+          "verification_status": "secondary_source_excluded",
+          "verification_method": "secondary-source locator recorded for exclusion; not used to support any rating and the primary video/databook was not inspected"
+        }
+      ],
+      "alternative_ratings": [
+        {
+          "rating": "power",
+          "current": 4,
+          "alternative": 3,
+          "would_change_if": "The Tobirama clash is judged off-panel reputation rather than a direct demonstration."
+        },
+        {
+          "rating": "attacker",
+          "current": 4,
+          "alternative": 3,
+          "would_change_if": "Sustained offensive pressure against Tobirama cannot be confirmed from the manga panels."
+        }
+      ],
+      "power": 4,
+      "fit": {
+        "captain": 3,
+        "strategist": 0,
+        "attacker": 4,
+        "tank": 2,
+        "assassin": 0,
+        "support": 2,
+        "healer": 0
+      },
+      "scores": {
+        "captain": 68,
+        "strategist": 12,
+        "attacker": 80,
+        "tank": 60,
+        "assassin": 28,
+        "support": 46,
+        "healer": 12
+      },
+      "rarity": "Rare",
+      "rarity_detail": {
+        "version": "RARITY-0.2",
+        "rarity_points": 83,
+        "base_rarity": "Rare",
+        "final_rarity": "Rare",
+        "highest_role_score": 80,
+        "combat_bonus": 3,
+        "specialist_bonus": 0,
+        "versatility_bonus": 0,
+        "floor_applied": null
+      },
+      "rarity_rule_trace": {
+        "rubric_rule": "rarity_points >= 80",
+        "scarcity_floor_applied": false,
+        "scarcity_floor_rule": null
+      },
+      "hold_reason": null,
+      "rating_changes": {
+        "fit": {
+          "before": {
+            "captain": 3,
+            "strategist": 3,
+            "attacker": 4,
+            "tank": 2,
+            "assassin": 2,
+            "support": 2,
+            "healer": 0
+          },
+          "after": {
+            "captain": 3,
+            "strategist": 0,
+            "attacker": 4,
+            "tank": 2,
+            "assassin": 0,
+            "support": 2,
+            "healer": 0
+          }
+        },
+        "scores": {
+          "before": {
+            "captain": 68,
+            "strategist": 63,
+            "attacker": 80,
+            "tank": 60,
+            "assassin": 54,
+            "support": 46,
+            "healer": 12
+          },
+          "after": {
+            "captain": 68,
+            "strategist": 12,
+            "attacker": 80,
+            "tank": 60,
+            "assassin": 28,
+            "support": 46,
+            "healer": 12
+          }
+        }
+      },
+      "rating_changes_reason": {
+        "fit.strategist": "Corrected from the provisional 3 to 0: no accepted Tier-1 manga evidence supports this role (EVAL-FRAMEWORK-1.0 unevidenced-zero rule).",
+        "fit.assassin": "Corrected from the provisional 2 to 0: no accepted Tier-1 manga evidence supports this role (EVAL-FRAMEWORK-1.0 unevidenced-zero rule)."
+      },
+      "reviewed_from": {
+        "state_sha256": "c9aa3072e81816d7f5c085bb7792a0960a8ecd026ec6037886c27dc74c96ff86",
+        "evaluation_status": "held",
+        "held": true
+      }
+    },
+    "dattebayo:934": {
+      "character_id": "dattebayo:934",
+      "name": "Ashura Otsutsuki",
+      "previous_status": "held",
+      "evaluation_status": "draft",
+      "held": false,
+      "canonical_version": "Asura Ōtsutsuki, Hagoromo's successor (manga ch. 462/670): late bloomer who awakened bodily chakra equal to Indra and defeated him after inheriting Hagoromo's power. Wood Release and avatar detail is anime-only.",
+      "canonical_policy_version": "NARUTO-CANON-0.1",
+      "confidence": {
+        "power": "medium",
+        "captain": "medium",
+        "strategist": "low",
+        "attacker": "medium",
+        "tank": "low",
+        "assassin": "low",
+        "support": "medium",
+        "healer": "high"
+      },
+      "review_flags": [
+        "ANIME_EXPANDED_COMBAT",
+        "FLASHBACK_ONLY",
+        "CHAPTER_LOCATORS_VERIFIED"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "ASH-1",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 670, page 15",
+          "source_tier": 1,
+          "evidence_grade": "A",
+          "summary": "Awakens his own bodily chakra and becomes equal to the prodigy Indra in might and prowess.",
+          "supports": [
+            "power:4",
+            "attacker:3"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "ASH-2",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 670, page 17",
+          "source_tier": 1,
+          "evidence_grade": "A",
+          "summary": "Manifests five Truth-Seeking Balls in the manga and battles Indra's Susanoo with them.",
+          "supports": [
+            "power:4",
+            "attacker:3"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "ASH-3",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 462",
+          "source_tier": 1,
+          "evidence_grade": "B",
+          "summary": "Hagoromo names Asura his successor after Asura masters Ninshū through cooperation rather than raw talent.",
+          "supports": [
+            "support:3",
+            "captain:3"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "ASH-4",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 670",
+          "source_tier": 1,
+          "evidence_grade": "A",
+          "summary": "After inheriting Hagoromo's power, Asura decisively defeats Indra.",
+          "supports": [
+            "power:4",
+            "attacker:3"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "ASH-5",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 670",
+          "source_tier": 1,
+          "evidence_grade": "B",
+          "summary": "Gathers and leads countless loyal followers, and his philosophy of cooperation is why Hagoromo chooses him.",
+          "supports": [
+            "captain:3",
+            "support:3"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "ASH-6",
+          "source_title": "Naruto: Shippūden (anime)",
+          "source_locator": "Naruto: Shippūden episodes 464-468",
+          "source_tier": 2,
+          "evidence_grade": "C",
+          "summary": "Wood Release, the Kunitsukami avatar, healing and chakra-sensing feats are anime-only and excluded from the manga rating.",
+          "supports": [],
+          "verification_status": "secondary_source_excluded",
+          "verification_method": "secondary-source locator recorded for exclusion; not used to support any rating and the primary video/databook was not inspected"
+        },
+        {
+          "evidence_id": "ASH-7",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 670 (Hagoromo's account)",
+          "source_tier": 1,
+          "evidence_grade": "B",
+          "summary": "No healing of other people is demonstrated in the manga; the only healing showing is the excluded anime material. Healer Fit is therefore an unevidenced zero.",
+          "supports": [
+            "healer:0"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        }
+      ],
+      "alternative_ratings": [
+        {
+          "rating": "power",
+          "current": 4,
+          "alternative": 3,
+          "would_change_if": "Only the 'equal to Indra' statement is accepted without the manga Truth-Seeking Ball showing."
+        },
+        {
+          "rating": "attacker",
+          "current": 3,
+          "alternative": 4,
+          "would_change_if": "The manga panels are judged to show sustained offensive pressure rather than a single repelled exchange."
+        }
+      ],
+      "power": 4,
+      "fit": {
+        "captain": 3,
+        "strategist": 0,
+        "attacker": 3,
+        "tank": 0,
+        "assassin": 0,
+        "support": 3,
+        "healer": 0
+      },
+      "scores": {
+        "captain": 68,
+        "strategist": 12,
+        "attacker": 70,
+        "tank": 40,
+        "assassin": 28,
+        "support": 63,
+        "healer": 12
+      },
+      "rarity": "Uncommon",
+      "rarity_detail": {
+        "version": "RARITY-0.2",
+        "rarity_points": 73,
+        "base_rarity": "Uncommon",
+        "final_rarity": "Uncommon",
+        "highest_role_score": 70,
+        "combat_bonus": 3,
+        "specialist_bonus": 0,
+        "versatility_bonus": 0,
+        "floor_applied": null
+      },
+      "rarity_rule_trace": {
+        "rubric_rule": "rarity_points >= 60",
+        "scarcity_floor_applied": false,
+        "scarcity_floor_rule": null
+      },
+      "hold_reason": null,
+      "rating_changes": {
+        "fit": {
+          "before": {
+            "captain": 3,
+            "strategist": 2,
+            "attacker": 3,
+            "tank": 2,
+            "assassin": 1,
+            "support": 3,
+            "healer": 1
+          },
+          "after": {
+            "captain": 3,
+            "strategist": 0,
+            "attacker": 3,
+            "tank": 0,
+            "assassin": 0,
+            "support": 3,
+            "healer": 0
+          }
+        },
+        "scores": {
+          "before": {
+            "captain": 68,
+            "strategist": 46,
+            "attacker": 70,
+            "tank": 60,
+            "assassin": 41,
+            "support": 63,
+            "healer": 29
+          },
+          "after": {
+            "captain": 68,
+            "strategist": 12,
+            "attacker": 70,
+            "tank": 40,
+            "assassin": 28,
+            "support": 63,
+            "healer": 12
+          }
+        }
+      },
+      "rating_changes_reason": {
+        "fit.healer": "Corrected from the provisional 1 to 0: EVAL-FRAMEWORK-1.0 assigns Fit 0 where no accepted evidence supports a role, and Asura's only healing showing is anime-only (ASH-6).",
+        "fit.strategist": "Corrected from the provisional 2 to 0: no accepted Tier-1 manga evidence supports this role (EVAL-FRAMEWORK-1.0 unevidenced-zero rule).",
+        "fit.tank": "Corrected from the provisional 2 to 0: no accepted Tier-1 manga evidence supports this role (EVAL-FRAMEWORK-1.0 unevidenced-zero rule).",
+        "fit.assassin": "Corrected from the provisional 1 to 0: no accepted Tier-1 manga evidence supports this role (EVAL-FRAMEWORK-1.0 unevidenced-zero rule)."
+      },
+      "reviewed_from": {
+        "state_sha256": "96ad438d8ac7381a7737c7ce9b8db88acbc4fd7663be543726fce49d45d4649a",
+        "evaluation_status": "held",
+        "held": true
+      }
+    },
+    "dattebayo:938": {
+      "character_id": "dattebayo:938",
+      "name": "Indra Otsutsuki",
+      "previous_status": "held",
+      "evaluation_status": "draft",
+      "held": false,
+      "canonical_version": "Indra Ōtsutsuki, Hagoromo's eldest son (manga ch. 462/670/671/681): prodigy with Sharingan, Mangekyō and Complete Body Susanoo. Hand-seal invention and Hinokagutsuchi detail is anime-only.",
+      "canonical_policy_version": "NARUTO-CANON-0.1",
+      "confidence": {
+        "power": "medium",
+        "captain": "low",
+        "strategist": "medium",
+        "attacker": "medium",
+        "tank": "low",
+        "assassin": "low",
+        "support": "low",
+        "healer": "high"
+      },
+      "review_flags": [
+        "ANIME_EXPANDED_TECHNIQUES",
+        "FLASHBACK_ONLY",
+        "CHAPTER_LOCATORS_VERIFIED"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "IND-1",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 670, page 12",
+          "source_tier": 1,
+          "evidence_grade": "B",
+          "summary": "Recognised from childhood as a prodigy who inherited Hagoromo's powerful chakra, talent and eyes.",
+          "supports": [
+            "power:4"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "IND-2",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 670, page 17",
+          "source_tier": 1,
+          "evidence_grade": "A",
+          "summary": "Deploys a Complete Body Susanoo that dwarfs the landscape in battle against Asura.",
+          "supports": [
+            "power:4",
+            "attacker:4",
+            "tank:3"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "IND-3",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 670 (Warring States / Hagoromo flashback)",
+          "source_tier": 1,
+          "evidence_grade": "A",
+          "summary": "Awakens the Mangekyō Sharingan and attacks Asura's succession ceremony, rejecting cooperation.",
+          "supports": [
+            "power:4",
+            "attacker:4"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "IND-4",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapters 671 and 681",
+          "source_tier": 1,
+          "evidence_grade": "A",
+          "summary": "His chakra reincarnates across generations, continuing the feud with Asura's line.",
+          "supports": [],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "IND-5",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 670",
+          "source_tier": 1,
+          "evidence_grade": "B",
+          "summary": "Acts alone and rejects his father's cooperative Ninshū; no command of allies is shown.",
+          "supports": [],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "IND-6",
+          "source_title": "Naruto: Shippūden (anime)",
+          "source_locator": "Naruto: Shippūden episodes 464-468",
+          "source_tier": 2,
+          "evidence_grade": "C",
+          "summary": "Hand-seal invention, Hinokagutsuchi and extended ninjutsu are anime expansions and excluded from the manga rating.",
+          "supports": [],
+          "verification_status": "secondary_source_excluded",
+          "verification_method": "secondary-source locator recorded for exclusion; not used to support any rating and the primary video/databook was not inspected"
+        }
+      ],
+      "alternative_ratings": [
+        {
+          "rating": "power",
+          "current": 4,
+          "alternative": 3,
+          "would_change_if": "Susanoo scale is treated as conditional rather than a demonstrated combat capability."
+        }
+      ],
+      "power": 4,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 4,
+        "tank": 3,
+        "assassin": 0,
+        "support": 0,
+        "healer": 0
+      },
+      "scores": {
+        "captain": 32,
+        "strategist": 12,
+        "attacker": 80,
+        "tank": 70,
+        "assassin": 28,
+        "support": 12,
+        "healer": 12
+      },
+      "rarity": "Rare",
+      "rarity_detail": {
+        "version": "RARITY-0.2",
+        "rarity_points": 83,
+        "base_rarity": "Rare",
+        "final_rarity": "Rare",
+        "highest_role_score": 80,
+        "combat_bonus": 3,
+        "specialist_bonus": 0,
+        "versatility_bonus": 0,
+        "floor_applied": null
+      },
+      "rarity_rule_trace": {
+        "rubric_rule": "rarity_points >= 80",
+        "scarcity_floor_applied": false,
+        "scarcity_floor_rule": null
+      },
+      "hold_reason": null,
+      "rating_changes": {
+        "fit": {
+          "before": {
+            "captain": 1,
+            "strategist": 3,
+            "attacker": 4,
+            "tank": 3,
+            "assassin": 2,
+            "support": 1,
+            "healer": 0
+          },
+          "after": {
+            "captain": 0,
+            "strategist": 0,
+            "attacker": 4,
+            "tank": 3,
+            "assassin": 0,
+            "support": 0,
+            "healer": 0
+          }
+        },
+        "scores": {
+          "before": {
+            "captain": 44,
+            "strategist": 63,
+            "attacker": 80,
+            "tank": 70,
+            "assassin": 54,
+            "support": 29,
+            "healer": 12
+          },
+          "after": {
+            "captain": 32,
+            "strategist": 12,
+            "attacker": 80,
+            "tank": 70,
+            "assassin": 28,
+            "support": 12,
+            "healer": 12
+          }
+        }
+      },
+      "rating_changes_reason": {
+        "fit.captain": "Corrected from the provisional 1 to 0: no accepted Tier-1 manga evidence supports this role (EVAL-FRAMEWORK-1.0 unevidenced-zero rule).",
+        "fit.strategist": "Corrected from the provisional 3 to 0: no accepted Tier-1 manga evidence supports this role (EVAL-FRAMEWORK-1.0 unevidenced-zero rule).",
+        "fit.assassin": "Corrected from the provisional 2 to 0: no accepted Tier-1 manga evidence supports this role (EVAL-FRAMEWORK-1.0 unevidenced-zero rule).",
+        "fit.support": "Corrected from the provisional 1 to 0: no accepted Tier-1 manga evidence supports this role (EVAL-FRAMEWORK-1.0 unevidenced-zero rule)."
+      },
+      "reviewed_from": {
+        "state_sha256": "a565337f7eeee58d635852df8565c6227d6d612007390016cd1467ae58c86e69",
+        "evaluation_status": "held",
+        "held": true
+      }
+    },
+    "dattebayo:935": {
+      "character_id": "dattebayo:935",
+      "name": "Hagoromo Otsutsuki",
+      "previous_status": "held",
+      "evaluation_status": "draft",
+      "held": false,
+      "canonical_version": "Hagoromo Ōtsutsuki, Sage of Six Paths prime (manga ch. 467/510/670-692): Rinnegan, Six Paths Senjutsu, Ten-Tails jinchūriki and creator of the nine tailed beasts. Spirit-state abilities excluded.",
+      "canonical_policy_version": "NARUTO-CANON-0.1",
+      "confidence": {
+        "power": "high",
+        "captain": "low",
+        "strategist": "medium",
+        "attacker": "medium",
+        "tank": "medium",
+        "assassin": "low",
+        "support": "high",
+        "healer": "high"
+      },
+      "review_flags": [
+        "POWER_5_CORROBORATED_EXCEPTION",
+        "SPIRIT_STATE_EXCLUDED",
+        "ANIME_ONLY_SHARINGAN_SUSANOO",
+        "CHAPTER_LOCATORS_VERIFIED"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "HAG-1",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 510, pages 11-12",
+          "source_tier": 1,
+          "evidence_grade": "A",
+          "summary": "Uses Creation of All Things to split the Ten-Tails' chakra into the nine tailed beasts.",
+          "supports": [
+            "power:5",
+            "support:5",
+            "attacker:4"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "HAG-2",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 670 page 11 and chapter 690 page 4",
+          "source_tier": 1,
+          "evidence_grade": "A",
+          "summary": "Manifests up to ten Truth-Seeking Balls.",
+          "supports": [
+            "power:5",
+            "attacker:4",
+            "tank:4"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "HAG-3",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 467, page 12",
+          "source_tier": 1,
+          "evidence_grade": "A",
+          "summary": "Possesses the Rinnegan; only a Rinnegan wielder can fully decipher his tablet.",
+          "supports": [
+            "power:5"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "HAG-4",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 446 pp. 9-10 and chapter 373 page 3",
+          "source_tier": 1,
+          "evidence_grade": "B",
+          "summary": "Revered as the Saviour of this World and regarded as the ancestor of shinobi.",
+          "supports": [
+            "support:5"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "HAG-6",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapters 681, 689 and 690",
+          "source_tier": 1,
+          "evidence_grade": "B",
+          "summary": "Defeats and seals Kaguya/the Ten-Tails together with Hamura using Six Paths — Chibaku Tensei.",
+          "supports": [
+            "power:5"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "HAG-7",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 671, page 7",
+          "source_tier": 1,
+          "evidence_grade": "B",
+          "summary": "Leaves a tablet and entrusts his teachings to Indra's descendants; his Ninshū shapes the later shinobi world.",
+          "supports": [
+            "strategist:3",
+            "support:5"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "HAG-8",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapters 690 and 692 pp. 9-17",
+          "source_tier": 1,
+          "evidence_grade": "A",
+          "summary": "Appears as a spirit and transfers power to Naruto and Sasuke. Spirit-state abilities are excluded from the prime version.",
+          "supports": [],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "HAG-9",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapters 510, 670 and 681 (prime-version showings)",
+          "source_tier": 1,
+          "evidence_grade": "B",
+          "summary": "No medical ninjutsu or healing of another person is demonstrated by prime Hagoromo; the only restorative act is the excluded spirit-state power transfer (HAG-8). Healer Fit is therefore an unevidenced zero.",
+          "supports": [
+            "healer:0"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        }
+      ],
+      "alternative_ratings": [
+        {
+          "rating": "attacker",
+          "current": 4,
+          "alternative": 5,
+          "would_change_if": "Direct prime-version offensive combat is verified beyond the tailed-beast creation and sealing showings."
+        },
+        {
+          "rating": "strategist",
+          "current": 3,
+          "alternative": 4,
+          "would_change_if": "A specific plan or counter that decides an engagement is verified."
+        }
+      ],
+      "power": 5,
+      "fit": {
+        "captain": 0,
+        "strategist": 3,
+        "attacker": 4,
+        "tank": 4,
+        "assassin": 0,
+        "support": 5,
+        "healer": 0
+      },
+      "scores": {
+        "captain": 40,
+        "strategist": 66,
+        "attacker": 90,
+        "tank": 90,
+        "assassin": 35,
+        "support": 100,
+        "healer": 15
+      },
+      "rarity": "Legendary",
+      "rarity_detail": {
+        "version": "RARITY-0.2",
+        "rarity_points": 112,
+        "base_rarity": "Legendary",
+        "final_rarity": "Legendary",
+        "highest_role_score": 100,
+        "combat_bonus": 5,
+        "specialist_bonus": 3,
+        "versatility_bonus": 4,
+        "floor_applied": null
+      },
+      "rarity_rule_trace": {
+        "rubric_rule": "rarity_points >= 100",
+        "scarcity_floor_applied": false,
+        "scarcity_floor_rule": null
+      },
+      "hold_reason": null,
+      "rating_changes": {
+        "fit": {
+          "before": {
+            "captain": 4,
+            "strategist": 3,
+            "attacker": 4,
+            "tank": 4,
+            "assassin": 1,
+            "support": 5,
+            "healer": 3
+          },
+          "after": {
+            "captain": 0,
+            "strategist": 3,
+            "attacker": 4,
+            "tank": 4,
+            "assassin": 0,
+            "support": 5,
+            "healer": 0
+          }
+        },
+        "scores": {
+          "before": {
+            "captain": 88,
+            "strategist": 66,
+            "attacker": 90,
+            "tank": 90,
+            "assassin": 48,
+            "support": 100,
+            "healer": 66
+          },
+          "after": {
+            "captain": 40,
+            "strategist": 66,
+            "attacker": 90,
+            "tank": 90,
+            "assassin": 35,
+            "support": 100,
+            "healer": 15
+          }
+        },
+        "rarity_detail": {
+          "before": {
+            "version": "RARITY-0.2",
+            "rarity_points": 114,
+            "base_rarity": "Legendary",
+            "final_rarity": "Legendary",
+            "highest_role_score": 100,
+            "combat_bonus": 5,
+            "specialist_bonus": 3,
+            "versatility_bonus": 6,
+            "floor_applied": null
+          },
+          "after": {
+            "version": "RARITY-0.2",
+            "rarity_points": 112,
+            "base_rarity": "Legendary",
+            "final_rarity": "Legendary",
+            "highest_role_score": 100,
+            "combat_bonus": 5,
+            "specialist_bonus": 3,
+            "versatility_bonus": 4,
+            "floor_applied": null
+          }
+        }
+      },
+      "rating_changes_reason": {
+        "fit.healer": "Corrected from the provisional 3 to 0: EVAL-FRAMEWORK-1.0 assigns Fit 0 where no accepted evidence supports a role, and prime Hagoromo's only restorative showing is the excluded spirit-state transfer (HAG-8).",
+        "fit.captain": "Corrected from the provisional 4 to 0: the only Captain-linked evidence (HAG-4) is Grade B reputation and ancestry, which the framework excludes as command evidence; no plan, order or coordinated action is shown.",
+        "fit.assassin": "Corrected from the provisional 1 to 0: no accepted Tier-1 manga evidence supports this role (EVAL-FRAMEWORK-1.0 unevidenced-zero rule)."
+      },
+      "reviewed_from": {
+        "state_sha256": "7efe0d90cb8b56804b8d9bdbdbb10e6795abeac5d684e0734491c118188b2e05",
+        "evaluation_status": "held",
+        "held": true
+      }
+    },
+    "dattebayo:936": {
+      "character_id": "dattebayo:936",
+      "name": "Hamura Otsutsuki",
+      "previous_status": "held",
+      "evaluation_status": "draft",
+      "held": false,
+      "canonical_version": "Hamura Ōtsutsuki, Kaguya's younger twin son (manga ch. 670/681/689/690): Byakugan, Six Paths Senjutsu and nine Truth-Seeking Balls; co-sealed Kaguya/Ten-Tails. Tenseigan lore is movie/databook.",
+      "canonical_policy_version": "NARUTO-CANON-0.1",
+      "confidence": {
+        "power": "low",
+        "captain": "low",
+        "strategist": "low",
+        "attacker": "low",
+        "tank": "low",
+        "assassin": "low",
+        "support": "low",
+        "healer": "high"
+      },
+      "review_flags": [
+        "COMBAT_OFF_PANEL",
+        "TENSEIGAN_MOVIE_DATABOOK",
+        "POWER_4_PLAUSIBLE_ALTERNATIVE",
+        "FLASHBACK_ONLY",
+        "CHAPTER_LOCATORS_VERIFIED"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "HAM-1",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 670, page 11",
+          "source_tier": 1,
+          "evidence_grade": "B",
+          "summary": "Fights the Ten-Tails alongside Hagoromo and seals Kaguya; the account is authoritative but the combat itself is largely off-panel.",
+          "supports": [
+            "power:3",
+            "attacker:3"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "HAM-2",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 689 page 7 and chapter 690 page 4",
+          "source_tier": 1,
+          "evidence_grade": "A",
+          "summary": "Manifests nine Truth-Seeking Balls and wields a black shakujō.",
+          "supports": [
+            "power:3",
+            "attacker:3"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "HAM-3",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapters 681, 689 and 690",
+          "source_tier": 1,
+          "evidence_grade": "B",
+          "summary": "Participates with Hagoromo in the Six Paths — Chibaku Tensei that seals Kaguya; the narration credits the joint seal but does not isolate Hamura's own hand in the original seal.",
+          "supports": [
+            "power:3",
+            "support:2"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "HAM-4",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 670",
+          "source_tier": 1,
+          "evidence_grade": "B",
+          "summary": "Inherits Kaguya's powerful chakra and the Byakugan.",
+          "supports": [
+            "power:3"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "HAM-5",
+          "source_title": "Naruto (manga), Masashi Kishimoto",
+          "source_locator": "Chapter 670 and chapter 681",
+          "source_tier": 1,
+          "evidence_grade": "B",
+          "summary": "Direct offensive and defensive showings are limited; no sustained duel, stealth or medical feat is shown.",
+          "supports": [
+            "attacker:3",
+            "tank:2",
+            "healer:0"
+          ],
+          "verification_status": "chapter_locator_verified",
+          "verification_method": "manga chapter locator confirmed in Naruto Wiki ability/background section"
+        },
+        {
+          "evidence_id": "HAM-6",
+          "source_title": "The Last: Naruto the Movie novel / Fourth Databook",
+          "source_locator": "The Last: Naruto the Movie novel and Fourth Databook",
+          "source_tier": 2,
+          "evidence_grade": "C",
+          "summary": "Tenseigan and lunar-clan leadership are movie/databook material and excluded from the manga rating.",
+          "supports": [],
+          "verification_status": "secondary_source_excluded",
+          "verification_method": "secondary-source locator recorded for exclusion; not used to support any rating and the primary video/databook was not inspected"
+        }
+      ],
+      "alternative_ratings": [
+        {
+          "rating": "power",
+          "current": 3,
+          "alternative": 4,
+          "would_change_if": "On-panel Ten-Tails combat or an equivalent direct showing is verified; the statement that he helped defeat the Ten-Tails already points to 4."
+        }
+      ],
+      "power": 3,
+      "fit": {
+        "captain": 0,
+        "strategist": 0,
+        "attacker": 3,
+        "tank": 2,
+        "assassin": 0,
+        "support": 2,
+        "healer": 0
+      },
+      "scores": {
+        "captain": 24,
+        "strategist": 9,
+        "attacker": 60,
+        "tank": 50,
+        "assassin": 21,
+        "support": 43,
+        "healer": 9
+      },
+      "rarity": "Uncommon",
+      "rarity_detail": {
+        "version": "RARITY-0.2",
+        "rarity_points": 60,
+        "base_rarity": "Uncommon",
+        "final_rarity": "Uncommon",
+        "highest_role_score": 60,
+        "combat_bonus": 0,
+        "specialist_bonus": 0,
+        "versatility_bonus": 0,
+        "floor_applied": null
+      },
+      "rarity_rule_trace": {
+        "rubric_rule": "rarity_points >= 60",
+        "scarcity_floor_applied": false,
+        "scarcity_floor_rule": null
+      },
+      "hold_reason": null,
+      "rating_changes": {
+        "fit": {
+          "before": {
+            "captain": 2,
+            "strategist": 2,
+            "attacker": 3,
+            "tank": 2,
+            "assassin": 1,
+            "support": 2,
+            "healer": 0
+          },
+          "after": {
+            "captain": 0,
+            "strategist": 0,
+            "attacker": 3,
+            "tank": 2,
+            "assassin": 0,
+            "support": 2,
+            "healer": 0
+          }
+        },
+        "scores": {
+          "before": {
+            "captain": 48,
+            "strategist": 43,
+            "attacker": 60,
+            "tank": 50,
+            "assassin": 34,
+            "support": 43,
+            "healer": 9
+          },
+          "after": {
+            "captain": 24,
+            "strategist": 9,
+            "attacker": 60,
+            "tank": 50,
+            "assassin": 21,
+            "support": 43,
+            "healer": 9
+          }
+        }
+      },
+      "rating_changes_reason": {
+        "fit.captain": "Corrected from the provisional 2 to 0: no accepted Tier-1 manga evidence supports this role (EVAL-FRAMEWORK-1.0 unevidenced-zero rule).",
+        "fit.strategist": "Corrected from the provisional 2 to 0: no accepted Tier-1 manga evidence supports this role (EVAL-FRAMEWORK-1.0 unevidenced-zero rule).",
+        "fit.assassin": "Corrected from the provisional 1 to 0: no accepted Tier-1 manga evidence supports this role (EVAL-FRAMEWORK-1.0 unevidenced-zero rule)."
+      },
+      "reviewed_from": {
+        "state_sha256": "1ae508aed918191b5cb074331952cabe03be21f26dee366ababe6c8f0c5764eb",
+        "evaluation_status": "held",
+        "held": true
+      }
+    }
+  }
+}
