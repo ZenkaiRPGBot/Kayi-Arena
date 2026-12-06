@@ -1075,6 +1075,52 @@ async def _handle_admin_callback_inner(
             await edit_rich_message_safe(coordinator.bot, chat_id=chat_id, message_id=msg_id, document=doc)
             await answer_callback_safe(query)
             return
+        elif args[0] == "fixchecksums":
+            import asyncio
+            import hashlib
+            from pathlib import Path
+            from app.telegram.media import fetch_image_bytes_validated
+            from app.telegram.media_maintenance import run_bulk_artwork_manifest_job
+
+            failed_ids = set((job.get("failed_items") or {}).keys())
+            mpath = Path("data/research/attack_on_titan/color_replacement_manifest.json")
+            sub_manifest: dict[str, Any] = {}
+            if mpath.exists():
+                mdata = _json.loads(mpath.read_text(encoding="utf-8"))
+                records = mdata.get("records") if isinstance(mdata.get("records"), dict) else mdata
+                for cid, info in records.items():
+                    if not isinstance(info, dict) or cid == "attack_on_titan_kiyomi":
+                        continue
+                    rep_url = str(info.get("replacement_url") or "").strip()
+                    if not rep_url:
+                        continue
+                    if failed_ids and cid not in failed_ids:
+                        continue
+                    try:
+                        ent = coordinator.db.get_character_entry(cid)
+                        if isinstance(ent.artwork, dict) and ent.artwork.get("owner_replaced"):
+                            continue
+                        if not failed_ids and str(ent.image.url_or_ref or "").strip() == rep_url:
+                            continue
+                        raw_bytes, _ct = await fetch_image_bytes_validated(rep_url)
+                        new_sha = hashlib.sha256(raw_bytes).hexdigest()
+                        sub_manifest[cid] = {**info, "sha256": new_sha}
+                    except Exception:
+                        continue
+            if not sub_manifest:
+                await answer_callback_safe(query, "No recoverable checksum failures found.", show_alert=True)
+                return
+            asyncio.create_task(
+                run_bulk_artwork_manifest_job(
+                    coordinator,
+                    sub_manifest,
+                    actor_id=str(actor_id),
+                    chat_id=chat_id,
+                    message_id=msg_id,
+                )
+            )
+            await answer_callback_safe(query, f"Fixed checksums & retrying {len(sub_manifest)} item(s)...")
+            return
         elif args[0] == "retry":
             import asyncio
             from pathlib import Path

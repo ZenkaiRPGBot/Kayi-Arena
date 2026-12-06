@@ -771,6 +771,9 @@ def render_bulk_art_progress(job: dict[str, Any]) -> Any:
             RichButton("🔎 View Failures", callback_data="adm:artjob:failures", style=STYLE_PRIMARY),
             RichButton("🔄 Retry Failed", callback_data="adm:artjob:retry", style=STYLE_DANGER),
         ))
+        btns.append((
+            RichButton("🛠 Fix Checksums", callback_data="adm:artjob:fixchecksums", style=STYLE_PRIMARY),
+        ))
     return RichDocument(
         title="🖼 Bulk Artwork Replacement",
         blocks=(RichTable(headers=("Metric", "Value"), rows=rows),),

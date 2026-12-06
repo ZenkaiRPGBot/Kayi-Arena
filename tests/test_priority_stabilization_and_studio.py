@@ -540,6 +540,7 @@ def test_color_replacement_manifest_recognizes_153_urls(tmp_path: Path) -> None:
         assert "COMPLETED" in doc.render_conventional()[0]
         fail_doc = render_bulk_art_progress({**job_res, "failed": 2, "failed_items": {"c1": "HTTP 404"}})
         assert "View Failures" in str(fail_doc.top_buttons)
+        assert "Fix Checksums" in str(fail_doc.top_buttons)
 
         from app.telegram.handlers.admin_quick_ops import cmd_quick_artjob
 
