@@ -1077,15 +1077,15 @@ async def _handle_admin_callback_inner(
             return
         elif args[0] == "fixchecksums":
             import asyncio
-            import hashlib
             from pathlib import Path
-            from app.telegram.media import fetch_image_bytes_validated
+            from app.telegram.media import MediaPipeline
             from app.telegram.media_maintenance import run_bulk_artwork_manifest_job
 
             failed_ids = set((job.get("failed_items") or {}).keys())
             mpath = Path("data/research/attack_on_titan/color_replacement_manifest.json")
             sub_manifest: dict[str, Any] = {}
-            if mpath.exists():
+            pipeline = MediaPipeline(coordinator.store) if coordinator.store else None
+            if mpath.exists() and pipeline is not None:
                 mdata = _json.loads(mpath.read_text(encoding="utf-8"))
                 records = mdata.get("records") if isinstance(mdata.get("records"), dict) else mdata
                 for cid, info in records.items():
@@ -1102,9 +1102,10 @@ async def _handle_admin_callback_inner(
                             continue
                         if not failed_ids and str(ent.image.url_or_ref or "").strip() == rep_url:
                             continue
-                        raw_bytes, _ct = await fetch_image_bytes_validated(rep_url)
-                        new_sha = hashlib.sha256(raw_bytes).hexdigest()
-                        sub_manifest[cid] = {**info, "sha256": new_sha}
+                        await pipeline.download_and_prepare(rep_url)
+                        new_sha = str(getattr(pipeline, "_last_raw_sha256", "") or "")
+                        if new_sha:
+                            sub_manifest[cid] = {**info, "sha256": new_sha}
                     except Exception:
                         continue
             if not sub_manifest:

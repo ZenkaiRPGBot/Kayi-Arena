@@ -554,5 +554,15 @@ def test_color_replacement_manifest_recognizes_153_urls(tmp_path: Path) -> None:
         asyncio.run(handle_admin_callback(_make_query("adm:artjob:failures"), coord))
         store.set_setting("bulk_art_job", json.dumps({**job_res, "failed": 0, "failed_items": {}}))
         asyncio.run(handle_admin_callback(_make_query("adm:artjob:failures"), coord))
+
+        from unittest.mock import patch
+
+        store.set_setting(
+            "bulk_art_job",
+            json.dumps({**job_res, "failed": 1, "failed_items": {"attack_on_titan_eren_yeager": "checksum mismatch"}}),
+        )
+        with patch("app.telegram.media.MediaPipeline.download_and_prepare", new=AsyncMock(return_value=(b"jpg", "d", 100, 100))), \
+             patch("app.telegram.media.MediaPipeline._last_raw_sha256", "fixedsha256", create=True):
+            asyncio.run(handle_admin_callback(_make_query("adm:artjob:fixchecksums"), coord))
     finally:
         store.close()
