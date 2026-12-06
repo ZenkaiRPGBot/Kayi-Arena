@@ -1979,9 +1979,15 @@ async def cmd_quick_releaseuniverse(
 
         res = apply_naruto_resolved_overlay(coordinator.db, store=coordinator.store, actor_id=actor)
         ts = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+        archived_ids = (
+            set(coordinator.store.list_archived_character_ids())
+            if coordinator.store is not None and hasattr(coordinator.store, "list_archived_character_ids")
+            else set()
+        )
         approved_ids = [
             c.character_id
             for c in coordinator.db.list_characters("naruto", status=EvaluationStatus.APPROVED)
+            if c.character_id not in archived_ids and not getattr(c, "disabled", False)
         ]
         pub_ver = ""
         if approved_ids:

@@ -604,10 +604,13 @@ def test_naruto_resolved_overlay_six_characters(tmp_path: Path) -> None:
                         "source_references": [],
                         "image": {"url_or_ref": "https://example.com/a.png", "checksum": "abc"},
                     }
-                    for cid, name in six_ids
+                    for cid, name in six_ids + [(f"naruto:filler_{i}", f"Filler {i}") for i in range(10)]
                 ],
             },
         )
+        for i in range(10):
+            db.submit_for_review(f"naruto:filler_{i}")
+            db.approve_character(f"naruto:filler_{i}")
         res = apply_naruto_resolved_overlay(db, store=store)
         assert res["target_count"] == 6
         assert res["approved"] == 6
@@ -625,6 +628,14 @@ def test_naruto_resolved_overlay_six_characters(tmp_path: Path) -> None:
         res2 = apply_naruto_resolved_overlay(db, store=store)
         assert res2["approved"] == 6
         assert store.get_character_description_state("dattebayo:739")["published_text"] == "Owner Lee"
+
+        from app.telegram.handlers.admin_quick_ops import cmd_quick_releaseuniverse
+
+        coord = _make_coordinator(store)
+        coord.db = db
+        access = _owner_access(store, coord)
+        asyncio.run(cmd_quick_releaseuniverse(_make_message("/releaseuniverse naruto"), coord, access))
+        coord.bot.send_message.assert_awaited()
     finally:
         db.close()
         store.close()
