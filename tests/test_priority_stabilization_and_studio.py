@@ -482,7 +482,7 @@ def test_restart_notifier_selects_newest_release_and_same_build(tmp_path: Path) 
         current_build="409172c",
         manual_note="",
     )
-    assert rid == "2026.12.05-media-reconciliation"
+    assert rid == "2026.12.07-chapters-1-4-closeout"
     joined = " ".join(items)
     assert "Character Studio" not in joined
     assert "/importstudio" not in joined

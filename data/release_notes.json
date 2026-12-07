@@ -2,6 +2,18 @@
   "schema_version": 1,
   "releases": [
     {
+      "release_id": "2026.12.07-chapters-1-4-closeout",
+      "date": "2026-12-07",
+      "build": "pending",
+      "commits": [],
+      "title": "Core Gameplay, Roster & Reliability Closeout",
+      "notes": [
+        "Unified character availability and universe readiness checks across all universes",
+        "Improved bulk artwork recovery and media state diagnostics",
+        "Verified core match recovery, timeout handling, and administrative safeguards"
+      ]
+    },
+    {
       "release_id": "2026.12.05-media-reconciliation",
       "date": "2026-12-05",
       "build": "pending",

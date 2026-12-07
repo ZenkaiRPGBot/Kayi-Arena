@@ -1529,8 +1529,9 @@ def compute_universe_readiness(coordinator: ArenaTelegramCoordinator, universe_i
         st = c.status.value if hasattr(c.status, "value") else str(c.status)
         if st in counts:
             counts[st] += 1
-        if getattr(c, "disabled", False):
-            counts["disabled"] += 1
+        if getattr(coordinator, "store", None) is not None and hasattr(coordinator.store, "is_character_gameplay_enabled"):
+            if not coordinator.store.is_character_gameplay_enabled(c.character_id):
+                counts["disabled"] += 1
         if c.power is None or c.fit is None:
             incomplete_evals += 1
         rarity_dist[c.rarity] = rarity_dist.get(c.rarity, 0) + 1

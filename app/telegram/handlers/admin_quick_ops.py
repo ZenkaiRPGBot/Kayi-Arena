@@ -1987,7 +1987,12 @@ async def cmd_quick_releaseuniverse(
         approved_ids = [
             c.character_id
             for c in coordinator.db.list_characters("naruto", status=EvaluationStatus.APPROVED)
-            if c.character_id not in archived_ids and not getattr(c, "disabled", False)
+            if c.character_id not in archived_ids
+            and (
+                coordinator.store is None
+                or not hasattr(coordinator.store, "is_character_gameplay_enabled")
+                or coordinator.store.is_character_gameplay_enabled(c.character_id)
+            )
         ]
         pub_ver = ""
         if approved_ids:
