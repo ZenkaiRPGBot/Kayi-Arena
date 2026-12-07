@@ -543,6 +543,11 @@ async def cmd_quick_universeinfo(message: Message, coordinator: ArenaTelegramCoo
         await _reply(coordinator, message.chat.id, "⛔ Universe scope denied.")
         return
     try:
+        coordinator.db.get_universe(uid)
+    except Exception:
+        await _reply(coordinator, message.chat.id, f"⚠️ Unknown universe: <code>{esc_html(uid)}</code>")
+        return
+    try:
         u = coordinator.db.get_universe(uid)
     except Exception:
         await _reply(coordinator, message.chat.id, "❌ Universe not found.")
@@ -600,6 +605,11 @@ async def cmd_quick_toggle_universe(
         await _reply(coordinator, message.chat.id, "⛔ Universe scope denied.")
         return
     try:
+        coordinator.db.get_universe(uid)
+    except Exception:
+        await _reply(coordinator, message.chat.id, f"⚠️ Unknown universe: <code>{esc_html(uid)}</code>")
+        return
+    try:
         u = coordinator.db.set_universe_active(uid, active)
     except Exception as exc:
         await _reply(coordinator, message.chat.id, f"❌ Failed: {esc_html(exc)}")
@@ -643,6 +653,11 @@ async def cmd_quick_publish(message: Message, coordinator: ArenaTelegramCoordina
     uid = args[0].strip().lower()
     if not access.can_access_universe(uid):
         await _reply(coordinator, message.chat.id, "⛔ Universe scope denied.")
+        return
+    try:
+        coordinator.db.get_universe(uid)
+    except Exception:
+        await _reply(coordinator, message.chat.id, f"⚠️ Unknown universe: <code>{esc_html(uid)}</code>")
         return
     kind_tok = args[1].strip().lower() if len(args) >= 2 else "prod"
     kind = DatasetKind.TEST if kind_tok == "test" else DatasetKind.PRODUCTION

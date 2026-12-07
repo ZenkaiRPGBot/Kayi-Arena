@@ -28,7 +28,7 @@ def run_health_checks(coordinator: Any) -> dict[str, Any]:
             for ch in db.list_characters(u.universe_id):
                 if ch.power is None or ch.fit is None:
                     incomplete_evals += 1
-            if hasattr(db, "list_published_datasets") and not db.list_published_datasets(u.universe_id):
+            if hasattr(db, "list_published_versions") and not db.list_published_versions(u.universe_id):
                 no_pub += 1
         checks.append({
             "name": "Published Datasets",

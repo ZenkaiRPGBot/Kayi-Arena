@@ -420,13 +420,17 @@ async def handle_bulk_callback(
                 await answer_callback_safe(query, "⛔ Permission denied.", show_alert=True)
                 return True
             vers = coordinator.db.list_published_versions(univ_id)
-            rows = tuple((v["dataset_version"], f"{v['kind']} · {v['record_count']} chars") for v in vers[:10])
+            rows_list: list[tuple[str, str]] = []
             btns: list[tuple[RichButton, ...]] = []
-            if access.has("datasets.publish", universe_id=univ_id):
-                for v in vers[:5]:
+            for v in vers[:10]:
+                ver = v if isinstance(v, str) else str(v.get("dataset_version") or "")
+                details = "published" if isinstance(v, str) else f"{v.get('kind', 'prod')} · {v.get('record_count', '-')} chars"
+                rows_list.append((ver, details))
+                if access.has("datasets.publish", universe_id=univ_id) and len(btns) < 5:
                     btns.append(
-                        (RichButton(f"♻️ Restore as New ({v['dataset_version'][:20]})", callback_data=f"adm:pub:rest:{univ_id}:{v['dataset_version']}"),)
+                        (RichButton(f"♻️ Restore as New ({ver[:20]})", callback_data=f"adm:pub:rest:{univ_id}:{ver}"),)
                     )
+            rows = tuple(rows_list)
             doc = RichDocument(
                 title=f"📜 Publication History · {univ_id}",
                 blocks=(

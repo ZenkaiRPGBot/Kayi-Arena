@@ -674,5 +674,11 @@ def test_backup_restore_and_fixchecksums_retest(tmp_path: Path) -> None:
         asyncio.run(cmd_quick_reconcileroster(_make_message("/reconcileroster naruto"), coord, access))
         asyncio.run(cmd_quick_reconcileroster(_make_message("/reconcileroster one_piece"), coord, access))
         coord.bot.send_message.assert_awaited()
+
+        from app.telegram.handlers.admin_quick_ops import cmd_quick_publish
+
+        coord.db.get_universe.side_effect = KeyError("unknown")
+        asyncio.run(cmd_quick_publish(_make_message("/publish naruto-v1-bad"), coord, access))
+        assert "Unknown universe" in coord.bot.send_message.call_args.kwargs["text"]
     finally:
         store.close()
