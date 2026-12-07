@@ -22,6 +22,24 @@ def run_health_checks(coordinator: Any) -> dict[str, Any]:
     if db is not None and hasattr(db, "list_universes"):
         active = db.list_universes(active_only=True)
         checks.append({"name": "Active Universes", "status": "ok" if active else "warn", "detail": f"{len(active)} active"})
+        incomplete_evals = 0
+        no_pub = 0
+        for u in active:
+            for ch in db.list_characters(u.universe_id):
+                if ch.power is None or ch.fit is None:
+                    incomplete_evals += 1
+            if hasattr(db, "list_published_datasets") and not db.list_published_datasets(u.universe_id):
+                no_pub += 1
+        checks.append({
+            "name": "Published Datasets",
+            "status": "ok" if no_pub == 0 else "warn",
+            "detail": f"{len(active) - no_pub}/{len(active)} active universes published",
+        })
+        checks.append({
+            "name": "Evaluation Completeness",
+            "status": "ok" if incomplete_evals == 0 else "warn",
+            "detail": f"{incomplete_evals} incomplete",
+        })
     else:
         checks.append({"name": "Active Universes", "status": "warn", "detail": "DB unavailable"})
 

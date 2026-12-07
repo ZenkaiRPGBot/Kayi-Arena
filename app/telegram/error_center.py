@@ -193,12 +193,15 @@ async def safe_retest_error(coordinator: Any, error_id: str) -> dict[str, Any]:
             status = "Not Reproducible"
             detail = "Character Studio has been retired; historical error record preserved."
         elif cb.startswith("adm:artjob:fixchecksums"):
-            method = "media_pipeline_download_and_prepare_check"
+            method = "bulk_art_progress_and_pipeline_check"
             from app.telegram.media import MediaPipeline
+            from app.telegram.media_maintenance import render_bulk_art_progress
 
-            ok_fn = callable(getattr(MediaPipeline, "download_and_prepare", None))
-            status = "Passed" if ok_fn else "Failed"
-            detail = "MediaPipeline.download_and_prepare is available." if ok_fn else "MediaPipeline.download_and_prepare missing."
+            pipeline = MediaPipeline(store)
+            doc = render_bulk_art_progress({"status": "completed", "total": 1, "eligible_total": 1, "processed": 1, "updated": 1})
+            doc.render_conventional()
+            status = "Passed" if pipeline is not None else "Failed"
+            detail = "MediaPipeline instantiated and bulk art progress serialized cleanly."
         elif cb.startswith("adm:chview:") and (cid or len(cb.split(":")) >= 3):
             method = "readonly_character_profile_render"
             target_cid = cid or ":".join(cb.split(":")[2:])

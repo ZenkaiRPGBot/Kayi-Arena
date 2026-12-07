@@ -639,3 +639,33 @@ def test_naruto_resolved_overlay_six_characters(tmp_path: Path) -> None:
     finally:
         db.close()
         store.close()
+
+
+def test_backup_restore_and_fixchecksums_retest(tmp_path: Path) -> None:
+    src_db = tmp_path / "src_state.db"
+    bak_db = tmp_path / "bak_state.db"
+    store = SqliteMatchStore(src_db)
+    try:
+        store.set_setting("k_bak", "v_bak")
+        store.backup_to(bak_db)
+        assert bak_db.exists()
+        restored = SqliteMatchStore(bak_db)
+        try:
+            assert restored.get_setting("k_bak") == "v_bak"
+        finally:
+            restored.close()
+
+        coord = _make_coordinator(store)
+        eid = asyncio.run(
+            capture_error(
+                ImportError("test"),
+                coordinator=coord,
+                callback_data="adm:artjob:fixchecksums",
+                notify_owner=False,
+            )
+        )
+        res = asyncio.run(safe_retest_error(coord, eid))
+        assert res["status"] == "Passed"
+        assert res["method"] == "bulk_art_progress_and_pipeline_check"
+    finally:
+        store.close()
