@@ -40,6 +40,20 @@ def run_health_checks(coordinator: Any) -> dict[str, Any]:
             "status": "ok" if incomplete_evals == 0 else "warn",
             "detail": f"{incomplete_evals} incomplete",
         })
+        pub_info = getattr(coordinator, "public_info_map", None)
+        if isinstance(pub_info, dict):
+            total_c = sum(len(db.list_characters(u.universe_id)) for u in active)
+            with_desc = sum(
+                1
+                for u in active
+                for ch in db.list_characters(u.universe_id)
+                if str(getattr(pub_info.get(ch.character_id), "description", "") or "").strip()
+            )
+            checks.append({
+                "name": "Description Coverage",
+                "status": "ok" if with_desc == total_c else "warn",
+                "detail": f"{with_desc}/{total_c} covered",
+            })
     else:
         checks.append({"name": "Active Universes", "status": "warn", "detail": "DB unavailable"})
 

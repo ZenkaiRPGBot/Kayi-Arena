@@ -665,7 +665,14 @@ def test_backup_restore_and_fixchecksums_retest(tmp_path: Path) -> None:
             )
         )
         res = asyncio.run(safe_retest_error(coord, eid))
-        assert res["status"] == "Passed"
+        assert res["status"] == "Partial"
         assert res["method"] == "bulk_art_progress_and_pipeline_check"
+
+        from app.telegram.handlers.admin_quick_ops import cmd_quick_reconcileroster
+
+        access = _owner_access(store, coord)
+        asyncio.run(cmd_quick_reconcileroster(_make_message("/reconcileroster naruto"), coord, access))
+        asyncio.run(cmd_quick_reconcileroster(_make_message("/reconcileroster one_piece"), coord, access))
+        coord.bot.send_message.assert_awaited()
     finally:
         store.close()

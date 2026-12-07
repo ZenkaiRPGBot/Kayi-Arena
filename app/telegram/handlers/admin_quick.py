@@ -442,6 +442,7 @@ QUICK_COMMAND_HANDLERS: dict[str, QuickHandler] = {
     "replaceartmanifest": ops.cmd_quick_replaceartmanifest,
     "reconcilemedia": ops.cmd_quick_reconcilemedia,
     "artjob": ops.cmd_quick_artjob,
+    "reconcileroster": ops.cmd_quick_reconcileroster,
 }
 
 

@@ -200,8 +200,8 @@ async def safe_retest_error(coordinator: Any, error_id: str) -> dict[str, Any]:
             pipeline = MediaPipeline(store)
             doc = render_bulk_art_progress({"status": "completed", "total": 1, "eligible_total": 1, "processed": 1, "updated": 1})
             doc.render_conventional()
-            status = "Passed" if pipeline is not None else "Failed"
-            detail = "MediaPipeline instantiated and bulk art progress serialized cleanly."
+            status = "Partial" if pipeline is not None else "Failed"
+            detail = "MediaPipeline instantiated and bulk art progress serialized (live download/upload not executed)."
         elif cb.startswith("adm:chview:") and (cid or len(cb.split(":")) >= 3):
             method = "readonly_character_profile_render"
             target_cid = cid or ":".join(cb.split(":")[2:])

@@ -2150,3 +2150,62 @@ async def cmd_quick_artjob(
         return
     doc = render_bulk_art_progress(job)
     await send_rich_message_safe(coordinator.bot, chat_id=message.chat.id, document=doc)
+
+
+async def cmd_quick_reconcileroster(
+    message: Message, coordinator: ArenaTelegramCoordinator, access: EffectiveAccess
+) -> None:
+    if not access.is_owner:
+        await _reply(coordinator, message.chat.id, "⛔ Owner-only command.")
+        return
+    args = split_command_args(message.text or "")
+    uid = args[0].strip().lower() if args else ""
+    if uid not in {"naruto", "one_piece"}:
+        await _reply(coordinator, message.chat.id, "Usage: <code>/reconcileroster &lt;naruto|one_piece&gt;</code>")
+        return
+
+    research_ids: set[str] = set()
+    if uid == "naruto":
+        p = Path("data/naruto_evaluated_60_dataset.resolved.json")
+        if p.exists():
+            d = json.loads(p.read_text(encoding="utf-8"))
+            research_ids = {str(c["character_id"]) for c in (d.get("characters") or []) if isinstance(c, dict) and c.get("character_id")}
+    else:
+        p = Path("data/audit/public_character_info_candidates.json")
+        if p.exists():
+            d = json.loads(p.read_text(encoding="utf-8"))
+            items = d.get("candidates") if isinstance(d, dict) else d
+            if isinstance(items, list):
+                research_ids = {
+                    str(c["character_id"])
+                    for c in items
+                    if isinstance(c, dict) and str(c.get("character_id") or "").startswith("one_piece")
+                }
+
+    live_chars = coordinator.db.list_characters(uid)
+    live_ids = {c.character_id for c in live_chars}
+    archived_ids = (
+        set(coordinator.store.list_archived_character_ids())
+        if coordinator.store is not None and hasattr(coordinator.store, "list_archived_character_ids")
+        else set()
+    )
+    disabled_count = sum(
+        1
+        for c in live_chars
+        if coordinator.store is not None
+        and hasattr(coordinator.store, "is_character_gameplay_enabled")
+        and not coordinator.store.is_character_gameplay_enabled(c.character_id)
+    )
+    approved_count = sum(1 for c in live_chars if c.status is EvaluationStatus.APPROVED)
+    missing = sorted(research_ids - live_ids)
+    await _reply(
+        coordinator,
+        message.chat.id,
+        (
+            f"📊 <b>Roster Reconciliation · {esc_html(uid)}</b>\n"
+            f"• Research IDs: {len(research_ids)} · Live DB: {len(live_ids)}\n"
+            f"• Approved: {approved_count} · Archived: {len(archived_ids & live_ids)} · Disabled: {disabled_count}\n"
+            f"• Missing in DB: {len(missing)}"
+            + (f" (e.g. {', '.join(missing[:5])})" if missing else "")
+        ),
+    )
